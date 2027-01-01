@@ -1,0 +1,215 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix requirement: <https://schema.example.org/se/requirement#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+requirement:AccessibilityRequirement a owl:Class ;
+    rdfs:label "Accessibility Requirement"@en ;
+    rdfs:comment "Accessibility requirement."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:subClassOf requirement:NonFunctionalRequirement .
+
+requirement:AvailabilityRequirement a owl:Class ;
+    rdfs:label "Availability Requirement"@en ;
+    rdfs:comment "Availability target."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:subClassOf requirement:NonFunctionalRequirement .
+
+requirement:BusinessRequirement a owl:Class ;
+    rdfs:label "Business Requirement"@en ;
+    rdfs:comment "Business objective."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:subClassOf requirement:Requirement .
+
+requirement:ComplianceRequirement a owl:Class ;
+    rdfs:label "Compliance Requirement"@en ;
+    rdfs:comment "Regulatory or contractual obligation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:subClassOf requirement:Requirement .
+
+requirement:ConstraintRequirement a owl:Class ;
+    rdfs:label "Constraint Requirement"@en ;
+    rdfs:comment "Mandatory restriction."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:subClassOf requirement:Requirement .
+
+requirement:DataRequirement a owl:Class ;
+    rdfs:label "Data Requirement"@en ;
+    rdfs:comment "Data-related requirement."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:subClassOf requirement:Requirement .
+
+requirement:DerivedRequirement a owl:Class ;
+    rdfs:label "Derived Requirement"@en ;
+    rdfs:comment "Requirement derived from another."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:subClassOf requirement:Requirement .
+
+requirement:FunctionalRequirement a owl:Class ;
+    rdfs:label "Functional Requirement"@en ;
+    rdfs:comment "Required system behavior."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:subClassOf requirement:Requirement .
+
+requirement:GherkinScenario a owl:Class ;
+    rdfs:label "Gherkin Scenario"@en ;
+    rdfs:comment "Scenario in Given/When/Then form."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:subClassOf requirement:AcceptanceCriterion .
+
+requirement:GivenWhenThenStep a owl:Class ;
+    rdfs:label "Given When Then Step"@en ;
+    rdfs:comment "One step of a Gherkin scenario."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+requirement:Goal a owl:Class ;
+    rdfs:label "Goal"@en ;
+    rdfs:comment "Desired business or system outcome."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+requirement:GoalModel a owl:Class ;
+    rdfs:label "Goal Model"@en ;
+    rdfs:comment "Structured model of goals and their dependencies."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Specification> .
+
+requirement:IntegrationRequirement a owl:Class ;
+    rdfs:label "Integration Requirement"@en ;
+    rdfs:comment "External integration requirement."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:subClassOf requirement:Requirement .
+
+requirement:InterfaceRequirement a owl:Class ;
+    rdfs:label "Interface Requirement"@en ;
+    rdfs:comment "UI or API requirement."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:subClassOf requirement:Requirement .
+
+requirement:PerformanceRequirement a owl:Class ;
+    rdfs:label "Performance Requirement"@en ;
+    rdfs:comment "Performance expectation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:subClassOf requirement:NonFunctionalRequirement .
+
+requirement:Postcondition a owl:Class ;
+    rdfs:label "Postcondition"@en ;
+    rdfs:comment "Expected resulting condition."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+requirement:Precondition a owl:Class ;
+    rdfs:label "Precondition"@en ;
+    rdfs:comment "Required initial condition."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+requirement:PriorityLevel a owl:Class ;
+    rdfs:label "Priority Level"@en ;
+    rdfs:comment "Priority classification, such as MoSCoW."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:subClassOf skos:Concept .
+
+requirement:RequirementBaseline a owl:Class ;
+    rdfs:label "Requirement Baseline"@en ;
+    rdfs:comment "Approved fixed set of requirements at a point in time."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+requirement:RequirementChange a owl:Class ;
+    rdfs:label "Requirement Change"@en ;
+    rdfs:comment "Change to a requirement or baseline."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+requirement:RequirementConflict a owl:Class ;
+    rdfs:label "Requirement Conflict"@en ;
+    rdfs:comment "Incompatible requirements."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+requirement:RequirementGap a owl:Class ;
+    rdfs:label "Requirement Gap"@en ;
+    rdfs:comment "Missing specification."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+requirement:RequirementSet a owl:Class ;
+    rdfs:label "Requirement Set"@en ;
+    rdfs:comment "Related requirements."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+requirement:RequirementState a owl:Class ;
+    rdfs:label "Requirement State"@en ;
+    rdfs:comment "Lifecycle state of a requirement."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:subClassOf skos:Concept .
+
+requirement:Scenario a owl:Class ;
+    rdfs:label "Scenario"@en ;
+    rdfs:comment "Contextual behavior."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+requirement:SecurityRequirement a owl:Class ;
+    rdfs:label "Security Requirement"@en ;
+    rdfs:comment "Security obligation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:subClassOf requirement:Requirement .
+
+requirement:TechnicalRequirement a owl:Class ;
+    rdfs:label "Technical Requirement"@en ;
+    rdfs:comment "Engineering constraint or obligation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:subClassOf requirement:Requirement .
+
+requirement:TraceLink a owl:Class ;
+    rdfs:label "Trace Link"@en ;
+    rdfs:comment "Explicit trace relation between requirement and another object."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+requirement:UseCase a owl:Class ;
+    rdfs:label "Use Case"@en ;
+    rdfs:comment "User/system interaction scenario."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+requirement:UserStory a owl:Class ;
+    rdfs:label "User Story"@en ;
+    rdfs:comment "User-centered requirement statement."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:subClassOf requirement:UserRequirement .
+
+requirement:VerificationObligation a owl:Class ;
+    rdfs:label "Verification Obligation"@en ;
+    rdfs:comment "Required evidence that a requirement is met."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Specification> .
+
+requirement:AcceptanceCriterion a owl:Class ;
+    rdfs:label "Acceptance Criterion"@en ;
+    rdfs:comment "Testable completion condition."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Specification> .
+
+requirement:UserRequirement a owl:Class ;
+    rdfs:label "User Requirement"@en ;
+    rdfs:comment "User-facing need."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:subClassOf requirement:Requirement .
+
+requirement:NonFunctionalRequirement a owl:Class ;
+    rdfs:label "Non Functional Requirement"@en ;
+    rdfs:comment "Quality or operational requirement."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:subClassOf requirement:Requirement .
+
+requirement:Requirement a owl:Class ;
+    rdfs:label "Requirement"@en ;
+    rdfs:comment "General requirement."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Specification> .
+

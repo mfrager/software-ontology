@@ -1,0 +1,188 @@
+@prefix delivery: <https://schema.example.org/se/delivery#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/delivery#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:BacklogShape a sh:NodeShape ;
+    rdfs:label "Backlog class shape"@en ;
+    rdfs:comment "Checks label and description on delivery:Backlog instances."@en ;
+    sh:property [ sh:message "Every delivery:Backlog instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every delivery:Backlog instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass delivery:Backlog .
+
+shape:BurndownShape a sh:NodeShape ;
+    rdfs:label "Burndown class shape"@en ;
+    rdfs:comment "Checks label and description on delivery:Burndown instances."@en ;
+    sh:property [ sh:message "Every delivery:Burndown instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every delivery:Burndown instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass delivery:Burndown .
+
+shape:CapacityShape a sh:NodeShape ;
+    rdfs:label "Capacity class shape"@en ;
+    rdfs:comment "Checks label and description on delivery:Capacity instances."@en ;
+    sh:property [ sh:message "Every delivery:Capacity instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every delivery:Capacity instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass delivery:Capacity .
+
+shape:DeliveryBoardShape a sh:NodeShape ;
+    rdfs:label "Delivery Board class shape"@en ;
+    rdfs:comment "Checks label and description on delivery:DeliveryBoard instances."@en ;
+    sh:property [ sh:message "Every delivery:DeliveryBoard instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every delivery:DeliveryBoard instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass delivery:DeliveryBoard .
+
+shape:DependencyLinkShape a sh:NodeShape ;
+    rdfs:label "Dependency Link class shape"@en ;
+    rdfs:comment "Checks label and description on delivery:DependencyLink instances."@en ;
+    sh:property [ sh:message "Every delivery:DependencyLink instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every delivery:DependencyLink instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass delivery:DependencyLink .
+
+shape:EpicShape a sh:NodeShape ;
+    rdfs:label "Epic class shape"@en ;
+    rdfs:comment "Checks label and description on delivery:Epic instances."@en ;
+    sh:property [ sh:message "Every delivery:Epic instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every delivery:Epic instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass delivery:Epic .
+
+shape:EstimateShape a sh:NodeShape ;
+    rdfs:label "Estimate class shape"@en ;
+    rdfs:comment "Checks label and description on delivery:Estimate instances."@en ;
+    sh:property [ sh:message "Every delivery:Estimate instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every delivery:Estimate instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass delivery:Estimate .
+
+shape:MilestoneShape a sh:NodeShape ;
+    rdfs:label "Milestone class shape"@en ;
+    rdfs:comment "Checks label and description on delivery:Milestone instances."@en ;
+    sh:property [ sh:message "Every delivery:Milestone instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every delivery:Milestone instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass delivery:Milestone .
+
+shape:ProjectShape a sh:NodeShape ;
+    rdfs:label "Project class shape"@en ;
+    rdfs:comment "Checks label and description on delivery:Project instances."@en ;
+    sh:property [ sh:message "Every delivery:Project instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every delivery:Project instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass delivery:Project .
+
+shape:SprintShape a sh:NodeShape ;
+    rdfs:label "Sprint class shape"@en ;
+    rdfs:comment "Checks label and description on delivery:Sprint instances."@en ;
+    sh:property [ sh:message "Every delivery:Sprint instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every delivery:Sprint instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass delivery:Sprint .
+
+shape:StoryShape a sh:NodeShape ;
+    rdfs:label "Story class shape"@en ;
+    rdfs:comment "Checks label and description on delivery:Story instances."@en ;
+    sh:property [ sh:message "Every delivery:Story instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every delivery:Story instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass delivery:Story .
+
+shape:TaskShape a sh:NodeShape ;
+    rdfs:label "Task class shape"@en ;
+    rdfs:comment "Checks label and description on delivery:Task instances."@en ;
+    sh:property [ sh:message "Every delivery:Task instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every delivery:Task instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass delivery:Task .
+
+shape:TeamShape a sh:NodeShape ;
+    rdfs:label "Team class shape"@en ;
+    rdfs:comment "Checks label and description on delivery:Team instances."@en ;
+    sh:property [ sh:message "Every delivery:Team instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every delivery:Team instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass delivery:Team .
+
+shape:WorkItemShape a sh:NodeShape ;
+    rdfs:label "Work Item class shape"@en ;
+    rdfs:comment "Checks label and description on delivery:WorkItem instances."@en ;
+    sh:property [ sh:message "Every delivery:WorkItem instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every delivery:WorkItem instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass delivery:WorkItem .
+

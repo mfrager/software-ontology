@@ -1,0 +1,172 @@
+@prefix governance: <https://schema.example.org/se/governance#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+governance:Active a owl:NamedIndividual,
+        governance:LifecycleState ;
+    rdfs:label "Active"@en ;
+    rdfs:comment "Lifecycle state: Active."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> .
+
+governance:Approved a owl:NamedIndividual,
+        governance:LifecycleState ;
+    rdfs:label "Approved"@en ;
+    rdfs:comment "Lifecycle state: Approved."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> .
+
+governance:Classified a owl:NamedIndividual,
+        governance:MaturityLevel ;
+    rdfs:label "Classified"@en ;
+    rdfs:comment "Categorized and indexed."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> .
+
+governance:ContinuouslyMaintained a owl:NamedIndividual,
+        governance:MaturityLevel ;
+    rdfs:label "Continuously Maintained"@en ;
+    rdfs:comment "Versioned, monitored, and regularly reassessed."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> .
+
+governance:Degraded a owl:NamedIndividual,
+        governance:LifecycleState ;
+    rdfs:label "Degraded"@en ;
+    rdfs:comment "Lifecycle state: Degraded."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> .
+
+governance:Deprecated a owl:NamedIndividual,
+        governance:LifecycleState ;
+    rdfs:label "Deprecated"@en ;
+    rdfs:comment "Lifecycle state: Deprecated."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> .
+
+governance:Dormant a owl:NamedIndividual,
+        governance:LifecycleState ;
+    rdfs:label "Dormant"@en ;
+    rdfs:comment "Lifecycle state: Dormant."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> .
+
+governance:Draft a owl:NamedIndividual,
+        governance:LifecycleState ;
+    rdfs:label "Draft"@en ;
+    rdfs:comment "Lifecycle state: Draft."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> .
+
+governance:Experimental a owl:NamedIndividual,
+        governance:LifecycleState ;
+    rdfs:label "Experimental"@en ;
+    rdfs:comment "Lifecycle state: Experimental."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> .
+
+governance:ImplementationCompleteness a owl:NamedIndividual,
+        governance:MaturityDimension ;
+    rdfs:label "Implementation Completeness"@en ;
+    rdfs:comment "Maturity dimension: Implementation Completeness."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> .
+
+governance:Implemented a owl:NamedIndividual,
+        governance:MaturityLevel ;
+    rdfs:label "Implemented"@en ;
+    rdfs:comment "Concrete implementation exists."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> .
+
+governance:InReview a owl:NamedIndividual,
+        governance:LifecycleState ;
+    rdfs:label "In Review"@en ;
+    rdfs:comment "Lifecycle state: In Review."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> .
+
+governance:Integrated a owl:NamedIndividual,
+        governance:MaturityLevel ;
+    rdfs:label "Integrated"@en ;
+    rdfs:comment "Successfully composed with other artifacts."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> .
+
+governance:KnowledgeAuthority a owl:NamedIndividual,
+        governance:MaturityDimension ;
+    rdfs:label "Knowledge Authority"@en ;
+    rdfs:comment "Maturity dimension: Knowledge Authority."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> .
+
+governance:MaintenanceHealth a owl:NamedIndividual,
+        governance:MaturityDimension ;
+    rdfs:label "Maintenance Health"@en ;
+    rdfs:comment "Maturity dimension: Maintenance Health."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> .
+
+governance:ProductionExperience a owl:NamedIndividual,
+        governance:MaturityDimension ;
+    rdfs:label "Production Experience"@en ;
+    rdfs:comment "Maturity dimension: Production Experience."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> .
+
+governance:ProductionProven a owl:NamedIndividual,
+        governance:MaturityLevel ;
+    rdfs:label "Production Proven"@en ;
+    rdfs:comment "Used successfully in production."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> .
+
+governance:Proposed a owl:NamedIndividual,
+        governance:LifecycleState ;
+    rdfs:label "Proposed"@en ;
+    rdfs:comment "Lifecycle state: Proposed."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> .
+
+governance:Published a owl:NamedIndividual,
+        governance:LifecycleState ;
+    rdfs:label "Published"@en ;
+    rdfs:comment "Lifecycle state: Published."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> .
+
+governance:Raw a owl:NamedIndividual,
+        governance:MaturityLevel ;
+    rdfs:label "Raw"@en ;
+    rdfs:comment "Imported or extracted, not curated."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> .
+
+governance:Rejected a owl:NamedIndividual,
+        governance:LifecycleState ;
+    rdfs:label "Rejected"@en ;
+    rdfs:comment "Lifecycle state: Rejected."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> .
+
+governance:Retired a owl:NamedIndividual,
+        governance:LifecycleState ;
+    rdfs:label "Retired"@en ;
+    rdfs:comment "Lifecycle state: Retired."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> .
+
+governance:Sandbox a owl:NamedIndividual,
+        governance:LifecycleState ;
+    rdfs:label "Sandbox"@en ;
+    rdfs:comment "Lifecycle state: Sandbox."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> .
+
+governance:Shadow a owl:NamedIndividual,
+        governance:LifecycleState ;
+    rdfs:label "Shadow"@en ;
+    rdfs:comment "Lifecycle state: Shadow."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> .
+
+governance:SpecificationCompleteness a owl:NamedIndividual,
+        governance:MaturityDimension ;
+    rdfs:label "Specification Completeness"@en ;
+    rdfs:comment "Maturity dimension: Specification Completeness."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> .
+
+governance:Specified a owl:NamedIndividual,
+        governance:MaturityLevel ;
+    rdfs:label "Specified"@en ;
+    rdfs:comment "Contracts and constraints documented."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> .
+
+governance:Validated a owl:NamedIndividual,
+        governance:MaturityLevel ;
+    rdfs:label "Validated"@en ;
+    rdfs:comment "Automated verification passed."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> .
+
+governance:VerificationStrength a owl:NamedIndividual,
+        governance:MaturityDimension ;
+    rdfs:label "Verification Strength"@en ;
+    rdfs:comment "Maturity dimension: Verification Strength."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> .
+

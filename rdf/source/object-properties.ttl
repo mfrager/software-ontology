@@ -1,0 +1,113 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix source: <https://schema.example.org/se/source#> .
+
+source:authorityLevel a owl:ObjectProperty ;
+    rdfs:label "Authority Level"@en ;
+    rdfs:comment "Authority category."@en ;
+    rdfs:domain source:Source ;
+    rdfs:isDefinedBy <https://schema.example.org/se/source> ;
+    rdfs:range source:SourceAuthority .
+
+source:extractedFrom a owl:ObjectProperty ;
+    rdfs:label "Extracted From"@en ;
+    rdfs:comment "Origin of extracted content."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first source:ExtractionResult ;
+            rdf:rest ( <https://schema.example.org/se/core#KnowledgeObject> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/source> ;
+    rdfs:range source:Source .
+
+source:extractionInput a owl:ObjectProperty ;
+    rdfs:label "Extraction Input"@en ;
+    rdfs:comment "Extraction input."@en ;
+    rdfs:domain source:ExtractionActivity ;
+    rdfs:isDefinedBy <https://schema.example.org/se/source> ;
+    rdfs:range source:Source .
+
+source:extractionOutput a owl:ObjectProperty ;
+    rdfs:label "Extraction Output"@en ;
+    rdfs:comment "Extraction output."@en ;
+    rdfs:domain source:ExtractionActivity ;
+    rdfs:isDefinedBy <https://schema.example.org/se/source> ;
+    rdfs:range source:ExtractionResult .
+
+source:hasBlock a owl:ObjectProperty ;
+    rdfs:label "Has Block"@en ;
+    rdfs:comment "Structured block containment."@en ;
+    rdfs:domain source:DocumentSection ;
+    rdfs:isDefinedBy <https://schema.example.org/se/source> ;
+    rdfs:range source:DocumentBlock .
+
+source:hasCitation a owl:ObjectProperty ;
+    rdfs:label "Has Citation"@en ;
+    rdfs:comment "Attaches citation to a claim or object."@en ;
+    rdfs:domain <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/source> ;
+    rdfs:range source:Citation .
+
+source:hasCodeFragment a owl:ObjectProperty ;
+    rdfs:label "Has Code Fragment"@en ;
+    rdfs:comment "Code fragment containment."@en ;
+    rdfs:domain source:Source ;
+    rdfs:isDefinedBy <https://schema.example.org/se/source> ;
+    rdfs:range source:CodeFragment .
+
+source:hasDiagram a owl:ObjectProperty ;
+    rdfs:label "Has Diagram"@en ;
+    rdfs:comment "Diagram containment."@en ;
+    rdfs:domain source:Source ;
+    rdfs:isDefinedBy <https://schema.example.org/se/source> ;
+    rdfs:range source:Diagram .
+
+source:hasParagraph a owl:ObjectProperty ;
+    rdfs:label "Has Paragraph"@en ;
+    rdfs:comment "Paragraph containment."@en ;
+    rdfs:domain source:DocumentSection ;
+    rdfs:isDefinedBy <https://schema.example.org/se/source> ;
+    rdfs:range source:DocumentParagraph .
+
+source:hasSection a owl:ObjectProperty ;
+    rdfs:label "Has Section"@en ;
+    rdfs:comment "Section containment."@en ;
+    rdfs:domain source:Document ;
+    rdfs:isDefinedBy <https://schema.example.org/se/source> ;
+    rdfs:range source:DocumentSection .
+
+source:hasSnapshot a owl:ObjectProperty ;
+    rdfs:label "Has Snapshot"@en ;
+    rdfs:comment "Versioned capture."@en ;
+    rdfs:domain source:Source ;
+    rdfs:isDefinedBy <https://schema.example.org/se/source> ;
+    rdfs:range source:SourceSnapshot .
+
+source:hasTable a owl:ObjectProperty ;
+    rdfs:label "Has Table"@en ;
+    rdfs:comment "Table containment."@en ;
+    rdfs:domain source:Source ;
+    rdfs:isDefinedBy <https://schema.example.org/se/source> ;
+    rdfs:range source:Table .
+
+source:publishedBy a owl:ObjectProperty ;
+    rdfs:label "Published By"@en ;
+    rdfs:comment "Publisher or authoring organization."@en ;
+    rdfs:domain source:Source ;
+    rdfs:isDefinedBy <https://schema.example.org/se/source> ;
+    rdfs:range prov:Agent .
+
+source:referencesSource a owl:ObjectProperty ;
+    rdfs:label "References Source"@en ;
+    rdfs:comment "Cites or links to source."@en ;
+    rdfs:domain <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/source> ;
+    rdfs:range source:Source .
+
+source:reliabilityAssessment a owl:ObjectProperty ;
+    rdfs:label "Reliability Assessment"@en ;
+    rdfs:comment "Reliability assessment."@en ;
+    rdfs:domain source:Source ;
+    rdfs:isDefinedBy <https://schema.example.org/se/source> ;
+    rdfs:range source:SourceReliability .
+

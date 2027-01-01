@@ -1,0 +1,112 @@
+@prefix architecture: <https://schema.example.org/se/architecture#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/architecture#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:applicabilityPropertyShape a sh:NodeShape ;
+    rdfs:label "Applicability property shape"@en ;
+    rdfs:comment "Checks values of architecture:applicability. When to use."@en ;
+    sh:property [ sh:datatype rdf:langString ;
+            sh:path architecture:applicability ] ;
+    sh:targetSubjectsOf architecture:applicability .
+
+shape:collaborationPropertyShape a sh:NodeShape ;
+    rdfs:label "Collaboration property shape"@en ;
+    rdfs:comment "Checks values of architecture:collaboration. How participants work together."@en ;
+    sh:property [ sh:datatype rdf:langString ;
+            sh:path architecture:collaboration ] ;
+    sh:targetSubjectsOf architecture:collaboration .
+
+shape:consequencePropertyShape a sh:NodeShape ;
+    rdfs:label "Consequence property shape"@en ;
+    rdfs:comment "Checks values of architecture:consequence. Resulting qualities and costs."@en ;
+    sh:property [ sh:datatype rdf:langString ;
+            sh:path architecture:consequence ] ;
+    sh:targetSubjectsOf architecture:consequence .
+
+shape:contextPropertyShape a sh:NodeShape ;
+    rdfs:label "Context property shape"@en ;
+    rdfs:comment "Checks values of architecture:context. Situation where it applies."@en ;
+    sh:property [ sh:datatype rdf:langString ;
+            sh:path architecture:context ] ;
+    sh:targetSubjectsOf architecture:context .
+
+shape:decisionConsequencePropertyShape a sh:NodeShape ;
+    rdfs:label "Decision Consequence property shape"@en ;
+    rdfs:comment "Checks values of architecture:decisionConsequence. Expected result."@en ;
+    sh:property [ sh:datatype rdf:langString ;
+            sh:path architecture:decisionConsequence ] ;
+    sh:targetSubjectsOf architecture:decisionConsequence .
+
+shape:decisionContextPropertyShape a sh:NodeShape ;
+    rdfs:label "Decision Context property shape"@en ;
+    rdfs:comment "Checks values of architecture:decisionContext. Situation of decision."@en ;
+    sh:property [ sh:datatype rdf:langString ;
+            sh:path architecture:decisionContext ] ;
+    sh:targetSubjectsOf architecture:decisionContext .
+
+shape:forcePropertyShape a sh:NodeShape ;
+    rdfs:label "Force property shape"@en ;
+    rdfs:comment "Checks values of architecture:force. Competing forces; repeatable."@en ;
+    sh:property [ sh:datatype rdf:langString ;
+            sh:path architecture:force ] ;
+    sh:targetSubjectsOf architecture:force .
+
+shape:knownLimitationPropertyShape a sh:NodeShape ;
+    rdfs:label "Known Limitation property shape"@en ;
+    rdfs:comment "Checks values of architecture:knownLimitation. Known limit."@en ;
+    sh:property [ sh:datatype rdf:langString ;
+            sh:path architecture:knownLimitation ] ;
+    sh:targetSubjectsOf architecture:knownLimitation .
+
+shape:problemPropertyShape a sh:NodeShape ;
+    rdfs:label "Problem property shape"@en ;
+    rdfs:comment "Checks values of architecture:problem. Problem solved."@en ;
+    sh:property [ sh:datatype rdf:langString ;
+            sh:path architecture:problem ] ;
+    sh:targetSubjectsOf architecture:problem .
+
+shape:rationalePropertyShape a sh:NodeShape ;
+    rdfs:label "Rationale property shape"@en ;
+    rdfs:comment "Checks values of architecture:rationale. Reason for choice."@en ;
+    sh:property [ sh:datatype rdf:langString ;
+            sh:path architecture:rationale ] ;
+    sh:targetSubjectsOf architecture:rationale .
+
+shape:responseMeasurePropertyShape a sh:NodeShape ;
+    rdfs:label "Response Measure property shape"@en ;
+    rdfs:comment "Checks values of architecture:responseMeasure. Measurable response."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path architecture:responseMeasure ] ;
+    sh:targetSubjectsOf architecture:responseMeasure .
+
+shape:responsePropertyShape a sh:NodeShape ;
+    rdfs:label "Response property shape"@en ;
+    rdfs:comment "Checks values of architecture:response. Expected response."@en ;
+    sh:property [ sh:datatype rdf:langString ;
+            sh:path architecture:response ] ;
+    sh:targetSubjectsOf architecture:response .
+
+shape:scenarioEnvironmentPropertyShape a sh:NodeShape ;
+    rdfs:label "Scenario Environment property shape"@en ;
+    rdfs:comment "Checks values of architecture:scenarioEnvironment. Context of the scenario."@en ;
+    sh:property [ sh:datatype rdf:langString ;
+            sh:path architecture:scenarioEnvironment ] ;
+    sh:targetSubjectsOf architecture:scenarioEnvironment .
+
+shape:solutionPropertyShape a sh:NodeShape ;
+    rdfs:label "Solution property shape"@en ;
+    rdfs:comment "Checks values of architecture:solution. Core solution."@en ;
+    sh:property [ sh:datatype rdf:langString ;
+            sh:path architecture:solution ] ;
+    sh:targetSubjectsOf architecture:solution .
+
+shape:stimulusPropertyShape a sh:NodeShape ;
+    rdfs:label "Stimulus property shape"@en ;
+    rdfs:comment "Checks values of architecture:stimulus. Event that starts the scenario."@en ;
+    sh:property [ sh:datatype rdf:langString ;
+            sh:path architecture:stimulus ] ;
+    sh:targetSubjectsOf architecture:stimulus .
+

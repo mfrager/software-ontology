@@ -1,0 +1,82 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix search: <https://schema.example.org/se/search#> .
+
+search:Chunk a owl:Class ;
+    rdfs:label "Chunk"@en ;
+    rdfs:comment "Segment of content used for retrieval."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/search> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+search:ChunkingStrategy a owl:Class ;
+    rdfs:label "Chunking Strategy"@en ;
+    rdfs:comment "Rule for splitting content into chunks."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/search> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Specification> .
+
+search:Facet a owl:Class ;
+    rdfs:label "Facet"@en ;
+    rdfs:comment "Faceted filter definition."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/search> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+search:GoldenQuerySet a owl:Class ;
+    rdfs:label "Golden Query Set"@en ;
+    rdfs:comment "Evaluation query set."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/search> ;
+    rdfs:subClassOf <https://schema.example.org/se/test#TestSuite> .
+
+search:IndexedField a owl:Class ;
+    rdfs:label "Indexed Field"@en ;
+    rdfs:comment "Field in an index."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/search> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+search:QueryResult a owl:Class ;
+    rdfs:label "Query Result"@en ;
+    rdfs:comment "Ranked result from a query."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/search> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+search:RankingRule a owl:Class ;
+    rdfs:label "Ranking Rule"@en ;
+    rdfs:comment "Rule that scores or orders results."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/search> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Specification> .
+
+search:RelevanceJudgment a owl:Class ;
+    rdfs:label "Relevance Judgment"@en ;
+    rdfs:comment "Human or automatic judgment of relevance."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/search> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+search:Reranker a owl:Class ;
+    rdfs:label "Reranker"@en ;
+    rdfs:comment "Model or rule that reorders results."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/search> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+search:RetrievalPipeline a owl:Class ;
+    rdfs:label "Retrieval Pipeline"@en ;
+    rdfs:comment "Ordered retrieval steps."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/search> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Specification> .
+
+search:SearchIndex a owl:Class ;
+    rdfs:label "Search Index"@en ;
+    rdfs:comment "Searchable index."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/search> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+search:SearchQuery a owl:Class ;
+    rdfs:label "Search Query"@en ;
+    rdfs:comment "Query sent to an index or retrieval pipeline."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/search> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+search:SynonymSet a owl:Class ;
+    rdfs:label "Synonym Set"@en ;
+    rdfs:comment "Set of equivalent terms."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/search> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+

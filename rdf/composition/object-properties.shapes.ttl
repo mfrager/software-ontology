@@ -1,0 +1,202 @@
+@prefix composition: <https://schema.example.org/se/composition#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/composition#> .
+
+shape:adapterPropertyShape a sh:NodeShape ;
+    rdfs:label "Adapter property shape"@en ;
+    rdfs:comment "Checks values of composition:adapter. Intermediate adapter."@en ;
+    sh:property [ sh:or ( [ sh:class composition:Adapter ] [ sh:class <https://schema.example.org/se/artifact#AdapterTemplate> ] ) ;
+            sh:path composition:adapter ] ;
+    sh:targetSubjectsOf composition:adapter .
+
+shape:alternativeToPropertyShape a sh:NodeShape ;
+    rdfs:label "Alternative To property shape"@en ;
+    rdfs:comment "Checks values of composition:alternativeTo. Subproperty of `core:alternativeTo`."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#Artifact> ;
+            sh:path composition:alternativeTo ] ;
+    sh:targetSubjectsOf composition:alternativeTo .
+
+shape:conflictsWithPropertyShape a sh:NodeShape ;
+    rdfs:label "Conflicts With property shape"@en ;
+    rdfs:comment "Checks values of composition:conflictsWith. Conflict."@en ;
+    sh:property [ sh:class composition:CompositionConflict ;
+            sh:path composition:conflictsWith ] ;
+    sh:targetSubjectsOf composition:conflictsWith .
+
+shape:dataContractPropertyShape a sh:NodeShape ;
+    rdfs:label "Data Contract property shape"@en ;
+    rdfs:comment "Checks values of composition:dataContract. Contract carried by the link."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/contract#DataContract> ;
+            sh:path composition:dataContract ] ;
+    sh:targetSubjectsOf composition:dataContract .
+
+shape:errorPolicyPropertyShape a sh:NodeShape ;
+    rdfs:label "Error Policy property shape"@en ;
+    rdfs:comment "Checks values of composition:errorPolicy. Error behavior."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/event#RetryPolicy> ] [ sh:class <https://schema.example.org/se/contract#ErrorContract> ] ) ;
+            sh:path composition:errorPolicy ] ;
+    sh:targetSubjectsOf composition:errorPolicy .
+
+shape:fillsSlotPropertyShape a sh:NodeShape ;
+    rdfs:label "Fills Slot property shape"@en ;
+    rdfs:comment "Checks values of composition:fillsSlot. Slot filler."@en ;
+    sh:property [ sh:class composition:CompositionSlot ;
+            sh:path composition:fillsSlot ] ;
+    sh:targetSubjectsOf composition:fillsSlot .
+
+shape:hasAlternativePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Alternative property shape"@en ;
+    rdfs:comment "Checks values of composition:hasAlternative. Alternative path."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#KnowledgeObject> ;
+            sh:path composition:hasAlternative ] ;
+    sh:targetSubjectsOf composition:hasAlternative .
+
+shape:hasBindingPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Binding property shape"@en ;
+    rdfs:comment "Checks values of composition:hasBinding. Binding."@en ;
+    sh:property [ sh:or ( [ sh:class composition:Binding ] [ sh:class composition:ConfigurationBinding ] ) ;
+            sh:path composition:hasBinding ] ;
+    sh:targetSubjectsOf composition:hasBinding .
+
+shape:hasConnectionPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Connection property shape"@en ;
+    rdfs:comment "Checks values of composition:hasConnection. Connection membership."@en ;
+    sh:property [ sh:class composition:Connection ;
+            sh:path composition:hasConnection ] ;
+    sh:targetSubjectsOf composition:hasConnection .
+
+shape:hasRecipeStepPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Recipe Step property shape"@en ;
+    rdfs:comment "Checks values of composition:hasRecipeStep. Ordered or dependent step."@en ;
+    sh:property [ sh:class composition:CompositionStep ;
+            sh:path composition:hasRecipeStep ] ;
+    sh:targetSubjectsOf composition:hasRecipeStep .
+
+shape:hasSlotPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Slot property shape"@en ;
+    rdfs:comment "Checks values of composition:hasSlot. Available slot."@en ;
+    sh:property [ sh:class composition:CompositionSlot ;
+            sh:path composition:hasSlot ] ;
+    sh:targetSubjectsOf composition:hasSlot .
+
+shape:hasStepConstraintPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Step Constraint property shape"@en ;
+    rdfs:comment "Checks values of composition:hasStepConstraint. Step constraint."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#Constraint> ;
+            sh:path composition:hasStepConstraint ] ;
+    sh:targetSubjectsOf composition:hasStepConstraint .
+
+shape:hasValidationPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Validation property shape"@en ;
+    rdfs:comment "Checks values of composition:hasValidation. Validation record."@en ;
+    sh:property [ sh:class composition:CompositionValidation ;
+            sh:path composition:hasValidation ] ;
+    sh:targetSubjectsOf composition:hasValidation .
+
+shape:producesArtifactPropertyShape a sh:NodeShape ;
+    rdfs:label "Produces Artifact property shape"@en ;
+    rdfs:comment "Checks values of composition:producesArtifact. Produced artifact."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#Artifact> ;
+            sh:path composition:producesArtifact ] ;
+    sh:targetSubjectsOf composition:producesArtifact .
+
+shape:protocolPropertyShape a sh:NodeShape ;
+    rdfs:label "Protocol property shape"@en ;
+    rdfs:comment "Checks values of composition:protocol. Protocol."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/contract#Protocol> ;
+            sh:path composition:protocol ] ;
+    sh:targetSubjectsOf composition:protocol .
+
+shape:requiresArtifactPropertyShape a sh:NodeShape ;
+    rdfs:label "Requires Artifact property shape"@en ;
+    rdfs:comment "Checks values of composition:requiresArtifact. Required artifact."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/core#Artifact> ] [ sh:class <https://schema.example.org/se/core#Template> ] ) ;
+            sh:path composition:requiresArtifact ] ;
+    sh:targetSubjectsOf composition:requiresArtifact .
+
+shape:requiresCapabilityPropertyShape a sh:NodeShape ;
+    rdfs:label "Requires Capability property shape"@en ;
+    rdfs:comment "Checks values of composition:requiresCapability. Subproperty of `core:requiresCapability`."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#Capability> ;
+            sh:path composition:requiresCapability ] ;
+    sh:targetSubjectsOf composition:requiresCapability .
+
+shape:requiresVerificationPropertyShape a sh:NodeShape ;
+    rdfs:label "Requires Verification property shape"@en ;
+    rdfs:comment "Checks values of composition:requiresVerification. Required verification."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/test#TestSuite> ] [ sh:class <https://schema.example.org/se/test#TestSpecification> ] ) ;
+            sh:path composition:requiresVerification ] ;
+    sh:targetSubjectsOf composition:requiresVerification .
+
+shape:resolvedByPropertyShape a sh:NodeShape ;
+    rdfs:label "Resolved By property shape"@en ;
+    rdfs:comment "Checks values of composition:resolvedBy. Resolution."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/core#Artifact> ] [ sh:class composition:ResolutionStrategy ] ) ;
+            sh:path composition:resolvedBy ] ;
+    sh:targetSubjectsOf composition:resolvedBy .
+
+shape:securityContextPropertyShape a sh:NodeShape ;
+    rdfs:label "Security Context property shape"@en ;
+    rdfs:comment "Checks values of composition:securityContext. Security context."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/security#SecurityContext> ] [ sh:class <https://schema.example.org/se/auth#AccessContext> ] ) ;
+            sh:path composition:securityContext ] ;
+    sh:targetSubjectsOf composition:securityContext .
+
+shape:sourceComponentPropertyShape a sh:NodeShape ;
+    rdfs:label "Source Component property shape"@en ;
+    rdfs:comment "Checks values of composition:sourceComponent. Source artifact."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/core#Artifact> ] [ sh:class <https://schema.example.org/se/core#Template> ] ) ;
+            sh:path composition:sourceComponent ] ;
+    sh:targetSubjectsOf composition:sourceComponent .
+
+shape:sourcePortPropertyShape a sh:NodeShape ;
+    rdfs:label "Source Port property shape"@en ;
+    rdfs:comment "Checks values of composition:sourcePort. Source port."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#Port> ;
+            sh:path composition:sourcePort ] ;
+    sh:targetSubjectsOf composition:sourcePort .
+
+shape:stepDependsOnPropertyShape a sh:NodeShape ;
+    rdfs:label "Step Depends On property shape"@en ;
+    rdfs:comment "Checks values of composition:stepDependsOn. Step dependency."@en ;
+    sh:property [ sh:class composition:CompositionStep ;
+            sh:path composition:stepDependsOn ] ;
+    sh:targetSubjectsOf composition:stepDependsOn .
+
+shape:substitutesPropertyShape a sh:NodeShape ;
+    rdfs:label "Substitutes property shape"@en ;
+    rdfs:comment "Checks values of composition:substitutes. Replacement."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#Artifact> ;
+            sh:path composition:substitutes ] ;
+    sh:targetSubjectsOf composition:substitutes .
+
+shape:targetComponentPropertyShape a sh:NodeShape ;
+    rdfs:label "Target Component property shape"@en ;
+    rdfs:comment "Checks values of composition:targetComponent. Target artifact."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/core#Artifact> ] [ sh:class <https://schema.example.org/se/core#Template> ] ) ;
+            sh:path composition:targetComponent ] ;
+    sh:targetSubjectsOf composition:targetComponent .
+
+shape:targetPortPropertyShape a sh:NodeShape ;
+    rdfs:label "Target Port property shape"@en ;
+    rdfs:comment "Checks values of composition:targetPort. Target port."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#Port> ;
+            sh:path composition:targetPort ] ;
+    sh:targetSubjectsOf composition:targetPort .
+
+shape:transformationPropertyShape a sh:NodeShape ;
+    rdfs:label "Transformation property shape"@en ;
+    rdfs:comment "Checks values of composition:transformation. Transformation applied."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/lineage#DataTransformation> ] [ sh:class <https://schema.example.org/se/code#Function> ] ) ;
+            sh:path composition:transformation ] ;
+    sh:targetSubjectsOf composition:transformation .
+
+shape:versionConstraintPropertyShape a sh:NodeShape ;
+    rdfs:label "Version Constraint property shape"@en ;
+    rdfs:comment "Checks values of composition:versionConstraint. Version constraint."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/contract#DependencyConstraint> ;
+            sh:path composition:versionConstraint ] ;
+    sh:targetSubjectsOf composition:versionConstraint .
+

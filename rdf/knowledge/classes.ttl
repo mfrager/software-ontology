@@ -1,0 +1,142 @@
+@prefix knowledge: <https://schema.example.org/se/knowledge#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+knowledge:AntiPattern a owl:Class ;
+    rdfs:label "Anti Pattern"@en ;
+    rdfs:comment "Known undesirable design."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/knowledge> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+knowledge:ArchitecturePattern a owl:Class ;
+    rdfs:label "Architecture Pattern"@en ;
+    rdfs:comment "Reusable architectural solution; owned by `architecture:` in detailed usage."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/knowledge> ;
+    rdfs:subClassOf knowledge:Pattern .
+
+knowledge:Assumption a owl:Class ;
+    rdfs:label "Assumption"@en ;
+    rdfs:comment "Unverified premise."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/knowledge> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+knowledge:CounterExample a owl:Class ;
+    rdfs:label "Counter Example"@en ;
+    rdfs:comment "Demonstration of failure or limitation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/knowledge> ;
+    rdfs:subClassOf knowledge:Example .
+
+knowledge:Decision a owl:Class ;
+    rdfs:label "Decision"@en ;
+    rdfs:comment "Engineering choice with rationale."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/knowledge> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#EngineeringDecision> .
+
+knowledge:Definition a owl:Class ;
+    rdfs:label "Definition"@en ;
+    rdfs:comment "Formal or informal definition of a term or concept."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/knowledge> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+knowledge:Documentation a owl:Class ;
+    rdfs:label "Documentation"@en ;
+    rdfs:comment "Explanatory documentation resource."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/knowledge> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+knowledge:Explanation a owl:Class ;
+    rdfs:label "Explanation"@en ;
+    rdfs:comment "Supporting descriptive material."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/knowledge> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+knowledge:Fact a owl:Class ;
+    rdfs:label "Fact"@en ;
+    rdfs:comment "Asserted knowledge accepted as true in context."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/knowledge> ;
+    rdfs:subClassOf knowledge:Claim .
+
+knowledge:Guideline a owl:Class ;
+    rdfs:label "Guideline"@en ;
+    rdfs:comment "Recommended practice."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/knowledge> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+knowledge:Heuristic a owl:Class ;
+    rdfs:label "Heuristic"@en ;
+    rdfs:comment "Approximate decision procedure."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/knowledge> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+knowledge:Limitation a owl:Class ;
+    rdfs:label "Limitation"@en ;
+    rdfs:comment "Known boundary of applicability."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/knowledge> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+knowledge:OpenQuestion a owl:Class ;
+    rdfs:label "Open Question"@en ;
+    rdfs:comment "Unresolved knowledge gap."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/knowledge> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+knowledge:Principle a owl:Class ;
+    rdfs:label "Principle"@en ;
+    rdfs:comment "General engineering principle."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/knowledge> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+knowledge:Recommendation a owl:Class ;
+    rdfs:label "Recommendation"@en ;
+    rdfs:comment "Proposed course of action."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/knowledge> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+knowledge:ResearchFinding a owl:Class ;
+    rdfs:label "Research Finding"@en ;
+    rdfs:comment "Result from a source or investigation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/knowledge> ;
+    rdfs:subClassOf knowledge:Claim .
+
+knowledge:Rule a owl:Class ;
+    rdfs:label "Rule"@en ;
+    rdfs:comment "Enforceable or advisory rule."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/knowledge> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+knowledge:Term a owl:Class ;
+    rdfs:label "Term"@en ;
+    rdfs:comment "Named vocabulary term."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/knowledge> ;
+    rdfs:subClassOf knowledge:Concept .
+
+knowledge:Tradeoff a owl:Class ;
+    rdfs:label "Tradeoff"@en ;
+    rdfs:comment "Competing engineering considerations."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/knowledge> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+knowledge:Concept a owl:Class ;
+    rdfs:label "Concept"@en ;
+    rdfs:comment "Abstract idea or domain concept."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/knowledge> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+knowledge:Example a owl:Class ;
+    rdfs:label "Example"@en ;
+    rdfs:comment "Concrete illustration."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/knowledge> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+knowledge:Pattern a owl:Class ;
+    rdfs:label "Pattern"@en ;
+    rdfs:comment "Reusable solution to a recurring problem."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/knowledge> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+knowledge:Claim a owl:Class ;
+    rdfs:label "Claim"@en ;
+    rdfs:comment "Proposition that may need evidence."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/knowledge> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+

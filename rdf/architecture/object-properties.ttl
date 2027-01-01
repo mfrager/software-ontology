@@ -1,0 +1,330 @@
+@prefix architecture: <https://schema.example.org/se/architecture#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+architecture:affectedArtifact a owl:ObjectProperty ;
+    rdfs:label "Affected Artifact"@en ;
+    rdfs:comment "Artifact affected."@en ;
+    rdfs:domain architecture:ArchitecturalDecision ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:range <https://schema.example.org/se/core#Artifact> .
+
+architecture:chosenAlternative a owl:ObjectProperty ;
+    rdfs:label "Chosen Alternative"@en ;
+    rdfs:comment "Selected option."@en ;
+    rdfs:domain architecture:ArchitecturalDecision ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:range <https://schema.example.org/se/core#KnowledgeObject> .
+
+architecture:connectsTo a owl:ObjectProperty ;
+    rdfs:label "Connects To"@en ;
+    rdfs:comment "Channel connection."@en ;
+    rdfs:domain architecture:Connector ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:range architecture:Channel .
+
+architecture:consideredAlternative a owl:ObjectProperty ;
+    rdfs:label "Considered Alternative"@en ;
+    rdfs:comment "Option considered."@en ;
+    rdfs:domain architecture:ArchitecturalDecision ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:range <https://schema.example.org/se/core#KnowledgeObject> .
+
+architecture:containsLayer a owl:ObjectProperty ;
+    rdfs:label "Contains Layer"@en ;
+    rdfs:comment "Layer membership."@en ;
+    rdfs:domain architecture:Architecture ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:range architecture:Layer .
+
+architecture:containsModule a owl:ObjectProperty ;
+    rdfs:label "Contains Module"@en ;
+    rdfs:comment "Containment."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first architecture:Subsystem ;
+            rdf:rest ( architecture:Module ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:range architecture:Module .
+
+architecture:containsSubsystem a owl:ObjectProperty ;
+    rdfs:label "Contains Subsystem"@en ;
+    rdfs:comment "Containment."@en ;
+    rdfs:domain architecture:System ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:range architecture:Subsystem .
+
+architecture:contextRelationship a owl:ObjectProperty ;
+    rdfs:label "Context Relationship"@en ;
+    rdfs:comment "Relationship type such as shared kernel, customer-supplier, or anti-corruption layer."@en ;
+    rdfs:domain architecture:BoundedContextMapping ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:range skos:Concept .
+
+architecture:decisionOwner a owl:ObjectProperty ;
+    rdfs:label "Decision Owner"@en ;
+    rdfs:comment "Owner."@en ;
+    rdfs:domain architecture:ArchitecturalDecision ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:range prov:Agent .
+
+architecture:definesTerm a owl:ObjectProperty ;
+    rdfs:label "Defines Term"@en ;
+    rdfs:comment "Defined term."@en ;
+    rdfs:domain architecture:UbiquitousLanguage ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:range architecture:UbiquitousTerm .
+
+architecture:dependsOn a owl:ObjectProperty ;
+    rdfs:label "Depends On"@en ;
+    rdfs:comment "Dependency."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first architecture:Subsystem ;
+            rdf:rest ( architecture:Module architecture:Service ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:range <https://schema.example.org/se/core#KnowledgeObject> .
+
+architecture:governedBy a owl:ObjectProperty ;
+    rdfs:label "Governed By"@en ;
+    rdfs:comment "Constraint."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first architecture:Architecture ;
+            rdf:rest ( architecture:Subsystem ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first architecture:DependencyRule ;
+            rdf:rest ( architecture:LayeringRule architecture:BoundaryInvariant ) ] .
+
+architecture:hasBoundary a owl:ObjectProperty ;
+    rdfs:label "Has Boundary"@en ;
+    rdfs:comment "Boundary."@en ;
+    rdfs:domain architecture:System ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first architecture:SystemBoundary ;
+            rdf:rest ( architecture:BoundedContext ) ] .
+
+architecture:hasC4Level a owl:ObjectProperty ;
+    rdfs:label "Has C4 Level"@en ;
+    rdfs:comment "C4 level."@en ;
+    rdfs:domain architecture:ArchitectureView ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:range architecture:C4Level .
+
+architecture:hasContextMap a owl:ObjectProperty ;
+    rdfs:label "Has Context Map"@en ;
+    rdfs:comment "Context map."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first architecture:Architecture ;
+            rdf:rest ( architecture:System ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:range architecture:ContextMap .
+
+architecture:hasDecision a owl:ObjectProperty ;
+    rdfs:label "Has Decision"@en ;
+    rdfs:comment "Associated decision."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first architecture:Architecture ;
+            rdf:rest ( <https://schema.example.org/se/core#Artifact> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:range architecture:ArchitecturalDecision .
+
+architecture:hasQualityScenario a owl:ObjectProperty ;
+    rdfs:label "Has Quality Scenario"@en ;
+    rdfs:comment "Quality scenario."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first architecture:Architecture ;
+            rdf:rest ( architecture:ArchitectureView ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:range architecture:QualityAttributeScenario .
+
+architecture:hasRiskTheme a owl:ObjectProperty ;
+    rdfs:label "Has Risk Theme"@en ;
+    rdfs:comment "Risk theme."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first architecture:Architecture ;
+            rdf:rest ( architecture:ArchitectureView ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:range architecture:RiskTheme .
+
+architecture:hasSensitivityPoint a owl:ObjectProperty ;
+    rdfs:label "Has Sensitivity Point"@en ;
+    rdfs:comment "Sensitivity point."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first architecture:Architecture ;
+            rdf:rest ( architecture:ArchitectureView ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:range architecture:SensitivityPoint .
+
+architecture:hasTactic a owl:ObjectProperty ;
+    rdfs:label "Has Tactic"@en ;
+    rdfs:comment "Applied tactic."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first architecture:Architecture ;
+            rdf:rest ( architecture:QualityAttributeScenario ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:range architecture:ArchitectureTactic .
+
+architecture:hasTradeoffPoint a owl:ObjectProperty ;
+    rdfs:label "Has Tradeoff Point"@en ;
+    rdfs:comment "Tradeoff point."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first architecture:Architecture ;
+            rdf:rest ( architecture:ArchitectureView ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:range architecture:TradeoffPoint .
+
+architecture:hasTrustBoundary a owl:ObjectProperty ;
+    rdfs:label "Has Trust Boundary"@en ;
+    rdfs:comment "Trust boundary."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first architecture:System ;
+            rdf:rest ( architecture:Subsystem ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:range architecture:TrustBoundary .
+
+architecture:hasView a owl:ObjectProperty ;
+    rdfs:label "Has View"@en ;
+    rdfs:comment "Associated architecture view."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first architecture:Architecture ;
+            rdf:rest ( architecture:System ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:range architecture:ArchitectureView .
+
+architecture:improvesAttribute a owl:ObjectProperty ;
+    rdfs:label "Improves Attribute"@en ;
+    rdfs:comment "Quality attribute improved."@en ;
+    rdfs:domain architecture:ArchitectureTactic ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:range <https://schema.example.org/se/quality#QualityAttribute> .
+
+architecture:integrates a owl:ObjectProperty ;
+    rdfs:label "Integrates"@en ;
+    rdfs:comment "External integration."@en ;
+    rdfs:domain architecture:System ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:range architecture:ExternalSystem .
+
+architecture:mapsToContext a owl:ObjectProperty ;
+    rdfs:label "Maps To Context"@en ;
+    rdfs:comment "Target context."@en ;
+    rdfs:domain architecture:BoundedContextMapping ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:range architecture:BoundedContext .
+
+architecture:participant a owl:ObjectProperty ;
+    rdfs:label "Participant"@en ;
+    rdfs:comment "Participating role or component."@en ;
+    rdfs:domain architecture:ArchitecturePattern ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:range <https://schema.example.org/se/core#KnowledgeObject> .
+
+architecture:realizesPattern a owl:ObjectProperty ;
+    rdfs:label "Realizes Pattern"@en ;
+    rdfs:comment "Pattern realization."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first architecture:Architecture ;
+            rdf:rest ( <https://schema.example.org/se/core#Artifact> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:range architecture:ArchitecturePattern .
+
+architecture:rejectedAlternative a owl:ObjectProperty ;
+    rdfs:label "Rejected Alternative"@en ;
+    rdfs:comment "Rejected option."@en ;
+    rdfs:domain architecture:ArchitecturalDecision ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:range <https://schema.example.org/se/core#KnowledgeObject> .
+
+architecture:relatedRequirement a owl:ObjectProperty ;
+    rdfs:label "Related Requirement"@en ;
+    rdfs:comment "Requirement driving decision."@en ;
+    rdfs:domain architecture:ArchitecturalDecision ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:range <https://schema.example.org/se/requirement#Requirement> .
+
+architecture:runsOn a owl:ObjectProperty ;
+    rdfs:label "Runs On"@en ;
+    rdfs:comment "Hosting."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first architecture:Process ;
+            rdf:rest ( <https://schema.example.org/se/runtime#RuntimeService> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first architecture:Node ;
+            rdf:rest ( <https://schema.example.org/se/deploy#Node> ) ] .
+
+architecture:scenarioArtifact a owl:ObjectProperty ;
+    rdfs:label "Scenario Artifact"@en ;
+    rdfs:comment "Stimulated artifact."@en ;
+    rdfs:domain architecture:QualityAttributeScenario ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:range <https://schema.example.org/se/core#Artifact> .
+
+architecture:scenarioSource a owl:ObjectProperty ;
+    rdfs:label "Scenario Source"@en ;
+    rdfs:comment "Source of stimulus."@en ;
+    rdfs:domain architecture:QualityAttributeScenario ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:range <https://schema.example.org/se/core#KnowledgeObject> .
+
+architecture:sensitiveTo a owl:ObjectProperty ;
+    rdfs:label "Sensitive To"@en ;
+    rdfs:comment "Affected quality attribute."@en ;
+    rdfs:domain architecture:SensitivityPoint ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:range <https://schema.example.org/se/quality#QualityAttribute> .
+
+architecture:structure a owl:ObjectProperty ;
+    rdfs:label "Structure"@en ;
+    rdfs:comment "Structural specification or diagram."@en ;
+    rdfs:domain architecture:ArchitecturePattern ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:range <https://schema.example.org/se/core#KnowledgeObject> .
+
+architecture:supersededBy a owl:ObjectProperty ;
+    rdfs:label "Superseded By"@en ;
+    rdfs:comment "Replacement decision."@en ;
+    rdfs:domain architecture:ArchitecturalDecision ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:range architecture:ArchitecturalDecision .
+
+architecture:tradeoff a owl:ObjectProperty ;
+    rdfs:label "Tradeoff"@en ;
+    rdfs:comment "Tradeoff involved."@en ;
+    rdfs:domain architecture:ArchitecturePattern ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:range <https://schema.example.org/se/knowledge#Tradeoff> .
+
+architecture:tradeoffAt a owl:ObjectProperty ;
+    rdfs:label "Tradeoff At"@en ;
+    rdfs:comment "Affected quality attribute."@en ;
+    rdfs:domain architecture:TradeoffPoint ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:range <https://schema.example.org/se/quality#QualityAttribute> .
+
+architecture:usesTopology a owl:ObjectProperty ;
+    rdfs:label "Uses Topology"@en ;
+    rdfs:comment "Topology."@en ;
+    rdfs:domain architecture:Architecture ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:range architecture:Topology .
+
+architecture:usesUbiquitousLanguage a owl:ObjectProperty ;
+    rdfs:label "Uses Ubiquitous Language"@en ;
+    rdfs:comment "Language used by context."@en ;
+    rdfs:domain architecture:BoundedContext ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:range architecture:UbiquitousLanguage .
+
+architecture:viewOf a owl:ObjectProperty ;
+    rdfs:label "View Of"@en ;
+    rdfs:comment "Represented architecture."@en ;
+    rdfs:domain architecture:ArchitectureView ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first architecture:Architecture ;
+            rdf:rest ( architecture:System ) ] .
+

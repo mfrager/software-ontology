@@ -1,0 +1,40 @@
+@prefix design: <https://schema.example.org/se/design#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+design:easing a owl:DatatypeProperty ;
+    rdfs:label "Easing"@en ;
+    rdfs:comment "Easing function."@en ;
+    rdfs:domain <https://schema.example.org/se/interaction#Animation> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> ;
+    rdfs:range xsd:string .
+
+design:motionDuration a owl:DatatypeProperty ;
+    rdfs:label "Motion Duration"@en ;
+    rdfs:comment "Duration."@en ;
+    rdfs:domain <https://schema.example.org/se/interaction#Animation> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> ;
+    rdfs:range xsd:duration .
+
+design:tokenFormatFile a owl:DatatypeProperty ;
+    rdfs:label "Token Format File"@en ;
+    rdfs:comment "Linked Design Tokens Format file."@en ;
+    rdfs:domain design:DesignSystem ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> ;
+    rdfs:range xsd:anyURI .
+
+design:tokenType a owl:DatatypeProperty ;
+    rdfs:label "Token Type"@en ;
+    rdfs:comment "Token type."@en ;
+    rdfs:domain design:DesignToken ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> ;
+    rdfs:range xsd:string .
+
+design:tokenValue a owl:DatatypeProperty ;
+    rdfs:label "Token Value"@en ;
+    rdfs:comment "Raw token value."@en ;
+    rdfs:domain design:DesignToken ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> ;
+    rdfs:range xsd:string .
+

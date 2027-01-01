@@ -1,0 +1,104 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/tenancy#> .
+@prefix tenancy: <https://schema.example.org/se/tenancy#> .
+
+shape:belongsToTenantPropertyShape a sh:NodeShape ;
+    rdfs:label "Belongs To Tenant property shape"@en ;
+    rdfs:comment "Checks values of tenancy:belongsToTenant. Tenant ownership."@en ;
+    sh:property [ sh:class tenancy:Tenant ;
+            sh:path tenancy:belongsToTenant ] ;
+    sh:targetSubjectsOf tenancy:belongsToTenant .
+
+shape:crossTenantGrantPropertyShape a sh:NodeShape ;
+    rdfs:label "Cross Tenant Grant property shape"@en ;
+    rdfs:comment "Checks values of tenancy:crossTenantGrant. Granted cross-tenant access."@en ;
+    sh:property [ sh:or ( [ sh:class tenancy:Tenant ] [ sh:class <https://schema.example.org/se/auth#Resource> ] ) ;
+            sh:path tenancy:crossTenantGrant ] ;
+    sh:targetSubjectsOf tenancy:crossTenantGrant .
+
+shape:fromTenantRegionPropertyShape a sh:NodeShape ;
+    rdfs:label "From Tenant Region property shape"@en ;
+    rdfs:comment "Checks values of tenancy:fromTenantRegion. Source region."@en ;
+    sh:property [ sh:class tenancy:TenantRegion ;
+            sh:path tenancy:fromTenantRegion ] ;
+    sh:targetSubjectsOf tenancy:fromTenantRegion .
+
+shape:hasCrossTenantAccessPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Cross Tenant Access property shape"@en ;
+    rdfs:comment "Checks values of tenancy:hasCrossTenantAccess. Cross-tenant grant."@en ;
+    sh:property [ sh:class tenancy:CrossTenantAccess ;
+            sh:path tenancy:hasCrossTenantAccess ] ;
+    sh:targetSubjectsOf tenancy:hasCrossTenantAccess .
+
+shape:hasNoisyNeighborPolicyPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Noisy Neighbor Policy property shape"@en ;
+    rdfs:comment "Checks values of tenancy:hasNoisyNeighborPolicy. Policy."@en ;
+    sh:property [ sh:class tenancy:NoisyNeighborPolicy ;
+            sh:path tenancy:hasNoisyNeighborPolicy ] ;
+    sh:targetSubjectsOf tenancy:hasNoisyNeighborPolicy .
+
+shape:hasTenantConfigurationPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Tenant Configuration property shape"@en ;
+    rdfs:comment "Checks values of tenancy:hasTenantConfiguration. Configuration."@en ;
+    sh:property [ sh:class tenancy:TenantConfiguration ;
+            sh:path tenancy:hasTenantConfiguration ] ;
+    sh:targetSubjectsOf tenancy:hasTenantConfiguration .
+
+shape:hasTenantPlanPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Tenant Plan property shape"@en ;
+    rdfs:comment "Checks values of tenancy:hasTenantPlan. Tenant plan."@en ;
+    sh:property [ sh:class tenancy:TenantPlan ;
+            sh:path tenancy:hasTenantPlan ] ;
+    sh:targetSubjectsOf tenancy:hasTenantPlan .
+
+shape:isolatedByPropertyShape a sh:NodeShape ;
+    rdfs:label "Isolated By property shape"@en ;
+    rdfs:comment "Checks values of tenancy:isolatedBy. Isolation model."@en ;
+    sh:property [ sh:class tenancy:IsolationModel ;
+            sh:path tenancy:isolatedBy ] ;
+    sh:targetSubjectsOf tenancy:isolatedBy .
+
+shape:locatedInRegionPropertyShape a sh:NodeShape ;
+    rdfs:label "Located In Region property shape"@en ;
+    rdfs:comment "Checks values of tenancy:locatedInRegion. Data region."@en ;
+    sh:property [ sh:class tenancy:TenantRegion ;
+            sh:path tenancy:locatedInRegion ] ;
+    sh:targetSubjectsOf tenancy:locatedInRegion .
+
+shape:migratesTenantPropertyShape a sh:NodeShape ;
+    rdfs:label "Migrates Tenant property shape"@en ;
+    rdfs:comment "Checks values of tenancy:migratesTenant. Migrated tenant."@en ;
+    sh:property [ sh:class tenancy:Tenant ;
+            sh:path tenancy:migratesTenant ] ;
+    sh:targetSubjectsOf tenancy:migratesTenant .
+
+shape:quotaResourcePropertyShape a sh:NodeShape ;
+    rdfs:label "Quota Resource property shape"@en ;
+    rdfs:comment "Checks values of tenancy:quotaResource. Limited resource."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/core#Capability> ] [ sh:class <https://schema.example.org/se/deploy#InfrastructureResource> ] ) ;
+            sh:path tenancy:quotaResource ] ;
+    sh:targetSubjectsOf tenancy:quotaResource .
+
+shape:tenantAdminOfPropertyShape a sh:NodeShape ;
+    rdfs:label "Tenant Admin Of property shape"@en ;
+    rdfs:comment "Checks values of tenancy:tenantAdminOf. Administered tenant."@en ;
+    sh:property [ sh:class tenancy:Tenant ;
+            sh:path tenancy:tenantAdminOf ] ;
+    sh:targetSubjectsOf tenancy:tenantAdminOf .
+
+shape:toTenantRegionPropertyShape a sh:NodeShape ;
+    rdfs:label "To Tenant Region property shape"@en ;
+    rdfs:comment "Checks values of tenancy:toTenantRegion. Target region."@en ;
+    sh:property [ sh:class tenancy:TenantRegion ;
+            sh:path tenancy:toTenantRegion ] ;
+    sh:targetSubjectsOf tenancy:toTenantRegion .
+
+shape:usesTenantQuotaPropertyShape a sh:NodeShape ;
+    rdfs:label "Uses Tenant Quota property shape"@en ;
+    rdfs:comment "Checks values of tenancy:usesTenantQuota. Tenant quota."@en ;
+    sh:property [ sh:class tenancy:TenantQuota ;
+            sh:path tenancy:usesTenantQuota ] ;
+    sh:targetSubjectsOf tenancy:usesTenantQuota .
+

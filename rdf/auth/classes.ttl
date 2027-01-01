@@ -1,0 +1,173 @@
+@prefix auth: <https://schema.example.org/se/auth#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+auth:AccessContext a owl:Class ;
+    rdfs:label "Access Context"@en ;
+    rdfs:comment "Runtime context of an access request."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/auth> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+auth:Action a owl:Class ;
+    rdfs:label "Action"@en ;
+    rdfs:comment "Operation verb."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/auth> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+auth:AgentPrincipal a owl:Class ;
+    rdfs:label "Agent Principal"@en ;
+    rdfs:comment "Automated agent principal."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/auth> ;
+    rdfs:subClassOf auth:Principal .
+
+auth:AuthorizationObligation a owl:Class ;
+    rdfs:label "Authorization Obligation"@en ;
+    rdfs:comment "Access-specific obligation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/auth> ;
+    rdfs:subClassOf auth:Obligation .
+
+auth:Delegation a owl:Class ;
+    rdfs:label "Delegation"@en ;
+    rdfs:comment "Delegated authority."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/auth> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+auth:Grant a owl:Class ;
+    rdfs:label "Grant"@en ;
+    rdfs:comment "Explicit permission assignment."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/auth> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+auth:HumanUser a owl:Class ;
+    rdfs:label "Human User"@en ;
+    rdfs:comment "Human principal."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/auth> ;
+    rdfs:subClassOf auth:Principal .
+
+auth:OrganizationScope a owl:Class ;
+    rdfs:label "Organization Scope"@en ;
+    rdfs:comment "Organization boundary."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/auth> ;
+    rdfs:subClassOf auth:Scope .
+
+auth:OwnershipRelationship a owl:Class ;
+    rdfs:label "Ownership Relationship"@en ;
+    rdfs:comment "Ownership link."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/auth> ;
+    rdfs:subClassOf auth:Relationship .
+
+auth:Permission a owl:Class ;
+    rdfs:label "Permission"@en ;
+    rdfs:comment "Allowed operation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/auth> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+auth:Policy a owl:Class ;
+    rdfs:label "Policy"@en ;
+    rdfs:comment "Authorization rule."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/auth> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Specification> .
+
+auth:PolicyCondition a owl:Class ;
+    rdfs:label "Policy Condition"@en ;
+    rdfs:comment "Condition used by a policy."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/auth> ;
+    rdfs:subClassOf auth:Condition .
+
+auth:PolicyDecision a owl:Class ;
+    rdfs:label "Policy Decision"@en ;
+    rdfs:comment "Policy evaluation result."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/auth> ;
+    rdfs:subClassOf auth:Decision .
+
+auth:PolicyRule a owl:Class ;
+    rdfs:label "Policy Rule"@en ;
+    rdfs:comment "Individual rule in a policy."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/auth> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint>,
+        <https://schema.example.org/se/knowledge#Rule> .
+
+auth:Resource a owl:Class ;
+    rdfs:label "Resource"@en ;
+    rdfs:comment "Protected object."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/auth> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+auth:ResourceType a owl:Class ;
+    rdfs:label "Resource Type"@en ;
+    rdfs:comment "Class or type of protected object."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/auth> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+auth:Revocation a owl:Class ;
+    rdfs:label "Revocation"@en ;
+    rdfs:comment "Explicit removal of permission."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/auth> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+auth:Role a owl:Class ;
+    rdfs:label "Role"@en ;
+    rdfs:comment "Named authorization role."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/auth> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+auth:SeparationOfDutyConstraint a owl:Class ;
+    rdfs:label "Separation Of Duty Constraint"@en ;
+    rdfs:comment "Mutually exclusive duties."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/auth> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+auth:ServicePrincipal a owl:Class ;
+    rdfs:label "Service Principal"@en ;
+    rdfs:comment "Service account."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/auth> ;
+    rdfs:subClassOf auth:Principal .
+
+auth:TeamScope a owl:Class ;
+    rdfs:label "Team Scope"@en ;
+    rdfs:comment "Team boundary."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/auth> ;
+    rdfs:subClassOf auth:Scope .
+
+auth:TenantScope a owl:Class ;
+    rdfs:label "Tenant Scope"@en ;
+    rdfs:comment "Tenant boundary."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/auth> ;
+    rdfs:subClassOf auth:Scope .
+
+auth:Condition a owl:Class ;
+    rdfs:label "Condition"@en ;
+    rdfs:comment "Conditional evaluation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/auth> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+auth:Decision a owl:Class ;
+    rdfs:label "Decision"@en ;
+    rdfs:comment "Authorization outcome."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/auth> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+auth:Obligation a owl:Class ;
+    rdfs:label "Obligation"@en ;
+    rdfs:comment "Required action when access is granted."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/auth> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+auth:Relationship a owl:Class ;
+    rdfs:label "Relationship"@en ;
+    rdfs:comment "Relationship relevant to access."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/auth> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+auth:Principal a owl:Class ;
+    rdfs:label "Principal"@en ;
+    rdfs:comment "User, service, or agent."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/auth> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+auth:Scope a owl:Class ;
+    rdfs:label "Scope"@en ;
+    rdfs:comment "Tenant, team, organization, or object scope."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/auth> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+

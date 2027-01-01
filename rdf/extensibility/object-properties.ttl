@@ -1,0 +1,107 @@
+@prefix extensibility: <https://schema.example.org/se/extensibility#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+extensibility:addsCustomField a owl:ObjectProperty ;
+    rdfs:label "Adds Custom Field"@en ;
+    rdfs:comment "Custom field."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first extensibility:Plugin ;
+            rdf:rest ( extensibility:CustomObject ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/extensibility> ;
+    rdfs:range extensibility:CustomField .
+
+extensibility:attachesTo a owl:ObjectProperty ;
+    rdfs:label "Attaches To"@en ;
+    rdfs:comment "Target extension point."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first extensibility:Hook ;
+            rdf:rest ( extensibility:Plugin ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/extensibility> ;
+    rdfs:range extensibility:ExtensionPoint .
+
+extensibility:definesCustomObject a owl:ObjectProperty ;
+    rdfs:label "Defines Custom Object"@en ;
+    rdfs:comment "Custom object."@en ;
+    rdfs:domain extensibility:Plugin ;
+    rdfs:isDefinedBy <https://schema.example.org/se/extensibility> ;
+    rdfs:range extensibility:CustomObject .
+
+extensibility:definesHook a owl:ObjectProperty ;
+    rdfs:label "Defines Hook"@en ;
+    rdfs:comment "Hook."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first extensibility:ExtensionPoint ;
+            rdf:rest ( extensibility:Plugin ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/extensibility> ;
+    rdfs:range extensibility:Hook .
+
+extensibility:hasExtensionPoint a owl:ObjectProperty ;
+    rdfs:label "Has Extension Point"@en ;
+    rdfs:comment "Extension point."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/core#Artifact> ;
+            rdf:rest ( <https://schema.example.org/se/architecture#System> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/extensibility> ;
+    rdfs:range extensibility:ExtensionPoint .
+
+extensibility:hasListing a owl:ObjectProperty ;
+    rdfs:label "Has Listing"@en ;
+    rdfs:comment "Marketplace listing."@en ;
+    rdfs:domain extensibility:Plugin ;
+    rdfs:isDefinedBy <https://schema.example.org/se/extensibility> ;
+    rdfs:range extensibility:MarketplaceListing .
+
+extensibility:hasPackageSignature a owl:ObjectProperty ;
+    rdfs:label "Has Package Signature"@en ;
+    rdfs:comment "Signature."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first extensibility:Plugin ;
+            rdf:rest ( <https://schema.example.org/se/technology#PackageVersion> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/extensibility> ;
+    rdfs:range extensibility:PackageSignature .
+
+extensibility:hasPlugin a owl:ObjectProperty ;
+    rdfs:label "Has Plugin"@en ;
+    rdfs:comment "Plugin."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first extensibility:MarketplaceListing ;
+            rdf:rest ( <https://schema.example.org/se/core#Artifact> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/extensibility> ;
+    rdfs:range extensibility:Plugin .
+
+extensibility:hasPluginManifest a owl:ObjectProperty ;
+    rdfs:label "Has Plugin Manifest"@en ;
+    rdfs:comment "Manifest."@en ;
+    rdfs:domain extensibility:Plugin ;
+    rdfs:isDefinedBy <https://schema.example.org/se/extensibility> ;
+    rdfs:range extensibility:PluginManifest .
+
+extensibility:hasSandboxPolicy a owl:ObjectProperty ;
+    rdfs:label "Has Sandbox Policy"@en ;
+    rdfs:comment "Sandbox policy."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first extensibility:Plugin ;
+            rdf:rest ( extensibility:ExtensionPoint ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/extensibility> ;
+    rdfs:range extensibility:SandboxPolicy .
+
+extensibility:requiresPermission a owl:ObjectProperty ;
+    rdfs:label "Requires Permission"@en ;
+    rdfs:comment "Required permission."@en ;
+    rdfs:domain extensibility:PluginManifest ;
+    rdfs:isDefinedBy <https://schema.example.org/se/extensibility> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first extensibility:ExtensionPermission ;
+            rdf:rest ( <https://schema.example.org/se/auth#Permission> ) ] .
+
+extensibility:runsScript a owl:ObjectProperty ;
+    rdfs:label "Runs Script"@en ;
+    rdfs:comment "Extension script."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first extensibility:Plugin ;
+            rdf:rest ( extensibility:Hook ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/extensibility> ;
+    rdfs:range extensibility:ExtensionScript .
+

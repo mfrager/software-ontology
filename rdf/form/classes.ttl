@@ -1,0 +1,64 @@
+@prefix form: <https://schema.example.org/se/form#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+form:Attachment a owl:Class ;
+    rdfs:label "Attachment"@en ;
+    rdfs:comment "File attached to a form or submission."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/form> ;
+    rdfs:subClassOf <https://schema.example.org/se/file#FileObject> .
+
+form:ConditionalVisibility a owl:Class ;
+    rdfs:label "Conditional Visibility"@en ;
+    rdfs:comment "Rule that shows or hides a field."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/form> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+form:FieldValidation a owl:Class ;
+    rdfs:label "Field Validation"@en ;
+    rdfs:comment "Validation rule for a field."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/form> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+form:FormDefinition a owl:Class ;
+    rdfs:label "Form Definition"@en ;
+    rdfs:comment "Reusable form definition."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/form> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Template> .
+
+form:FormDraft a owl:Class ;
+    rdfs:label "Form Draft"@en ;
+    rdfs:comment "Saved incomplete form."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/form> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+form:FormField a owl:Class ;
+    rdfs:label "Form Field"@en ;
+    rdfs:comment "One field in a form."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/form> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+form:FormSection a owl:Class ;
+    rdfs:label "Form Section"@en ;
+    rdfs:comment "Logical section of a form."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/form> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+form:FormState a owl:Class ;
+    rdfs:label "Form State"@en ;
+    rdfs:comment "Interaction state of a form."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/form> ;
+    rdfs:subClassOf <https://schema.example.org/se/interaction#State> .
+
+form:FormVersion a owl:Class ;
+    rdfs:label "Form Version"@en ;
+    rdfs:comment "Version of a form definition."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/form> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Version> .
+
+form:Submission a owl:Class ;
+    rdfs:label "Submission"@en ;
+    rdfs:comment "Submitted form data."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/form> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+

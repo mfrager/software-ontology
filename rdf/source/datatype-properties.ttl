@@ -1,0 +1,68 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix source: <https://schema.example.org/se/source#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+source:lineEnd a owl:DatatypeProperty ;
+    rdfs:label "Line End"@en ;
+    rdfs:comment "End line."@en ;
+    rdfs:domain source:Source ;
+    rdfs:isDefinedBy <https://schema.example.org/se/source> ;
+    rdfs:range xsd:integer .
+
+source:lineStart a owl:DatatypeProperty ;
+    rdfs:label "Line Start"@en ;
+    rdfs:comment "Start line."@en ;
+    rdfs:domain source:Source ;
+    rdfs:isDefinedBy <https://schema.example.org/se/source> ;
+    rdfs:range xsd:integer .
+
+source:pageNumber a owl:DatatypeProperty ;
+    rdfs:label "Page Number"@en ;
+    rdfs:comment "Page number."@en ;
+    rdfs:domain source:Source ;
+    rdfs:isDefinedBy <https://schema.example.org/se/source> ;
+    rdfs:range xsd:integer .
+
+source:publishedAt a owl:DatatypeProperty ;
+    rdfs:label "Published At"@en ;
+    rdfs:comment "Publication date."@en ;
+    rdfs:domain source:Source ;
+    rdfs:isDefinedBy <https://schema.example.org/se/source> ;
+    rdfs:range rdfs:Literal .
+
+source:retrievedAt a owl:DatatypeProperty ;
+    rdfs:label "Retrieved At"@en ;
+    rdfs:comment "Retrieval date."@en ;
+    rdfs:domain source:Source ;
+    rdfs:isDefinedBy <https://schema.example.org/se/source> ;
+    rdfs:range xsd:dateTime .
+
+source:sectionLocator a owl:DatatypeProperty ;
+    rdfs:label "Section Locator"@en ;
+    rdfs:comment "Section identifier."@en ;
+    rdfs:domain source:Source ;
+    rdfs:isDefinedBy <https://schema.example.org/se/source> ;
+    rdfs:range xsd:string .
+
+source:sourceHash a owl:DatatypeProperty ;
+    rdfs:label "Source Hash"@en ;
+    rdfs:comment "Content hash."@en ;
+    rdfs:domain source:Source ;
+    rdfs:isDefinedBy <https://schema.example.org/se/source> ;
+    rdfs:range xsd:string .
+
+source:sourceURL a owl:DatatypeProperty ;
+    rdfs:label "Source URL"@en ;
+    rdfs:comment "Locator."@en ;
+    rdfs:domain source:Source ;
+    rdfs:isDefinedBy <https://schema.example.org/se/source> ;
+    rdfs:range xsd:anyURI .
+
+source:sourceVersion a owl:DatatypeProperty ;
+    rdfs:label "Source Version"@en ;
+    rdfs:comment "Version of the source."@en ;
+    rdfs:domain source:Source ;
+    rdfs:isDefinedBy <https://schema.example.org/se/source> ;
+    rdfs:range xsd:string .
+

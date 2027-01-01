@@ -1,0 +1,63 @@
+@prefix measure: <https://schema.example.org/se/measure#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+measure:convertsFrom a owl:ObjectProperty ;
+    rdfs:label "Converts From"@en ;
+    rdfs:comment "Source unit."@en ;
+    rdfs:domain measure:ConversionRule ;
+    rdfs:isDefinedBy <https://schema.example.org/se/measure> ;
+    rdfs:range measure:Unit .
+
+measure:convertsTo a owl:ObjectProperty ;
+    rdfs:label "Converts To"@en ;
+    rdfs:comment "Target unit."@en ;
+    rdfs:domain measure:ConversionRule ;
+    rdfs:isDefinedBy <https://schema.example.org/se/measure> ;
+    rdfs:range measure:Unit .
+
+measure:exchangeRateFrom a owl:ObjectProperty ;
+    rdfs:label "Exchange Rate From"@en ;
+    rdfs:comment "Source currency."@en ;
+    rdfs:domain measure:ExchangeRate ;
+    rdfs:isDefinedBy <https://schema.example.org/se/measure> ;
+    rdfs:range measure:Currency .
+
+measure:exchangeRateTo a owl:ObjectProperty ;
+    rdfs:label "Exchange Rate To"@en ;
+    rdfs:comment "Target currency."@en ;
+    rdfs:domain measure:ExchangeRate ;
+    rdfs:isDefinedBy <https://schema.example.org/se/measure> ;
+    rdfs:range measure:Currency .
+
+measure:hasCurrency a owl:ObjectProperty ;
+    rdfs:label "Has Currency"@en ;
+    rdfs:comment "Currency."@en ;
+    rdfs:domain measure:MoneyAmount ;
+    rdfs:isDefinedBy <https://schema.example.org/se/measure> ;
+    rdfs:range measure:Currency .
+
+measure:hasDimension a owl:ObjectProperty ;
+    rdfs:label "Has Dimension"@en ;
+    rdfs:comment "Dimension."@en ;
+    rdfs:domain measure:Unit ;
+    rdfs:isDefinedBy <https://schema.example.org/se/measure> ;
+    rdfs:range measure:Dimension .
+
+measure:unit a owl:ObjectProperty ;
+    rdfs:label "Unit"@en ;
+    rdfs:comment "Unit."@en ;
+    rdfs:domain measure:Quantity ;
+    rdfs:isDefinedBy <https://schema.example.org/se/measure> ;
+    rdfs:range measure:Unit .
+
+measure:usesRoundingRule a owl:ObjectProperty ;
+    rdfs:label "Uses Rounding Rule"@en ;
+    rdfs:comment "Rounding rule."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first measure:MoneyAmount ;
+            rdf:rest ( <https://schema.example.org/se/bi#MetricDefinition> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/measure> ;
+    rdfs:range measure:RoundingRule .
+

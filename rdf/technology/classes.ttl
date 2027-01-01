@@ -1,0 +1,160 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix technology: <https://schema.example.org/se/technology#> .
+
+technology:BuildTool a owl:Class ;
+    rdfs:label "Build Tool"@en ;
+    rdfs:comment "Build tool."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/technology> ;
+    rdfs:subClassOf technology:DevelopmentTool .
+
+technology:CloudProvider a owl:Class ;
+    rdfs:label "Cloud Provider"@en ;
+    rdfs:comment "Cloud provider."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/technology> ;
+    rdfs:subClassOf technology:Technology .
+
+technology:Compiler a owl:Class ;
+    rdfs:label "Compiler"@en ;
+    rdfs:comment "Compiler."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/technology> ;
+    rdfs:subClassOf technology:DevelopmentTool .
+
+technology:DatabaseTechnology a owl:Class ;
+    rdfs:label "Database Technology"@en ;
+    rdfs:comment "Database product or family."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/technology> ;
+    rdfs:subClassOf technology:Technology .
+
+technology:Framework a owl:Class ;
+    rdfs:label "Framework"@en ;
+    rdfs:comment "Software framework."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/technology> ;
+    rdfs:subClassOf technology:Technology .
+
+technology:FrameworkVersion a owl:Class ;
+    rdfs:label "Framework Version"@en ;
+    rdfs:comment "Framework version."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/technology> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Version> .
+
+technology:InfrastructureTechnology a owl:Class ;
+    rdfs:label "Infrastructure Technology"@en ;
+    rdfs:comment "Infrastructure product or technology."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/technology> ;
+    rdfs:subClassOf technology:Technology .
+
+technology:LanguageVersion a owl:Class ;
+    rdfs:label "Language Version"@en ;
+    rdfs:comment "Version of a language."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/technology> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Version> .
+
+technology:Library a owl:Class ;
+    rdfs:label "Library"@en ;
+    rdfs:comment "Software library."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/technology> ;
+    rdfs:subClassOf technology:Technology .
+
+technology:LibraryVersion a owl:Class ;
+    rdfs:label "Library Version"@en ;
+    rdfs:comment "Library version."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/technology> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Version> .
+
+technology:MessageBrokerTechnology a owl:Class ;
+    rdfs:label "Message Broker Technology"@en ;
+    rdfs:comment "Message broker product."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/technology> ;
+    rdfs:subClassOf technology:Technology .
+
+technology:OperatingSystem a owl:Class ;
+    rdfs:label "Operating System"@en ;
+    rdfs:comment "Operating system."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/technology> ;
+    rdfs:subClassOf technology:Platform .
+
+technology:Package a owl:Class ;
+    rdfs:label "Package"@en ;
+    rdfs:comment "Distributed package."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/technology> ;
+    rdfs:subClassOf technology:Technology .
+
+technology:PackageManager a owl:Class ;
+    rdfs:label "Package Manager"@en ;
+    rdfs:comment "Package manager."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/technology> ;
+    rdfs:subClassOf technology:DevelopmentTool .
+
+technology:PackageVersion a owl:Class ;
+    rdfs:label "Package Version"@en ;
+    rdfs:comment "Package version."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/technology> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Version> .
+
+technology:ProgrammingLanguage a owl:Class ;
+    rdfs:label "Programming Language"@en ;
+    rdfs:comment "Programming language."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/technology> ;
+    rdfs:subClassOf technology:Technology .
+
+technology:Protocol a owl:Class ;
+    rdfs:label "Protocol"@en ;
+    rdfs:comment "Communication protocol."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/technology> ;
+    rdfs:subClassOf technology:Standard .
+
+technology:Runtime a owl:Class ;
+    rdfs:label "Runtime"@en ;
+    rdfs:comment "Execution runtime."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/technology> ;
+    rdfs:subClassOf technology:Technology .
+
+technology:RuntimeVersion a owl:Class ;
+    rdfs:label "Runtime Version"@en ;
+    rdfs:comment "Runtime version."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/technology> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Version> .
+
+technology:Specification a owl:Class ;
+    rdfs:label "Specification"@en ;
+    rdfs:comment "Technical specification."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/technology> ;
+    rdfs:subClassOf technology:Technology .
+
+technology:Toolchain a owl:Class ;
+    rdfs:label "Toolchain"@en ;
+    rdfs:comment "Set of development tools."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/technology> ;
+    rdfs:subClassOf technology:Technology .
+
+technology:VersionRange a owl:Class ;
+    rdfs:label "Version Range"@en ;
+    rdfs:comment "Supported range of versions."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/technology> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+technology:Platform a owl:Class ;
+    rdfs:label "Platform"@en ;
+    rdfs:comment "Execution or deployment platform."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/technology> ;
+    rdfs:subClassOf technology:Technology .
+
+technology:Standard a owl:Class ;
+    rdfs:label "Standard"@en ;
+    rdfs:comment "Published standard."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/technology> ;
+    rdfs:subClassOf technology:Technology .
+
+technology:DevelopmentTool a owl:Class ;
+    rdfs:label "Development Tool"@en ;
+    rdfs:comment "Development tool."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/technology> ;
+    rdfs:subClassOf technology:Technology .
+
+technology:Technology a owl:Class ;
+    rdfs:label "Technology"@en ;
+    rdfs:comment "Any tool, language, platform, or standard."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/technology> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+

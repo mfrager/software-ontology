@@ -1,0 +1,131 @@
+@prefix deploy: <https://schema.example.org/se/deploy#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+deploy:availabilityZone a owl:DatatypeProperty ;
+    rdfs:label "Availability Zone"@en ;
+    rdfs:comment "Zone."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first deploy:Node ;
+            rdf:rest ( deploy:DeploymentTarget ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:range xsd:string .
+
+deploy:cpuLimit a owl:DatatypeProperty ;
+    rdfs:label "Cpu Limit"@en ;
+    rdfs:comment "CPU limit."@en ;
+    rdfs:domain deploy:ServiceDeployment ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:range xsd:string .
+
+deploy:cpuRequest a owl:DatatypeProperty ;
+    rdfs:label "Cpu Request"@en ;
+    rdfs:comment "CPU request."@en ;
+    rdfs:domain deploy:ServiceDeployment ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:range xsd:string .
+
+deploy:environmentType a owl:DatatypeProperty ;
+    rdfs:label "Environment Type"@en ;
+    rdfs:comment "Development, test, staging, or production."@en ;
+    rdfs:domain deploy:Environment ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:range xsd:string .
+
+deploy:healthCheckPath a owl:DatatypeProperty ;
+    rdfs:label "Health Check Path"@en ;
+    rdfs:comment "Probe path."@en ;
+    rdfs:domain deploy:HealthCheck ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:range xsd:string .
+
+deploy:maintenanceEnd a owl:DatatypeProperty ;
+    rdfs:label "Maintenance End"@en ;
+    rdfs:comment "End time."@en ;
+    rdfs:domain deploy:MaintenanceWindow ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:range xsd:dateTime .
+
+deploy:maintenanceStart a owl:DatatypeProperty ;
+    rdfs:label "Maintenance Start"@en ;
+    rdfs:comment "Start time."@en ;
+    rdfs:domain deploy:MaintenanceWindow ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:range xsd:dateTime .
+
+deploy:memoryLimit a owl:DatatypeProperty ;
+    rdfs:label "Memory Limit"@en ;
+    rdfs:comment "Memory limit."@en ;
+    rdfs:domain deploy:ServiceDeployment ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:range xsd:string .
+
+deploy:memoryRequest a owl:DatatypeProperty ;
+    rdfs:label "Memory Request"@en ;
+    rdfs:comment "Memory request."@en ;
+    rdfs:domain deploy:ServiceDeployment ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:range xsd:string .
+
+deploy:objectiveType a owl:DatatypeProperty ;
+    rdfs:label "Objective Type"@en ;
+    rdfs:comment "`RTO` or `RPO`."@en ;
+    rdfs:domain deploy:RecoveryObjective ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:range xsd:string .
+
+deploy:objectiveValue a owl:DatatypeProperty ;
+    rdfs:label "Objective Value"@en ;
+    rdfs:comment "Target duration."@en ;
+    rdfs:domain deploy:RecoveryObjective ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:range xsd:duration .
+
+deploy:region a owl:DatatypeProperty ;
+    rdfs:label "Region"@en ;
+    rdfs:comment "Region."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first deploy:Node ;
+            rdf:rest ( deploy:DeploymentTarget deploy:Environment ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:range xsd:string .
+
+deploy:replicas a owl:DatatypeProperty ;
+    rdfs:label "Replicas"@en ;
+    rdfs:comment "Replica count."@en ;
+    rdfs:domain deploy:ServiceDeployment ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:range xsd:integer .
+
+deploy:scalingMaximum a owl:DatatypeProperty ;
+    rdfs:label "Scaling Maximum"@en ;
+    rdfs:comment "Maximum instances."@en ;
+    rdfs:domain deploy:ScalingPolicy ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:range xsd:integer .
+
+deploy:scalingMinimum a owl:DatatypeProperty ;
+    rdfs:label "Scaling Minimum"@en ;
+    rdfs:comment "Minimum instances."@en ;
+    rdfs:domain deploy:ScalingPolicy ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:range xsd:integer .
+
+deploy:startupOrder a owl:DatatypeProperty ;
+    rdfs:label "Startup Order"@en ;
+    rdfs:comment "Startup order."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first deploy:DeploymentPlan ;
+            rdf:rest ( deploy:ServiceDeployment ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:range xsd:integer .
+
+deploy:storageCapacity a owl:DatatypeProperty ;
+    rdfs:label "Storage Capacity"@en ;
+    rdfs:comment "Capacity."@en ;
+    rdfs:domain deploy:StorageVolume ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:range xsd:string .
+

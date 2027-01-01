@@ -1,0 +1,53 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix provenance: <https://schema.example.org/se/provenance#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+provenance:ClaimContext a owl:Class ;
+    rdfs:label "Claim Context"@en ;
+    rdfs:comment "Context in which a statement was asserted."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/provenance> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+provenance:DerivationRecord a owl:Class ;
+    rdfs:label "Derivation Record"@en ;
+    rdfs:comment "Record of a derivation step."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/provenance> ;
+    rdfs:subClassOf prov:Entity .
+
+provenance:EngineeringActivity a owl:Class ;
+    rdfs:label "Engineering Activity"@en ;
+    rdfs:comment "Engineering activity that creates or modifies objects."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/provenance> ;
+    rdfs:subClassOf prov:Activity .
+
+provenance:Evidence a owl:Class ;
+    rdfs:label "Evidence"@en ;
+    rdfs:comment "Support for a claim; superclass of `test:VerificationEvidence`."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/provenance> ;
+    rdfs:subClassOf prov:Entity .
+
+provenance:KnowledgeSource a owl:Class ;
+    rdfs:label "Knowledge Source"@en ;
+    rdfs:comment "Original information source."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/provenance> ;
+    rdfs:subClassOf prov:Entity .
+
+provenance:ProvenanceRecord a owl:Class ;
+    rdfs:label "Provenance Record"@en ;
+    rdfs:comment "Record describing origin of an object."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/provenance> ;
+    rdfs:subClassOf prov:Entity .
+
+provenance:SourceSnapshot a owl:Class ;
+    rdfs:label "Source Snapshot"@en ;
+    rdfs:comment "Captured source state."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/provenance> ;
+    rdfs:subClassOf <https://schema.example.org/se/source#SourceSnapshot> .
+
+provenance:StatementAnnotation a owl:Class ;
+    rdfs:label "Statement Annotation"@en ;
+    rdfs:comment "Statement-level provenance annotation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/provenance> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+

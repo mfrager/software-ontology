@@ -1,0 +1,356 @@
+@prefix composition: <https://schema.example.org/se/composition#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/composition#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:AdapterShape a sh:NodeShape ;
+    rdfs:label "Adapter class shape"@en ;
+    rdfs:comment "Checks label and description on composition:Adapter instances."@en ;
+    sh:property [ sh:message "Every composition:Adapter instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every composition:Adapter instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass composition:Adapter .
+
+shape:AlternativeImplementationShape a sh:NodeShape ;
+    rdfs:label "Alternative Implementation class shape"@en ;
+    rdfs:comment "Checks label and description on composition:AlternativeImplementation instances."@en ;
+    sh:property [ sh:message "Every composition:AlternativeImplementation instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every composition:AlternativeImplementation instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass composition:AlternativeImplementation .
+
+shape:BindingShape a sh:NodeShape ;
+    rdfs:label "Binding class shape"@en ;
+    rdfs:comment "Checks label and description on composition:Binding instances."@en ;
+    sh:property [ sh:message "Every composition:Binding instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every composition:Binding instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass composition:Binding .
+
+shape:CapabilityRequirementShape a sh:NodeShape ;
+    rdfs:label "Capability Requirement class shape"@en ;
+    rdfs:comment "Checks label and description on composition:CapabilityRequirement instances."@en ;
+    sh:property [ sh:message "Every composition:CapabilityRequirement instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every composition:CapabilityRequirement instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass composition:CapabilityRequirement .
+
+shape:CompatibilityAssessmentShape a sh:NodeShape ;
+    rdfs:label "Compatibility Assessment class shape"@en ;
+    rdfs:comment "Checks label and description on composition:CompatibilityAssessment instances."@en ;
+    sh:property [ sh:message "Every composition:CompatibilityAssessment instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every composition:CompatibilityAssessment instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass composition:CompatibilityAssessment .
+
+shape:CompatibilityRuleShape a sh:NodeShape ;
+    rdfs:label "Compatibility Rule class shape"@en ;
+    rdfs:comment "Checks label and description on composition:CompatibilityRule instances."@en ;
+    sh:property [ sh:message "Every composition:CompatibilityRule instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every composition:CompatibilityRule instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass composition:CompatibilityRule .
+
+shape:CompositionConflictShape a sh:NodeShape ;
+    rdfs:label "Composition Conflict class shape"@en ;
+    rdfs:comment "Checks label and description on composition:CompositionConflict instances."@en ;
+    sh:property [ sh:message "Every composition:CompositionConflict instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every composition:CompositionConflict instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass composition:CompositionConflict .
+
+shape:CompositionConstraintShape a sh:NodeShape ;
+    rdfs:label "Composition Constraint class shape"@en ;
+    rdfs:comment "Checks label and description on composition:CompositionConstraint instances."@en ;
+    sh:property [ sh:message "Every composition:CompositionConstraint instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every composition:CompositionConstraint instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass composition:CompositionConstraint .
+
+shape:CompositionInstanceShape a sh:NodeShape ;
+    rdfs:label "Composition Instance class shape"@en ;
+    rdfs:comment "Checks label and description on composition:CompositionInstance instances."@en ;
+    sh:property [ sh:message "Every composition:CompositionInstance instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every composition:CompositionInstance instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass composition:CompositionInstance .
+
+shape:CompositionPlanShape a sh:NodeShape ;
+    rdfs:label "Composition Plan class shape"@en ;
+    rdfs:comment "Checks label and description on composition:CompositionPlan instances."@en ;
+    sh:property [ sh:message "Every composition:CompositionPlan instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every composition:CompositionPlan instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass composition:CompositionPlan .
+
+shape:CompositionRecipeShape a sh:NodeShape ;
+    rdfs:label "Composition Recipe class shape"@en ;
+    rdfs:comment "Checks label and description on composition:CompositionRecipe instances."@en ;
+    sh:property [ sh:message "Every composition:CompositionRecipe instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every composition:CompositionRecipe instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass composition:CompositionRecipe .
+
+shape:CompositionShape a sh:NodeShape ;
+    rdfs:label "Composition class shape"@en ;
+    rdfs:comment "Checks label and description on composition:Composition instances."@en ;
+    sh:property [ sh:message "Every composition:Composition instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every composition:Composition instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass composition:Composition .
+
+shape:CompositionSlotShape a sh:NodeShape ;
+    rdfs:label "Composition Slot class shape"@en ;
+    rdfs:comment "Checks label and description on composition:CompositionSlot instances."@en ;
+    sh:property [ sh:message "Every composition:CompositionSlot instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every composition:CompositionSlot instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass composition:CompositionSlot .
+
+shape:CompositionStepShape a sh:NodeShape ;
+    rdfs:label "Composition Step class shape"@en ;
+    rdfs:comment "Checks label and description on composition:CompositionStep instances."@en ;
+    sh:property [ sh:message "Every composition:CompositionStep instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every composition:CompositionStep instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass composition:CompositionStep .
+
+shape:CompositionValidationShape a sh:NodeShape ;
+    rdfs:label "Composition Validation class shape"@en ;
+    rdfs:comment "Checks label and description on composition:CompositionValidation instances."@en ;
+    sh:property [ sh:message "Every composition:CompositionValidation instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every composition:CompositionValidation instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass composition:CompositionValidation .
+
+shape:ConfigurationBindingShape a sh:NodeShape ;
+    rdfs:label "Configuration Binding class shape"@en ;
+    rdfs:comment "Checks label and description on composition:ConfigurationBinding instances."@en ;
+    sh:property [ sh:message "Every composition:ConfigurationBinding instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every composition:ConfigurationBinding instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass composition:ConfigurationBinding .
+
+shape:ConnectionShape a sh:NodeShape ;
+    rdfs:label "Connection class shape"@en ;
+    rdfs:comment "Checks label and description on composition:Connection instances."@en ;
+    sh:property [ sh:message "Every composition:Connection instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every composition:Connection instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass composition:Connection .
+
+shape:DependencyConstraintShape a sh:NodeShape ;
+    rdfs:label "Dependency Constraint class shape"@en ;
+    rdfs:comment "Checks label and description on composition:DependencyConstraint instances."@en ;
+    sh:property [ sh:message "Every composition:DependencyConstraint instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every composition:DependencyConstraint instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass composition:DependencyConstraint .
+
+shape:DependencyShape a sh:NodeShape ;
+    rdfs:label "Dependency class shape"@en ;
+    rdfs:comment "Checks label and description on composition:Dependency instances."@en ;
+    sh:property [ sh:message "Every composition:Dependency instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every composition:Dependency instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass composition:Dependency .
+
+shape:InputPortShape a sh:NodeShape ;
+    rdfs:label "Input Port class shape"@en ;
+    rdfs:comment "Checks label and description on composition:InputPort instances."@en ;
+    sh:property [ sh:message "Every composition:InputPort instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every composition:InputPort instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass composition:InputPort .
+
+shape:OutputPortShape a sh:NodeShape ;
+    rdfs:label "Output Port class shape"@en ;
+    rdfs:comment "Checks label and description on composition:OutputPort instances."@en ;
+    sh:property [ sh:message "Every composition:OutputPort instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every composition:OutputPort instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass composition:OutputPort .
+
+shape:ResolutionStrategyShape a sh:NodeShape ;
+    rdfs:label "Resolution Strategy class shape"@en ;
+    rdfs:comment "Checks label and description on composition:ResolutionStrategy instances."@en ;
+    sh:property [ sh:message "Every composition:ResolutionStrategy instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every composition:ResolutionStrategy instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass composition:ResolutionStrategy .
+
+shape:SpecCompositionShape a sh:NodeShape ;
+    rdfs:label "CompositionShape"@en ;
+    rdfs:comment "Specification shape for composition:Composition."@en ;
+    sh:property [ sh:class composition:Connection ;
+            sh:message "composition:Composition requires composition:hasConnection."@en ;
+            sh:minCount 1 ;
+            sh:path composition:hasConnection ] ;
+    sh:targetClass composition:Composition .
+
+shape:SpecConnectionEndpointShape a sh:NodeShape ;
+    rdfs:label "ConnectionEndpointShape"@en ;
+    rdfs:comment "Specification shape for composition:Connection."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/contract#DataContract> ;
+            sh:message "composition:Connection requires composition:dataContract."@en ;
+            sh:minCount 1 ;
+            sh:path composition:dataContract ],
+        [ sh:class <https://schema.example.org/se/core#Port> ;
+            sh:message "composition:Connection requires composition:targetPort."@en ;
+            sh:minCount 1 ;
+            sh:path composition:targetPort ],
+        [ sh:class <https://schema.example.org/se/core#Artifact> ;
+            sh:message "composition:Connection requires composition:targetComponent."@en ;
+            sh:minCount 1 ;
+            sh:path composition:targetComponent ],
+        [ sh:class <https://schema.example.org/se/core#Port> ;
+            sh:message "composition:Connection requires composition:sourcePort."@en ;
+            sh:minCount 1 ;
+            sh:path composition:sourcePort ],
+        [ sh:class <https://schema.example.org/se/core#Artifact> ;
+            sh:message "composition:Connection requires composition:sourceComponent."@en ;
+            sh:minCount 1 ;
+            sh:path composition:sourceComponent ] ;
+    sh:targetClass composition:Connection .
+
+shape:SpecRecipeShape a sh:NodeShape ;
+    rdfs:label "RecipeShape"@en ;
+    rdfs:comment "Specification shape for composition:CompositionRecipe."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/test#TestSuite> ;
+            sh:message "composition:CompositionRecipe requires composition:requiresVerification."@en ;
+            sh:minCount 1 ;
+            sh:path composition:requiresVerification ],
+        [ sh:class composition:CompositionStep ;
+            sh:message "composition:CompositionRecipe requires composition:hasRecipeStep."@en ;
+            sh:minCount 1 ;
+            sh:path composition:hasRecipeStep ],
+        [ sh:class <https://schema.example.org/se/core#Artifact> ;
+            sh:message "composition:CompositionRecipe requires composition:requiresArtifact."@en ;
+            sh:minCount 1 ;
+            sh:path composition:requiresArtifact ] ;
+    sh:targetClass composition:CompositionRecipe .
+
+shape:SubstitutionShape a sh:NodeShape ;
+    rdfs:label "Substitution class shape"@en ;
+    rdfs:comment "Checks label and description on composition:Substitution instances."@en ;
+    sh:property [ sh:message "Every composition:Substitution instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every composition:Substitution instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass composition:Substitution .
+

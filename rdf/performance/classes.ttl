@@ -1,0 +1,64 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix performance: <https://schema.example.org/se/performance#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+performance:Benchmark a owl:Class ;
+    rdfs:label "Benchmark"@en ;
+    rdfs:comment "Controlled performance measurement."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/performance> ;
+    rdfs:subClassOf <https://schema.example.org/se/test#TestRun> .
+
+performance:Bottleneck a owl:Class ;
+    rdfs:label "Bottleneck"@en ;
+    rdfs:comment "Resource or path that limits performance."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/performance> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+performance:CapacityPlan a owl:Class ;
+    rdfs:label "Capacity Plan"@en ;
+    rdfs:comment "Plan for capacity needs."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/performance> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Specification> .
+
+performance:LatencyBudget a owl:Class ;
+    rdfs:label "Latency Budget"@en ;
+    rdfs:comment "Allowed latency for a path or operation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/performance> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+performance:LoadProfile a owl:Class ;
+    rdfs:label "Load Profile"@en ;
+    rdfs:comment "Model of expected load over time."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/performance> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+performance:PerformanceBaseline a owl:Class ;
+    rdfs:label "Performance Baseline"@en ;
+    rdfs:comment "Accepted performance reference."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/performance> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+performance:PerformanceTestRun a owl:Class ;
+    rdfs:label "Performance Test Run"@en ;
+    rdfs:comment "Run of a performance test."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/performance> ;
+    rdfs:subClassOf <https://schema.example.org/se/test#PerformanceTest> .
+
+performance:ResourceUtilization a owl:Class ;
+    rdfs:label "Resource Utilization"@en ;
+    rdfs:comment "Measured use of CPU, memory, storage, or network."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/performance> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+performance:ThroughputTarget a owl:Class ;
+    rdfs:label "Throughput Target"@en ;
+    rdfs:comment "Required throughput."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/performance> ;
+    rdfs:subClassOf <https://schema.example.org/se/requirement#PerformanceRequirement> .
+
+performance:WorkloadModel a owl:Class ;
+    rdfs:label "Workload Model"@en ;
+    rdfs:comment "Model of user or system work."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/performance> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+

@@ -1,0 +1,212 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix requirement: <https://schema.example.org/se/requirement#> .
+
+requirement:allocatedTo a owl:ObjectProperty ;
+    rdfs:label "Allocated To"@en ;
+    rdfs:comment "Assigned owner or component."@en ;
+    rdfs:domain requirement:Requirement ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/core#Artifact> ;
+            rdf:rest ( <https://schema.example.org/se/agent#Role> <https://schema.example.org/se/architecture#Subsystem> ) ] .
+
+requirement:appliesTo a owl:ObjectProperty ;
+    rdfs:label "Applies To"@en ;
+    rdfs:comment "Target of requirement."@en ;
+    rdfs:domain requirement:Requirement ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:range <https://schema.example.org/se/core#KnowledgeObject> .
+
+requirement:baselineContains a owl:ObjectProperty ;
+    rdfs:label "Baseline Contains"@en ;
+    rdfs:comment "Requirement in baseline."@en ;
+    rdfs:domain requirement:RequirementBaseline ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:range requirement:Requirement .
+
+requirement:conflictsWith a owl:ObjectProperty ;
+    rdfs:label "Conflicts With"@en ;
+    rdfs:comment "Symmetric conflict."@en ;
+    rdfs:domain requirement:Requirement ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:range requirement:Requirement .
+
+requirement:constrains a owl:ObjectProperty ;
+    rdfs:label "Constrains"@en ;
+    rdfs:comment "Limits an artifact or design."@en ;
+    rdfs:domain requirement:Requirement ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:range <https://schema.example.org/se/core#KnowledgeObject> .
+
+requirement:decomposesInto a owl:ObjectProperty ;
+    rdfs:label "Decomposes Into"@en ;
+    rdfs:comment "Parent-child decomposition."@en ;
+    rdfs:domain requirement:Requirement ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:range requirement:Requirement .
+
+requirement:dependsOn a owl:ObjectProperty ;
+    rdfs:label "Depends On"@en ;
+    rdfs:comment "Dependency."@en ;
+    rdfs:domain requirement:Requirement ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:range requirement:Requirement .
+
+requirement:derivedFrom a owl:ObjectProperty ;
+    rdfs:label "Derived From"@en ;
+    rdfs:comment "Derivation source."@en ;
+    rdfs:domain requirement:Requirement ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:range requirement:Requirement .
+
+requirement:hasAcceptanceCriterion a owl:ObjectProperty ;
+    rdfs:label "Has Acceptance Criterion"@en ;
+    rdfs:comment "Completion condition."@en ;
+    rdfs:domain requirement:Requirement ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:range requirement:AcceptanceCriterion .
+
+requirement:hasBaseline a owl:ObjectProperty ;
+    rdfs:label "Has Baseline"@en ;
+    rdfs:comment "Requirement baseline."@en ;
+    rdfs:domain requirement:RequirementSet ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:range requirement:RequirementBaseline .
+
+requirement:hasGoal a owl:ObjectProperty ;
+    rdfs:label "Has Goal"@en ;
+    rdfs:comment "Supported goal."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first requirement:Requirement ;
+            rdf:rest ( <https://schema.example.org/se/core#Artifact> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:range requirement:Goal .
+
+requirement:hasGoalModel a owl:ObjectProperty ;
+    rdfs:label "Has Goal Model"@en ;
+    rdfs:comment "Goal model."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/core#Artifact> ;
+            rdf:rest ( requirement:RequirementSet ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:range requirement:GoalModel .
+
+requirement:hasRisk a owl:ObjectProperty ;
+    rdfs:label "Has Risk"@en ;
+    rdfs:comment "Risk if unmet."@en ;
+    rdfs:domain requirement:Requirement ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:range <https://schema.example.org/se/security#Risk> .
+
+requirement:hasStakeholder a owl:ObjectProperty ;
+    rdfs:label "Has Stakeholder"@en ;
+    rdfs:comment "Interested party."@en ;
+    rdfs:domain requirement:Requirement ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:range <https://schema.example.org/se/domain#Stakeholder> .
+
+requirement:hasState a owl:ObjectProperty ;
+    rdfs:label "Has State"@en ;
+    rdfs:comment "Lifecycle state."@en ;
+    rdfs:domain requirement:Requirement ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:range requirement:RequirementState .
+
+requirement:hasStep a owl:ObjectProperty ;
+    rdfs:label "Has Step"@en ;
+    rdfs:comment "Scenario step."@en ;
+    rdfs:domain requirement:GherkinScenario ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:range requirement:GivenWhenThenStep .
+
+requirement:hasSubgoal a owl:ObjectProperty ;
+    rdfs:label "Has Subgoal"@en ;
+    rdfs:comment "Goal decomposition."@en ;
+    rdfs:domain requirement:Goal ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:range requirement:Goal .
+
+requirement:hasTraceLink a owl:ObjectProperty ;
+    rdfs:label "Has Trace Link"@en ;
+    rdfs:comment "Trace link."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first requirement:Requirement ;
+            rdf:rest ( <https://schema.example.org/se/core#KnowledgeObject> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:range requirement:TraceLink .
+
+requirement:hasVerificationObligation a owl:ObjectProperty ;
+    rdfs:label "Has Verification Obligation"@en ;
+    rdfs:comment "Required verification."@en ;
+    rdfs:domain requirement:Requirement ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:range requirement:VerificationObligation .
+
+requirement:implements a owl:ObjectProperty ;
+    rdfs:label "Implements"@en ;
+    rdfs:comment "Realizes requirement."@en ;
+    rdfs:domain <https://schema.example.org/se/core#Artifact> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:range requirement:Requirement .
+
+requirement:obligationSatisfiedBy a owl:ObjectProperty ;
+    rdfs:label "Obligation Satisfied By"@en ;
+    rdfs:comment "Satisfying evidence."@en ;
+    rdfs:domain requirement:VerificationObligation ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:range <https://schema.example.org/se/test#VerificationEvidence> .
+
+requirement:priorityLevel a owl:ObjectProperty ;
+    rdfs:label "Priority Level"@en ;
+    rdfs:comment "Priority classification."@en ;
+    rdfs:domain requirement:Requirement ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:range requirement:PriorityLevel .
+
+requirement:refines a owl:ObjectProperty ;
+    rdfs:label "Refines"@en ;
+    rdfs:comment "More specific requirement."@en ;
+    rdfs:domain requirement:Requirement ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:range requirement:Requirement .
+
+requirement:satisfies a owl:ObjectProperty ;
+    rdfs:label "Satisfies"@en ;
+    rdfs:comment "Artifact fulfills requirement; subproperty of `core:satisfies`."@en ;
+    rdfs:domain <https://schema.example.org/se/core#Artifact> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:range requirement:Requirement ;
+    rdfs:subPropertyOf <https://schema.example.org/se/core#satisfies> .
+
+requirement:supersedes a owl:ObjectProperty ;
+    rdfs:label "Supersedes"@en ;
+    rdfs:comment "Replaces older requirement."@en ;
+    rdfs:domain requirement:Requirement ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:range requirement:Requirement .
+
+requirement:tracesFrom a owl:ObjectProperty ;
+    rdfs:label "Traces From"@en ;
+    rdfs:comment "Source of trace."@en ;
+    rdfs:domain requirement:TraceLink ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:range <https://schema.example.org/se/core#KnowledgeObject> .
+
+requirement:tracesTo a owl:ObjectProperty ;
+    rdfs:label "Traces To"@en ;
+    rdfs:comment "Target of trace."@en ;
+    rdfs:domain requirement:TraceLink ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:range <https://schema.example.org/se/core#KnowledgeObject> .
+
+requirement:verifies a owl:ObjectProperty ;
+    rdfs:label "Verifies"@en ;
+    rdfs:comment "Test covers requirement."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/test#TestCase> ;
+            rdf:rest ( <https://schema.example.org/se/test#TestSuite> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:range requirement:Requirement .
+

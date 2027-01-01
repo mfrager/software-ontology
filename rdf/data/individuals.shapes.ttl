@@ -1,0 +1,29 @@
+@prefix data: <https://schema.example.org/se/data#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/data#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:CardinalityIndividualShape a sh:NodeShape ;
+    rdfs:label "Cardinality individual shape"@en ;
+    rdfs:comment "Checks label and description on data:Cardinality individuals."@en ;
+    sh:property [ sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass data:Cardinality .
+
+shape:ConceptIndividualShape a sh:NodeShape ;
+    rdfs:label "Concept individual shape"@en ;
+    rdfs:comment "Checks label and description on skos:Concept individuals."@en ;
+    sh:property [ sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass skos:Concept .
+

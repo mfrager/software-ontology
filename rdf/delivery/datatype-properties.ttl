@@ -1,0 +1,19 @@
+@prefix delivery: <https://schema.example.org/se/delivery#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+delivery:capacityValue a owl:DatatypeProperty ;
+    rdfs:label "Capacity Value"@en ;
+    rdfs:comment "Capacity value."@en ;
+    rdfs:domain delivery:Capacity ;
+    rdfs:isDefinedBy <https://schema.example.org/se/delivery> ;
+    rdfs:range xsd:decimal .
+
+delivery:estimateValue a owl:DatatypeProperty ;
+    rdfs:label "Estimate Value"@en ;
+    rdfs:comment "Estimate value."@en ;
+    rdfs:domain delivery:Estimate ;
+    rdfs:isDefinedBy <https://schema.example.org/se/delivery> ;
+    rdfs:range xsd:decimal .
+

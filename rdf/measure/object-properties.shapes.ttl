@@ -1,0 +1,61 @@
+@prefix measure: <https://schema.example.org/se/measure#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/measure#> .
+
+shape:convertsFromPropertyShape a sh:NodeShape ;
+    rdfs:label "Converts From property shape"@en ;
+    rdfs:comment "Checks values of measure:convertsFrom. Source unit."@en ;
+    sh:property [ sh:class measure:Unit ;
+            sh:path measure:convertsFrom ] ;
+    sh:targetSubjectsOf measure:convertsFrom .
+
+shape:convertsToPropertyShape a sh:NodeShape ;
+    rdfs:label "Converts To property shape"@en ;
+    rdfs:comment "Checks values of measure:convertsTo. Target unit."@en ;
+    sh:property [ sh:class measure:Unit ;
+            sh:path measure:convertsTo ] ;
+    sh:targetSubjectsOf measure:convertsTo .
+
+shape:exchangeRateFromPropertyShape a sh:NodeShape ;
+    rdfs:label "Exchange Rate From property shape"@en ;
+    rdfs:comment "Checks values of measure:exchangeRateFrom. Source currency."@en ;
+    sh:property [ sh:class measure:Currency ;
+            sh:path measure:exchangeRateFrom ] ;
+    sh:targetSubjectsOf measure:exchangeRateFrom .
+
+shape:exchangeRateToPropertyShape a sh:NodeShape ;
+    rdfs:label "Exchange Rate To property shape"@en ;
+    rdfs:comment "Checks values of measure:exchangeRateTo. Target currency."@en ;
+    sh:property [ sh:class measure:Currency ;
+            sh:path measure:exchangeRateTo ] ;
+    sh:targetSubjectsOf measure:exchangeRateTo .
+
+shape:hasCurrencyPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Currency property shape"@en ;
+    rdfs:comment "Checks values of measure:hasCurrency. Currency."@en ;
+    sh:property [ sh:class measure:Currency ;
+            sh:path measure:hasCurrency ] ;
+    sh:targetSubjectsOf measure:hasCurrency .
+
+shape:hasDimensionPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Dimension property shape"@en ;
+    rdfs:comment "Checks values of measure:hasDimension. Dimension."@en ;
+    sh:property [ sh:class measure:Dimension ;
+            sh:path measure:hasDimension ] ;
+    sh:targetSubjectsOf measure:hasDimension .
+
+shape:unitPropertyShape a sh:NodeShape ;
+    rdfs:label "Unit property shape"@en ;
+    rdfs:comment "Checks values of measure:unit. Unit."@en ;
+    sh:property [ sh:class measure:Unit ;
+            sh:path measure:unit ] ;
+    sh:targetSubjectsOf measure:unit .
+
+shape:usesRoundingRulePropertyShape a sh:NodeShape ;
+    rdfs:label "Uses Rounding Rule property shape"@en ;
+    rdfs:comment "Checks values of measure:usesRoundingRule. Rounding rule."@en ;
+    sh:property [ sh:class measure:RoundingRule ;
+            sh:path measure:usesRoundingRule ] ;
+    sh:targetSubjectsOf measure:usesRoundingRule .
+

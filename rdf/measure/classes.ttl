@@ -1,0 +1,52 @@
+@prefix measure: <https://schema.example.org/se/measure#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+measure:ConversionRule a owl:Class ;
+    rdfs:label "Conversion Rule"@en ;
+    rdfs:comment "Rule to convert between units."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/measure> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Specification> .
+
+measure:Currency a owl:Class ;
+    rdfs:label "Currency"@en ;
+    rdfs:comment "Currency unit."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/measure> ;
+    rdfs:subClassOf measure:Unit .
+
+measure:Dimension a owl:Class ;
+    rdfs:label "Dimension"@en ;
+    rdfs:comment "Physical or business dimension, such as length or money."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/measure> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+measure:ExchangeRate a owl:Class ;
+    rdfs:label "Exchange Rate"@en ;
+    rdfs:comment "Rate between two currencies."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/measure> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+measure:MoneyAmount a owl:Class ;
+    rdfs:label "Money Amount"@en ;
+    rdfs:comment "Amount with a currency."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/measure> ;
+    rdfs:subClassOf measure:Quantity .
+
+measure:RoundingRule a owl:Class ;
+    rdfs:label "Rounding Rule"@en ;
+    rdfs:comment "Rule for rounding values."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/measure> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+measure:Quantity a owl:Class ;
+    rdfs:label "Quantity"@en ;
+    rdfs:comment "Value with a unit."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/measure> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+measure:Unit a owl:Class ;
+    rdfs:label "Unit"@en ;
+    rdfs:comment "Unit of measure."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/measure> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+

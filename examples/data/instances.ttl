@@ -1,0 +1,514 @@
+@prefix data: <https://schema.example.org/se/data#> .
+@prefix ex: <https://schema.example.org/examples/data#> .
+@prefix ns1: <https://schema.example.org/se/core#> .
+@prefix ns2: <https://schema.example.org/se/auth#> .
+@prefix ns3: <https://schema.example.org/se/contract#> .
+@prefix ns4: <https://schema.example.org/se/event#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:ex10_CheckConstraint a data:CheckConstraint ;
+    rdfs:label "Example Check Constraint"@en ;
+    rdfs:comment "Example instance of data:CheckConstraint."@en .
+
+ex:ex13_CompositeIndex a data:CompositeIndex ;
+    rdfs:label "Example Composite Index"@en ;
+    rdfs:comment "Example instance of data:CompositeIndex."@en .
+
+ex:ex14_CompositeKey a data:CompositeKey ;
+    rdfs:label "Example Composite Key"@en ;
+    rdfs:comment "Example instance of data:CompositeKey."@en .
+
+ex:ex16_DataArchive a data:DataArchive ;
+    rdfs:label "Example Data Archive"@en ;
+    rdfs:comment "Example instance of data:DataArchive."@en .
+
+ex:ex17_DataContract a data:DataContract ;
+    rdfs:label "Example Data Contract"@en ;
+    rdfs:comment "Example instance of data:DataContract."@en ;
+    ns3:contractVersion ex:ex95_Version ;
+    ns3:inputPort ex:ex93_InputPort ;
+    ns3:outputPort ex:ex94_OutputPort .
+
+ex:ex19_DataDomainOwner a data:DataDomainOwner ;
+    rdfs:label "Example Data Domain Owner"@en ;
+    rdfs:comment "Example instance of data:DataDomainOwner."@en .
+
+ex:ex20_DataLineage a data:DataLineage ;
+    rdfs:label "Example Data Lineage"@en ;
+    rdfs:comment "Example instance of data:DataLineage."@en .
+
+ex:ex21_DataMeshContract a data:DataMeshContract ;
+    rdfs:label "Example Data Mesh Contract"@en ;
+    rdfs:comment "Example instance of data:DataMeshContract."@en ;
+    ns3:contractVersion ex:ex95_Version ;
+    ns3:inputPort ex:ex93_InputPort ;
+    ns3:outputPort ex:ex94_OutputPort ;
+    data:contractParty ex:ex83_Agent ;
+    data:contractSLA ex:ex84_SLO .
+
+ex:ex22_DataMigration a data:DataMigration ;
+    rdfs:label "Example Data Migration"@en ;
+    rdfs:comment "Example instance of data:DataMigration."@en .
+
+ex:ex23_DataPipeline a data:DataPipeline ;
+    rdfs:label "Example Data Pipeline"@en ;
+    rdfs:comment "Example instance of data:DataPipeline."@en ;
+    data:hasBatchJob ex:ex6_BatchJob ;
+    data:usesCDC ex:ex7_CDCStream .
+
+ex:ex25_DataQualityRule a data:DataQualityRule ;
+    rdfs:label "Example Data Quality Rule"@en ;
+    rdfs:comment "Example instance of data:DataQualityRule."@en .
+
+ex:ex26_DataRetentionPolicy a data:DataRetentionPolicy ;
+    rdfs:label "Example Data Retention Policy"@en ;
+    rdfs:comment "Example instance of data:DataRetentionPolicy."@en .
+
+ex:ex27_DataSink a data:DataSink ;
+    rdfs:label "Example Data Sink"@en ;
+    rdfs:comment "Example instance of data:DataSink."@en .
+
+ex:ex28_DataSnapshot a data:DataSnapshot ;
+    rdfs:label "Example Data Snapshot"@en ;
+    rdfs:comment "Example instance of data:DataSnapshot."@en .
+
+ex:ex30_DataStore a data:DataStore ;
+    rdfs:label "Example Data Store"@en ;
+    rdfs:comment "Example instance of data:DataStore."@en ;
+    data:transactionIsolation "example"^^xsd:string .
+
+ex:ex31_DataTransferObject a data:DataTransferObject ;
+    rdfs:label "Example Data Transfer Object"@en ;
+    rdfs:comment "Example instance of data:DataTransferObject."@en ;
+    ns3:contractVersion ex:ex95_Version ;
+    ns3:inputPort ex:ex93_InputPort ;
+    ns3:outputPort ex:ex94_OutputPort .
+
+ex:ex32_DataTransformation a data:DataTransformation ;
+    rdfs:label "Example Data Transformation"@en ;
+    rdfs:comment "Example instance of data:DataTransformation."@en .
+
+ex:ex34_DataValidationRule a data:DataValidationRule ;
+    rdfs:label "Example Data Validation Rule"@en ;
+    rdfs:comment "Example instance of data:DataValidationRule."@en .
+
+ex:ex35_Database a data:Database ;
+    rdfs:label "Example Database"@en ;
+    rdfs:comment "Example instance of data:Database."@en .
+
+ex:ex37_DerivedAttribute a data:DerivedAttribute ;
+    rdfs:label "Example Derived Attribute"@en ;
+    rdfs:comment "Example instance of data:DerivedAttribute."@en ;
+    data:derivedFromAttribute ex:ex5_Attribute .
+
+ex:ex38_DomainEvent a data:DomainEvent ;
+    rdfs:label "Example Domain Event"@en ;
+    rdfs:comment "Example instance of data:DomainEvent."@en .
+
+ex:ex39_DomainModel a data:DomainModel ;
+    rdfs:label "Example Domain Model"@en ;
+    rdfs:comment "Example instance of data:DomainModel."@en ;
+    data:containsEntity ex:ex40_Entity ;
+    data:containsRelationship ex:ex62_Relationship .
+
+ex:ex3_Association a data:Association ;
+    rdfs:label "Example Association"@en ;
+    rdfs:comment "Example instance of data:Association."@en ;
+    data:cardinality ex:ex9_Cardinality ;
+    data:hasAssociationAttribute ex:ex4_AssociationAttribute ;
+    data:sourceEntity ex:ex40_Entity ;
+    data:targetEntity ex:ex40_Entity .
+
+ex:ex42_EntityType a data:EntityType ;
+    rdfs:label "Example Entity Type"@en ;
+    rdfs:comment "Example instance of data:EntityType."@en .
+
+ex:ex43_Enumeration a data:Enumeration ;
+    rdfs:label "Example Enumeration"@en ;
+    rdfs:comment "Example instance of data:Enumeration."@en .
+
+ex:ex44_ExpressionIndex a data:ExpressionIndex ;
+    rdfs:label "Example Expression Index"@en ;
+    rdfs:comment "Example instance of data:ExpressionIndex."@en .
+
+ex:ex45_FederatedQuery a data:FederatedQuery ;
+    rdfs:label "Example Federated Query"@en ;
+    rdfs:comment "Example instance of data:FederatedQuery."@en ;
+    data:federatesSource ex:ex29_DataSource .
+
+ex:ex46_ForeignKey a data:ForeignKey ;
+    rdfs:label "Example Foreign Key"@en ;
+    rdfs:comment "Example instance of data:ForeignKey."@en ;
+    data:foreignKeyTarget ex:ex71_Table ;
+    data:onDeleteAction "example"^^xsd:string ;
+    data:onUpdateAction "example"^^xsd:string .
+
+ex:ex47_Function a data:Function ;
+    rdfs:label "Example Function"@en ;
+    rdfs:comment "Example instance of data:Function."@en .
+
+ex:ex51_MaterializedView a data:MaterializedView ;
+    rdfs:label "Example Materialized View"@en ;
+    rdfs:comment "Example instance of data:MaterializedView."@en .
+
+ex:ex53_NaturalKey a data:NaturalKey ;
+    rdfs:label "Example Natural Key"@en ;
+    rdfs:comment "Example instance of data:NaturalKey."@en .
+
+ex:ex54_NotNullConstraint a data:NotNullConstraint ;
+    rdfs:label "Example Not Null Constraint"@en ;
+    rdfs:comment "Example instance of data:NotNullConstraint."@en .
+
+ex:ex55_PartialIndex a data:PartialIndex ;
+    rdfs:label "Example Partial Index"@en ;
+    rdfs:comment "Example instance of data:PartialIndex."@en ;
+    data:indexPredicate "example"^^xsd:string .
+
+ex:ex56_Partition a data:Partition ;
+    rdfs:label "Example Partition"@en ;
+    rdfs:comment "Example instance of data:Partition."@en .
+
+ex:ex57_PartitionStrategy a data:PartitionStrategy ;
+    rdfs:label "Example Partition Strategy"@en ;
+    rdfs:comment "Example instance of data:PartitionStrategy."@en .
+
+ex:ex58_PrimaryKey a data:PrimaryKey ;
+    rdfs:label "Example Primary Key"@en ;
+    rdfs:comment "Example instance of data:PrimaryKey."@en ;
+    data:keyOrder 1 .
+
+ex:ex59_Projection a data:Projection ;
+    rdfs:label "Example Projection"@en ;
+    rdfs:comment "Example instance of data:Projection."@en .
+
+ex:ex60_Query a data:Query ;
+    rdfs:label "Example Query"@en ;
+    rdfs:comment "Example instance of data:Query."@en .
+
+ex:ex61_ReadModel a data:ReadModel ;
+    rdfs:label "Example Read Model"@en ;
+    rdfs:comment "Example instance of data:ReadModel."@en .
+
+ex:ex64_SchemaMapping a data:SchemaMapping ;
+    rdfs:label "Example Schema Mapping"@en ;
+    rdfs:comment "Example instance of data:SchemaMapping."@en ;
+    data:mappingExpression "example"^^xsd:string ;
+    data:mappingSource ex:ex86_Schema ;
+    data:mappingTarget ex:ex86_Schema .
+
+ex:ex67_Sequence a data:Sequence ;
+    rdfs:label "Example Sequence"@en ;
+    rdfs:comment "Example instance of data:Sequence."@en .
+
+ex:ex69_StoredProcedure a data:StoredProcedure ;
+    rdfs:label "Example Stored Procedure"@en ;
+    rdfs:comment "Example instance of data:StoredProcedure."@en .
+
+ex:ex70_SurrogateKey a data:SurrogateKey ;
+    rdfs:label "Example Surrogate Key"@en ;
+    rdfs:comment "Example instance of data:SurrogateKey."@en .
+
+ex:ex72_TemporalAttribute a data:TemporalAttribute ;
+    rdfs:label "Example Temporal Attribute"@en ;
+    rdfs:comment "Example instance of data:TemporalAttribute."@en .
+
+ex:ex73_TemporalRecord a data:TemporalRecord ;
+    rdfs:label "Example Temporal Record"@en ;
+    rdfs:comment "Example instance of data:TemporalRecord."@en .
+
+ex:ex75_Trigger a data:Trigger ;
+    rdfs:label "Example Trigger"@en ;
+    rdfs:comment "Example instance of data:Trigger."@en .
+
+ex:ex76_UniqueConstraint a data:UniqueConstraint ;
+    rdfs:label "Example Unique Constraint"@en ;
+    rdfs:comment "Example instance of data:UniqueConstraint."@en .
+
+ex:ex77_ValueObject a data:ValueObject ;
+    rdfs:label "Example Value Object"@en ;
+    rdfs:comment "Example instance of data:ValueObject."@en .
+
+ex:ex78_View a data:View ;
+    rdfs:label "Example View"@en ;
+    rdfs:comment "Example instance of data:View."@en .
+
+ex:ex79_VirtualView a data:VirtualView ;
+    rdfs:label "Example Virtual View"@en ;
+    rdfs:comment "Example instance of data:VirtualView."@en .
+
+ex:ex80_WriteModel a data:WriteModel ;
+    rdfs:label "Example Write Model"@en ;
+    rdfs:comment "Example instance of data:WriteModel."@en .
+
+ex:ex81_changeEvent a data:changeEvent ;
+    rdfs:label "Example Change Event"@en ;
+    rdfs:comment "Example instance of data:changeEvent."@en .
+
+ex:ex82_Artifact a ns1:Artifact ;
+    rdfs:label "Example Artifact"@en ;
+    rdfs:comment "Example instance of core:Artifact."@en ;
+    data:consumesDataProduct ex:ex24_DataProduct ;
+    data:producesDataProduct ex:ex24_DataProduct .
+
+ex:ex8_CalculatedAttribute a data:CalculatedAttribute ;
+    rdfs:label "Example Calculated Attribute"@en ;
+    rdfs:comment "Example instance of data:CalculatedAttribute."@en .
+
+ex:ex12_CompatibilityMode a data:CompatibilityMode ;
+    rdfs:label "Example Compatibility Mode"@en ;
+    rdfs:comment "Example instance of data:CompatibilityMode."@en .
+
+ex:ex15_Constraint a data:Constraint ;
+    rdfs:label "Example Constraint"@en ;
+    rdfs:comment "Example instance of data:Constraint."@en .
+
+ex:ex18_DataDomain a data:DataDomain ;
+    rdfs:label "Example Data Domain"@en ;
+    rdfs:comment "Example instance of data:DataDomain."@en .
+
+ex:ex1_Aggregate a data:Aggregate ;
+    rdfs:label "Example Aggregate"@en ;
+    rdfs:comment "Example instance of data:Aggregate."@en ;
+    data:hasAggregateRoot ex:ex2_AggregateRoot .
+
+ex:ex29_DataSource a data:DataSource ;
+    rdfs:label "Example Data Source"@en ;
+    rdfs:comment "Example instance of data:DataSource."@en .
+
+ex:ex2_AggregateRoot a data:AggregateRoot ;
+    rdfs:label "Example Aggregate Root"@en ;
+    rdfs:comment "Example instance of data:AggregateRoot."@en ;
+    ns1:name "example"^^xsd:string ;
+    data:hasAttribute ex:ex5_Attribute .
+
+ex:ex33_DataType a data:DataType ;
+    rdfs:label "Example Data Type"@en ;
+    rdfs:comment "Example instance of data:DataType."@en .
+
+ex:ex41_EntityIdentifier a data:EntityIdentifier ;
+    rdfs:label "Example Entity Identifier"@en ;
+    rdfs:comment "Example instance of data:EntityIdentifier."@en ;
+    data:identifies ex:ex40_Entity .
+
+ex:ex48_HistoryRecord a data:HistoryRecord ;
+    rdfs:label "Example History Record"@en ;
+    rdfs:comment "Example instance of data:HistoryRecord."@en .
+
+ex:ex49_Index a data:Index ;
+    rdfs:label "Example Index"@en ;
+    rdfs:comment "Example instance of data:Index."@en ;
+    data:indexMethod "example"^^xsd:string .
+
+ex:ex4_AssociationAttribute a data:AssociationAttribute ;
+    rdfs:label "Example Association Attribute"@en ;
+    rdfs:comment "Example instance of data:AssociationAttribute."@en .
+
+ex:ex52_Migration a data:Migration ;
+    rdfs:label "Example Migration"@en ;
+    rdfs:comment "Example instance of data:Migration."@en ;
+    data:migrationCompatible true ;
+    data:migrationFrom ex:ex36_DatabaseSchema ;
+    data:migrationTo ex:ex36_DatabaseSchema .
+
+ex:ex63_SchemaCompatibilityRule a data:SchemaCompatibilityRule ;
+    rdfs:label "Example Schema Compatibility Rule"@en ;
+    rdfs:comment "Example instance of data:SchemaCompatibilityRule."@en .
+
+ex:ex65_SchemaRegistry a data:SchemaRegistry ;
+    rdfs:label "Example Schema Registry"@en ;
+    rdfs:comment "Example instance of data:SchemaRegistry."@en ;
+    data:registersSubject ex:ex66_SchemaSubject .
+
+ex:ex66_SchemaSubject a data:SchemaSubject ;
+    rdfs:label "Example Schema Subject"@en ;
+    rdfs:comment "Example instance of data:SchemaSubject."@en ;
+    data:hasCompatibilityRule ex:ex63_SchemaCompatibilityRule ;
+    data:subjectCompatibility ex:ex12_CompatibilityMode ;
+    data:subjectSchema ex:ex86_Schema .
+
+ex:ex6_BatchJob a data:BatchJob ;
+    rdfs:label "Example Batch Job"@en ;
+    rdfs:comment "Example instance of data:BatchJob."@en .
+
+ex:ex74_Transition a data:Transition ;
+    rdfs:label "Example Transition"@en ;
+    rdfs:comment "Example instance of data:Transition."@en ;
+    data:fromState ex:ex68_State ;
+    data:toState ex:ex68_State ;
+    data:transitionEmitsEvent ex:ex89_EventType ;
+    data:transitionPrecondition ex:ex90_Constraint ;
+    data:transitionRequiredPermission ex:ex91_Permission ;
+    data:transitionSideEffect "Example text"@en .
+
+ex:ex7_CDCStream a data:CDCStream ;
+    rdfs:label "Example CDCStream"@en ;
+    rdfs:comment "Example instance of data:CDCStream."@en .
+
+ex:ex84_SLO a <https://schema.example.org/se/observe#SLO> ;
+    rdfs:label "Example SLO"@en ;
+    rdfs:comment "Example instance of observe:SLO."@en .
+
+ex:ex85_Concept a skos:Concept ;
+    rdfs:label "Example Concept"@en ;
+    rdfs:comment "Example instance of skos:Concept."@en .
+
+ex:ex87_Policy a ns2:Policy ;
+    rdfs:label "Example Policy"@en ;
+    rdfs:comment "Example instance of auth:Policy."@en ;
+    ns2:appliesTo ex:ex96_Resource ;
+    ns2:requiresCondition ex:ex97_Condition ;
+    ns2:requiresPermission ex:ex91_Permission .
+
+ex:ex89_EventType a ns4:EventType ;
+    rdfs:label "Example Event Type"@en ;
+    rdfs:comment "Example instance of event:EventType."@en ;
+    ns4:eventVersion ex:ex95_Version ;
+    ns4:hasSchema ex:ex98_EventSchema ;
+    ns4:producedBy ex:ex99_EventProducer .
+
+ex:ex90_Constraint a ns1:Constraint ;
+    rdfs:label "Example Constraint"@en ;
+    rdfs:comment "Example instance of core:Constraint."@en .
+
+ex:ex92_Locale a <https://schema.example.org/se/i18n#Locale> ;
+    rdfs:label "Example Locale"@en ;
+    rdfs:comment "Example instance of i18n:Locale."@en .
+
+ex:ex96_Resource a ns2:Resource ;
+    rdfs:label "Example Resource"@en ;
+    rdfs:comment "Example instance of auth:Resource."@en .
+
+ex:ex97_Condition a ns2:Condition ;
+    rdfs:label "Example Condition"@en ;
+    rdfs:comment "Example instance of auth:Condition."@en .
+
+ex:ex98_EventSchema a ns4:EventSchema ;
+    rdfs:label "Example Event Schema"@en ;
+    rdfs:comment "Example instance of event:EventSchema."@en .
+
+ex:ex99_EventProducer a ns4:EventProducer ;
+    rdfs:label "Example Event Producer"@en ;
+    rdfs:comment "Example instance of event:EventProducer."@en .
+
+ex:ex24_DataProduct a data:DataProduct ;
+    rdfs:label "Example Data Product"@en ;
+    rdfs:comment "Example instance of data:DataProduct."@en ;
+    data:ownedByDataDomain ex:ex18_DataDomain .
+
+ex:ex36_DatabaseSchema a data:DatabaseSchema ;
+    rdfs:label "Example Database Schema"@en ;
+    rdfs:comment "Example instance of data:DatabaseSchema."@en ;
+    data:hasMigration ex:ex52_Migration ;
+    data:hasSchemaRegistry ex:ex65_SchemaRegistry ;
+    data:hasTable ex:ex71_Table .
+
+ex:ex50_Lifecycle a data:Lifecycle ;
+    rdfs:label "Example Lifecycle"@en ;
+    rdfs:comment "Example instance of data:Lifecycle."@en ;
+    data:hasState ex:ex68_State ;
+    data:hasTransition ex:ex74_Transition .
+
+ex:ex62_Relationship a data:Relationship ;
+    rdfs:label "Example Relationship"@en ;
+    rdfs:comment "Example instance of data:Relationship."@en ;
+    data:cardinality ex:ex9_Cardinality ;
+    data:lifecycleDependency ex:ex50_Lifecycle ;
+    data:mutable true ;
+    data:optionality true ;
+    data:ownership ex:ex40_Entity ;
+    data:referentialBehavior "example"^^xsd:string ;
+    data:sourceEntity ex:ex40_Entity ;
+    data:targetEntity ex:ex40_Entity ;
+    data:temporal true ;
+    data:tenantScoped true .
+
+ex:ex71_Table a data:Table ;
+    rdfs:label "Example Table"@en ;
+    rdfs:comment "Example instance of data:Table."@en ;
+    data:hasColumn ex:ex11_Column ;
+    data:hasConstraint ex:ex15_Constraint ;
+    data:hasIndex ex:ex49_Index ;
+    data:partitionKey ex:ex11_Column ;
+    data:representsEntity ex:ex40_Entity ;
+    data:softDelete true ;
+    data:temporalStrategy "example"^^xsd:string ;
+    data:versionColumn ex:ex11_Column .
+
+ex:ex83_Agent a prov:Agent ;
+    rdfs:label "Example Agent"@en ;
+    rdfs:comment "Example instance of prov:Agent."@en .
+
+ex:ex88_Interval a <https://schema.example.org/se/time#Interval> ;
+    rdfs:label "Example Interval"@en ;
+    rdfs:comment "Example instance of time:Interval."@en .
+
+ex:ex91_Permission a ns2:Permission ;
+    rdfs:label "Example Permission"@en ;
+    rdfs:comment "Example instance of auth:Permission."@en .
+
+ex:ex9_Cardinality a data:Cardinality ;
+    rdfs:label "Example Cardinality"@en ;
+    rdfs:comment "Example instance of data:Cardinality."@en .
+
+ex:ex11_Column a data:Column ;
+    rdfs:label "Example Column"@en ;
+    rdfs:comment "Example instance of data:Column."@en ;
+    data:columnName "example"^^xsd:string ;
+    data:columnType "example"^^xsd:string ;
+    data:defaultValue "example"^^xsd:string ;
+    data:generatedValue "example"^^xsd:string ;
+    data:nullable true .
+
+ex:ex5_Attribute a data:Attribute ;
+    rdfs:label "Example Attribute"@en ;
+    rdfs:comment "Example instance of data:Attribute."@en ;
+    data:hasDataType ex:ex33_DataType .
+
+ex:ex68_State a data:State ;
+    rdfs:label "Example State"@en ;
+    rdfs:comment "Example instance of data:State."@en .
+
+ex:ex86_Schema a ns3:Schema ;
+    rdfs:label "Example Schema"@en ;
+    rdfs:comment "Example instance of contract:Schema."@en .
+
+ex:ex93_InputPort a ns3:InputPort ;
+    rdfs:label "Example Input Port"@en ;
+    rdfs:comment "Example instance of contract:InputPort."@en .
+
+ex:ex94_OutputPort a ns3:OutputPort ;
+    rdfs:label "Example Output Port"@en ;
+    rdfs:comment "Example instance of contract:OutputPort."@en .
+
+ex:ex95_Version a ns1:Version ;
+    rdfs:label "Example Version"@en ;
+    rdfs:comment "Example instance of core:Version."@en .
+
+ex:ex40_Entity a data:Entity ;
+    rdfs:label "Example Entity"@en ;
+    rdfs:comment "Example instance of data:Entity."@en ;
+    ns1:name "example"^^xsd:string ;
+    data:auditEnabled true ;
+    data:belongsToAggregate ex:ex1_Aggregate ;
+    data:containsPII true ;
+    data:dataClassification ex:ex85_Concept ;
+    data:dataResidency ex:ex92_Locale ;
+    data:effectiveDate "2026-01-01T00:00:00+00:00"^^xsd:dateTime ;
+    data:encryptionAtRestRequired true ;
+    data:encryptionInTransitRequired true ;
+    data:expirationDate "2026-01-01T00:00:00+00:00"^^xsd:dateTime ;
+    data:hasAttribute ex:ex5_Attribute ;
+    data:hasIdentifier ex:ex41_EntityIdentifier ;
+    data:hasLifecycle ex:ex50_Lifecycle ;
+    data:hasRelationship ex:ex62_Relationship ;
+    data:historicalState ex:ex48_HistoryRecord ;
+    data:owner ex:ex83_Agent ;
+    data:retentionPeriod "PT1H"^^xsd:duration ;
+    data:rowLevelSecurityPolicy ex:ex87_Policy ;
+    data:snapshotTime "2026-01-01T00:00:00+00:00"^^xsd:dateTime ;
+    data:transactionTime ex:ex88_Interval ;
+    data:validTime ex:ex88_Interval .
+

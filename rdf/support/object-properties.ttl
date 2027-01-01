@@ -1,0 +1,141 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix support: <https://schema.example.org/se/support#> .
+
+support:assignedToAgent a owl:ObjectProperty ;
+    rdfs:label "Assigned To Agent"@en ;
+    rdfs:comment "Assigned agent."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first support:SupportCase ;
+            rdf:rest ( support:AgentAssignment ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/support> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/auth#Principal> ;
+            rdf:rest ( <https://schema.example.org/se/agent#Agent> <https://schema.example.org/se/agent#Role> ) ] .
+
+support:escalatesToTier a owl:ObjectProperty ;
+    rdfs:label "Escalates To Tier"@en ;
+    rdfs:comment "Target tier."@en ;
+    rdfs:domain support:Escalation ;
+    rdfs:isDefinedBy <https://schema.example.org/se/support> ;
+    rdfs:range support:SupportTier .
+
+support:hasAssignment a owl:ObjectProperty ;
+    rdfs:label "Has Assignment"@en ;
+    rdfs:comment "Assignment."@en ;
+    rdfs:domain support:SupportCase ;
+    rdfs:isDefinedBy <https://schema.example.org/se/support> ;
+    rdfs:range support:AgentAssignment .
+
+support:hasCase a owl:ObjectProperty ;
+    rdfs:label "Has Case"@en ;
+    rdfs:comment "Support case."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first support:Queue ;
+            rdf:rest ( <https://schema.example.org/se/delivery#Project> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/support> ;
+    rdfs:range support:SupportCase .
+
+support:hasEscalation a owl:ObjectProperty ;
+    rdfs:label "Has Escalation"@en ;
+    rdfs:comment "Escalation."@en ;
+    rdfs:domain support:SupportCase ;
+    rdfs:isDefinedBy <https://schema.example.org/se/support> ;
+    rdfs:range support:Escalation .
+
+support:hasKnowledgeArticle a owl:ObjectProperty ;
+    rdfs:label "Has Knowledge Article"@en ;
+    rdfs:comment "Knowledge article."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first support:SupportCase ;
+            rdf:rest ( support:Queue ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/support> ;
+    rdfs:range support:KnowledgeArticle .
+
+support:hasMacro a owl:ObjectProperty ;
+    rdfs:label "Has Macro"@en ;
+    rdfs:comment "Macro."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first support:Queue ;
+            rdf:rest ( support:SupportCase ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/support> ;
+    rdfs:range support:Macro .
+
+support:hasPriority a owl:ObjectProperty ;
+    rdfs:label "Has Priority"@en ;
+    rdfs:comment "Priority."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first support:SupportCase ;
+            rdf:rest ( support:Defect ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/support> ;
+    rdfs:range support:CasePriority .
+
+support:hasRootCause a owl:ObjectProperty ;
+    rdfs:label "Has Root Cause"@en ;
+    rdfs:comment "Root cause."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first support:Defect ;
+            rdf:rest ( <https://schema.example.org/se/runtime#OperationalIncident> support:SupportCase ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/support> ;
+    rdfs:range support:RootCause .
+
+support:hasSLA a owl:ObjectProperty ;
+    rdfs:label "Has SLA"@en ;
+    rdfs:comment "Service-level agreement."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first support:SupportCase ;
+            rdf:rest ( support:Queue support:SLA ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/support> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first support:SLA ;
+            rdf:rest ( <https://schema.example.org/se/contract#Contract> ) ] .
+
+support:hasSatisfactionScore a owl:ObjectProperty ;
+    rdfs:label "Has Satisfaction Score"@en ;
+    rdfs:comment "Satisfaction score."@en ;
+    rdfs:domain support:SupportCase ;
+    rdfs:isDefinedBy <https://schema.example.org/se/support> ;
+    rdfs:range support:SatisfactionScore .
+
+support:hasTriage a owl:ObjectProperty ;
+    rdfs:label "Has Triage"@en ;
+    rdfs:comment "Triage record."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first support:SupportCase ;
+            rdf:rest ( support:Defect ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/support> ;
+    rdfs:range support:Triage .
+
+support:inQueue a owl:ObjectProperty ;
+    rdfs:label "In Queue"@en ;
+    rdfs:comment "Queue membership."@en ;
+    rdfs:domain support:SupportCase ;
+    rdfs:isDefinedBy <https://schema.example.org/se/support> ;
+    rdfs:range support:Queue .
+
+support:relatesToDefect a owl:ObjectProperty ;
+    rdfs:label "Relates To Defect"@en ;
+    rdfs:comment "Related defect."@en ;
+    rdfs:domain support:SupportCase ;
+    rdfs:isDefinedBy <https://schema.example.org/se/support> ;
+    rdfs:range support:Defect .
+
+support:reportedBy a owl:ObjectProperty ;
+    rdfs:label "Reported By"@en ;
+    rdfs:comment "Reporter."@en ;
+    rdfs:domain support:SupportCase ;
+    rdfs:isDefinedBy <https://schema.example.org/se/support> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/auth#Principal> ;
+            rdf:rest ( <https://schema.example.org/se/domain#BusinessActor> ) ] .
+
+support:triageOwner a owl:ObjectProperty ;
+    rdfs:label "Triage Owner"@en ;
+    rdfs:comment "Triage owner."@en ;
+    rdfs:domain support:Triage ;
+    rdfs:isDefinedBy <https://schema.example.org/se/support> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/auth#Principal> ;
+            rdf:rest ( <https://schema.example.org/se/delivery#Team> ) ] .
+

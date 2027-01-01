@@ -1,0 +1,214 @@
+@prefix ops: <https://schema.example.org/se/ops#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+ops:ActionItem a owl:Class ;
+    rdfs:label "Action Item"@en ;
+    rdfs:comment "Follow-up action from a review."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:subClassOf <https://schema.example.org/se/delivery#WorkItem> .
+
+ops:AlertRoute a owl:Class ;
+    rdfs:label "Alert Route"@en ;
+    rdfs:comment "Route from alert to team or responder."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+ops:CMDB a owl:Class ;
+    rdfs:label "CMDB"@en ;
+    rdfs:comment "Configuration management database."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+ops:CapacityReview a owl:Class ;
+    rdfs:label "Capacity Review"@en ;
+    rdfs:comment "Review of capacity against demand."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+ops:ChangeAdvisoryBoard a owl:Class ;
+    rdfs:label "Change Advisory Board"@en ;
+    rdfs:comment "Group that approves changes."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:subClassOf <https://schema.example.org/se/domain#BusinessActor> .
+
+ops:ConfigurationBaseline a owl:Class ;
+    rdfs:label "Configuration Baseline"@en ;
+    rdfs:comment "Approved state of configuration items."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+ops:ConfigurationItem a owl:Class ;
+    rdfs:label "Configuration Item"@en ;
+    rdfs:comment "Asset or service component under configuration management."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+ops:ConfigurationRelationship a owl:Class ;
+    rdfs:label "Configuration Relationship"@en ;
+    rdfs:comment "Relationship between configuration items."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Dependency> .
+
+ops:CorrectiveAction a owl:Class ;
+    rdfs:label "Corrective Action"@en ;
+    rdfs:comment "Action to prevent recurrence."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+ops:EmergencyChange a owl:Class ;
+    rdfs:label "Emergency Change"@en ;
+    rdfs:comment "Urgent change with expedited review."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:subClassOf ops:ChangeRecord .
+
+ops:EscalationMatrix a owl:Class ;
+    rdfs:label "Escalation Matrix"@en ;
+    rdfs:comment "Matrix of escalation contacts and triggers."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Specification> .
+
+ops:Handover a owl:Class ;
+    rdfs:label "Handover"@en ;
+    rdfs:comment "Handover notes between shifts."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+ops:IncidentTimelineEntry a owl:Class ;
+    rdfs:label "Incident Timeline Entry"@en ;
+    rdfs:comment "Event in an incident timeline."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+ops:KnownError a owl:Class ;
+    rdfs:label "Known Error"@en ;
+    rdfs:comment "Problem with known cause and workaround."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+ops:MaintenancePlan a owl:Class ;
+    rdfs:label "Maintenance Plan"@en ;
+    rdfs:comment "Plan of maintenance tasks."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Specification> .
+
+ops:MaintenanceTask a owl:Class ;
+    rdfs:label "Maintenance Task"@en ;
+    rdfs:comment "Planned maintenance work."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+ops:MajorIncident a owl:Class ;
+    rdfs:label "Major Incident"@en ;
+    rdfs:comment "High-impact incident."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:subClassOf ops:IncidentRecord .
+
+ops:NormalChange a owl:Class ;
+    rdfs:label "Normal Change"@en ;
+    rdfs:comment "Change that needs review."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:subClassOf ops:ChangeRecord .
+
+ops:OperationalMetric a owl:Class ;
+    rdfs:label "Operational Metric"@en ;
+    rdfs:comment "Metric used for operations."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:subClassOf <https://schema.example.org/se/bi#Metric> .
+
+ops:OperationalReadinessReview a owl:Class ;
+    rdfs:label "Operational Readiness Review"@en ;
+    rdfs:comment "Review before a release or service launch."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+ops:OperationalRisk a owl:Class ;
+    rdfs:label "Operational Risk"@en ;
+    rdfs:comment "Risk to service operations."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:subClassOf <https://schema.example.org/se/security#Risk> .
+
+ops:OperationsTeam a owl:Class ;
+    rdfs:label "Operations Team"@en ;
+    rdfs:comment "Team that operates services."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:subClassOf <https://schema.example.org/se/delivery#Team> .
+
+ops:Postmortem a owl:Class ;
+    rdfs:label "Postmortem"@en ;
+    rdfs:comment "Review after an incident."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+ops:ProblemRecord a owl:Class ;
+    rdfs:label "Problem Record"@en ;
+    rdfs:comment "Root cause investigation for incidents."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+ops:RunbookExecution a owl:Class ;
+    rdfs:label "Runbook Execution"@en ;
+    rdfs:comment "Execution of a runbook."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+ops:ServiceCatalog a owl:Class ;
+    rdfs:label "Service Catalog"@en ;
+    rdfs:comment "Catalog of services offered."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+ops:ServiceCatalogItem a owl:Class ;
+    rdfs:label "Service Catalog Item"@en ;
+    rdfs:comment "Published service offered to users."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+ops:ServiceDeskTicket a owl:Class ;
+    rdfs:label "Service Desk Ticket"@en ;
+    rdfs:comment "Support or service desk ticket."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:subClassOf <https://schema.example.org/se/support#SupportCase> .
+
+ops:ServiceHealthReview a owl:Class ;
+    rdfs:label "Service Health Review"@en ;
+    rdfs:comment "Periodic review of service health."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+ops:ServiceRequest a owl:Class ;
+    rdfs:label "Service Request"@en ;
+    rdfs:comment "User request for a catalog service."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+ops:Shift a owl:Class ;
+    rdfs:label "Shift"@en ;
+    rdfs:comment "Work shift."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:subClassOf <https://schema.example.org/se/time#Interval> .
+
+ops:ShiftSchedule a owl:Class ;
+    rdfs:label "Shift Schedule"@en ;
+    rdfs:comment "Schedule of shifts and teams."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+ops:StandardChange a owl:Class ;
+    rdfs:label "Standard Change"@en ;
+    rdfs:comment "Pre-approved low-risk change."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:subClassOf ops:ChangeRecord .
+
+ops:IncidentRecord a owl:Class ;
+    rdfs:label "Incident Record"@en ;
+    rdfs:comment "Operational incident record."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+ops:ChangeRecord a owl:Class ;
+    rdfs:label "Change Record"@en ;
+    rdfs:comment "Record of a change."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+

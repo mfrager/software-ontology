@@ -1,0 +1,19 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://schema.example.org/se/extensibility> a owl:Ontology ;
+    rdfs:label "Extensibility and marketplace"@en ;
+    dct:description "Model extension points, hooks, plugins, custom objects, sandbox policies, marketplace listings, and signatures."@en ;
+    dct:title "Extensibility and marketplace"@en ;
+    rdfs:comment "Model extension points, hooks, plugins, custom objects, sandbox policies, marketplace listings, and signatures."@en ;
+    owl:imports <https://schema.example.org/se/architecture>,
+        <https://schema.example.org/se/artifact>,
+        <https://schema.example.org/se/auth>,
+        <https://schema.example.org/se/core>,
+        <https://schema.example.org/se/data>,
+        <https://schema.example.org/se/security>,
+        <https://schema.example.org/se/technology> ;
+    owl:versionIRI <https://schema.example.org/se/extensibility/1.0.0> ;
+    owl:versionInfo "1.0.0" .
+

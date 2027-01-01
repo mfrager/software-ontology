@@ -1,0 +1,209 @@
+@prefix os: <https://schema.example.org/se/os#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+os:architecture a owl:ObjectProperty ;
+    rdfs:label "Architecture"@en ;
+    rdfs:comment "CPU architecture."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first os:OSImage ;
+            rdf:rest ( os:OperatingSystemSpecification ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/os> ;
+    rdfs:range <https://schema.example.org/se/hardware#CPUArchitecture> .
+
+os:hasBootLoader a owl:ObjectProperty ;
+    rdfs:label "Has Boot Loader"@en ;
+    rdfs:comment "Boot loader."@en ;
+    rdfs:domain os:OperatingSystemSpecification ;
+    rdfs:isDefinedBy <https://schema.example.org/se/os> ;
+    rdfs:range os:BootLoader .
+
+os:hasConfiguration a owl:ObjectProperty ;
+    rdfs:label "Has Configuration"@en ;
+    rdfs:comment "Configuration."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first os:OperatingSystemSpecification ;
+            rdf:rest ( os:OSImage ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/os> ;
+    rdfs:range os:OSConfiguration .
+
+os:hasDistribution a owl:ObjectProperty ;
+    rdfs:label "Has Distribution"@en ;
+    rdfs:comment "Distribution."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first os:OperatingSystemSpecification ;
+            rdf:rest ( os:OSImage ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/os> ;
+    rdfs:range os:OSDistribution .
+
+os:hasFilesystem a owl:ObjectProperty ;
+    rdfs:label "Has Filesystem"@en ;
+    rdfs:comment "Filesystem."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first os:OperatingSystemSpecification ;
+            rdf:rest ( os:MountPoint ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/os> ;
+    rdfs:range os:Filesystem .
+
+os:hasImage a owl:ObjectProperty ;
+    rdfs:label "Has Image"@en ;
+    rdfs:comment "OS base image."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/runtime#RuntimeService> ;
+            rdf:rest ( <https://schema.example.org/se/deploy#ContainerImage> os:OperatingSystemSpecification ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/os> ;
+    rdfs:range os:OSImage .
+
+os:hasInitSystem a owl:ObjectProperty ;
+    rdfs:label "Has Init System"@en ;
+    rdfs:comment "Init system."@en ;
+    rdfs:domain os:OperatingSystemSpecification ;
+    rdfs:isDefinedBy <https://schema.example.org/se/os> ;
+    rdfs:range os:InitSystem .
+
+os:hasKernel a owl:ObjectProperty ;
+    rdfs:label "Has Kernel"@en ;
+    rdfs:comment "Kernel."@en ;
+    rdfs:domain os:OperatingSystemSpecification ;
+    rdfs:isDefinedBy <https://schema.example.org/se/os> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first os:Kernel ;
+            rdf:rest ( os:KernelVersion ) ] .
+
+os:hasKernelModule a owl:ObjectProperty ;
+    rdfs:label "Has Kernel Module"@en ;
+    rdfs:comment "Kernel module."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first os:Kernel ;
+            rdf:rest ( os:OperatingSystemSpecification ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/os> ;
+    rdfs:range os:KernelModule .
+
+os:hasMountPoint a owl:ObjectProperty ;
+    rdfs:label "Has Mount Point"@en ;
+    rdfs:comment "Mount point."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first os:OperatingSystemSpecification ;
+            rdf:rest ( os:Partition ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/os> ;
+    rdfs:range os:MountPoint .
+
+os:hasOSFamily a owl:ObjectProperty ;
+    rdfs:label "Has OSFamily"@en ;
+    rdfs:comment "OS family."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first os:OperatingSystemSpecification ;
+            rdf:rest ( os:OSDistribution ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/os> ;
+    rdfs:range os:OSFamily .
+
+os:hasOSSpecification a owl:ObjectProperty ;
+    rdfs:label "Has OSSpecification"@en ;
+    rdfs:comment "OS specification."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/hardware#PhysicalServer> ;
+            rdf:rest ( <https://schema.example.org/se/runtime#RuntimeInstance> <https://schema.example.org/se/deploy#Node> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/os> ;
+    rdfs:range os:OperatingSystemSpecification .
+
+os:hasOSVersion a owl:ObjectProperty ;
+    rdfs:label "Has OSVersion"@en ;
+    rdfs:comment "Version."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first os:OperatingSystemSpecification ;
+            rdf:rest ( os:OSImage ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/os> ;
+    rdfs:range os:OSVersion .
+
+os:hasPackageManagerSpec a owl:ObjectProperty ;
+    rdfs:label "Has Package Manager Spec"@en ;
+    rdfs:comment "Package manager specification."@en ;
+    rdfs:domain os:OperatingSystemSpecification ;
+    rdfs:isDefinedBy <https://schema.example.org/se/os> ;
+    rdfs:range os:PackageManagerSpec .
+
+os:hasPartition a owl:ObjectProperty ;
+    rdfs:label "Has Partition"@en ;
+    rdfs:comment "Partition."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first os:OperatingSystemSpecification ;
+            rdf:rest ( os:OSImage ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/os> ;
+    rdfs:range os:Partition .
+
+os:hasPatchLevel a owl:ObjectProperty ;
+    rdfs:label "Has Patch Level"@en ;
+    rdfs:comment "Patch level."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first os:OperatingSystemSpecification ;
+            rdf:rest ( os:OSImage ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/os> ;
+    rdfs:range os:PatchLevel .
+
+os:hasProfile a owl:ObjectProperty ;
+    rdfs:label "Has Profile"@en ;
+    rdfs:comment "OS profile."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first os:OperatingSystemSpecification ;
+            rdf:rest ( os:OSImage ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/os> ;
+    rdfs:range os:OSProfile .
+
+os:hasRepositoryConfig a owl:ObjectProperty ;
+    rdfs:label "Has Repository Config"@en ;
+    rdfs:comment "Repository configuration."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first os:OperatingSystemSpecification ;
+            rdf:rest ( os:PackageManagerSpec ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/os> ;
+    rdfs:range os:RepositoryConfig .
+
+os:hasSecurityProfile a owl:ObjectProperty ;
+    rdfs:label "Has Security Profile"@en ;
+    rdfs:comment "Security profile."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first os:OperatingSystemSpecification ;
+            rdf:rest ( os:OSProfile ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/os> ;
+    rdfs:range os:SecurityProfile .
+
+os:hasSystemService a owl:ObjectProperty ;
+    rdfs:label "Has System Service"@en ;
+    rdfs:comment "System service."@en ;
+    rdfs:domain os:OperatingSystemSpecification ;
+    rdfs:isDefinedBy <https://schema.example.org/se/os> ;
+    rdfs:range os:SystemService .
+
+os:hasSystemUser a owl:ObjectProperty ;
+    rdfs:label "Has System User"@en ;
+    rdfs:comment "OS user."@en ;
+    rdfs:domain os:OperatingSystemSpecification ;
+    rdfs:isDefinedBy <https://schema.example.org/se/os> ;
+    rdfs:range os:SystemUser .
+
+os:inSystemGroup a owl:ObjectProperty ;
+    rdfs:label "In System Group"@en ;
+    rdfs:comment "Group membership."@en ;
+    rdfs:domain os:SystemUser ;
+    rdfs:isDefinedBy <https://schema.example.org/se/os> ;
+    rdfs:range os:SystemGroup .
+
+os:osLifecycle a owl:ObjectProperty ;
+    rdfs:label "Os Lifecycle"@en ;
+    rdfs:comment "Lifecycle state."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first os:OSDistribution ;
+            rdf:rest ( os:OSVersion ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/os> ;
+    rdfs:range os:OSLifecycle .
+
+os:supportsService a owl:ObjectProperty ;
+    rdfs:label "Supports Service"@en ;
+    rdfs:comment "Service supported by OS unit."@en ;
+    rdfs:domain os:SystemService ;
+    rdfs:isDefinedBy <https://schema.example.org/se/os> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/runtime#RuntimeService> ;
+            rdf:rest ( <https://schema.example.org/se/core#Artifact> ) ] .
+

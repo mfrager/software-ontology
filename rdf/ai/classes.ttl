@@ -1,0 +1,179 @@
+@prefix ai: <https://schema.example.org/se/ai#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+ai:BiasAssessment a owl:Class ;
+    rdfs:label "Bias Assessment"@en ;
+    rdfs:comment "Assessment of bias in a model or dataset."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ai> ;
+    rdfs:subClassOf <https://schema.example.org/se/quality#QualityAssessment> .
+
+ai:Completion a owl:Class ;
+    rdfs:label "Completion"@en ;
+    rdfs:comment "Model output for a prompt."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ai> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+ai:Dataset a owl:Class ;
+    rdfs:label "Dataset"@en ;
+    rdfs:comment "Dataset used for training or evaluation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ai> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+ai:DatasetCard a owl:Class ;
+    rdfs:label "Dataset Card"@en ;
+    rdfs:comment "Structured description of a dataset."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ai> ;
+    rdfs:subClassOf <https://schema.example.org/se/documentation#DocumentationPage> .
+
+ai:DatasetVersion a owl:Class ;
+    rdfs:label "Dataset Version"@en ;
+    rdfs:comment "Version of a dataset."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ai> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Version> .
+
+ai:Embedding a owl:Class ;
+    rdfs:label "Embedding"@en ;
+    rdfs:comment "Vector representation of content."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ai> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+ai:EvaluationCase a owl:Class ;
+    rdfs:label "Evaluation Case"@en ;
+    rdfs:comment "One model evaluation task."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ai> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+ai:EvaluationDataset a owl:Class ;
+    rdfs:label "Evaluation Dataset"@en ;
+    rdfs:comment "Dataset for model evaluation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ai> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+ai:ExplainabilityReport a owl:Class ;
+    rdfs:label "Explainability Report"@en ;
+    rdfs:comment "Explanation of model behavior or output."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ai> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+ai:Feature a owl:Class ;
+    rdfs:label "Feature"@en ;
+    rdfs:comment "Input, output, or latent feature."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ai> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+ai:FeatureSet a owl:Class ;
+    rdfs:label "Feature Set"@en ;
+    rdfs:comment "Group of features."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ai> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+ai:FineTuningRun a owl:Class ;
+    rdfs:label "Fine Tuning Run"@en ;
+    rdfs:comment "Execution of fine-tuning."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ai> ;
+    rdfs:subClassOf ai:TrainingRun .
+
+ai:Guardrail a owl:Class ;
+    rdfs:label "Guardrail"@en ;
+    rdfs:comment "Policy check on input, output, or tool use."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ai> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+ai:GuardrailResult a owl:Class ;
+    rdfs:label "Guardrail Result"@en ;
+    rdfs:comment "Outcome of a guardrail check."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ai> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+ai:HumanFeedback a owl:Class ;
+    rdfs:label "Human Feedback"@en ;
+    rdfs:comment "Human rating or correction of model output."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ai> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+ai:InferenceRun a owl:Class ;
+    rdfs:label "Inference Run"@en ;
+    rdfs:comment "One model inference call."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ai> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+ai:Model a owl:Class ;
+    rdfs:label "Model"@en ;
+    rdfs:comment "A model used for generation, ranking, or prediction."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ai> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+ai:ModelCard a owl:Class ;
+    rdfs:label "Model Card"@en ;
+    rdfs:comment "Structured description of a model."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ai> ;
+    rdfs:subClassOf <https://schema.example.org/se/documentation#DocumentationPage> .
+
+ai:ModelDrift a owl:Class ;
+    rdfs:label "Model Drift"@en ;
+    rdfs:comment "Change in model behavior or data distribution."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ai> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+ai:ModelProvider a owl:Class ;
+    rdfs:label "Model Provider"@en ;
+    rdfs:comment "Organization or service that provides a model."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ai> ;
+    rdfs:subClassOf prov:Agent .
+
+ai:ModelVersion a owl:Class ;
+    rdfs:label "Model Version"@en ;
+    rdfs:comment "Version of a model."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ai> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Version> .
+
+ai:PromptTemplate a owl:Class ;
+    rdfs:label "Prompt Template"@en ;
+    rdfs:comment "Reusable prompt template."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ai> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Template> .
+
+ai:PromptVersion a owl:Class ;
+    rdfs:label "Prompt Version"@en ;
+    rdfs:comment "Version of a prompt template."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ai> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Version> .
+
+ai:SafetyFinding a owl:Class ;
+    rdfs:label "Safety Finding"@en ;
+    rdfs:comment "Safety issue found in a model interaction."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ai> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+ai:SamplingParameters a owl:Class ;
+    rdfs:label "Sampling Parameters"@en ;
+    rdfs:comment "Temperature, top-p, seed, and similar settings."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ai> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Parameter> .
+
+ai:TokenUsage a owl:Class ;
+    rdfs:label "Token Usage"@en ;
+    rdfs:comment "Token consumption for a call or run."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ai> ;
+    rdfs:subClassOf <https://schema.example.org/se/context#TokenAccountingRecord> .
+
+ai:ToolCall a owl:Class ;
+    rdfs:label "Tool Call"@en ;
+    rdfs:comment "Tool invocation requested by a model."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ai> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+ai:VectorIndex a owl:Class ;
+    rdfs:label "Vector Index"@en ;
+    rdfs:comment "Index of embeddings for similarity search."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ai> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+ai:TrainingRun a owl:Class ;
+    rdfs:label "Training Run"@en ;
+    rdfs:comment "Execution of model training."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ai> ;
+    rdfs:subClassOf <https://schema.example.org/se/test#TestRun> .
+

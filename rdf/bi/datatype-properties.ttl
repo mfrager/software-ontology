@@ -1,0 +1,161 @@
+@prefix bi: <https://schema.example.org/se/bi#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+bi:annotation a owl:DatatypeProperty ;
+    rdfs:label "Annotation"@en ;
+    rdfs:comment "Annotation."@en ;
+    rdfs:domain bi:Visualization ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:range rdf:langString .
+
+bi:annotationText a owl:DatatypeProperty ;
+    rdfs:label "Annotation Text"@en ;
+    rdfs:comment "Annotation text."@en ;
+    rdfs:domain bi:NarrativeAnnotation ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:range rdf:langString .
+
+bi:approximationTolerance a owl:DatatypeProperty ;
+    rdfs:label "Approximation Tolerance"@en ;
+    rdfs:comment "Approximation tolerance."@en ;
+    rdfs:domain bi:QueryDefinition ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:range xsd:decimal .
+
+bi:attributionRule a owl:DatatypeProperty ;
+    rdfs:label "Attribution Rule"@en ;
+    rdfs:comment "Attribution rule."@en ;
+    rdfs:domain bi:MetricDefinition ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:range xsd:string .
+
+bi:currency a owl:DatatypeProperty ;
+    rdfs:label "Currency"@en ;
+    rdfs:comment "Currency code."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first bi:Metric ;
+            rdf:rest ( bi:Measure ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:range xsd:string .
+
+bi:dataEncoding a owl:DatatypeProperty ;
+    rdfs:label "Data Encoding"@en ;
+    rdfs:comment "Encoding channel."@en ;
+    rdfs:domain bi:Visualization ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:range xsd:string .
+
+bi:dataFreshness a owl:DatatypeProperty ;
+    rdfs:label "Data Freshness"@en ;
+    rdfs:comment "Expected freshness."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first bi:DataProjection ;
+            rdf:rest ( bi:Metric ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:range xsd:duration .
+
+bi:deduplicationRule a owl:DatatypeProperty ;
+    rdfs:label "Deduplication Rule"@en ;
+    rdfs:comment "Deduplication rule."@en ;
+    rdfs:domain bi:MetricDefinition ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:range xsd:string .
+
+bi:expectedCardinality a owl:DatatypeProperty ;
+    rdfs:label "Expected Cardinality"@en ;
+    rdfs:comment "Expected row count."@en ;
+    rdfs:domain bi:QueryDefinition ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:range xsd:integer .
+
+bi:label a owl:DatatypeProperty ;
+    rdfs:label "Label"@en ;
+    rdfs:comment "Display label."@en ;
+    rdfs:domain bi:Metric ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:range rdf:langString .
+
+bi:materializationStrategy a owl:DatatypeProperty ;
+    rdfs:label "Materialization Strategy"@en ;
+    rdfs:comment "Live SQL, materialized view, projection, or analytical store."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first bi:ReportTemplate ;
+            rdf:rest ( bi:DataProjection ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:range xsd:string .
+
+bi:nullPolicy a owl:DatatypeProperty ;
+    rdfs:label "Null Policy"@en ;
+    rdfs:comment "Null handling."@en ;
+    rdfs:domain bi:MetricDefinition ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:range xsd:string .
+
+bi:operator a owl:DatatypeProperty ;
+    rdfs:label "Operator"@en ;
+    rdfs:comment "Operator symbol or name."@en ;
+    rdfs:domain bi:SemanticExpression ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:range xsd:string .
+
+bi:queryCostEstimate a owl:DatatypeProperty ;
+    rdfs:label "Query Cost Estimate"@en ;
+    rdfs:comment "Query cost."@en ;
+    rdfs:domain bi:QueryDefinition ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:range xsd:decimal .
+
+bi:queryTimeout a owl:DatatypeProperty ;
+    rdfs:label "Query Timeout"@en ;
+    rdfs:comment "Timeout."@en ;
+    rdfs:domain bi:QueryDefinition ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:range xsd:duration .
+
+bi:refreshInterval a owl:DatatypeProperty ;
+    rdfs:label "Refresh Interval"@en ;
+    rdfs:comment "Refresh interval."@en ;
+    rdfs:domain bi:RefreshPolicy ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:range xsd:duration .
+
+bi:scheduleExpression a owl:DatatypeProperty ;
+    rdfs:label "Schedule Expression"@en ;
+    rdfs:comment "Cron or recurrence expression."@en ;
+    rdfs:domain bi:ReportSchedule ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:range xsd:string .
+
+bi:timeBasis a owl:DatatypeProperty ;
+    rdfs:label "Time Basis"@en ;
+    rdfs:comment "Current, historical, or as-of semantics."@en ;
+    rdfs:domain bi:MetricDefinition ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:range xsd:string .
+
+bi:tooltipConfig a owl:DatatypeProperty ;
+    rdfs:label "Tooltip Config"@en ;
+    rdfs:comment "Tooltip settings."@en ;
+    rdfs:domain bi:Visualization ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:range xsd:string .
+
+bi:unit a owl:DatatypeProperty ;
+    rdfs:label "Unit"@en ;
+    rdfs:comment "Unit."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first bi:Metric ;
+            rdf:rest ( bi:Measure ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:range xsd:string .
+
+bi:usesHistoricalData a owl:DatatypeProperty ;
+    rdfs:label "Uses Historical Data"@en ;
+    rdfs:comment "Historical or current data."@en ;
+    rdfs:domain bi:MetricDefinition ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:range xsd:boolean .
+

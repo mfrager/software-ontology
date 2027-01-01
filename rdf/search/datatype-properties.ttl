@@ -1,0 +1,22 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix search: <https://schema.example.org/se/search#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+search:indexType a owl:DatatypeProperty ;
+    rdfs:label "Index Type"@en ;
+    rdfs:comment "Keyword, vector, or hybrid."@en ;
+    rdfs:domain search:SearchIndex ;
+    rdfs:isDefinedBy <https://schema.example.org/se/search> ;
+    rdfs:range xsd:string .
+
+search:relevanceScore a owl:DatatypeProperty ;
+    rdfs:label "Relevance Score"@en ;
+    rdfs:comment "Score."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first search:RelevanceJudgment ;
+            rdf:rest ( search:QueryResult ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/search> ;
+    rdfs:range xsd:decimal .
+

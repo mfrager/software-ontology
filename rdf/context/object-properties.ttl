@@ -1,0 +1,293 @@
+@prefix context: <https://schema.example.org/se/context#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+context:answers a owl:ObjectProperty ;
+    rdfs:label "Answers"@en ;
+    rdfs:comment "Answered question."@en ;
+    rdfs:domain context:InvestigationResult ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first context:Subquestion ;
+            rdf:rest ( <https://schema.example.org/se/knowledge#OpenQuestion> ) ] .
+
+context:derivedFrom a owl:ObjectProperty ;
+    rdfs:label "Derived From"@en ;
+    rdfs:comment "Derivation."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first context:ContextPackage ;
+            rdf:rest ( context:ContextFragment ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/core#KnowledgeObject> ;
+            rdf:rest ( context:ContextSource ) ] .
+
+context:excludes a owl:ObjectProperty ;
+    rdfs:label "Excludes"@en ;
+    rdfs:comment "Explicit exclusion."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first context:ContextPackage ;
+            rdf:rest ( context:ContextSelection ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:range <https://schema.example.org/se/core#KnowledgeObject> .
+
+context:forArtifact a owl:ObjectProperty ;
+    rdfs:label "For Artifact"@en ;
+    rdfs:comment "Target artifact."@en ;
+    rdfs:domain context:ContextPackage ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:range <https://schema.example.org/se/core#KnowledgeObject> .
+
+context:forRole a owl:ObjectProperty ;
+    rdfs:label "For Role"@en ;
+    rdfs:comment "Target role."@en ;
+    rdfs:domain context:ContextPackage ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/agent#Role> ;
+            rdf:rest ( <https://schema.example.org/se/agent#RoleInstance> ) ] .
+
+context:fragmentOf a owl:ObjectProperty ;
+    rdfs:label "Fragment Of"@en ;
+    rdfs:comment "Origin fragment."@en ;
+    rdfs:domain context:ContextFragment ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/source#Source> ;
+            rdf:rest ( <https://schema.example.org/se/core#KnowledgeObject> ) ] .
+
+context:governedByContextPolicy a owl:ObjectProperty ;
+    rdfs:label "Governed By Context Policy"@en ;
+    rdfs:comment "Governing policy."@en ;
+    rdfs:domain context:ContextPackage ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:range context:ContextPolicy .
+
+context:hasCheckpoint a owl:ObjectProperty ;
+    rdfs:label "Has Checkpoint"@en ;
+    rdfs:comment "Checkpoint."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first context:Transcript ;
+            rdf:rest ( context:TranscriptMutation ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:range context:TranscriptCheckpoint .
+
+context:hasChildInvestigation a owl:ObjectProperty ;
+    rdfs:label "Has Child Investigation"@en ;
+    rdfs:comment "Child investigation."@en ;
+    rdfs:domain context:RecursiveInvestigation ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:range context:RecursiveInvestigation .
+
+context:hasEvidenceBundle a owl:ObjectProperty ;
+    rdfs:label "Has Evidence Bundle"@en ;
+    rdfs:comment "Evidence bundle."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first context:RecursiveInvestigation ;
+            rdf:rest ( context:ContextPackage ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:range context:EvidenceBundle .
+
+context:hasFragment a owl:ObjectProperty ;
+    rdfs:label "Has Fragment"@en ;
+    rdfs:comment "Fragment."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first context:ContextPackage ;
+            rdf:rest ( context:ContextSelection ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:range context:ContextFragment .
+
+context:hasInvestigationNode a owl:ObjectProperty ;
+    rdfs:label "Has Investigation Node"@en ;
+    rdfs:comment "Node."@en ;
+    rdfs:domain context:RecursiveInvestigation ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:range context:InvestigationNode .
+
+context:hasMessage a owl:ObjectProperty ;
+    rdfs:label "Has Message"@en ;
+    rdfs:comment "Message."@en ;
+    rdfs:domain context:Transcript ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:range context:TranscriptMessage .
+
+context:hasMutation a owl:ObjectProperty ;
+    rdfs:label "Has Mutation"@en ;
+    rdfs:comment "Mutation."@en ;
+    rdfs:domain context:Transcript ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:range context:TranscriptMutation .
+
+context:hasResult a owl:ObjectProperty ;
+    rdfs:label "Has Result"@en ;
+    rdfs:comment "Result."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first context:RecursiveInvestigation ;
+            rdf:rest ( context:InvestigationNode ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:range context:InvestigationResult .
+
+context:hasRetrievalStep a owl:ObjectProperty ;
+    rdfs:label "Has Retrieval Step"@en ;
+    rdfs:comment "Retrieval step."@en ;
+    rdfs:domain context:ContextRetrievalTrace ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:range context:RetrievalStep .
+
+context:hasRetrievalTrace a owl:ObjectProperty ;
+    rdfs:label "Has Retrieval Trace"@en ;
+    rdfs:comment "Retrieval trace."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first context:ContextPackage ;
+            rdf:rest ( <https://schema.example.org/se/agent#RoleInstance> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:range context:ContextRetrievalTrace .
+
+context:hasSufficiencyAssessment a owl:ObjectProperty ;
+    rdfs:label "Has Sufficiency Assessment"@en ;
+    rdfs:comment "Sufficiency."@en ;
+    rdfs:domain context:ContextPackage ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:range context:ContextSufficiencyAssessment .
+
+context:hasTokenAccounting a owl:ObjectProperty ;
+    rdfs:label "Has Token Accounting"@en ;
+    rdfs:comment "Token accounting."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first context:ContextPackage ;
+            rdf:rest ( <https://schema.example.org/se/agent#RoleInstance> <https://schema.example.org/se/ai#InferenceRun> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:range context:TokenAccountingRecord .
+
+context:hasTranscript a owl:ObjectProperty ;
+    rdfs:label "Has Transcript"@en ;
+    rdfs:comment "Transcript."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first context:ContextPackage ;
+            rdf:rest ( <https://schema.example.org/se/agent#RoleInstance> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:range context:Transcript .
+
+context:inEnvironment a owl:ObjectProperty ;
+    rdfs:label "In Environment"@en ;
+    rdfs:comment "Environment."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first context:ContextPackage ;
+            rdf:rest ( context:ContextAssembly ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:range context:ContextEnvironment .
+
+context:includesEvidence a owl:ObjectProperty ;
+    rdfs:label "Includes Evidence"@en ;
+    rdfs:comment "Included evidence."@en ;
+    rdfs:domain context:ContextPackage ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/core#KnowledgeObject> ;
+            rdf:rest ( <https://schema.example.org/se/test#VerificationEvidence> ) ] .
+
+context:invalidatedBy a owl:ObjectProperty ;
+    rdfs:label "Invalidated By"@en ;
+    rdfs:comment "Invalidation trigger."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first context:ContextPackage ;
+            rdf:rest ( context:ContextSnapshot ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first context:ContextInvalidation ;
+            rdf:rest ( <https://schema.example.org/se/core#Version> ) ] .
+
+context:investigates a owl:ObjectProperty ;
+    rdfs:label "Investigates"@en ;
+    rdfs:comment "Investigated question."@en ;
+    rdfs:domain context:RecursiveInvestigation ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first context:Subquestion ;
+            rdf:rest ( <https://schema.example.org/se/knowledge#OpenQuestion> ) ] .
+
+context:partitionedInto a owl:ObjectProperty ;
+    rdfs:label "Partitioned Into"@en ;
+    rdfs:comment "Partition."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first context:ContextSource ;
+            rdf:rest ( context:RecursiveInvestigation ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:range context:ContextPartition .
+
+context:refreshedBy a owl:ObjectProperty ;
+    rdfs:label "Refreshed By"@en ;
+    rdfs:comment "Refresh."@en ;
+    rdfs:domain context:ContextPackage ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:range context:ContextRefresh .
+
+context:requires a owl:ObjectProperty ;
+    rdfs:label "Requires"@en ;
+    rdfs:comment "Context requirement."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first context:ContextRequirement ;
+            rdf:rest ( context:ContextPackage ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/core#KnowledgeObject> ;
+            rdf:rest ( <https://schema.example.org/se/core#Capability> ) ] .
+
+context:retrievedFragment a owl:ObjectProperty ;
+    rdfs:label "Retrieved Fragment"@en ;
+    rdfs:comment "Retrieved item."@en ;
+    rdfs:domain context:RetrievalStep ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first context:ContextFragment ;
+            rdf:rest ( <https://schema.example.org/se/core#KnowledgeObject> ) ] .
+
+context:satisfies a owl:ObjectProperty ;
+    rdfs:label "Satisfies"@en ;
+    rdfs:comment "Satisfied requirement."@en ;
+    rdfs:domain context:ContextPackage ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:range context:ContextRequirement .
+
+context:sourceVersions a owl:ObjectProperty ;
+    rdfs:label "Source Versions"@en ;
+    rdfs:comment "Pinned source versions."@en ;
+    rdfs:domain context:ContextPackage ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:range <https://schema.example.org/se/core#Version> .
+
+context:supersedes a owl:ObjectProperty ;
+    rdfs:label "Supersedes"@en ;
+    rdfs:comment "Supersession."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first context:ContextPackage ;
+            rdf:rest ( context:ContextSnapshot ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first context:ContextPackage ;
+            rdf:rest ( context:ContextSnapshot ) ] .
+
+context:targetArtifact a owl:ObjectProperty ;
+    rdfs:label "Target Artifact"@en ;
+    rdfs:comment "Target artifact."@en ;
+    rdfs:domain context:ContextPackage ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:range <https://schema.example.org/se/core#KnowledgeObject> .
+
+context:targetRole a owl:ObjectProperty ;
+    rdfs:label "Target Role"@en ;
+    rdfs:comment "Target role."@en ;
+    rdfs:domain context:ContextPackage ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:range <https://schema.example.org/se/agent#Role> .
+
+context:unresolvedQuestion a owl:ObjectProperty ;
+    rdfs:label "Unresolved Question"@en ;
+    rdfs:comment "Unresolved question."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first context:RecursiveInvestigation ;
+            rdf:rest ( context:InvestigationResult ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:range context:Subquestion .
+

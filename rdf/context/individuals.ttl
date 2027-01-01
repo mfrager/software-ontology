@@ -1,0 +1,71 @@
+@prefix context: <https://schema.example.org/se/context#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+context:Checkpoint a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Checkpoint"@en ;
+    rdfs:comment "Transcript operation: Checkpoint."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> .
+
+context:Compact a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Compact"@en ;
+    rdfs:comment "Transcript operation: Compact."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> .
+
+context:Externalize a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Externalize"@en ;
+    rdfs:comment "Transcript operation: Externalize."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> .
+
+context:Insert a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Insert"@en ;
+    rdfs:comment "Transcript operation: Insert."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> .
+
+context:Inspect a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Inspect"@en ;
+    rdfs:comment "Transcript operation: Inspect."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> .
+
+context:Rehydrate a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Rehydrate"@en ;
+    rdfs:comment "Transcript operation: Rehydrate."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> .
+
+context:Remove a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Remove"@en ;
+    rdfs:comment "Transcript operation: Remove."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> .
+
+context:Reorder a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Reorder"@en ;
+    rdfs:comment "Transcript operation: Reorder."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> .
+
+context:Replace a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Replace"@en ;
+    rdfs:comment "Transcript operation: Replace."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> .
+
+context:Restore a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Restore"@en ;
+    rdfs:comment "Transcript operation: Restore."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> .
+
+context:Summarize a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Summarize"@en ;
+    rdfs:comment "Transcript operation: Summarize."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> .
+

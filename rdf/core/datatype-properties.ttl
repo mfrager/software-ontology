@@ -1,0 +1,118 @@
+@prefix core: <https://schema.example.org/se/core#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+core:allowedValue a owl:DatatypeProperty ;
+    rdfs:label "Allowed Value"@en ;
+    rdfs:comment "Allowed literal value; repeatable."@en ;
+    rdfs:domain core:Parameter ;
+    rdfs:isDefinedBy <https://schema.example.org/se/core> ;
+    rdfs:range xsd:string .
+
+core:applicability a owl:DatatypeProperty ;
+    rdfs:label "Applicability"@en ;
+    rdfs:comment "Where or when the object applies."@en ;
+    rdfs:domain core:KnowledgeObject ;
+    rdfs:isDefinedBy <https://schema.example.org/se/core> ;
+    rdfs:range rdf:langString .
+
+core:confidence a owl:DatatypeProperty ;
+    rdfs:label "Confidence"@en ;
+    rdfs:comment "Confidence in the assertion."@en ;
+    rdfs:domain core:KnowledgeObject ;
+    rdfs:isDefinedBy <https://schema.example.org/se/core> ;
+    rdfs:range xsd:decimal .
+
+core:createdAt a owl:DatatypeProperty ;
+    rdfs:label "Created At"@en ;
+    rdfs:comment "Creation time."@en ;
+    rdfs:domain core:KnowledgeObject ;
+    rdfs:isDefinedBy <https://schema.example.org/se/core> ;
+    rdfs:range xsd:dateTime .
+
+core:defaultValue a owl:DatatypeProperty ;
+    rdfs:label "Default Value"@en ;
+    rdfs:comment "Default value."@en ;
+    rdfs:domain core:Parameter ;
+    rdfs:isDefinedBy <https://schema.example.org/se/core> ;
+    rdfs:range xsd:string .
+
+core:description a owl:DatatypeProperty ;
+    rdfs:label "Description"@en ;
+    rdfs:comment "Full explanation."@en ;
+    rdfs:domain core:KnowledgeObject ;
+    rdfs:isDefinedBy <https://schema.example.org/se/core> ;
+    rdfs:range rdf:langString .
+
+core:id a owl:DatatypeProperty ;
+    rdfs:label "Id"@en ;
+    rdfs:comment "Stable internal identifier."@en ;
+    rdfs:domain core:KnowledgeObject ;
+    rdfs:isDefinedBy <https://schema.example.org/se/core> ;
+    rdfs:range xsd:string .
+
+core:label a owl:DatatypeProperty ;
+    rdfs:label "Label"@en ;
+    rdfs:comment "Human-readable label."@en ;
+    rdfs:domain core:KnowledgeObject ;
+    rdfs:isDefinedBy <https://schema.example.org/se/core> ;
+    rdfs:range rdf:langString .
+
+core:limitation a owl:DatatypeProperty ;
+    rdfs:label "Limitation"@en ;
+    rdfs:comment "Known boundary or weakness."@en ;
+    rdfs:domain core:KnowledgeObject ;
+    rdfs:isDefinedBy <https://schema.example.org/se/core> ;
+    rdfs:range rdf:langString .
+
+core:name a owl:DatatypeProperty ;
+    rdfs:label "Name"@en ;
+    rdfs:comment "Canonical machine name."@en ;
+    rdfs:domain core:KnowledgeObject ;
+    rdfs:isDefinedBy <https://schema.example.org/se/core> ;
+    rdfs:range xsd:string .
+
+core:qualityScore a owl:DatatypeProperty ;
+    rdfs:label "Quality Score"@en ;
+    rdfs:comment "Quality evaluation value."@en ;
+    rdfs:domain core:KnowledgeObject ;
+    rdfs:isDefinedBy <https://schema.example.org/se/core> ;
+    rdfs:range xsd:decimal .
+
+core:required a owl:DatatypeProperty ;
+    rdfs:label "Required"@en ;
+    rdfs:comment "Whether a value is required."@en ;
+    rdfs:domain core:Parameter ;
+    rdfs:isDefinedBy <https://schema.example.org/se/core> ;
+    rdfs:range xsd:boolean .
+
+core:summary a owl:DatatypeProperty ;
+    rdfs:label "Summary"@en ;
+    rdfs:comment "Short summary."@en ;
+    rdfs:domain core:KnowledgeObject ;
+    rdfs:isDefinedBy <https://schema.example.org/se/core> ;
+    rdfs:range rdf:langString .
+
+core:updatedAt a owl:DatatypeProperty ;
+    rdfs:label "Updated At"@en ;
+    rdfs:comment "Last modification time."@en ;
+    rdfs:domain core:KnowledgeObject ;
+    rdfs:isDefinedBy <https://schema.example.org/se/core> ;
+    rdfs:range xsd:dateTime .
+
+core:version a owl:DatatypeProperty ;
+    rdfs:label "Version"@en ;
+    rdfs:comment "Version label literal."@en ;
+    rdfs:domain core:KnowledgeObject ;
+    rdfs:isDefinedBy <https://schema.example.org/se/core> ;
+    rdfs:range xsd:string .
+
+core:versionNumber a owl:DatatypeProperty ;
+    rdfs:label "Version Number"@en ;
+    rdfs:comment "Version label, e.g. `3.1.0`."@en ;
+    rdfs:domain core:Version ;
+    rdfs:isDefinedBy <https://schema.example.org/se/core> ;
+    rdfs:range xsd:string .
+

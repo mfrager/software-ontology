@@ -1,0 +1,128 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/ui#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix ui: <https://schema.example.org/se/ui#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:AnalyticalComponentIndividualShape a sh:NodeShape ;
+    rdfs:label "Analytical Component individual shape"@en ;
+    rdfs:comment "Checks label and description on ui:AnalyticalComponent individuals."@en ;
+    sh:property [ sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass ui:AnalyticalComponent .
+
+shape:CollectionComponentIndividualShape a sh:NodeShape ;
+    rdfs:label "Collection Component individual shape"@en ;
+    rdfs:comment "Checks label and description on ui:CollectionComponent individuals."@en ;
+    sh:property [ sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass ui:CollectionComponent .
+
+shape:ConceptIndividualShape a sh:NodeShape ;
+    rdfs:label "Concept individual shape"@en ;
+    rdfs:comment "Checks label and description on skos:Concept individuals."@en ;
+    sh:property [ sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass skos:Concept .
+
+shape:DetailComponentIndividualShape a sh:NodeShape ;
+    rdfs:label "Detail Component individual shape"@en ;
+    rdfs:comment "Checks label and description on ui:DetailComponent individuals."@en ;
+    sh:property [ sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass ui:DetailComponent .
+
+shape:InputComponentIndividualShape a sh:NodeShape ;
+    rdfs:label "Input Component individual shape"@en ;
+    rdfs:comment "Checks label and description on ui:InputComponent individuals."@en ;
+    sh:property [ sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass ui:InputComponent .
+
+shape:NavigationComponentIndividualShape a sh:NodeShape ;
+    rdfs:label "Navigation Component individual shape"@en ;
+    rdfs:comment "Checks label and description on ui:NavigationComponent individuals."@en ;
+    sh:property [ sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass ui:NavigationComponent .
+
+shape:OverlayComponentIndividualShape a sh:NodeShape ;
+    rdfs:label "Overlay Component individual shape"@en ;
+    rdfs:comment "Checks label and description on ui:OverlayComponent individuals."@en ;
+    sh:property [ sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass ui:OverlayComponent .
+
+shape:PrimitiveComponentIndividualShape a sh:NodeShape ;
+    rdfs:label "Primitive Component individual shape"@en ;
+    rdfs:comment "Checks label and description on ui:PrimitiveComponent individuals."@en ;
+    sh:property [ sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass ui:PrimitiveComponent .
+
+shape:RealTimeComponentIndividualShape a sh:NodeShape ;
+    rdfs:label "Real Time Component individual shape"@en ;
+    rdfs:comment "Checks label and description on ui:RealTimeComponent individuals."@en ;
+    sh:property [ sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass ui:RealTimeComponent .
+
+shape:RelationshipComponentIndividualShape a sh:NodeShape ;
+    rdfs:label "Relationship Component individual shape"@en ;
+    rdfs:comment "Checks label and description on ui:RelationshipComponent individuals."@en ;
+    sh:property [ sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass ui:RelationshipComponent .
+
+shape:ViewFamilyIndividualShape a sh:NodeShape ;
+    rdfs:label "View Family individual shape"@en ;
+    rdfs:comment "Checks label and description on ui:ViewFamily individuals."@en ;
+    sh:property [ sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass ui:ViewFamily .
+

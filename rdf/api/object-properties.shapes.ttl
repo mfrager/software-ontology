@@ -1,0 +1,182 @@
+@prefix api: <https://schema.example.org/se/api#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/api#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:callsExternalPropertyShape a sh:NodeShape ;
+    rdfs:label "Calls External property shape"@en ;
+    rdfs:comment "Checks values of api:callsExternal. External call."@en ;
+    sh:property [ sh:class api:ExternalIntegration ;
+            sh:path api:callsExternal ] ;
+    sh:targetSubjectsOf api:callsExternal .
+
+shape:consumesMessagePropertyShape a sh:NodeShape ;
+    rdfs:label "Consumes Message property shape"@en ;
+    rdfs:comment "Checks values of api:consumesMessage. Message consumed."@en ;
+    sh:property [ sh:class api:Message ;
+            sh:path api:consumesMessage ] ;
+    sh:targetSubjectsOf api:consumesMessage .
+
+shape:deprecationPropertyShape a sh:NodeShape ;
+    rdfs:label "Deprecation property shape"@en ;
+    rdfs:comment "Checks values of api:deprecation. Deprecation notice."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/core#Version> ] [ sh:class <https://schema.example.org/se/core#KnowledgeObject> ] ) ;
+            sh:path api:deprecation ] ;
+    sh:targetSubjectsOf api:deprecation .
+
+shape:describedByAsyncAPIPropertyShape a sh:NodeShape ;
+    rdfs:label "Described By Async API property shape"@en ;
+    rdfs:comment "Checks values of api:describedByAsyncAPI. AsyncAPI link."@en ;
+    sh:property [ sh:class api:AsyncAPIDescription ;
+            sh:path api:describedByAsyncAPI ] ;
+    sh:targetSubjectsOf api:describedByAsyncAPI .
+
+shape:describedByOpenAPIPropertyShape a sh:NodeShape ;
+    rdfs:label "Described By Open API property shape"@en ;
+    rdfs:comment "Checks values of api:describedByOpenAPI. OpenAPI link."@en ;
+    sh:property [ sh:class api:OpenAPIDescription ;
+            sh:path api:describedByOpenAPI ] ;
+    sh:targetSubjectsOf api:describedByOpenAPI .
+
+shape:hasEndpointPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Endpoint property shape"@en ;
+    rdfs:comment "Checks values of api:hasEndpoint. Endpoint membership."@en ;
+    sh:property [ sh:class api:Endpoint ;
+            sh:path api:hasEndpoint ] ;
+    sh:targetSubjectsOf api:hasEndpoint .
+
+shape:hasErrorCodePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Error Code property shape"@en ;
+    rdfs:comment "Checks values of api:hasErrorCode. Code."@en ;
+    sh:property [ sh:class api:ErrorCode ;
+            sh:path api:hasErrorCode ] ;
+    sh:targetSubjectsOf api:hasErrorCode .
+
+shape:hasErrorPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Error property shape"@en ;
+    rdfs:comment "Checks values of api:hasError. Error."@en ;
+    sh:property [ sh:class api:APIError ;
+            sh:path api:hasError ] ;
+    sh:targetSubjectsOf api:hasError .
+
+shape:hasHeaderPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Header property shape"@en ;
+    rdfs:comment "Checks values of api:hasHeader. Header."@en ;
+    sh:property [ sh:class api:Header ;
+            sh:path api:hasHeader ] ;
+    sh:targetSubjectsOf api:hasHeader .
+
+shape:hasOperationPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Operation property shape"@en ;
+    rdfs:comment "Checks values of api:hasOperation. Operation."@en ;
+    sh:property [ sh:class api:Operation ;
+            sh:path api:hasOperation ] ;
+    sh:targetSubjectsOf api:hasOperation .
+
+shape:hasParameterPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Parameter property shape"@en ;
+    rdfs:comment "Checks values of api:hasParameter. Parameter."@en ;
+    sh:property [ sh:class api:Parameter ;
+            sh:path api:hasParameter ] ;
+    sh:targetSubjectsOf api:hasParameter .
+
+shape:hasPayloadPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Payload property shape"@en ;
+    rdfs:comment "Checks values of api:hasPayload. Payload."@en ;
+    sh:property [ sh:class api:Payload ;
+            sh:path api:hasPayload ] ;
+    sh:targetSubjectsOf api:hasPayload .
+
+shape:hasRateLimitPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Rate Limit property shape"@en ;
+    rdfs:comment "Checks values of api:hasRateLimit. Rate limit."@en ;
+    sh:property [ sh:class api:RateLimitPolicy ;
+            sh:path api:hasRateLimit ] ;
+    sh:targetSubjectsOf api:hasRateLimit .
+
+shape:hasRequestPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Request property shape"@en ;
+    rdfs:comment "Checks values of api:hasRequest. Request."@en ;
+    sh:property [ sh:or ( [ sh:class api:Request ] [ sh:class <https://schema.example.org/se/contract#DataContract> ] ) ;
+            sh:path api:hasRequest ] ;
+    sh:targetSubjectsOf api:hasRequest .
+
+shape:hasResourcePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Resource property shape"@en ;
+    rdfs:comment "Checks values of api:hasResource. Resource."@en ;
+    sh:property [ sh:class api:APIResource ;
+            sh:path api:hasResource ] ;
+    sh:targetSubjectsOf api:hasResource .
+
+shape:hasResponsePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Response property shape"@en ;
+    rdfs:comment "Checks values of api:hasResponse. Response."@en ;
+    sh:property [ sh:or ( [ sh:class api:Response ] [ sh:class <https://schema.example.org/se/contract#DataContract> ] ) ;
+            sh:path api:hasResponse ] ;
+    sh:targetSubjectsOf api:hasResponse .
+
+shape:hasSchemaCompatibilityPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Schema Compatibility property shape"@en ;
+    rdfs:comment "Checks values of api:hasSchemaCompatibility. Compatibility result."@en ;
+    sh:property [ sh:class api:SchemaCompatibility ;
+            sh:path api:hasSchemaCompatibility ] ;
+    sh:targetSubjectsOf api:hasSchemaCompatibility .
+
+shape:hasVersionPolicyPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Version Policy property shape"@en ;
+    rdfs:comment "Checks values of api:hasVersionPolicy. Version policy."@en ;
+    sh:property [ sh:class api:VersionPolicy ;
+            sh:path api:hasVersionPolicy ] ;
+    sh:targetSubjectsOf api:hasVersionPolicy .
+
+shape:hasWebhookPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Webhook property shape"@en ;
+    rdfs:comment "Checks values of api:hasWebhook. Webhook."@en ;
+    sh:property [ sh:class api:Webhook ;
+            sh:path api:hasWebhook ] ;
+    sh:targetSubjectsOf api:hasWebhook .
+
+shape:idempotencyPropertyShape a sh:NodeShape ;
+    rdfs:label "Idempotency property shape"@en ;
+    rdfs:comment "Checks values of api:idempotency. Idempotency key or contract."@en ;
+    sh:property [ sh:or ( [ sh:datatype xsd:string ] [ sh:class <https://schema.example.org/se/core#KnowledgeObject> ] ) ;
+            sh:path api:idempotency ] ;
+    sh:targetSubjectsOf api:idempotency .
+
+shape:methodPropertyShape a sh:NodeShape ;
+    rdfs:label "Method property shape"@en ;
+    rdfs:comment "Checks values of api:method. HTTP method."@en ;
+    sh:property [ sh:class api:HTTPMethod ;
+            sh:path api:method ] ;
+    sh:targetSubjectsOf api:method .
+
+shape:producesMessagePropertyShape a sh:NodeShape ;
+    rdfs:label "Produces Message property shape"@en ;
+    rdfs:comment "Checks values of api:producesMessage. Message produced."@en ;
+    sh:property [ sh:class api:Message ;
+            sh:path api:producesMessage ] ;
+    sh:targetSubjectsOf api:producesMessage .
+
+shape:retryPolicyPropertyShape a sh:NodeShape ;
+    rdfs:label "Retry Policy property shape"@en ;
+    rdfs:comment "Checks values of api:retryPolicy. Retry policy."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/event#RetryPolicy> ;
+            sh:path api:retryPolicy ] ;
+    sh:targetSubjectsOf api:retryPolicy .
+
+shape:usesAuthenticationPropertyShape a sh:NodeShape ;
+    rdfs:label "Uses Authentication property shape"@en ;
+    rdfs:comment "Checks values of api:usesAuthentication. Authentication."@en ;
+    sh:property [ sh:class api:AuthenticationScheme ;
+            sh:path api:usesAuthentication ] ;
+    sh:targetSubjectsOf api:usesAuthentication .
+
+shape:usesAuthorizationPropertyShape a sh:NodeShape ;
+    rdfs:label "Uses Authorization property shape"@en ;
+    rdfs:comment "Checks values of api:usesAuthorization. Authorization."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/auth#Policy> ;
+            sh:path api:usesAuthorization ] ;
+    sh:targetSubjectsOf api:usesAuthorization .
+

@@ -1,0 +1,100 @@
+@prefix identity: <https://schema.example.org/se/identity#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+identity:AccessToken a owl:Class ;
+    rdfs:label "Access Token"@en ;
+    rdfs:comment "Token that grants access to an API or resource."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/identity> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+identity:AuthFactor a owl:Class ;
+    rdfs:label "Auth Factor"@en ;
+    rdfs:comment "Knowledge, possession, or biometric factor."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/identity> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+identity:AuthenticationEvent a owl:Class ;
+    rdfs:label "Authentication Event"@en ;
+    rdfs:comment "Record of an authentication attempt or success."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/identity> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+identity:Credential a owl:Class ;
+    rdfs:label "Credential"@en ;
+    rdfs:comment "Secret or proof used to authenticate."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/identity> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+identity:IdentityLink a owl:Class ;
+    rdfs:label "Identity Link"@en ;
+    rdfs:comment "Link between local and external identities."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/identity> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+identity:IdentityProvider a owl:Class ;
+    rdfs:label "Identity Provider"@en ;
+    rdfs:comment "System that creates and verifies identities."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/identity> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+identity:MFAEnrollment a owl:Class ;
+    rdfs:label "MFAEnrollment"@en ;
+    rdfs:comment "Enrollment of a second factor."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/identity> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+identity:PasswordPolicy a owl:Class ;
+    rdfs:label "Password Policy"@en ;
+    rdfs:comment "Password strength and expiry rules."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/identity> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+identity:RecoveryMethod a owl:Class ;
+    rdfs:label "Recovery Method"@en ;
+    rdfs:comment "Method to recover account access."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/identity> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+identity:RefreshToken a owl:Class ;
+    rdfs:label "Refresh Token"@en ;
+    rdfs:comment "Token used to obtain new access tokens."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/identity> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+identity:SSOConnection a owl:Class ;
+    rdfs:label "SSOConnection"@en ;
+    rdfs:comment "Single sign-on connection."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/identity> ;
+    rdfs:subClassOf identity:Federation .
+
+identity:ServiceAccount a owl:Class ;
+    rdfs:label "Service Account"@en ;
+    rdfs:comment "Non-human service account."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/identity> ;
+    rdfs:subClassOf identity:Subject .
+
+identity:Session a owl:Class ;
+    rdfs:label "Session"@en ;
+    rdfs:comment "Authenticated session."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/identity> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+identity:UserAccount a owl:Class ;
+    rdfs:label "User Account"@en ;
+    rdfs:comment "Human user account."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/identity> ;
+    rdfs:subClassOf identity:Subject .
+
+identity:Federation a owl:Class ;
+    rdfs:label "Federation"@en ;
+    rdfs:comment "Trust relationship between identity providers."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/identity> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+identity:Subject a owl:Class ;
+    rdfs:label "Subject"@en ;
+    rdfs:comment "Unique identity subject."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/identity> ;
+    rdfs:subClassOf <https://schema.example.org/se/auth#Principal> .
+

@@ -1,0 +1,62 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/time#> .
+@prefix time1: <https://schema.example.org/se/time#> .
+
+shape:applicableAtPropertyShape a sh:NodeShape ;
+    rdfs:label "Applicable At property shape"@en ;
+    rdfs:comment "Checks values of time:applicableAt. Point of applicability."@en ;
+    sh:property [ sh:class time1:Instant ;
+            sh:path time1:applicableAt ] ;
+    sh:targetSubjectsOf time1:applicableAt .
+
+shape:hasBusinessCalendarPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Business Calendar property shape"@en ;
+    rdfs:comment "Checks values of time:hasBusinessCalendar. Business calendar."@en ;
+    sh:property [ sh:class time1:BusinessCalendar ;
+            sh:path time1:hasBusinessCalendar ] ;
+    sh:targetSubjectsOf time1:hasBusinessCalendar .
+
+shape:hasHolidayPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Holiday property shape"@en ;
+    rdfs:comment "Checks values of time:hasHoliday. Holiday."@en ;
+    sh:property [ sh:class time1:Holiday ;
+            sh:path time1:hasHoliday ] ;
+    sh:targetSubjectsOf time1:hasHoliday .
+
+shape:hasRecurrenceRulePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Recurrence Rule property shape"@en ;
+    rdfs:comment "Checks values of time:hasRecurrenceRule. Recurrence."@en ;
+    sh:property [ sh:class time1:RecurrenceRule ;
+            sh:path time1:hasRecurrenceRule ] ;
+    sh:targetSubjectsOf time1:hasRecurrenceRule .
+
+shape:hasWorkingHoursPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Working Hours property shape"@en ;
+    rdfs:comment "Checks values of time:hasWorkingHours. Working hours."@en ;
+    sh:property [ sh:class time1:WorkingHours ;
+            sh:path time1:hasWorkingHours ] ;
+    sh:targetSubjectsOf time1:hasWorkingHours .
+
+shape:usesTimeZoneRulePropertyShape a sh:NodeShape ;
+    rdfs:label "Uses Time Zone Rule property shape"@en ;
+    rdfs:comment "Checks values of time:usesTimeZoneRule. Time-zone rule."@en ;
+    sh:property [ sh:class time1:TimeZoneRule ;
+            sh:path time1:usesTimeZoneRule ] ;
+    sh:targetSubjectsOf time1:usesTimeZoneRule .
+
+shape:validDuringPropertyShape a sh:NodeShape ;
+    rdfs:label "Valid During property shape"@en ;
+    rdfs:comment "Checks values of time:validDuring. Validity period."@en ;
+    sh:property [ sh:or ( [ sh:class time1:TemporalValidity ] [ sh:class time1:Interval ] ) ;
+            sh:path time1:validDuring ] ;
+    sh:targetSubjectsOf time1:validDuring .
+
+shape:withinWindowPropertyShape a sh:NodeShape ;
+    rdfs:label "Within Window property shape"@en ;
+    rdfs:comment "Checks values of time:withinWindow. Containing window."@en ;
+    sh:property [ sh:class time1:SLAWindow ;
+            sh:path time1:withinWindow ] ;
+    sh:targetSubjectsOf time1:withinWindow .
+

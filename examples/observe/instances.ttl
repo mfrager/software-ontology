@@ -1,0 +1,112 @@
+@prefix ex: <https://schema.example.org/examples/observe#> .
+@prefix ns1: <https://schema.example.org/se/contract#> .
+@prefix observe: <https://schema.example.org/se/observe#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+ex:ex14_KnowledgeObject a <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:label "Example Knowledge Object"@en ;
+    rdfs:comment "Example instance of core:KnowledgeObject."@en ;
+    observe:errorBudgetRemaining ex:ex15_errorBudgetRemainingTarget ;
+    observe:sloTarget ex:ex19_sloTargetTarget .
+
+ex:ex16_Artifact a <https://schema.example.org/se/core#Artifact> ;
+    rdfs:label "Example Artifact"@en ;
+    rdfs:comment "Example instance of core:Artifact."@en ;
+    observe:hasObservabilityContract ex:ex5_ObservabilityContract .
+
+ex:ex17_OperationalIncident a <https://schema.example.org/se/runtime#OperationalIncident> ;
+    rdfs:label "Example Operational Incident"@en ;
+    rdfs:comment "Example instance of runtime:OperationalIncident."@en ;
+    observe:recoversThrough ex:ex18_RecoveryAction .
+
+ex:ex1_Alert a observe:Alert ;
+    rdfs:label "Example Alert"@en ;
+    rdfs:comment "Example instance of observe:Alert."@en ;
+    observe:alertsOn ex:ex8_SLI .
+
+ex:ex6_ObservabilityRule a observe:ObservabilityRule ;
+    rdfs:label "Example Observability Rule"@en ;
+    rdfs:comment "Example instance of observe:ObservabilityRule."@en .
+
+ex:ex7_OperationalDashboard a observe:OperationalDashboard ;
+    rdfs:label "Example Operational Dashboard"@en ;
+    rdfs:comment "Example instance of observe:OperationalDashboard."@en ;
+    observe:monitors ex:ex13_RuntimeService .
+
+ex:ex11_TelemetryAttribute a observe:TelemetryAttribute ;
+    rdfs:label "Example Telemetry Attribute"@en ;
+    rdfs:comment "Example instance of observe:TelemetryAttribute."@en .
+
+ex:ex12_Trace a observe:Trace ;
+    rdfs:label "Example Trace"@en ;
+    rdfs:comment "Example instance of observe:Trace."@en ;
+    observe:hasSpan ex:ex10_Span .
+
+ex:ex13_RuntimeService a <https://schema.example.org/se/runtime#RuntimeService> ;
+    rdfs:label "Example Runtime Service"@en ;
+    rdfs:comment "Example instance of runtime:RuntimeService."@en ;
+    observe:createsSpan ex:ex10_Span ;
+    observe:emitsLog ex:ex3_LogEvent ;
+    observe:recordsMetric ex:ex4_MetricSeries .
+
+ex:ex15_errorBudgetRemainingTarget a owl:Thing ;
+    rdfs:label "Example target for errorBudgetRemaining"@en ;
+    rdfs:comment "Generic example resource."@en .
+
+ex:ex18_RecoveryAction a <https://schema.example.org/se/runtime#RecoveryAction> ;
+    rdfs:label "Example Recovery Action"@en ;
+    rdfs:comment "Example instance of runtime:RecoveryAction."@en .
+
+ex:ex19_sloTargetTarget a owl:Thing ;
+    rdfs:label "Example target for sloTarget"@en ;
+    rdfs:comment "Generic example resource."@en .
+
+ex:ex20_InputPort a ns1:InputPort ;
+    rdfs:label "Example Input Port"@en ;
+    rdfs:comment "Example instance of contract:InputPort."@en .
+
+ex:ex21_OutputPort a ns1:OutputPort ;
+    rdfs:label "Example Output Port"@en ;
+    rdfs:comment "Example instance of contract:OutputPort."@en .
+
+ex:ex22_Version a <https://schema.example.org/se/core#Version> ;
+    rdfs:label "Example Version"@en ;
+    rdfs:comment "Example instance of core:Version."@en .
+
+ex:ex2_ErrorBudget a observe:ErrorBudget ;
+    rdfs:label "Example Error Budget"@en ;
+    rdfs:comment "Example instance of observe:ErrorBudget."@en .
+
+ex:ex3_LogEvent a observe:LogEvent ;
+    rdfs:label "Example Log Event"@en ;
+    rdfs:comment "Example instance of observe:LogEvent."@en .
+
+ex:ex4_MetricSeries a observe:MetricSeries ;
+    rdfs:label "Example Metric Series"@en ;
+    rdfs:comment "Example instance of observe:MetricSeries."@en .
+
+ex:ex5_ObservabilityContract a observe:ObservabilityContract ;
+    rdfs:label "Example Observability Contract"@en ;
+    rdfs:comment "Example instance of observe:ObservabilityContract."@en ;
+    ns1:contractVersion ex:ex22_Version ;
+    ns1:inputPort ex:ex20_InputPort ;
+    ns1:outputPort ex:ex21_OutputPort .
+
+ex:ex8_SLI a observe:SLI ;
+    rdfs:label "Example SLI"@en ;
+    rdfs:comment "Example instance of observe:SLI."@en ;
+    observe:measuresSLO ex:ex9_SLO .
+
+ex:ex9_SLO a observe:SLO ;
+    rdfs:label "Example SLO"@en ;
+    rdfs:comment "Example instance of observe:SLO."@en ;
+    observe:hasErrorBudget ex:ex2_ErrorBudget .
+
+ex:ex10_Span a observe:Span ;
+    rdfs:label "Example Span"@en ;
+    rdfs:comment "Example instance of observe:Span."@en ;
+    observe:parentSpan ex:ex10_Span ;
+    observe:partOfTrace ex:ex12_Trace ;
+    observe:usesAttribute ex:ex11_TelemetryAttribute .
+

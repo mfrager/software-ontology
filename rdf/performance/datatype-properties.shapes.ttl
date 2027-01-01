@@ -1,0 +1,27 @@
+@prefix performance: <https://schema.example.org/se/performance#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/performance#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:budgetValuePropertyShape a sh:NodeShape ;
+    rdfs:label "Budget Value property shape"@en ;
+    rdfs:comment "Checks values of performance:budgetValue. Budget value."@en ;
+    sh:property [ sh:datatype xsd:duration ;
+            sh:path performance:budgetValue ] ;
+    sh:targetSubjectsOf performance:budgetValue .
+
+shape:targetThroughputPropertyShape a sh:NodeShape ;
+    rdfs:label "Target Throughput property shape"@en ;
+    rdfs:comment "Checks values of performance:targetThroughput. Target throughput."@en ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:path performance:targetThroughput ] ;
+    sh:targetSubjectsOf performance:targetThroughput .
+
+shape:utilizationValuePropertyShape a sh:NodeShape ;
+    rdfs:label "Utilization Value property shape"@en ;
+    rdfs:comment "Checks values of performance:utilizationValue. Utilization value."@en ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:path performance:utilizationValue ] ;
+    sh:targetSubjectsOf performance:utilizationValue .
+

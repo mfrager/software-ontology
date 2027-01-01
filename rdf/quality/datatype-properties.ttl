@@ -1,0 +1,37 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix quality: <https://schema.example.org/se/quality#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+quality:assessmentResult a owl:DatatypeProperty ;
+    rdfs:label "Assessment Result"@en ;
+    rdfs:comment "Pass, fail, or partial."@en ;
+    rdfs:domain quality:QualityAssessment ;
+    rdfs:isDefinedBy <https://schema.example.org/se/quality> ;
+    rdfs:range xsd:string .
+
+quality:measuredValue a owl:DatatypeProperty ;
+    rdfs:label "Measured Value"@en ;
+    rdfs:comment "Measured value."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first quality:QualityProfile ;
+            rdf:rest ( quality:QualityMetric ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/quality> ;
+    rdfs:range xsd:decimal .
+
+quality:qualityScore a owl:DatatypeProperty ;
+    rdfs:label "Quality Score"@en ;
+    rdfs:comment "Overall score; subproperty of `core:qualityScore`."@en ;
+    rdfs:domain <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/quality> ;
+    rdfs:range xsd:decimal ;
+    rdfs:subPropertyOf <https://schema.example.org/se/core#qualityScore> .
+
+quality:thresholdValue a owl:DatatypeProperty ;
+    rdfs:label "Threshold Value"@en ;
+    rdfs:comment "Threshold value."@en ;
+    rdfs:domain quality:QualityThreshold ;
+    rdfs:isDefinedBy <https://schema.example.org/se/quality> ;
+    rdfs:range rdfs:Literal .
+

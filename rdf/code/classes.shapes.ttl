@@ -1,0 +1,383 @@
+@prefix code: <https://schema.example.org/se/code#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/code#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:AnnotationShape a sh:NodeShape ;
+    rdfs:label "Annotation class shape"@en ;
+    rdfs:comment "Checks label and description on code:Annotation instances."@en ;
+    sh:property [ sh:message "Every code:Annotation instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every code:Annotation instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass code:Annotation .
+
+shape:BranchShape a sh:NodeShape ;
+    rdfs:label "Branch class shape"@en ;
+    rdfs:comment "Checks label and description on code:Branch instances."@en ;
+    sh:property [ sh:message "Every code:Branch instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every code:Branch instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass code:Branch .
+
+shape:ClassShape a sh:NodeShape ;
+    rdfs:label "Class class shape"@en ;
+    rdfs:comment "Checks label and description on code:Class instances."@en ;
+    sh:property [ sh:message "Every code:Class instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every code:Class instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass code:Class .
+
+shape:CodeBlockShape a sh:NodeShape ;
+    rdfs:label "Code Block class shape"@en ;
+    rdfs:comment "Checks label and description on code:CodeBlock instances."@en ;
+    sh:property [ sh:message "Every code:CodeBlock instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every code:CodeBlock instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass code:CodeBlock .
+
+shape:CodeFragmentShape a sh:NodeShape ;
+    rdfs:label "Code Fragment class shape"@en ;
+    rdfs:comment "Checks label and description on code:CodeFragment instances."@en ;
+    sh:property [ sh:message "Every code:CodeFragment instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every code:CodeFragment instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass code:CodeFragment .
+
+shape:CodeTemplateShape a sh:NodeShape ;
+    rdfs:label "Code Template class shape"@en ;
+    rdfs:comment "Checks label and description on code:CodeTemplate instances."@en ;
+    sh:property [ sh:message "Every code:CodeTemplate instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every code:CodeTemplate instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass code:CodeTemplate .
+
+shape:CommitShape a sh:NodeShape ;
+    rdfs:label "Commit class shape"@en ;
+    rdfs:comment "Checks label and description on code:Commit instances."@en ;
+    sh:property [ sh:message "Every code:Commit instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every code:Commit instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass code:Commit .
+
+shape:ConstantShape a sh:NodeShape ;
+    rdfs:label "Constant class shape"@en ;
+    rdfs:comment "Checks label and description on code:Constant instances."@en ;
+    sh:property [ sh:message "Every code:Constant instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every code:Constant instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass code:Constant .
+
+shape:DecoratorShape a sh:NodeShape ;
+    rdfs:label "Decorator class shape"@en ;
+    rdfs:comment "Checks label and description on code:Decorator instances."@en ;
+    sh:property [ sh:message "Every code:Decorator instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every code:Decorator instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass code:Decorator .
+
+shape:DependencyReferenceShape a sh:NodeShape ;
+    rdfs:label "Dependency Reference class shape"@en ;
+    rdfs:comment "Checks label and description on code:DependencyReference instances."@en ;
+    sh:property [ sh:message "Every code:DependencyReference instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every code:DependencyReference instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass code:DependencyReference .
+
+shape:DirectoryShape a sh:NodeShape ;
+    rdfs:label "Directory class shape"@en ;
+    rdfs:comment "Checks label and description on code:Directory instances."@en ;
+    sh:property [ sh:message "Every code:Directory instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every code:Directory instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass code:Directory .
+
+shape:EnumShape a sh:NodeShape ;
+    rdfs:label "Enum class shape"@en ;
+    rdfs:comment "Checks label and description on code:Enum instances."@en ;
+    sh:property [ sh:message "Every code:Enum instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every code:Enum instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass code:Enum .
+
+shape:ExportShape a sh:NodeShape ;
+    rdfs:label "Export class shape"@en ;
+    rdfs:comment "Checks label and description on code:Export instances."@en ;
+    sh:property [ sh:message "Every code:Export instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every code:Export instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass code:Export .
+
+shape:FunctionShape a sh:NodeShape ;
+    rdfs:label "Function class shape"@en ;
+    rdfs:comment "Checks label and description on code:Function instances."@en ;
+    sh:property [ sh:message "Every code:Function instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every code:Function instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass code:Function .
+
+shape:GeneratedCodeShape a sh:NodeShape ;
+    rdfs:label "Generated Code class shape"@en ;
+    rdfs:comment "Checks label and description on code:GeneratedCode instances."@en ;
+    sh:property [ sh:message "Every code:GeneratedCode instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every code:GeneratedCode instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass code:GeneratedCode .
+
+shape:GenericTypeShape a sh:NodeShape ;
+    rdfs:label "Generic Type class shape"@en ;
+    rdfs:comment "Checks label and description on code:GenericType instances."@en ;
+    sh:property [ sh:message "Every code:GenericType instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every code:GenericType instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass code:GenericType .
+
+shape:ImportShape a sh:NodeShape ;
+    rdfs:label "Import class shape"@en ;
+    rdfs:comment "Checks label and description on code:Import instances."@en ;
+    sh:property [ sh:message "Every code:Import instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every code:Import instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass code:Import .
+
+shape:InterfaceShape a sh:NodeShape ;
+    rdfs:label "Interface class shape"@en ;
+    rdfs:comment "Checks label and description on code:Interface instances."@en ;
+    sh:property [ sh:message "Every code:Interface instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every code:Interface instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass code:Interface .
+
+shape:MethodShape a sh:NodeShape ;
+    rdfs:label "Method class shape"@en ;
+    rdfs:comment "Checks label and description on code:Method instances."@en ;
+    sh:property [ sh:message "Every code:Method instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every code:Method instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass code:Method .
+
+shape:ModuleShape a sh:NodeShape ;
+    rdfs:label "Module class shape"@en ;
+    rdfs:comment "Checks label and description on code:Module instances."@en ;
+    sh:property [ sh:message "Every code:Module instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every code:Module instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass code:Module .
+
+shape:NamespaceShape a sh:NodeShape ;
+    rdfs:label "Namespace class shape"@en ;
+    rdfs:comment "Checks label and description on code:Namespace instances."@en ;
+    sh:property [ sh:message "Every code:Namespace instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every code:Namespace instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass code:Namespace .
+
+shape:PackageShape a sh:NodeShape ;
+    rdfs:label "Package class shape"@en ;
+    rdfs:comment "Checks label and description on code:Package instances."@en ;
+    sh:property [ sh:message "Every code:Package instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every code:Package instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass code:Package .
+
+shape:PullRequestShape a sh:NodeShape ;
+    rdfs:label "Pull Request class shape"@en ;
+    rdfs:comment "Checks label and description on code:PullRequest instances."@en ;
+    sh:property [ sh:message "Every code:PullRequest instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every code:PullRequest instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass code:PullRequest .
+
+shape:RepositoryShape a sh:NodeShape ;
+    rdfs:label "Repository class shape"@en ;
+    rdfs:comment "Checks label and description on code:Repository instances."@en ;
+    sh:property [ sh:message "Every code:Repository instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every code:Repository instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass code:Repository .
+
+shape:SourceFileShape a sh:NodeShape ;
+    rdfs:label "Source File class shape"@en ;
+    rdfs:comment "Checks label and description on code:SourceFile instances."@en ;
+    sh:property [ sh:message "Every code:SourceFile instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every code:SourceFile instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass code:SourceFile .
+
+shape:SymbolShape a sh:NodeShape ;
+    rdfs:label "Symbol class shape"@en ;
+    rdfs:comment "Checks label and description on code:Symbol instances."@en ;
+    sh:property [ sh:message "Every code:Symbol instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every code:Symbol instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass code:Symbol .
+
+shape:TagShape a sh:NodeShape ;
+    rdfs:label "Tag class shape"@en ;
+    rdfs:comment "Checks label and description on code:Tag instances."@en ;
+    sh:property [ sh:message "Every code:Tag instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every code:Tag instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass code:Tag .
+
+shape:TypeShape a sh:NodeShape ;
+    rdfs:label "Type class shape"@en ;
+    rdfs:comment "Checks label and description on code:Type instances."@en ;
+    sh:property [ sh:message "Every code:Type instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every code:Type instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass code:Type .
+
+shape:VariableShape a sh:NodeShape ;
+    rdfs:label "Variable class shape"@en ;
+    rdfs:comment "Checks label and description on code:Variable instances."@en ;
+    sh:property [ sh:message "Every code:Variable instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every code:Variable instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass code:Variable .
+

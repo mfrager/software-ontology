@@ -1,0 +1,127 @@
+@prefix experiment: <https://schema.example.org/se/experiment#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+experiment:assignedSubject a owl:ObjectProperty ;
+    rdfs:label "Assigned Subject"@en ;
+    rdfs:comment "Assigned subject."@en ;
+    rdfs:domain experiment:Assignment ;
+    rdfs:isDefinedBy <https://schema.example.org/se/experiment> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/auth#Principal> ;
+            rdf:rest ( <https://schema.example.org/se/tenancy#Tenant> ) ] .
+
+experiment:assignedToVariant a owl:ObjectProperty ;
+    rdfs:label "Assigned To Variant"@en ;
+    rdfs:comment "Assigned variant."@en ;
+    rdfs:domain experiment:Assignment ;
+    rdfs:isDefinedBy <https://schema.example.org/se/experiment> ;
+    rdfs:range experiment:ExperimentVariant .
+
+experiment:constrainsFeature a owl:ObjectProperty ;
+    rdfs:label "Constrains Feature"@en ;
+    rdfs:comment "Constrained feature."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first experiment:FeatureConstraint ;
+            rdf:rest ( experiment:FeatureModel ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/experiment> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first experiment:FeatureFlag ;
+            rdf:rest ( <https://schema.example.org/se/core#KnowledgeObject> ) ] .
+
+experiment:exposesVariant a owl:ObjectProperty ;
+    rdfs:label "Exposes Variant"@en ;
+    rdfs:comment "Exposed variant."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first experiment:Experiment ;
+            rdf:rest ( experiment:Rollout ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/experiment> ;
+    rdfs:range experiment:ExperimentVariant .
+
+experiment:guardedBy a owl:ObjectProperty ;
+    rdfs:label "Guarded By"@en ;
+    rdfs:comment "Guardrail metric."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first experiment:Experiment ;
+            rdf:rest ( experiment:Rollout ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/experiment> ;
+    rdfs:range experiment:GuardrailMetric .
+
+experiment:hasExposure a owl:ObjectProperty ;
+    rdfs:label "Has Exposure"@en ;
+    rdfs:comment "Exposure record."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first experiment:Experiment ;
+            rdf:rest ( experiment:ExperimentVariant ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/experiment> ;
+    rdfs:range experiment:ExposureRecord .
+
+experiment:hasFeatureConstraint a owl:ObjectProperty ;
+    rdfs:label "Has Feature Constraint"@en ;
+    rdfs:comment "Feature constraint."@en ;
+    rdfs:domain experiment:FeatureModel ;
+    rdfs:isDefinedBy <https://schema.example.org/se/experiment> ;
+    rdfs:range experiment:FeatureConstraint .
+
+experiment:hasFeatureModel a owl:ObjectProperty ;
+    rdfs:label "Has Feature Model"@en ;
+    rdfs:comment "Feature model."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/core#Artifact> ;
+            rdf:rest ( <https://schema.example.org/se/commerce#Product> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/experiment> ;
+    rdfs:range experiment:FeatureModel .
+
+experiment:hasRule a owl:ObjectProperty ;
+    rdfs:label "Has Rule"@en ;
+    rdfs:comment "Flag rule."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first experiment:FeatureFlag ;
+            rdf:rest ( experiment:Rollout ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/experiment> ;
+    rdfs:range experiment:FlagRule .
+
+experiment:measuresExperiment a owl:ObjectProperty ;
+    rdfs:label "Measures Experiment"@en ;
+    rdfs:comment "Experiment metric."@en ;
+    rdfs:domain experiment:Experiment ;
+    rdfs:isDefinedBy <https://schema.example.org/se/experiment> ;
+    rdfs:range experiment:ExperimentMetric .
+
+experiment:promotedFlag a owl:ObjectProperty ;
+    rdfs:label "Promoted Flag"@en ;
+    rdfs:comment "Promoted flag."@en ;
+    rdfs:domain experiment:CanaryRelease ;
+    rdfs:isDefinedBy <https://schema.example.org/se/experiment> ;
+    rdfs:range experiment:FeatureFlag .
+
+experiment:targetSegment a owl:ObjectProperty ;
+    rdfs:label "Target Segment"@en ;
+    rdfs:comment "Target segment."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first experiment:Rollout ;
+            rdf:rest ( experiment:FlagRule ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/experiment> ;
+    rdfs:range experiment:TargetSegment .
+
+experiment:targetsFlag a owl:ObjectProperty ;
+    rdfs:label "Targets Flag"@en ;
+    rdfs:comment "Target flag."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first experiment:FlagRule ;
+            rdf:rest ( experiment:Experiment experiment:Rollout ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/experiment> ;
+    rdfs:range experiment:FeatureFlag .
+
+experiment:validInConfiguration a owl:ObjectProperty ;
+    rdfs:label "Valid In Configuration"@en ;
+    rdfs:comment "Allowed configuration."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first experiment:FeatureFlag ;
+            rdf:rest ( <https://schema.example.org/se/core#KnowledgeObject> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/experiment> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first experiment:ConfigurationSpace ;
+            rdf:rest ( experiment:ValidConfiguration ) ] .
+

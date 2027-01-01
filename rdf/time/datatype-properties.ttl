@@ -1,0 +1,33 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix time1: <https://schema.example.org/se/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+time1:durationValue a owl:DatatypeProperty ;
+    rdfs:label "Duration Value"@en ;
+    rdfs:comment "Duration."@en ;
+    rdfs:domain time1:Duration ;
+    rdfs:isDefinedBy <https://schema.example.org/se/time> ;
+    rdfs:range xsd:duration .
+
+time1:endTime a owl:DatatypeProperty ;
+    rdfs:label "End Time"@en ;
+    rdfs:comment "End."@en ;
+    rdfs:domain time1:Interval ;
+    rdfs:isDefinedBy <https://schema.example.org/se/time> ;
+    rdfs:range xsd:dateTime .
+
+time1:recurrenceExpression a owl:DatatypeProperty ;
+    rdfs:label "Recurrence Expression"@en ;
+    rdfs:comment "Recurrence expression."@en ;
+    rdfs:domain time1:RecurrenceRule ;
+    rdfs:isDefinedBy <https://schema.example.org/se/time> ;
+    rdfs:range xsd:string .
+
+time1:startTime a owl:DatatypeProperty ;
+    rdfs:label "Start Time"@en ;
+    rdfs:comment "Start."@en ;
+    rdfs:domain time1:Interval ;
+    rdfs:isDefinedBy <https://schema.example.org/se/time> ;
+    rdfs:range xsd:dateTime .
+

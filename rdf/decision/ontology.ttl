@@ -1,0 +1,17 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://schema.example.org/se/decision> a owl:Ontology ;
+    rdfs:label "Business rules and decisions"@en ;
+    dct:description "Model executable business rules and decision logic, separate from authorization policy."@en ;
+    dct:title "Business rules and decisions"@en ;
+    rdfs:comment "Model executable business rules and decision logic, separate from authorization policy."@en ;
+    owl:imports <https://schema.example.org/se/core>,
+        <https://schema.example.org/se/data>,
+        <https://schema.example.org/se/domain>,
+        <https://schema.example.org/se/knowledge>,
+        <https://schema.example.org/se/test> ;
+    owl:versionIRI <https://schema.example.org/se/decision/1.0.0> ;
+    owl:versionInfo "1.0.0" .
+

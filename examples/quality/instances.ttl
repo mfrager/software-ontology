@@ -1,0 +1,87 @@
+@prefix ex: <https://schema.example.org/examples/quality#> .
+@prefix ns1: <https://schema.example.org/se/requirement#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix quality: <https://schema.example.org/se/quality#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:ex1_QualityAssessment a quality:QualityAssessment ;
+    rdfs:label "Example Quality Assessment"@en ;
+    rdfs:comment "Example instance of quality:QualityAssessment."@en ;
+    quality:assessedBy ex:ex11_Agent ;
+    quality:assessmentResult "example"^^xsd:string ;
+    quality:hasViolation ex:ex10_QualityViolation .
+
+ex:ex3_QualityImprovement a quality:QualityImprovement ;
+    rdfs:label "Example Quality Improvement"@en ;
+    rdfs:comment "Example instance of quality:QualityImprovement."@en ;
+    quality:improvementProposal ex:ex12_EvolutionProposal ;
+    quality:improves ex:ex13_KnowledgeObject .
+
+ex:ex5_QualityModel a quality:QualityModel ;
+    rdfs:label "Example Quality Model"@en ;
+    rdfs:comment "Example instance of quality:QualityModel."@en ;
+    quality:hasAttribute ex:ex2_QualityAttribute .
+
+ex:ex6_QualityProfile a quality:QualityProfile ;
+    rdfs:label "Example Quality Profile"@en ;
+    rdfs:comment "Example instance of quality:QualityProfile."@en ;
+    quality:hasMetric ex:ex4_QualityMetric ;
+    quality:hasTradeoff ex:ex9_QualityTradeoff ;
+    quality:measuredValue 0.5 ;
+    quality:profileOf ex:ex14_Artifact .
+
+ex:ex7_QualityRequirement a quality:QualityRequirement ;
+    rdfs:label "Example Quality Requirement"@en ;
+    rdfs:comment "Example instance of quality:QualityRequirement."@en ;
+    quality:hasThreshold ex:ex8_QualityThreshold ;
+    ns1:hasAcceptanceCriterion ex:ex15_AcceptanceCriterion ;
+    ns1:verificationMethod ex:ex16_VerificationMethod .
+
+ex:ex10_QualityViolation a quality:QualityViolation ;
+    rdfs:label "Example Quality Violation"@en ;
+    rdfs:comment "Example instance of quality:QualityViolation."@en .
+
+ex:ex11_Agent a prov:Agent ;
+    rdfs:label "Example Agent"@en ;
+    rdfs:comment "Example instance of prov:Agent."@en .
+
+ex:ex12_EvolutionProposal a <https://schema.example.org/se/governance#EvolutionProposal> ;
+    rdfs:label "Example Evolution Proposal"@en ;
+    rdfs:comment "Example instance of governance:EvolutionProposal."@en .
+
+ex:ex13_KnowledgeObject a <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:label "Example Knowledge Object"@en ;
+    rdfs:comment "Example instance of core:KnowledgeObject."@en ;
+    quality:qualityScore 0.5 .
+
+ex:ex14_Artifact a <https://schema.example.org/se/core#Artifact> ;
+    rdfs:label "Example Artifact"@en ;
+    rdfs:comment "Example instance of core:Artifact."@en .
+
+ex:ex15_AcceptanceCriterion a ns1:AcceptanceCriterion ;
+    rdfs:label "Example Acceptance Criterion"@en ;
+    rdfs:comment "Example instance of requirement:AcceptanceCriterion."@en .
+
+ex:ex16_VerificationMethod a <https://schema.example.org/se/test#VerificationMethod> ;
+    rdfs:label "Example Verification Method"@en ;
+    rdfs:comment "Example instance of test:VerificationMethod."@en .
+
+ex:ex4_QualityMetric a quality:QualityMetric ;
+    rdfs:label "Example Quality Metric"@en ;
+    rdfs:comment "Example instance of quality:QualityMetric."@en ;
+    quality:measuresAttribute ex:ex2_QualityAttribute .
+
+ex:ex8_QualityThreshold a quality:QualityThreshold ;
+    rdfs:label "Example Quality Threshold"@en ;
+    rdfs:comment "Example instance of quality:QualityThreshold."@en ;
+    quality:thresholdValue 0.5 .
+
+ex:ex9_QualityTradeoff a quality:QualityTradeoff ;
+    rdfs:label "Example Quality Tradeoff"@en ;
+    rdfs:comment "Example instance of quality:QualityTradeoff."@en .
+
+ex:ex2_QualityAttribute a quality:QualityAttribute ;
+    rdfs:label "Example Quality Attribute"@en ;
+    rdfs:comment "Example instance of quality:QualityAttribute."@en .
+

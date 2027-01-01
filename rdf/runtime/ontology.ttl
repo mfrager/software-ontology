@@ -1,0 +1,16 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://schema.example.org/se/runtime> a owl:Ontology ;
+    rdfs:label "Runtime operations"@en ;
+    dct:description "Describe running services and links among runtime resources; model logs, metrics, traces, alerts, and SLOs with OpenTelemetry-aligned semantics."@en ;
+    dct:title "Runtime operations"@en ;
+    rdfs:comment "Describe running services and links among runtime resources; model logs, metrics, traces, alerts, and SLOs with OpenTelemetry-aligned semantics."@en ;
+    owl:imports <https://schema.example.org/se/architecture>,
+        <https://schema.example.org/se/auth>,
+        <https://schema.example.org/se/core>,
+        <https://schema.example.org/se/deploy> ;
+    owl:versionIRI <https://schema.example.org/se/runtime/1.0.0> ;
+    owl:versionInfo "1.0.0" .
+

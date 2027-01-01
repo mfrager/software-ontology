@@ -1,0 +1,287 @@
+@prefix ops: <https://schema.example.org/se/ops#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/ops#> .
+
+shape:alertRouteTargetPropertyShape a sh:NodeShape ;
+    rdfs:label "Alert Route Target property shape"@en ;
+    rdfs:comment "Checks values of ops:alertRouteTarget. Route target."@en ;
+    sh:property [ sh:or ( [ sh:class ops:OperationsTeam ] [ sh:class <https://schema.example.org/se/auth#Principal> ] [ sh:class <https://schema.example.org/se/runtime#OnCallSchedule> ] ) ;
+            sh:path ops:alertRouteTarget ] ;
+    sh:targetSubjectsOf ops:alertRouteTarget .
+
+shape:approvedByBoardPropertyShape a sh:NodeShape ;
+    rdfs:label "Approved By Board property shape"@en ;
+    rdfs:comment "Checks values of ops:approvedByBoard. Approving board."@en ;
+    sh:property [ sh:class ops:ChangeAdvisoryBoard ;
+            sh:path ops:approvedByBoard ] ;
+    sh:targetSubjectsOf ops:approvedByBoard .
+
+shape:baselineIncludesPropertyShape a sh:NodeShape ;
+    rdfs:label "Baseline Includes property shape"@en ;
+    rdfs:comment "Checks values of ops:baselineIncludes. CI in baseline."@en ;
+    sh:property [ sh:class ops:ConfigurationItem ;
+            sh:path ops:baselineIncludes ] ;
+    sh:targetSubjectsOf ops:baselineIncludes .
+
+shape:changeOfPropertyShape a sh:NodeShape ;
+    rdfs:label "Change Of property shape"@en ;
+    rdfs:comment "Checks values of ops:changeOf. Changed item."@en ;
+    sh:property [ sh:or ( [ sh:class ops:ConfigurationItem ] [ sh:class <https://schema.example.org/se/devops#ChangeRequest> ] ) ;
+            sh:path ops:changeOf ] ;
+    sh:targetSubjectsOf ops:changeOf .
+
+shape:configurationOfPropertyShape a sh:NodeShape ;
+    rdfs:label "Configuration Of property shape"@en ;
+    rdfs:comment "Checks values of ops:configurationOf. Represented asset or service."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/core#Artifact> ] [ sh:class <https://schema.example.org/se/deploy#InfrastructureResource> ] [ sh:class <https://schema.example.org/se/hardware#HardwareAsset> ] ) ;
+            sh:path ops:configurationOf ] ;
+    sh:targetSubjectsOf ops:configurationOf .
+
+shape:executesRunbookPropertyShape a sh:NodeShape ;
+    rdfs:label "Executes Runbook property shape"@en ;
+    rdfs:comment "Checks values of ops:executesRunbook. Executed runbook."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/documentation#Runbook> ] [ sh:class <https://schema.example.org/se/runtime#Runbook> ] ) ;
+            sh:path ops:executesRunbook ] ;
+    sh:targetSubjectsOf ops:executesRunbook .
+
+shape:fulfilledByPropertyShape a sh:NodeShape ;
+    rdfs:label "Fulfilled By property shape"@en ;
+    rdfs:comment "Checks values of ops:fulfilledBy. Fulfillment record."@en ;
+    sh:property [ sh:or ( [ sh:class ops:ServiceDeskTicket ] [ sh:class <https://schema.example.org/se/delivery#WorkItem> ] ) ;
+            sh:path ops:fulfilledBy ] ;
+    sh:targetSubjectsOf ops:fulfilledBy .
+
+shape:handoverToPropertyShape a sh:NodeShape ;
+    rdfs:label "Handover To property shape"@en ;
+    rdfs:comment "Checks values of ops:handoverTo. Receiving team or shift."@en ;
+    sh:property [ sh:or ( [ sh:class ops:OperationsTeam ] [ sh:class ops:Shift ] ) ;
+            sh:path ops:handoverTo ] ;
+    sh:targetSubjectsOf ops:handoverTo .
+
+shape:hasAlertRoutePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Alert Route property shape"@en ;
+    rdfs:comment "Checks values of ops:hasAlertRoute. Alert route."@en ;
+    sh:property [ sh:class ops:AlertRoute ;
+            sh:path ops:hasAlertRoute ] ;
+    sh:targetSubjectsOf ops:hasAlertRoute .
+
+shape:hasBaselinePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Baseline property shape"@en ;
+    rdfs:comment "Checks values of ops:hasBaseline. Configuration baseline."@en ;
+    sh:property [ sh:class ops:ConfigurationBaseline ;
+            sh:path ops:hasBaseline ] ;
+    sh:targetSubjectsOf ops:hasBaseline .
+
+shape:hasCapacityReviewPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Capacity Review property shape"@en ;
+    rdfs:comment "Checks values of ops:hasCapacityReview. Capacity review."@en ;
+    sh:property [ sh:class ops:CapacityReview ;
+            sh:path ops:hasCapacityReview ] ;
+    sh:targetSubjectsOf ops:hasCapacityReview .
+
+shape:hasCatalogItemPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Catalog Item property shape"@en ;
+    rdfs:comment "Checks values of ops:hasCatalogItem. Catalog item."@en ;
+    sh:property [ sh:class ops:ServiceCatalogItem ;
+            sh:path ops:hasCatalogItem ] ;
+    sh:targetSubjectsOf ops:hasCatalogItem .
+
+shape:hasChangeRecordPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Change Record property shape"@en ;
+    rdfs:comment "Checks values of ops:hasChangeRecord. Change record."@en ;
+    sh:property [ sh:class ops:ChangeRecord ;
+            sh:path ops:hasChangeRecord ] ;
+    sh:targetSubjectsOf ops:hasChangeRecord .
+
+shape:hasConfigurationItemPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Configuration Item property shape"@en ;
+    rdfs:comment "Checks values of ops:hasConfigurationItem. Configuration item."@en ;
+    sh:property [ sh:class ops:ConfigurationItem ;
+            sh:path ops:hasConfigurationItem ] ;
+    sh:targetSubjectsOf ops:hasConfigurationItem .
+
+shape:hasCorrectiveActionPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Corrective Action property shape"@en ;
+    rdfs:comment "Checks values of ops:hasCorrectiveAction. Corrective action."@en ;
+    sh:property [ sh:class ops:CorrectiveAction ;
+            sh:path ops:hasCorrectiveAction ] ;
+    sh:targetSubjectsOf ops:hasCorrectiveAction .
+
+shape:hasEscalationMatrixPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Escalation Matrix property shape"@en ;
+    rdfs:comment "Checks values of ops:hasEscalationMatrix. Escalation matrix."@en ;
+    sh:property [ sh:class ops:EscalationMatrix ;
+            sh:path ops:hasEscalationMatrix ] ;
+    sh:targetSubjectsOf ops:hasEscalationMatrix .
+
+shape:hasHandoverPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Handover property shape"@en ;
+    rdfs:comment "Checks values of ops:hasHandover. Handover."@en ;
+    sh:property [ sh:class ops:Handover ;
+            sh:path ops:hasHandover ] ;
+    sh:targetSubjectsOf ops:hasHandover .
+
+shape:hasHealthReviewPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Health Review property shape"@en ;
+    rdfs:comment "Checks values of ops:hasHealthReview. Health review."@en ;
+    sh:property [ sh:class ops:ServiceHealthReview ;
+            sh:path ops:hasHealthReview ] ;
+    sh:targetSubjectsOf ops:hasHealthReview .
+
+shape:hasIncidentRecordPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Incident Record property shape"@en ;
+    rdfs:comment "Checks values of ops:hasIncidentRecord. Incident record."@en ;
+    sh:property [ sh:class ops:IncidentRecord ;
+            sh:path ops:hasIncidentRecord ] ;
+    sh:targetSubjectsOf ops:hasIncidentRecord .
+
+shape:hasMaintenancePlanPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Maintenance Plan property shape"@en ;
+    rdfs:comment "Checks values of ops:hasMaintenancePlan. Maintenance plan."@en ;
+    sh:property [ sh:class ops:MaintenancePlan ;
+            sh:path ops:hasMaintenancePlan ] ;
+    sh:targetSubjectsOf ops:hasMaintenancePlan .
+
+shape:hasMaintenanceTaskPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Maintenance Task property shape"@en ;
+    rdfs:comment "Checks values of ops:hasMaintenanceTask. Maintenance task."@en ;
+    sh:property [ sh:class ops:MaintenanceTask ;
+            sh:path ops:hasMaintenanceTask ] ;
+    sh:targetSubjectsOf ops:hasMaintenanceTask .
+
+shape:hasOperationalRiskPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Operational Risk property shape"@en ;
+    rdfs:comment "Checks values of ops:hasOperationalRisk. Operational risk."@en ;
+    sh:property [ sh:class ops:OperationalRisk ;
+            sh:path ops:hasOperationalRisk ] ;
+    sh:targetSubjectsOf ops:hasOperationalRisk .
+
+shape:hasOperationsTeamPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Operations Team property shape"@en ;
+    rdfs:comment "Checks values of ops:hasOperationsTeam. Operating team."@en ;
+    sh:property [ sh:class ops:OperationsTeam ;
+            sh:path ops:hasOperationsTeam ] ;
+    sh:targetSubjectsOf ops:hasOperationsTeam .
+
+shape:hasPostmortemPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Postmortem property shape"@en ;
+    rdfs:comment "Checks values of ops:hasPostmortem. Postmortem."@en ;
+    sh:property [ sh:class ops:Postmortem ;
+            sh:path ops:hasPostmortem ] ;
+    sh:targetSubjectsOf ops:hasPostmortem .
+
+shape:hasProblemRecordPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Problem Record property shape"@en ;
+    rdfs:comment "Checks values of ops:hasProblemRecord. Problem record."@en ;
+    sh:property [ sh:class ops:ProblemRecord ;
+            sh:path ops:hasProblemRecord ] ;
+    sh:targetSubjectsOf ops:hasProblemRecord .
+
+shape:hasReadinessReviewPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Readiness Review property shape"@en ;
+    rdfs:comment "Checks values of ops:hasReadinessReview. Readiness review."@en ;
+    sh:property [ sh:class ops:OperationalReadinessReview ;
+            sh:path ops:hasReadinessReview ] ;
+    sh:targetSubjectsOf ops:hasReadinessReview .
+
+shape:hasRelationshipPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Relationship property shape"@en ;
+    rdfs:comment "Checks values of ops:hasRelationship. CI relationship."@en ;
+    sh:property [ sh:class ops:ConfigurationRelationship ;
+            sh:path ops:hasRelationship ] ;
+    sh:targetSubjectsOf ops:hasRelationship .
+
+shape:hasShiftPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Shift property shape"@en ;
+    rdfs:comment "Checks values of ops:hasShift. Shift."@en ;
+    sh:property [ sh:class ops:Shift ;
+            sh:path ops:hasShift ] ;
+    sh:targetSubjectsOf ops:hasShift .
+
+shape:hasShiftSchedulePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Shift Schedule property shape"@en ;
+    rdfs:comment "Checks values of ops:hasShiftSchedule. Shift schedule."@en ;
+    sh:property [ sh:class ops:ShiftSchedule ;
+            sh:path ops:hasShiftSchedule ] ;
+    sh:targetSubjectsOf ops:hasShiftSchedule .
+
+shape:hasTimelineEntryPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Timeline Entry property shape"@en ;
+    rdfs:comment "Checks values of ops:hasTimelineEntry. Timeline entry."@en ;
+    sh:property [ sh:class ops:IncidentTimelineEntry ;
+            sh:path ops:hasTimelineEntry ] ;
+    sh:targetSubjectsOf ops:hasTimelineEntry .
+
+shape:incidentOfPropertyShape a sh:NodeShape ;
+    rdfs:label "Incident Of property shape"@en ;
+    rdfs:comment "Checks values of ops:incidentOf. Affected item."@en ;
+    sh:property [ sh:or ( [ sh:class ops:ConfigurationItem ] [ sh:class <https://schema.example.org/se/runtime#RuntimeService> ] ) ;
+            sh:path ops:incidentOf ] ;
+    sh:targetSubjectsOf ops:incidentOf .
+
+shape:maintenanceForPropertyShape a sh:NodeShape ;
+    rdfs:label "Maintenance For property shape"@en ;
+    rdfs:comment "Checks values of ops:maintenanceFor. Maintained item."@en ;
+    sh:property [ sh:or ( [ sh:class ops:ConfigurationItem ] [ sh:class <https://schema.example.org/se/runtime#RuntimeService> ] ) ;
+            sh:path ops:maintenanceFor ] ;
+    sh:targetSubjectsOf ops:maintenanceFor .
+
+shape:maintenanceWindowPropertyShape a sh:NodeShape ;
+    rdfs:label "Maintenance Window property shape"@en ;
+    rdfs:comment "Checks values of ops:maintenanceWindow. Window."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/deploy#MaintenanceWindow> ;
+            sh:path ops:maintenanceWindow ] ;
+    sh:targetSubjectsOf ops:maintenanceWindow .
+
+shape:postmortemActionPropertyShape a sh:NodeShape ;
+    rdfs:label "Postmortem Action property shape"@en ;
+    rdfs:comment "Checks values of ops:postmortemAction. Follow-up action."@en ;
+    sh:property [ sh:or ( [ sh:class ops:ActionItem ] [ sh:class ops:CorrectiveAction ] ) ;
+            sh:path ops:postmortemAction ] ;
+    sh:targetSubjectsOf ops:postmortemAction .
+
+shape:problemHasKnownErrorPropertyShape a sh:NodeShape ;
+    rdfs:label "Problem Has Known Error property shape"@en ;
+    rdfs:comment "Checks values of ops:problemHasKnownError. Known error."@en ;
+    sh:property [ sh:class ops:KnownError ;
+            sh:path ops:problemHasKnownError ] ;
+    sh:targetSubjectsOf ops:problemHasKnownError .
+
+shape:relatedCIPropertyShape a sh:NodeShape ;
+    rdfs:label "Related CI property shape"@en ;
+    rdfs:comment "Checks values of ops:relatedCI. Related CI."@en ;
+    sh:property [ sh:class ops:ConfigurationItem ;
+            sh:path ops:relatedCI ] ;
+    sh:targetSubjectsOf ops:relatedCI .
+
+shape:requestedByPropertyShape a sh:NodeShape ;
+    rdfs:label "Requested By property shape"@en ;
+    rdfs:comment "Checks values of ops:requestedBy. Requester."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/auth#Principal> ] [ sh:class <https://schema.example.org/se/domain#BusinessActor> ] ) ;
+            sh:path ops:requestedBy ] ;
+    sh:targetSubjectsOf ops:requestedBy .
+
+shape:requestsServicePropertyShape a sh:NodeShape ;
+    rdfs:label "Requests Service property shape"@en ;
+    rdfs:comment "Checks values of ops:requestsService. Requested service."@en ;
+    sh:property [ sh:class ops:ServiceCatalogItem ;
+            sh:path ops:requestsService ] ;
+    sh:targetSubjectsOf ops:requestsService .
+
+shape:runbookForPropertyShape a sh:NodeShape ;
+    rdfs:label "Runbook For property shape"@en ;
+    rdfs:comment "Checks values of ops:runbookFor. For incident."@en ;
+    sh:property [ sh:or ( [ sh:class ops:IncidentRecord ] [ sh:class <https://schema.example.org/se/runtime#OperationalIncident> ] ) ;
+            sh:path ops:runbookFor ] ;
+    sh:targetSubjectsOf ops:runbookFor .
+
+shape:shiftMemberPropertyShape a sh:NodeShape ;
+    rdfs:label "Shift Member property shape"@en ;
+    rdfs:comment "Checks values of ops:shiftMember. Shift member."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/auth#Principal> ] [ sh:class prov:Agent ] ) ;
+            sh:path ops:shiftMember ] ;
+    sh:targetSubjectsOf ops:shiftMember .
+

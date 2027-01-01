@@ -1,0 +1,154 @@
+@prefix bi: <https://schema.example.org/se/bi#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/bi#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:annotationPropertyShape a sh:NodeShape ;
+    rdfs:label "Annotation property shape"@en ;
+    rdfs:comment "Checks values of bi:annotation. Annotation."@en ;
+    sh:property [ sh:datatype rdf:langString ;
+            sh:path bi:annotation ] ;
+    sh:targetSubjectsOf bi:annotation .
+
+shape:annotationTextPropertyShape a sh:NodeShape ;
+    rdfs:label "Annotation Text property shape"@en ;
+    rdfs:comment "Checks values of bi:annotationText. Annotation text."@en ;
+    sh:property [ sh:datatype rdf:langString ;
+            sh:path bi:annotationText ] ;
+    sh:targetSubjectsOf bi:annotationText .
+
+shape:approximationTolerancePropertyShape a sh:NodeShape ;
+    rdfs:label "Approximation Tolerance property shape"@en ;
+    rdfs:comment "Checks values of bi:approximationTolerance. Approximation tolerance."@en ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:path bi:approximationTolerance ] ;
+    sh:targetSubjectsOf bi:approximationTolerance .
+
+shape:attributionRulePropertyShape a sh:NodeShape ;
+    rdfs:label "Attribution Rule property shape"@en ;
+    rdfs:comment "Checks values of bi:attributionRule. Attribution rule."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path bi:attributionRule ] ;
+    sh:targetSubjectsOf bi:attributionRule .
+
+shape:currencyPropertyShape a sh:NodeShape ;
+    rdfs:label "Currency property shape"@en ;
+    rdfs:comment "Checks values of bi:currency. Currency code."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path bi:currency ] ;
+    sh:targetSubjectsOf bi:currency .
+
+shape:dataEncodingPropertyShape a sh:NodeShape ;
+    rdfs:label "Data Encoding property shape"@en ;
+    rdfs:comment "Checks values of bi:dataEncoding. Encoding channel."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path bi:dataEncoding ] ;
+    sh:targetSubjectsOf bi:dataEncoding .
+
+shape:dataFreshnessPropertyShape a sh:NodeShape ;
+    rdfs:label "Data Freshness property shape"@en ;
+    rdfs:comment "Checks values of bi:dataFreshness. Expected freshness."@en ;
+    sh:property [ sh:datatype xsd:duration ;
+            sh:path bi:dataFreshness ] ;
+    sh:targetSubjectsOf bi:dataFreshness .
+
+shape:deduplicationRulePropertyShape a sh:NodeShape ;
+    rdfs:label "Deduplication Rule property shape"@en ;
+    rdfs:comment "Checks values of bi:deduplicationRule. Deduplication rule."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path bi:deduplicationRule ] ;
+    sh:targetSubjectsOf bi:deduplicationRule .
+
+shape:expectedCardinalityPropertyShape a sh:NodeShape ;
+    rdfs:label "Expected Cardinality property shape"@en ;
+    rdfs:comment "Checks values of bi:expectedCardinality. Expected row count."@en ;
+    sh:property [ sh:datatype xsd:integer ;
+            sh:path bi:expectedCardinality ] ;
+    sh:targetSubjectsOf bi:expectedCardinality .
+
+shape:labelPropertyShape a sh:NodeShape ;
+    rdfs:label "Label property shape"@en ;
+    rdfs:comment "Checks values of bi:label. Display label."@en ;
+    sh:property [ sh:datatype rdf:langString ;
+            sh:path bi:label ] ;
+    sh:targetSubjectsOf bi:label .
+
+shape:materializationStrategyPropertyShape a sh:NodeShape ;
+    rdfs:label "Materialization Strategy property shape"@en ;
+    rdfs:comment "Checks values of bi:materializationStrategy. Live SQL, materialized view, projection, or analytical store."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path bi:materializationStrategy ] ;
+    sh:targetSubjectsOf bi:materializationStrategy .
+
+shape:nullPolicyPropertyShape a sh:NodeShape ;
+    rdfs:label "Null Policy property shape"@en ;
+    rdfs:comment "Checks values of bi:nullPolicy. Null handling."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path bi:nullPolicy ] ;
+    sh:targetSubjectsOf bi:nullPolicy .
+
+shape:operatorPropertyShape a sh:NodeShape ;
+    rdfs:label "Operator property shape"@en ;
+    rdfs:comment "Checks values of bi:operator. Operator symbol or name."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path bi:operator ] ;
+    sh:targetSubjectsOf bi:operator .
+
+shape:queryCostEstimatePropertyShape a sh:NodeShape ;
+    rdfs:label "Query Cost Estimate property shape"@en ;
+    rdfs:comment "Checks values of bi:queryCostEstimate. Query cost."@en ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:path bi:queryCostEstimate ] ;
+    sh:targetSubjectsOf bi:queryCostEstimate .
+
+shape:queryTimeoutPropertyShape a sh:NodeShape ;
+    rdfs:label "Query Timeout property shape"@en ;
+    rdfs:comment "Checks values of bi:queryTimeout. Timeout."@en ;
+    sh:property [ sh:datatype xsd:duration ;
+            sh:path bi:queryTimeout ] ;
+    sh:targetSubjectsOf bi:queryTimeout .
+
+shape:refreshIntervalPropertyShape a sh:NodeShape ;
+    rdfs:label "Refresh Interval property shape"@en ;
+    rdfs:comment "Checks values of bi:refreshInterval. Refresh interval."@en ;
+    sh:property [ sh:datatype xsd:duration ;
+            sh:path bi:refreshInterval ] ;
+    sh:targetSubjectsOf bi:refreshInterval .
+
+shape:scheduleExpressionPropertyShape a sh:NodeShape ;
+    rdfs:label "Schedule Expression property shape"@en ;
+    rdfs:comment "Checks values of bi:scheduleExpression. Cron or recurrence expression."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path bi:scheduleExpression ] ;
+    sh:targetSubjectsOf bi:scheduleExpression .
+
+shape:timeBasisPropertyShape a sh:NodeShape ;
+    rdfs:label "Time Basis property shape"@en ;
+    rdfs:comment "Checks values of bi:timeBasis. Current, historical, or as-of semantics."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path bi:timeBasis ] ;
+    sh:targetSubjectsOf bi:timeBasis .
+
+shape:tooltipConfigPropertyShape a sh:NodeShape ;
+    rdfs:label "Tooltip Config property shape"@en ;
+    rdfs:comment "Checks values of bi:tooltipConfig. Tooltip settings."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path bi:tooltipConfig ] ;
+    sh:targetSubjectsOf bi:tooltipConfig .
+
+shape:unitPropertyShape a sh:NodeShape ;
+    rdfs:label "Unit property shape"@en ;
+    rdfs:comment "Checks values of bi:unit. Unit."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path bi:unit ] ;
+    sh:targetSubjectsOf bi:unit .
+
+shape:usesHistoricalDataPropertyShape a sh:NodeShape ;
+    rdfs:label "Uses Historical Data property shape"@en ;
+    rdfs:comment "Checks values of bi:usesHistoricalData. Historical or current data."@en ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:path bi:usesHistoricalData ] ;
+    sh:targetSubjectsOf bi:usesHistoricalData .
+

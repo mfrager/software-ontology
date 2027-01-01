@@ -1,0 +1,14 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://schema.example.org/se/measure> a owl:Ontology ;
+    rdfs:label "Measure and units"@en ;
+    dct:description "Provide quantities, units, currency, conversion, and rounding. This module replaces loose string unit and currency fields."@en ;
+    dct:title "Measure and units"@en ;
+    rdfs:comment "Provide quantities, units, currency, conversion, and rounding. This module replaces loose string unit and currency fields."@en ;
+    owl:imports <https://schema.example.org/se/bi>,
+        <https://schema.example.org/se/core> ;
+    owl:versionIRI <https://schema.example.org/se/measure/1.0.0> ;
+    owl:versionInfo "1.0.0" .
+

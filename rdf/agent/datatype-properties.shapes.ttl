@@ -1,0 +1,56 @@
+@prefix agent: <https://schema.example.org/se/agent#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/agent#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:guardrailPassedPropertyShape a sh:NodeShape ;
+    rdfs:label "Guardrail Passed property shape"@en ;
+    rdfs:comment "Checks values of agent:guardrailPassed. Pass flag."@en ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:path agent:guardrailPassed ] ;
+    sh:targetSubjectsOf agent:guardrailPassed .
+
+shape:performanceValuePropertyShape a sh:NodeShape ;
+    rdfs:label "Performance Value property shape"@en ;
+    rdfs:comment "Checks values of agent:performanceValue. Measured value."@en ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:path agent:performanceValue ] ;
+    sh:targetSubjectsOf agent:performanceValue .
+
+shape:purposePropertyShape a sh:NodeShape ;
+    rdfs:label "Purpose property shape"@en ;
+    rdfs:comment "Checks values of agent:purpose. Why the role exists."@en ;
+    sh:property [ sh:datatype rdf:langString ;
+            sh:path agent:purpose ] ;
+    sh:targetSubjectsOf agent:purpose .
+
+shape:responsibilitiesPropertyShape a sh:NodeShape ;
+    rdfs:label "Responsibilities property shape"@en ;
+    rdfs:comment "Checks values of agent:responsibilities. Responsibilities."@en ;
+    sh:property [ sh:datatype rdf:langString ;
+            sh:path agent:responsibilities ] ;
+    sh:targetSubjectsOf agent:responsibilities .
+
+shape:scopePropertyShape a sh:NodeShape ;
+    rdfs:label "Scope property shape"@en ;
+    rdfs:comment "Checks values of agent:scope. Scope."@en ;
+    sh:property [ sh:datatype rdf:langString ;
+            sh:path agent:scope ] ;
+    sh:targetSubjectsOf agent:scope .
+
+shape:toolCallInputPropertyShape a sh:NodeShape ;
+    rdfs:label "Tool Call Input property shape"@en ;
+    rdfs:comment "Checks values of agent:toolCallInput. Input summary."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path agent:toolCallInput ] ;
+    sh:targetSubjectsOf agent:toolCallInput .
+
+shape:toolCallOutputPropertyShape a sh:NodeShape ;
+    rdfs:label "Tool Call Output property shape"@en ;
+    rdfs:comment "Checks values of agent:toolCallOutput. Output summary."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path agent:toolCallOutput ] ;
+    sh:targetSubjectsOf agent:toolCallOutput .
+

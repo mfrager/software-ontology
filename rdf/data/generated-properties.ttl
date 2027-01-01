@@ -1,0 +1,10 @@
+@prefix data: <https://schema.example.org/se/data#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+data:dataResidency a rdf:Property ;
+    rdfs:label "Data Residency"@en ;
+    rdfs:comment "Required data residency region."@en ;
+    rdfs:domain data:Entity ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> .
+

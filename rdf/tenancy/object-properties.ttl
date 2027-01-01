@@ -1,0 +1,115 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix tenancy: <https://schema.example.org/se/tenancy#> .
+
+tenancy:belongsToTenant a owl:ObjectProperty ;
+    rdfs:label "Belongs To Tenant"@en ;
+    rdfs:comment "Tenant ownership."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/core#KnowledgeObject> ;
+            rdf:rest ( <https://schema.example.org/se/data#Entity> <https://schema.example.org/se/auth#Principal> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/tenancy> ;
+    rdfs:range tenancy:Tenant .
+
+tenancy:crossTenantGrant a owl:ObjectProperty ;
+    rdfs:label "Cross Tenant Grant"@en ;
+    rdfs:comment "Granted cross-tenant access."@en ;
+    rdfs:domain tenancy:CrossTenantAccess ;
+    rdfs:isDefinedBy <https://schema.example.org/se/tenancy> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first tenancy:Tenant ;
+            rdf:rest ( <https://schema.example.org/se/auth#Resource> ) ] .
+
+tenancy:fromTenantRegion a owl:ObjectProperty ;
+    rdfs:label "From Tenant Region"@en ;
+    rdfs:comment "Source region."@en ;
+    rdfs:domain tenancy:TenantMigration ;
+    rdfs:isDefinedBy <https://schema.example.org/se/tenancy> ;
+    rdfs:range tenancy:TenantRegion .
+
+tenancy:hasCrossTenantAccess a owl:ObjectProperty ;
+    rdfs:label "Has Cross Tenant Access"@en ;
+    rdfs:comment "Cross-tenant grant."@en ;
+    rdfs:domain tenancy:Tenant ;
+    rdfs:isDefinedBy <https://schema.example.org/se/tenancy> ;
+    rdfs:range tenancy:CrossTenantAccess .
+
+tenancy:hasNoisyNeighborPolicy a owl:ObjectProperty ;
+    rdfs:label "Has Noisy Neighbor Policy"@en ;
+    rdfs:comment "Policy."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first tenancy:Tenant ;
+            rdf:rest ( <https://schema.example.org/se/core#Artifact> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/tenancy> ;
+    rdfs:range tenancy:NoisyNeighborPolicy .
+
+tenancy:hasTenantConfiguration a owl:ObjectProperty ;
+    rdfs:label "Has Tenant Configuration"@en ;
+    rdfs:comment "Configuration."@en ;
+    rdfs:domain tenancy:Tenant ;
+    rdfs:isDefinedBy <https://schema.example.org/se/tenancy> ;
+    rdfs:range tenancy:TenantConfiguration .
+
+tenancy:hasTenantPlan a owl:ObjectProperty ;
+    rdfs:label "Has Tenant Plan"@en ;
+    rdfs:comment "Tenant plan."@en ;
+    rdfs:domain tenancy:Tenant ;
+    rdfs:isDefinedBy <https://schema.example.org/se/tenancy> ;
+    rdfs:range tenancy:TenantPlan .
+
+tenancy:isolatedBy a owl:ObjectProperty ;
+    rdfs:label "Isolated By"@en ;
+    rdfs:comment "Isolation model."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first tenancy:Tenant ;
+            rdf:rest ( <https://schema.example.org/se/data#DatabaseSchema> <https://schema.example.org/se/core#Artifact> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/tenancy> ;
+    rdfs:range tenancy:IsolationModel .
+
+tenancy:locatedInRegion a owl:ObjectProperty ;
+    rdfs:label "Located In Region"@en ;
+    rdfs:comment "Data region."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first tenancy:Tenant ;
+            rdf:rest ( tenancy:TenantConfiguration ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/tenancy> ;
+    rdfs:range tenancy:TenantRegion .
+
+tenancy:migratesTenant a owl:ObjectProperty ;
+    rdfs:label "Migrates Tenant"@en ;
+    rdfs:comment "Migrated tenant."@en ;
+    rdfs:domain tenancy:TenantMigration ;
+    rdfs:isDefinedBy <https://schema.example.org/se/tenancy> ;
+    rdfs:range tenancy:Tenant .
+
+tenancy:quotaResource a owl:ObjectProperty ;
+    rdfs:label "Quota Resource"@en ;
+    rdfs:comment "Limited resource."@en ;
+    rdfs:domain tenancy:TenantQuota ;
+    rdfs:isDefinedBy <https://schema.example.org/se/tenancy> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/core#Capability> ;
+            rdf:rest ( <https://schema.example.org/se/deploy#InfrastructureResource> ) ] .
+
+tenancy:tenantAdminOf a owl:ObjectProperty ;
+    rdfs:label "Tenant Admin Of"@en ;
+    rdfs:comment "Administered tenant."@en ;
+    rdfs:domain tenancy:TenantAdmin ;
+    rdfs:isDefinedBy <https://schema.example.org/se/tenancy> ;
+    rdfs:range tenancy:Tenant .
+
+tenancy:toTenantRegion a owl:ObjectProperty ;
+    rdfs:label "To Tenant Region"@en ;
+    rdfs:comment "Target region."@en ;
+    rdfs:domain tenancy:TenantMigration ;
+    rdfs:isDefinedBy <https://schema.example.org/se/tenancy> ;
+    rdfs:range tenancy:TenantRegion .
+
+tenancy:usesTenantQuota a owl:ObjectProperty ;
+    rdfs:label "Uses Tenant Quota"@en ;
+    rdfs:comment "Tenant quota."@en ;
+    rdfs:domain tenancy:Tenant ;
+    rdfs:isDefinedBy <https://schema.example.org/se/tenancy> ;
+    rdfs:range tenancy:TenantQuota .
+

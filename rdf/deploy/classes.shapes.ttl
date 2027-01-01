@@ -1,0 +1,539 @@
+@prefix deploy: <https://schema.example.org/se/deploy#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/deploy#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:BackupPolicyShape a sh:NodeShape ;
+    rdfs:label "Backup Policy class shape"@en ;
+    rdfs:comment "Checks label and description on deploy:BackupPolicy instances."@en ;
+    sh:property [ sh:message "Every deploy:BackupPolicy instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every deploy:BackupPolicy instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass deploy:BackupPolicy .
+
+shape:BackupShape a sh:NodeShape ;
+    rdfs:label "Backup class shape"@en ;
+    rdfs:comment "Checks label and description on deploy:Backup instances."@en ;
+    sh:property [ sh:message "Every deploy:Backup instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every deploy:Backup instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass deploy:Backup .
+
+shape:BuildDefinitionShape a sh:NodeShape ;
+    rdfs:label "Build Definition class shape"@en ;
+    rdfs:comment "Checks label and description on deploy:BuildDefinition instances."@en ;
+    sh:property [ sh:message "Every deploy:BuildDefinition instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every deploy:BuildDefinition instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass deploy:BuildDefinition .
+
+shape:CacheInstanceShape a sh:NodeShape ;
+    rdfs:label "Cache Instance class shape"@en ;
+    rdfs:comment "Checks label and description on deploy:CacheInstance instances."@en ;
+    sh:property [ sh:message "Every deploy:CacheInstance instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every deploy:CacheInstance instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass deploy:CacheInstance .
+
+shape:CertificateShape a sh:NodeShape ;
+    rdfs:label "Certificate class shape"@en ;
+    rdfs:comment "Checks label and description on deploy:Certificate instances."@en ;
+    sh:property [ sh:message "Every deploy:Certificate instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every deploy:Certificate instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass deploy:Certificate .
+
+shape:ClusterShape a sh:NodeShape ;
+    rdfs:label "Cluster class shape"@en ;
+    rdfs:comment "Checks label and description on deploy:Cluster instances."@en ;
+    sh:property [ sh:message "Every deploy:Cluster instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every deploy:Cluster instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass deploy:Cluster .
+
+shape:ConfigurationProfileShape a sh:NodeShape ;
+    rdfs:label "Configuration Profile class shape"@en ;
+    rdfs:comment "Checks label and description on deploy:ConfigurationProfile instances."@en ;
+    sh:property [ sh:message "Every deploy:ConfigurationProfile instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every deploy:ConfigurationProfile instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass deploy:ConfigurationProfile .
+
+shape:ContainerImageShape a sh:NodeShape ;
+    rdfs:label "Container Image class shape"@en ;
+    rdfs:comment "Checks label and description on deploy:ContainerImage instances."@en ;
+    sh:property [ sh:message "Every deploy:ContainerImage instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every deploy:ContainerImage instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass deploy:ContainerImage .
+
+shape:ContainerShape a sh:NodeShape ;
+    rdfs:label "Container class shape"@en ;
+    rdfs:comment "Checks label and description on deploy:Container instances."@en ;
+    sh:property [ sh:message "Every deploy:Container instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every deploy:Container instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass deploy:Container .
+
+shape:DatabaseInstanceShape a sh:NodeShape ;
+    rdfs:label "Database Instance class shape"@en ;
+    rdfs:comment "Checks label and description on deploy:DatabaseInstance instances."@en ;
+    sh:property [ sh:message "Every deploy:DatabaseInstance instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every deploy:DatabaseInstance instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass deploy:DatabaseInstance .
+
+shape:DeploymentConstraintShape a sh:NodeShape ;
+    rdfs:label "Deployment Constraint class shape"@en ;
+    rdfs:comment "Checks label and description on deploy:DeploymentConstraint instances."@en ;
+    sh:property [ sh:message "Every deploy:DeploymentConstraint instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every deploy:DeploymentConstraint instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass deploy:DeploymentConstraint .
+
+shape:DeploymentEventShape a sh:NodeShape ;
+    rdfs:label "Deployment Event class shape"@en ;
+    rdfs:comment "Checks label and description on deploy:DeploymentEvent instances."@en ;
+    sh:property [ sh:message "Every deploy:DeploymentEvent instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every deploy:DeploymentEvent instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass deploy:DeploymentEvent .
+
+shape:DeploymentPipelineShape a sh:NodeShape ;
+    rdfs:label "Deployment Pipeline class shape"@en ;
+    rdfs:comment "Checks label and description on deploy:DeploymentPipeline instances."@en ;
+    sh:property [ sh:message "Every deploy:DeploymentPipeline instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every deploy:DeploymentPipeline instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass deploy:DeploymentPipeline .
+
+shape:DeploymentPlanShape a sh:NodeShape ;
+    rdfs:label "Deployment Plan class shape"@en ;
+    rdfs:comment "Checks label and description on deploy:DeploymentPlan instances."@en ;
+    sh:property [ sh:message "Every deploy:DeploymentPlan instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every deploy:DeploymentPlan instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass deploy:DeploymentPlan .
+
+shape:DeploymentShape a sh:NodeShape ;
+    rdfs:label "Deployment class shape"@en ;
+    rdfs:comment "Checks label and description on deploy:Deployment instances."@en ;
+    sh:property [ sh:message "Every deploy:Deployment instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every deploy:Deployment instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass deploy:Deployment .
+
+shape:DeploymentTargetShape a sh:NodeShape ;
+    rdfs:label "Deployment Target class shape"@en ;
+    rdfs:comment "Checks label and description on deploy:DeploymentTarget instances."@en ;
+    sh:property [ sh:message "Every deploy:DeploymentTarget instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every deploy:DeploymentTarget instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass deploy:DeploymentTarget .
+
+shape:DisasterRecoveryPlanShape a sh:NodeShape ;
+    rdfs:label "Disaster Recovery Plan class shape"@en ;
+    rdfs:comment "Checks label and description on deploy:DisasterRecoveryPlan instances."@en ;
+    sh:property [ sh:message "Every deploy:DisasterRecoveryPlan instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every deploy:DisasterRecoveryPlan instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass deploy:DisasterRecoveryPlan .
+
+shape:EnvironmentShape a sh:NodeShape ;
+    rdfs:label "Environment class shape"@en ;
+    rdfs:comment "Checks label and description on deploy:Environment instances."@en ;
+    sh:property [ sh:message "Every deploy:Environment instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every deploy:Environment instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass deploy:Environment .
+
+shape:EnvironmentVariableShape a sh:NodeShape ;
+    rdfs:label "Environment Variable class shape"@en ;
+    rdfs:comment "Checks label and description on deploy:EnvironmentVariable instances."@en ;
+    sh:property [ sh:message "Every deploy:EnvironmentVariable instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every deploy:EnvironmentVariable instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass deploy:EnvironmentVariable .
+
+shape:FailoverPlanShape a sh:NodeShape ;
+    rdfs:label "Failover Plan class shape"@en ;
+    rdfs:comment "Checks label and description on deploy:FailoverPlan instances."@en ;
+    sh:property [ sh:message "Every deploy:FailoverPlan instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every deploy:FailoverPlan instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass deploy:FailoverPlan .
+
+shape:GatewayShape a sh:NodeShape ;
+    rdfs:label "Gateway class shape"@en ;
+    rdfs:comment "Checks label and description on deploy:Gateway instances."@en ;
+    sh:property [ sh:message "Every deploy:Gateway instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every deploy:Gateway instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass deploy:Gateway .
+
+shape:HealthCheckShape a sh:NodeShape ;
+    rdfs:label "Health Check class shape"@en ;
+    rdfs:comment "Checks label and description on deploy:HealthCheck instances."@en ;
+    sh:property [ sh:message "Every deploy:HealthCheck instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every deploy:HealthCheck instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass deploy:HealthCheck .
+
+shape:InfrastructureResourceShape a sh:NodeShape ;
+    rdfs:label "Infrastructure Resource class shape"@en ;
+    rdfs:comment "Checks label and description on deploy:InfrastructureResource instances."@en ;
+    sh:property [ sh:message "Every deploy:InfrastructureResource instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every deploy:InfrastructureResource instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass deploy:InfrastructureResource .
+
+shape:LivenessProbeShape a sh:NodeShape ;
+    rdfs:label "Liveness Probe class shape"@en ;
+    rdfs:comment "Checks label and description on deploy:LivenessProbe instances."@en ;
+    sh:property [ sh:message "Every deploy:LivenessProbe instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every deploy:LivenessProbe instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass deploy:LivenessProbe .
+
+shape:LoadBalancerShape a sh:NodeShape ;
+    rdfs:label "Load Balancer class shape"@en ;
+    rdfs:comment "Checks label and description on deploy:LoadBalancer instances."@en ;
+    sh:property [ sh:message "Every deploy:LoadBalancer instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every deploy:LoadBalancer instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass deploy:LoadBalancer .
+
+shape:MaintenanceWindowShape a sh:NodeShape ;
+    rdfs:label "Maintenance Window class shape"@en ;
+    rdfs:comment "Checks label and description on deploy:MaintenanceWindow instances."@en ;
+    sh:property [ sh:message "Every deploy:MaintenanceWindow instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every deploy:MaintenanceWindow instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass deploy:MaintenanceWindow .
+
+shape:MessageBrokerInstanceShape a sh:NodeShape ;
+    rdfs:label "Message Broker Instance class shape"@en ;
+    rdfs:comment "Checks label and description on deploy:MessageBrokerInstance instances."@en ;
+    sh:property [ sh:message "Every deploy:MessageBrokerInstance instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every deploy:MessageBrokerInstance instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass deploy:MessageBrokerInstance .
+
+shape:NetworkShape a sh:NodeShape ;
+    rdfs:label "Network class shape"@en ;
+    rdfs:comment "Checks label and description on deploy:Network instances."@en ;
+    sh:property [ sh:message "Every deploy:Network instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every deploy:Network instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass deploy:Network .
+
+shape:NodeShape a sh:NodeShape ;
+    rdfs:label "Node class shape"@en ;
+    rdfs:comment "Checks label and description on deploy:Node instances."@en ;
+    sh:property [ sh:message "Every deploy:Node instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every deploy:Node instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass deploy:Node .
+
+shape:PromotionPathShape a sh:NodeShape ;
+    rdfs:label "Promotion Path class shape"@en ;
+    rdfs:comment "Checks label and description on deploy:PromotionPath instances."@en ;
+    sh:property [ sh:message "Every deploy:PromotionPath instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every deploy:PromotionPath instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass deploy:PromotionPath .
+
+shape:ReadinessProbeShape a sh:NodeShape ;
+    rdfs:label "Readiness Probe class shape"@en ;
+    rdfs:comment "Checks label and description on deploy:ReadinessProbe instances."@en ;
+    sh:property [ sh:message "Every deploy:ReadinessProbe instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every deploy:ReadinessProbe instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass deploy:ReadinessProbe .
+
+shape:RecoveryObjectiveShape a sh:NodeShape ;
+    rdfs:label "Recovery Objective class shape"@en ;
+    rdfs:comment "Checks label and description on deploy:RecoveryObjective instances."@en ;
+    sh:property [ sh:message "Every deploy:RecoveryObjective instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every deploy:RecoveryObjective instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass deploy:RecoveryObjective .
+
+shape:ReleaseArtifactShape a sh:NodeShape ;
+    rdfs:label "Release Artifact class shape"@en ;
+    rdfs:comment "Checks label and description on deploy:ReleaseArtifact instances."@en ;
+    sh:property [ sh:message "Every deploy:ReleaseArtifact instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every deploy:ReleaseArtifact instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass deploy:ReleaseArtifact .
+
+shape:ReleaseShape a sh:NodeShape ;
+    rdfs:label "Release class shape"@en ;
+    rdfs:comment "Checks label and description on deploy:Release instances."@en ;
+    sh:property [ sh:message "Every deploy:Release instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every deploy:Release instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass deploy:Release .
+
+shape:ReplicationShape a sh:NodeShape ;
+    rdfs:label "Replication class shape"@en ;
+    rdfs:comment "Checks label and description on deploy:Replication instances."@en ;
+    sh:property [ sh:message "Every deploy:Replication instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every deploy:Replication instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass deploy:Replication .
+
+shape:RestorePointShape a sh:NodeShape ;
+    rdfs:label "Restore Point class shape"@en ;
+    rdfs:comment "Checks label and description on deploy:RestorePoint instances."@en ;
+    sh:property [ sh:message "Every deploy:RestorePoint instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every deploy:RestorePoint instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass deploy:RestorePoint .
+
+shape:RollbackPlanShape a sh:NodeShape ;
+    rdfs:label "Rollback Plan class shape"@en ;
+    rdfs:comment "Checks label and description on deploy:RollbackPlan instances."@en ;
+    sh:property [ sh:message "Every deploy:RollbackPlan instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every deploy:RollbackPlan instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass deploy:RollbackPlan .
+
+shape:ScalingPolicyShape a sh:NodeShape ;
+    rdfs:label "Scaling Policy class shape"@en ;
+    rdfs:comment "Checks label and description on deploy:ScalingPolicy instances."@en ;
+    sh:property [ sh:message "Every deploy:ScalingPolicy instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every deploy:ScalingPolicy instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass deploy:ScalingPolicy .
+
+shape:SecretShape a sh:NodeShape ;
+    rdfs:label "Secret class shape"@en ;
+    rdfs:comment "Checks label and description on deploy:Secret instances."@en ;
+    sh:property [ sh:message "Every deploy:Secret instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every deploy:Secret instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass deploy:Secret .
+
+shape:ServiceDeploymentShape a sh:NodeShape ;
+    rdfs:label "Service Deployment class shape"@en ;
+    rdfs:comment "Checks label and description on deploy:ServiceDeployment instances."@en ;
+    sh:property [ sh:message "Every deploy:ServiceDeployment instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every deploy:ServiceDeployment instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass deploy:ServiceDeployment .
+
+shape:StorageVolumeShape a sh:NodeShape ;
+    rdfs:label "Storage Volume class shape"@en ;
+    rdfs:comment "Checks label and description on deploy:StorageVolume instances."@en ;
+    sh:property [ sh:message "Every deploy:StorageVolume instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every deploy:StorageVolume instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass deploy:StorageVolume .
+

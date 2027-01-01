@@ -1,0 +1,52 @@
+@prefix event: <https://schema.example.org/se/event#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+event:approvalDecision a owl:DatatypeProperty ;
+    rdfs:label "Approval Decision"@en ;
+    rdfs:comment "Approved, rejected, or pending."@en ;
+    rdfs:domain event:WorkflowApproval ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:range xsd:string .
+
+event:dueDate a owl:DatatypeProperty ;
+    rdfs:label "Due Date"@en ;
+    rdfs:comment "Task due time."@en ;
+    rdfs:domain event:HumanTask ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:range xsd:dateTime .
+
+event:dueIn a owl:DatatypeProperty ;
+    rdfs:label "Due In"@en ;
+    rdfs:comment "Relative due time."@en ;
+    rdfs:domain event:HumanTask ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:range xsd:duration .
+
+event:occurredAt a owl:DatatypeProperty ;
+    rdfs:label "Occurred At"@en ;
+    rdfs:comment "Occurrence time."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first event:Event ;
+            rdf:rest ( event:ActivityRecord ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:range xsd:dateTime .
+
+event:tenantScoped a owl:DatatypeProperty ;
+    rdfs:label "Tenant Scoped"@en ;
+    rdfs:comment "Tenant scope."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first event:EventType ;
+            rdf:rest ( event:Subscription ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:range xsd:boolean .
+
+event:triggerSchedule a owl:DatatypeProperty ;
+    rdfs:label "Trigger Schedule"@en ;
+    rdfs:comment "Schedule or cron expression."@en ;
+    rdfs:domain event:WorkflowTrigger ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:range xsd:string .
+

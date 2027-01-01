@@ -1,0 +1,19 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://schema.example.org/se/human> a owl:Ontology ;
+    rdfs:label "Human factors and usability"@en ;
+    dct:description "Describe intended users, their tasks, and the cost of interaction. This supports choosing between dense table, board, guided workflow, or hybrid workspace."@en ;
+    dct:title "Human factors and usability"@en ;
+    rdfs:comment "Describe intended users, their tasks, and the cost of interaction. This supports choosing between dense table, board, guided workflow, or hybrid workspace."@en ;
+    owl:imports <https://schema.example.org/se/core>,
+        <https://schema.example.org/se/domain>,
+        <https://schema.example.org/se/interaction>,
+        <https://schema.example.org/se/knowledge>,
+        <https://schema.example.org/se/requirement>,
+        <https://schema.example.org/se/test>,
+        <https://schema.example.org/se/ui> ;
+    owl:versionIRI <https://schema.example.org/se/human/1.0.0> ;
+    owl:versionInfo "1.0.0" .
+

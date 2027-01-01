@@ -1,0 +1,112 @@
+@prefix core: <https://schema.example.org/se/core#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+core:ArchitectureDomain a owl:NamedIndividual,
+        core:EngineeringDomain ;
+    rdfs:label "Architecture Domain"@en ;
+    rdfs:comment "Engineering domain: Architecture Domain."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/core> .
+
+core:ArchitectureLevel a owl:NamedIndividual,
+        core:AbstractionLevel ;
+    rdfs:label "Architecture Level"@en ;
+    rdfs:comment "Whole-system structure."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/core> .
+
+core:ComponentLevel a owl:NamedIndividual,
+        core:AbstractionLevel ;
+    rdfs:label "Component Level"@en ;
+    rdfs:comment "Replaceable part with a contract."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/core> .
+
+core:CompositionDomain a owl:NamedIndividual,
+        core:EngineeringDomain ;
+    rdfs:label "Composition Domain"@en ;
+    rdfs:comment "Engineering domain: Composition Domain."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/core> .
+
+core:DataModelingDomain a owl:NamedIndividual,
+        core:EngineeringDomain ;
+    rdfs:label "Data Modeling Domain"@en ;
+    rdfs:comment "Engineering domain: Data Modeling Domain."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/core> .
+
+core:DeploymentDomain a owl:NamedIndividual,
+        core:EngineeringDomain ;
+    rdfs:label "Deployment Domain"@en ;
+    rdfs:comment "Engineering domain: Deployment Domain."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/core> .
+
+core:DomainLevel a owl:NamedIndividual,
+        core:AbstractionLevel ;
+    rdfs:label "Domain Level"@en ;
+    rdfs:comment "Business domain or conceptual level."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/core> .
+
+core:EvolutionDomain a owl:NamedIndividual,
+        core:EngineeringDomain ;
+    rdfs:label "Evolution Domain"@en ;
+    rdfs:comment "Engineering domain: Evolution Domain."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/core> .
+
+core:KnowledgeManagementDomain a owl:NamedIndividual,
+        core:EngineeringDomain ;
+    rdfs:label "Knowledge Management Domain"@en ;
+    rdfs:comment "Engineering domain: Knowledge Management Domain."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/core> .
+
+core:ModuleLevel a owl:NamedIndividual,
+        core:AbstractionLevel ;
+    rdfs:label "Module Level"@en ;
+    rdfs:comment "Cohesive functional unit."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/core> .
+
+core:PatternLevel a owl:NamedIndividual,
+        core:AbstractionLevel ;
+    rdfs:label "Pattern Level"@en ;
+    rdfs:comment "Reusable solution structure."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/core> .
+
+core:PrimitiveLevel a owl:NamedIndividual,
+        core:AbstractionLevel ;
+    rdfs:label "Primitive Level"@en ;
+    rdfs:comment "Smallest reusable element."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/core> .
+
+core:RequirementsDomain a owl:NamedIndividual,
+        core:EngineeringDomain ;
+    rdfs:label "Requirements Domain"@en ;
+    rdfs:comment "Engineering domain: Requirements Domain."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/core> .
+
+core:RuntimeDomain a owl:NamedIndividual,
+        core:EngineeringDomain ;
+    rdfs:label "Runtime Domain"@en ;
+    rdfs:comment "Engineering domain: Runtime Domain."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/core> .
+
+core:SecurityDomain a owl:NamedIndividual,
+        core:EngineeringDomain ;
+    rdfs:label "Security Domain"@en ;
+    rdfs:comment "Engineering domain: Security Domain."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/core> .
+
+core:SubsystemLevel a owl:NamedIndividual,
+        core:AbstractionLevel ;
+    rdfs:label "Subsystem Level"@en ;
+    rdfs:comment "Major bounded part of a system."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/core> .
+
+core:UIDesignDomain a owl:NamedIndividual,
+        core:EngineeringDomain ;
+    rdfs:label "UIDesign Domain"@en ;
+    rdfs:comment "Engineering domain: UIDesign Domain."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/core> .
+
+core:VerificationDomain a owl:NamedIndividual,
+        core:EngineeringDomain ;
+    rdfs:label "Verification Domain"@en ;
+    rdfs:comment "Engineering domain: Verification Domain."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/core> .
+

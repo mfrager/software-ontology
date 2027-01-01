@@ -1,0 +1,26 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix performance: <https://schema.example.org/se/performance#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+performance:budgetValue a owl:DatatypeProperty ;
+    rdfs:label "Budget Value"@en ;
+    rdfs:comment "Budget value."@en ;
+    rdfs:domain performance:LatencyBudget ;
+    rdfs:isDefinedBy <https://schema.example.org/se/performance> ;
+    rdfs:range xsd:duration .
+
+performance:targetThroughput a owl:DatatypeProperty ;
+    rdfs:label "Target Throughput"@en ;
+    rdfs:comment "Target throughput."@en ;
+    rdfs:domain performance:ThroughputTarget ;
+    rdfs:isDefinedBy <https://schema.example.org/se/performance> ;
+    rdfs:range xsd:decimal .
+
+performance:utilizationValue a owl:DatatypeProperty ;
+    rdfs:label "Utilization Value"@en ;
+    rdfs:comment "Utilization value."@en ;
+    rdfs:domain performance:ResourceUtilization ;
+    rdfs:isDefinedBy <https://schema.example.org/se/performance> ;
+    rdfs:range xsd:decimal .
+

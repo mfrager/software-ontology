@@ -1,0 +1,174 @@
+@prefix auth: <https://schema.example.org/se/auth#> .
+@prefix ex: <https://schema.example.org/examples/auth#> .
+@prefix ns1: <https://schema.example.org/se/data#> .
+@prefix ns2: <https://schema.example.org/se/ui#> .
+@prefix ns3: <https://schema.example.org/se/core#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:ex11_OrganizationScope a auth:OrganizationScope ;
+    rdfs:label "Example Organization Scope"@en ;
+    rdfs:comment "Example instance of auth:OrganizationScope."@en .
+
+ex:ex12_OwnershipRelationship a auth:OwnershipRelationship ;
+    rdfs:label "Example Ownership Relationship"@en ;
+    rdfs:comment "Example instance of auth:OwnershipRelationship."@en .
+
+ex:ex15_PolicyCondition a auth:PolicyCondition ;
+    rdfs:label "Example Policy Condition"@en ;
+    rdfs:comment "Example instance of auth:PolicyCondition."@en ;
+    auth:policyExpression "example"^^xsd:string .
+
+ex:ex16_PolicyDecision a auth:PolicyDecision ;
+    rdfs:label "Example Policy Decision"@en ;
+    rdfs:comment "Example instance of auth:PolicyDecision."@en ;
+    auth:effect "example"^^xsd:string .
+
+ex:ex17_PolicyRule a auth:PolicyRule ;
+    rdfs:label "Example Policy Rule"@en ;
+    rdfs:comment "Example instance of auth:PolicyRule."@en .
+
+ex:ex1_AccessContext a auth:AccessContext ;
+    rdfs:label "Example Access Context"@en ;
+    rdfs:comment "Example instance of auth:AccessContext."@en .
+
+ex:ex22_Revocation a auth:Revocation ;
+    rdfs:label "Example Revocation"@en ;
+    rdfs:comment "Example instance of auth:Revocation."@en .
+
+ex:ex25_SeparationOfDutyConstraint a auth:SeparationOfDutyConstraint ;
+    rdfs:label "Example Separation Of Duty Constraint"@en ;
+    rdfs:comment "Example instance of auth:SeparationOfDutyConstraint."@en .
+
+ex:ex26_ServicePrincipal a auth:ServicePrincipal ;
+    rdfs:label "Example Service Principal"@en ;
+    rdfs:comment "Example instance of auth:ServicePrincipal."@en .
+
+ex:ex27_TeamScope a auth:TeamScope ;
+    rdfs:label "Example Team Scope"@en ;
+    rdfs:comment "Example instance of auth:TeamScope."@en .
+
+ex:ex28_TenantScope a auth:TenantScope ;
+    rdfs:label "Example Tenant Scope"@en ;
+    rdfs:comment "Example instance of auth:TenantScope."@en .
+
+ex:ex31_View a ns2:View ;
+    rdfs:label "Example View"@en ;
+    rdfs:comment "Example instance of ui:View."@en ;
+    auth:usesPolicy ex:ex14_Policy ;
+    ns2:representsEntity ex:ex32_Entity ;
+    ns2:usesLayout ex:ex33_Layout .
+
+ex:ex3_AgentPrincipal a auth:AgentPrincipal ;
+    rdfs:label "Example Agent Principal"@en ;
+    rdfs:comment "Example instance of auth:AgentPrincipal."@en .
+
+ex:ex4_AuthorizationObligation a auth:AuthorizationObligation ;
+    rdfs:label "Example Authorization Obligation"@en ;
+    rdfs:comment "Example instance of auth:AuthorizationObligation."@en .
+
+ex:ex6_Decision a auth:Decision ;
+    rdfs:label "Example Decision"@en ;
+    rdfs:comment "Example instance of auth:Decision."@en ;
+    auth:decidedFor ex:ex18_Principal ;
+    auth:decisionTime "2026-01-01T00:00:00+00:00"^^xsd:dateTime ;
+    auth:reportsDecision ex:ex14_Policy .
+
+ex:ex7_Delegation a auth:Delegation ;
+    rdfs:label "Example Delegation"@en ;
+    rdfs:comment "Example instance of auth:Delegation."@en .
+
+ex:ex8_Grant a auth:Grant ;
+    rdfs:label "Example Grant"@en ;
+    rdfs:comment "Example instance of auth:Grant."@en ;
+    auth:hasPrincipal ex:ex18_Principal ;
+    auth:hasScope ex:ex24_Scope .
+
+ex:ex9_HumanUser a auth:HumanUser ;
+    rdfs:label "Example Human User"@en ;
+    rdfs:comment "Example instance of auth:HumanUser."@en .
+
+ex:ex10_Obligation a auth:Obligation ;
+    rdfs:label "Example Obligation"@en ;
+    rdfs:comment "Example instance of auth:Obligation."@en .
+
+ex:ex19_Relationship a auth:Relationship ;
+    rdfs:label "Example Relationship"@en ;
+    rdfs:comment "Example instance of auth:Relationship."@en .
+
+ex:ex20_Resource a auth:Resource ;
+    rdfs:label "Example Resource"@en ;
+    rdfs:comment "Example instance of auth:Resource."@en .
+
+ex:ex21_ResourceType a auth:ResourceType ;
+    rdfs:label "Example Resource Type"@en ;
+    rdfs:comment "Example instance of auth:ResourceType."@en .
+
+ex:ex24_Scope a auth:Scope ;
+    rdfs:label "Example Scope"@en ;
+    rdfs:comment "Example instance of auth:Scope."@en .
+
+ex:ex29_TestCase a <https://schema.example.org/se/test#TestCase> ;
+    rdfs:label "Example Test Case"@en ;
+    rdfs:comment "Example instance of test:TestCase."@en .
+
+ex:ex2_Action a auth:Action ;
+    rdfs:label "Example Action"@en ;
+    rdfs:comment "Example instance of auth:Action."@en .
+
+ex:ex30_Constraint a ns3:Constraint ;
+    rdfs:label "Example Constraint"@en ;
+    rdfs:comment "Example instance of core:Constraint."@en .
+
+ex:ex32_Entity a ns1:Entity ;
+    rdfs:label "Example Entity"@en ;
+    rdfs:comment "Example instance of data:Entity."@en ;
+    ns3:name "example"^^xsd:string ;
+    ns1:hasAttribute ex:ex34_Attribute .
+
+ex:ex33_Layout a ns2:Layout ;
+    rdfs:label "Example Layout"@en ;
+    rdfs:comment "Example instance of ui:Layout."@en .
+
+ex:ex34_Attribute a ns1:Attribute ;
+    rdfs:label "Example Attribute"@en ;
+    rdfs:comment "Example instance of data:Attribute."@en .
+
+ex:ex23_Role a auth:Role ;
+    rdfs:label "Example Role"@en ;
+    rdfs:comment "Example instance of auth:Role."@en ;
+    auth:grantsPermission ex:ex13_Permission ;
+    auth:inheritsFrom ex:ex23_Role .
+
+ex:ex5_Condition a auth:Condition ;
+    rdfs:label "Example Condition"@en ;
+    rdfs:comment "Example instance of auth:Condition."@en .
+
+ex:ex14_Policy a auth:Policy ;
+    rdfs:label "Example Policy"@en ;
+    rdfs:comment "Example instance of auth:Policy."@en ;
+    auth:appliesTo ex:ex20_Resource ;
+    auth:auditedBy ex:ex29_TestCase ;
+    auth:constrainedBy ex:ex30_Constraint ;
+    auth:defaultDeny true ;
+    auth:denies ex:ex13_Permission ;
+    auth:evaluates ex:ex5_Condition ;
+    auth:grants ex:ex13_Permission ;
+    auth:hasObligation ex:ex10_Obligation ;
+    auth:overrides ex:ex14_Policy ;
+    auth:requiresCondition ex:ex5_Condition ;
+    auth:requiresPermission ex:ex13_Permission ;
+    auth:requiresRelationship ex:ex19_Relationship .
+
+ex:ex18_Principal a auth:Principal ;
+    rdfs:label "Example Principal"@en ;
+    rdfs:comment "Example instance of auth:Principal."@en ;
+    auth:delegatesTo ex:ex18_Principal ;
+    auth:hasRole ex:ex23_Role .
+
+ex:ex13_Permission a auth:Permission ;
+    rdfs:label "Example Permission"@en ;
+    rdfs:comment "Example instance of auth:Permission."@en ;
+    auth:operation ex:ex2_Action ;
+    auth:resourceType ex:ex21_ResourceType .
+

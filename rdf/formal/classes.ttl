@@ -1,0 +1,88 @@
+@prefix formal: <https://schema.example.org/se/formal#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+formal:Assumption a owl:Class ;
+    rdfs:label "Assumption"@en ;
+    rdfs:comment "Condition assumed to be true."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/formal> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+formal:CounterexampleTrace a owl:Class ;
+    rdfs:label "Counterexample Trace"@en ;
+    rdfs:comment "Trace that disproves a property."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/formal> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+formal:FormalSpecification a owl:Class ;
+    rdfs:label "Formal Specification"@en ;
+    rdfs:comment "Specification in a formal language."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/formal> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Specification> .
+
+formal:Guarantee a owl:Class ;
+    rdfs:label "Guarantee"@en ;
+    rdfs:comment "Condition guaranteed to be true."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/formal> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+formal:InvariantProof a owl:Class ;
+    rdfs:label "Invariant Proof"@en ;
+    rdfs:comment "Proof of an invariant."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/formal> ;
+    rdfs:subClassOf formal:Proof .
+
+formal:LivenessProperty a owl:Class ;
+    rdfs:label "Liveness Property"@en ;
+    rdfs:comment "Property that good states eventually occur."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/formal> ;
+    rdfs:subClassOf formal:TemporalProperty .
+
+formal:ModelCheckRun a owl:Class ;
+    rdfs:label "Model Check Run"@en ;
+    rdfs:comment "Run of a model checker."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/formal> ;
+    rdfs:subClassOf <https://schema.example.org/se/test#TestRun> .
+
+formal:ProofObligation a owl:Class ;
+    rdfs:label "Proof Obligation"@en ;
+    rdfs:comment "Condition that must be proved."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/formal> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+formal:Refinement a owl:Class ;
+    rdfs:label "Refinement"@en ;
+    rdfs:comment "Relation where a concrete model refines an abstract one."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/formal> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+formal:SafetyProperty a owl:Class ;
+    rdfs:label "Safety Property"@en ;
+    rdfs:comment "Property that bad states never occur."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/formal> ;
+    rdfs:subClassOf formal:TemporalProperty .
+
+formal:SpecificationLanguage a owl:Class ;
+    rdfs:label "Specification Language"@en ;
+    rdfs:comment "Formal language or logic used."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/formal> ;
+    rdfs:subClassOf <https://schema.example.org/se/technology#Standard> .
+
+formal:SymbolicExecutionRun a owl:Class ;
+    rdfs:label "Symbolic Execution Run"@en ;
+    rdfs:comment "Run of symbolic execution."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/formal> ;
+    rdfs:subClassOf <https://schema.example.org/se/test#TestRun> .
+
+formal:Proof a owl:Class ;
+    rdfs:label "Proof"@en ;
+    rdfs:comment "Formal proof of a property."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/formal> ;
+    rdfs:subClassOf <https://schema.example.org/se/test#VerificationEvidence> .
+
+formal:TemporalProperty a owl:Class ;
+    rdfs:label "Temporal Property"@en ;
+    rdfs:comment "Property over time."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/formal> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+

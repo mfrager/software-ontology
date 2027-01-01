@@ -1,0 +1,34 @@
+@prefix os: <https://schema.example.org/se/os#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/os#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:devicePathPropertyShape a sh:NodeShape ;
+    rdfs:label "Device Path property shape"@en ;
+    rdfs:comment "Checks values of os:devicePath. Device path."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path os:devicePath ] ;
+    sh:targetSubjectsOf os:devicePath .
+
+shape:mountPathPropertyShape a sh:NodeShape ;
+    rdfs:label "Mount Path property shape"@en ;
+    rdfs:comment "Checks values of os:mountPath. Mount path."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path os:mountPath ] ;
+    sh:targetSubjectsOf os:mountPath .
+
+shape:osVersionStringPropertyShape a sh:NodeShape ;
+    rdfs:label "Os Version String property shape"@en ;
+    rdfs:comment "Checks values of os:osVersionString. Version string."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path os:osVersionString ] ;
+    sh:targetSubjectsOf os:osVersionString .
+
+shape:serviceStartCommandPropertyShape a sh:NodeShape ;
+    rdfs:label "Service Start Command property shape"@en ;
+    rdfs:comment "Checks values of os:serviceStartCommand. Start command."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path os:serviceStartCommand ] ;
+    sh:targetSubjectsOf os:serviceStartCommand .
+

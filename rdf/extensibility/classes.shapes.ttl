@@ -1,0 +1,149 @@
+@prefix extensibility: <https://schema.example.org/se/extensibility#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/extensibility#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:CustomFieldShape a sh:NodeShape ;
+    rdfs:label "Custom Field class shape"@en ;
+    rdfs:comment "Checks label and description on extensibility:CustomField instances."@en ;
+    sh:property [ sh:message "Every extensibility:CustomField instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every extensibility:CustomField instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass extensibility:CustomField .
+
+shape:CustomObjectShape a sh:NodeShape ;
+    rdfs:label "Custom Object class shape"@en ;
+    rdfs:comment "Checks label and description on extensibility:CustomObject instances."@en ;
+    sh:property [ sh:message "Every extensibility:CustomObject instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every extensibility:CustomObject instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass extensibility:CustomObject .
+
+shape:ExtensionPermissionShape a sh:NodeShape ;
+    rdfs:label "Extension Permission class shape"@en ;
+    rdfs:comment "Checks label and description on extensibility:ExtensionPermission instances."@en ;
+    sh:property [ sh:message "Every extensibility:ExtensionPermission instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every extensibility:ExtensionPermission instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass extensibility:ExtensionPermission .
+
+shape:ExtensionPointShape a sh:NodeShape ;
+    rdfs:label "Extension Point class shape"@en ;
+    rdfs:comment "Checks label and description on extensibility:ExtensionPoint instances."@en ;
+    sh:property [ sh:message "Every extensibility:ExtensionPoint instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every extensibility:ExtensionPoint instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass extensibility:ExtensionPoint .
+
+shape:ExtensionScriptShape a sh:NodeShape ;
+    rdfs:label "Extension Script class shape"@en ;
+    rdfs:comment "Checks label and description on extensibility:ExtensionScript instances."@en ;
+    sh:property [ sh:message "Every extensibility:ExtensionScript instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every extensibility:ExtensionScript instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass extensibility:ExtensionScript .
+
+shape:HookShape a sh:NodeShape ;
+    rdfs:label "Hook class shape"@en ;
+    rdfs:comment "Checks label and description on extensibility:Hook instances."@en ;
+    sh:property [ sh:message "Every extensibility:Hook instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every extensibility:Hook instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass extensibility:Hook .
+
+shape:MarketplaceListingShape a sh:NodeShape ;
+    rdfs:label "Marketplace Listing class shape"@en ;
+    rdfs:comment "Checks label and description on extensibility:MarketplaceListing instances."@en ;
+    sh:property [ sh:message "Every extensibility:MarketplaceListing instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every extensibility:MarketplaceListing instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass extensibility:MarketplaceListing .
+
+shape:PackageSignatureShape a sh:NodeShape ;
+    rdfs:label "Package Signature class shape"@en ;
+    rdfs:comment "Checks label and description on extensibility:PackageSignature instances."@en ;
+    sh:property [ sh:message "Every extensibility:PackageSignature instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every extensibility:PackageSignature instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass extensibility:PackageSignature .
+
+shape:PluginManifestShape a sh:NodeShape ;
+    rdfs:label "Plugin Manifest class shape"@en ;
+    rdfs:comment "Checks label and description on extensibility:PluginManifest instances."@en ;
+    sh:property [ sh:message "Every extensibility:PluginManifest instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every extensibility:PluginManifest instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass extensibility:PluginManifest .
+
+shape:PluginShape a sh:NodeShape ;
+    rdfs:label "Plugin class shape"@en ;
+    rdfs:comment "Checks label and description on extensibility:Plugin instances."@en ;
+    sh:property [ sh:message "Every extensibility:Plugin instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every extensibility:Plugin instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass extensibility:Plugin .
+
+shape:SandboxPolicyShape a sh:NodeShape ;
+    rdfs:label "Sandbox Policy class shape"@en ;
+    rdfs:comment "Checks label and description on extensibility:SandboxPolicy instances."@en ;
+    sh:property [ sh:message "Every extensibility:SandboxPolicy instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every extensibility:SandboxPolicy instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass extensibility:SandboxPolicy .
+

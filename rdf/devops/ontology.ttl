@@ -1,0 +1,19 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://schema.example.org/se/devops> a owl:Ontology ;
+    rdfs:label "DevOps engineering"@en ;
+    dct:description "Model build, CI/CD pipelines, quality gates, infrastructure as code, GitOps, configuration as code, change requests, release trains, and drift detection. Deployment targets and runtime resources stay in `deploy:` and `runtime:`."@en ;
+    dct:title "DevOps engineering"@en ;
+    rdfs:comment "Model build, CI/CD pipelines, quality gates, infrastructure as code, GitOps, configuration as code, change requests, release trains, and drift detection. Deployment targets and runtime resources stay in `deploy:` and `runtime:`."@en ;
+    owl:imports <https://schema.example.org/se/code>,
+        <https://schema.example.org/se/core>,
+        <https://schema.example.org/se/delivery>,
+        <https://schema.example.org/se/deploy>,
+        <https://schema.example.org/se/governance>,
+        <https://schema.example.org/se/runtime>,
+        <https://schema.example.org/se/test> ;
+    owl:versionIRI <https://schema.example.org/se/devops/1.0.0> ;
+    owl:versionInfo "1.0.0" .
+

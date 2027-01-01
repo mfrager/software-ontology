@@ -1,0 +1,125 @@
+@prefix hardware: <https://schema.example.org/se/hardware#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/hardware#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:assetTagPropertyShape a sh:NodeShape ;
+    rdfs:label "Asset Tag property shape"@en ;
+    rdfs:comment "Checks values of hardware:assetTag. Inventory tag."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path hardware:assetTag ] ;
+    sh:targetSubjectsOf hardware:assetTag .
+
+shape:clockSpeedPropertyShape a sh:NodeShape ;
+    rdfs:label "Clock Speed property shape"@en ;
+    rdfs:comment "Checks values of hardware:clockSpeed. Clock speed."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path hardware:clockSpeed ] ;
+    sh:targetSubjectsOf hardware:clockSpeed .
+
+shape:cpuCoreCountPropertyShape a sh:NodeShape ;
+    rdfs:label "Cpu Core Count property shape"@en ;
+    rdfs:comment "Checks values of hardware:cpuCoreCount. Core count."@en ;
+    sh:property [ sh:datatype xsd:integer ;
+            sh:path hardware:cpuCoreCount ] ;
+    sh:targetSubjectsOf hardware:cpuCoreCount .
+
+shape:cpuThreadCountPropertyShape a sh:NodeShape ;
+    rdfs:label "Cpu Thread Count property shape"@en ;
+    rdfs:comment "Checks values of hardware:cpuThreadCount. Thread count."@en ;
+    sh:property [ sh:datatype xsd:integer ;
+            sh:path hardware:cpuThreadCount ] ;
+    sh:targetSubjectsOf hardware:cpuThreadCount .
+
+shape:healthStatusPropertyShape a sh:NodeShape ;
+    rdfs:label "Health Status property shape"@en ;
+    rdfs:comment "Checks values of hardware:healthStatus. Healthy, degraded, failed, or unknown."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path hardware:healthStatus ] ;
+    sh:targetSubjectsOf hardware:healthStatus .
+
+shape:inServiceAtPropertyShape a sh:NodeShape ;
+    rdfs:label "In Service At property shape"@en ;
+    rdfs:comment "Checks values of hardware:inServiceAt. Start of service date."@en ;
+    sh:property [ sh:datatype xsd:date ;
+            sh:path hardware:inServiceAt ] ;
+    sh:targetSubjectsOf hardware:inServiceAt .
+
+shape:inventoryObservedAtPropertyShape a sh:NodeShape ;
+    rdfs:label "Inventory Observed At property shape"@en ;
+    rdfs:comment "Checks values of hardware:inventoryObservedAt. Observation time."@en ;
+    sh:property [ sh:datatype xsd:dateTime ;
+            sh:path hardware:inventoryObservedAt ] ;
+    sh:targetSubjectsOf hardware:inventoryObservedAt .
+
+shape:inventoryQuantityPropertyShape a sh:NodeShape ;
+    rdfs:label "Inventory Quantity property shape"@en ;
+    rdfs:comment "Checks values of hardware:inventoryQuantity. Observed count."@en ;
+    sh:property [ sh:datatype xsd:integer ;
+            sh:path hardware:inventoryQuantity ] ;
+    sh:targetSubjectsOf hardware:inventoryQuantity .
+
+shape:macAddressPropertyShape a sh:NodeShape ;
+    rdfs:label "Mac Address property shape"@en ;
+    rdfs:comment "Checks values of hardware:macAddress. MAC address."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path hardware:macAddress ] ;
+    sh:targetSubjectsOf hardware:macAddress .
+
+shape:memoryTypePropertyShape a sh:NodeShape ;
+    rdfs:label "Memory Type property shape"@en ;
+    rdfs:comment "Checks values of hardware:memoryType. DDR4, DDR5, ECC, and similar."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path hardware:memoryType ] ;
+    sh:targetSubjectsOf hardware:memoryType .
+
+shape:modelNumberPropertyShape a sh:NodeShape ;
+    rdfs:label "Model Number property shape"@en ;
+    rdfs:comment "Checks values of hardware:modelNumber. Model number."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path hardware:modelNumber ] ;
+    sh:targetSubjectsOf hardware:modelNumber .
+
+shape:purchasedAtPropertyShape a sh:NodeShape ;
+    rdfs:label "Purchased At property shape"@en ;
+    rdfs:comment "Checks values of hardware:purchasedAt. Purchase date."@en ;
+    sh:property [ sh:datatype xsd:date ;
+            sh:path hardware:purchasedAt ] ;
+    sh:targetSubjectsOf hardware:purchasedAt .
+
+shape:rackPositionPropertyShape a sh:NodeShape ;
+    rdfs:label "Rack Position property shape"@en ;
+    rdfs:comment "Checks values of hardware:rackPosition. Position in rack."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path hardware:rackPosition ] ;
+    sh:targetSubjectsOf hardware:rackPosition .
+
+shape:rackUnitPropertyShape a sh:NodeShape ;
+    rdfs:label "Rack Unit property shape"@en ;
+    rdfs:comment "Checks values of hardware:rackUnit. Rack units used or available."@en ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:path hardware:rackUnit ] ;
+    sh:targetSubjectsOf hardware:rackUnit .
+
+shape:retiredAtPropertyShape a sh:NodeShape ;
+    rdfs:label "Retired At property shape"@en ;
+    rdfs:comment "Checks values of hardware:retiredAt. Retirement date."@en ;
+    sh:property [ sh:datatype xsd:date ;
+            sh:path hardware:retiredAt ] ;
+    sh:targetSubjectsOf hardware:retiredAt .
+
+shape:serialNumberPropertyShape a sh:NodeShape ;
+    rdfs:label "Serial Number property shape"@en ;
+    rdfs:comment "Checks values of hardware:serialNumber. Serial number."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path hardware:serialNumber ] ;
+    sh:targetSubjectsOf hardware:serialNumber .
+
+shape:warrantyUntilPropertyShape a sh:NodeShape ;
+    rdfs:label "Warranty Until property shape"@en ;
+    rdfs:comment "Checks values of hardware:warrantyUntil. Warranty end date."@en ;
+    sh:property [ sh:datatype xsd:date ;
+            sh:path hardware:warrantyUntil ] ;
+    sh:targetSubjectsOf hardware:warrantyUntil .
+

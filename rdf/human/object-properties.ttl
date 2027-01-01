@@ -1,0 +1,126 @@
+@prefix human: <https://schema.example.org/se/human#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+human:cognitiveLoadValue a owl:ObjectProperty ;
+    rdfs:label "Cognitive Load Value"@en ;
+    rdfs:comment "Load measure."@en ;
+    rdfs:domain human:CognitiveLoad ;
+    rdfs:isDefinedBy <https://schema.example.org/se/human> ;
+    rdfs:range xsd:decimal .
+
+human:completionRate a owl:ObjectProperty ;
+    rdfs:label "Completion Rate"@en ;
+    rdfs:comment "Completion rate."@en ;
+    rdfs:domain human:TaskCompletion ;
+    rdfs:isDefinedBy <https://schema.example.org/se/human> ;
+    rdfs:range xsd:decimal .
+
+human:hasErrorRecovery a owl:ObjectProperty ;
+    rdfs:label "Has Error Recovery"@en ;
+    rdfs:comment "Recovery behavior."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first human:UserTask ;
+            rdf:rest ( <https://schema.example.org/se/ui#View> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/human> ;
+    rdfs:range <https://schema.example.org/se/interaction#ErrorRecovery> .
+
+human:hasExpectedDuration a owl:ObjectProperty ;
+    rdfs:label "Has Expected Duration"@en ;
+    rdfs:comment "Expected duration."@en ;
+    rdfs:domain human:UserTask ;
+    rdfs:isDefinedBy <https://schema.example.org/se/human> ;
+    rdfs:range xsd:duration .
+
+human:hasInteractionCost a owl:ObjectProperty ;
+    rdfs:label "Has Interaction Cost"@en ;
+    rdfs:comment "Cost."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first human:UserTask ;
+            rdf:rest ( <https://schema.example.org/se/ui#View> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/human> ;
+    rdfs:range human:InteractionCost .
+
+human:hasStep a owl:ObjectProperty ;
+    rdfs:label "Has Step"@en ;
+    rdfs:comment "Step."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first human:UserJourney ;
+            rdf:rest ( human:UserWorkflow ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/human> ;
+    rdfs:range human:UserTask .
+
+human:hasUsabilityConstraint a owl:ObjectProperty ;
+    rdfs:label "Has Usability Constraint"@en ;
+    rdfs:comment "Usability constraint."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first human:UserTask ;
+            rdf:rest ( <https://schema.example.org/se/ui#View> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/human> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first human:UsabilityRequirement ;
+            rdf:rest ( <https://schema.example.org/se/core#Constraint> ) ] .
+
+human:measuredBy a owl:ObjectProperty ;
+    rdfs:label "Measured By"@en ;
+    rdfs:comment "Measurement."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first human:UsabilityRequirement ;
+            rdf:rest ( human:UserTask ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/human> ;
+    rdfs:range human:UsabilityMetric .
+
+human:measuresTask a owl:ObjectProperty ;
+    rdfs:label "Measures Task"@en ;
+    rdfs:comment "Measured task."@en ;
+    rdfs:domain human:UsabilityMetric ;
+    rdfs:isDefinedBy <https://schema.example.org/se/human> ;
+    rdfs:range human:UserTask .
+
+human:performedBy a owl:ObjectProperty ;
+    rdfs:label "Performed By"@en ;
+    rdfs:comment "Actor."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first human:UserTask ;
+            rdf:rest ( human:UserJourney ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/human> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first human:UserPersona ;
+            rdf:rest ( human:UserRole ) ] .
+
+human:reportsError a owl:ObjectProperty ;
+    rdfs:label "Reports Error"@en ;
+    rdfs:comment "Reported error."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first human:UserFeedback ;
+            rdf:rest ( human:UsabilityTest ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/human> ;
+    rdfs:range human:UserError .
+
+human:requiresKnowledge a owl:ObjectProperty ;
+    rdfs:label "Requires Knowledge"@en ;
+    rdfs:comment "Required user knowledge."@en ;
+    rdfs:domain human:UserTask ;
+    rdfs:isDefinedBy <https://schema.example.org/se/human> ;
+    rdfs:range <https://schema.example.org/se/knowledge#Concept> .
+
+human:supportsUserGoal a owl:ObjectProperty ;
+    rdfs:label "Supports User Goal"@en ;
+    rdfs:comment "Supported goal."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/ui#View> ;
+            rdf:rest ( <https://schema.example.org/se/ui#Component> human:UserTask ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/human> ;
+    rdfs:range human:UserGoal .
+
+human:testedBy a owl:ObjectProperty ;
+    rdfs:label "Tested By"@en ;
+    rdfs:comment "Usability test."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/ui#View> ;
+            rdf:rest ( human:UserTask ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/human> ;
+    rdfs:range human:UsabilityTest .
+

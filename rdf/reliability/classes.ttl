@@ -1,0 +1,76 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix reliability: <https://schema.example.org/se/reliability#> .
+
+reliability:BlastRadius a owl:Class ;
+    rdfs:label "Blast Radius"@en ;
+    rdfs:comment "Scope of impact from a failure."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/reliability> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+reliability:Bulkhead a owl:Class ;
+    rdfs:label "Bulkhead"@en ;
+    rdfs:comment "Pattern that isolates resources from failure."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/reliability> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+reliability:ChaosExperiment a owl:Class ;
+    rdfs:label "Chaos Experiment"@en ;
+    rdfs:comment "Controlled experiment that injects failure."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/reliability> ;
+    rdfs:subClassOf <https://schema.example.org/se/test#TestCase> .
+
+reliability:CircuitBreaker a owl:Class ;
+    rdfs:label "Circuit Breaker"@en ;
+    rdfs:comment "Pattern that stops calls to a failing dependency."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/reliability> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+reliability:DegradationMode a owl:Class ;
+    rdfs:label "Degradation Mode"@en ;
+    rdfs:comment "Limited-service behavior under stress."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/reliability> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+reliability:FailureMode a owl:Class ;
+    rdfs:label "Failure Mode"@en ;
+    rdfs:comment "Way a component or system can fail."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/reliability> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+reliability:FailurePropagation a owl:Class ;
+    rdfs:label "Failure Propagation"@en ;
+    rdfs:comment "Link showing how one failure causes another."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/reliability> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+reliability:FallbackPolicy a owl:Class ;
+    rdfs:label "Fallback Policy"@en ;
+    rdfs:comment "Fallback behavior on failure."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/reliability> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Specification> .
+
+reliability:FaultInjection a owl:Class ;
+    rdfs:label "Fault Injection"@en ;
+    rdfs:comment "Injected fault for a chaos test."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/reliability> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+reliability:FaultTree a owl:Class ;
+    rdfs:label "Fault Tree"@en ;
+    rdfs:comment "Tree that shows how faults lead to failure."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/reliability> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+reliability:ResilienceTest a owl:Class ;
+    rdfs:label "Resilience Test"@en ;
+    rdfs:comment "Test of recovery and fault tolerance."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/reliability> ;
+    rdfs:subClassOf <https://schema.example.org/se/test#TestCase> .
+
+reliability:RetryBudget a owl:Class ;
+    rdfs:label "Retry Budget"@en ;
+    rdfs:comment "Limit on retries."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/reliability> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+

@@ -1,0 +1,182 @@
+@prefix knowledge: <https://schema.example.org/se/knowledge#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/knowledge#> .
+
+shape:applicableToPropertyShape a sh:NodeShape ;
+    rdfs:label "Applicable To property shape"@en ;
+    rdfs:comment "Checks values of knowledge:applicableTo. Scope where knowledge applies."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#KnowledgeObject> ;
+            sh:path knowledge:applicableTo ] ;
+    sh:targetSubjectsOf knowledge:applicableTo .
+
+shape:assertedByPropertyShape a sh:NodeShape ;
+    rdfs:label "Asserted By property shape"@en ;
+    rdfs:comment "Checks values of knowledge:assertedBy. Who made the claim."@en ;
+    sh:property [ sh:class prov:Agent ;
+            sh:path knowledge:assertedBy ] ;
+    sh:targetSubjectsOf knowledge:assertedBy .
+
+shape:basedOnPropertyShape a sh:NodeShape ;
+    rdfs:label "Based On property shape"@en ;
+    rdfs:comment "Checks values of knowledge:basedOn. Foundation of a claim or design."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#KnowledgeObject> ;
+            sh:path knowledge:basedOn ] ;
+    sh:targetSubjectsOf knowledge:basedOn .
+
+shape:broaderThanPropertyShape a sh:NodeShape ;
+    rdfs:label "Broader Than property shape"@en ;
+    rdfs:comment "Checks values of knowledge:broaderThan. Taxonomic generalization; map to `skos:broader`."@en ;
+    sh:property [ sh:class knowledge:Concept ;
+            sh:path knowledge:broaderThan ] ;
+    sh:targetSubjectsOf knowledge:broaderThan .
+
+shape:constrainsPropertyShape a sh:NodeShape ;
+    rdfs:label "Constrains property shape"@en ;
+    rdfs:comment "Checks values of knowledge:constrains. Applies a limit."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#KnowledgeObject> ;
+            sh:path knowledge:constrains ] ;
+    sh:targetSubjectsOf knowledge:constrains .
+
+shape:contradictsPropertyShape a sh:NodeShape ;
+    rdfs:label "Contradicts property shape"@en ;
+    rdfs:comment "Checks values of knowledge:contradicts. Opposite assertion."@en ;
+    sh:property [ sh:class knowledge:Claim ;
+            sh:path knowledge:contradicts ] ;
+    sh:targetSubjectsOf knowledge:contradicts .
+
+shape:definesPropertyShape a sh:NodeShape ;
+    rdfs:label "Defines property shape"@en ;
+    rdfs:comment "Checks values of knowledge:defines. Provides the definition or meaning."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#KnowledgeObject> ;
+            sh:path knowledge:defines ] ;
+    sh:targetSubjectsOf knowledge:defines .
+
+shape:describesPropertyShape a sh:NodeShape ;
+    rdfs:label "Describes property shape"@en ;
+    rdfs:comment "Checks values of knowledge:describes. Gives a description."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#KnowledgeObject> ;
+            sh:path knowledge:describes ] ;
+    sh:targetSubjectsOf knowledge:describes .
+
+shape:disputedByPropertyShape a sh:NodeShape ;
+    rdfs:label "Disputed By property shape"@en ;
+    rdfs:comment "Checks values of knowledge:disputedBy. What challenges the claim."@en ;
+    sh:property [ sh:or ( [ sh:class knowledge:Claim ] [ sh:class prov:Agent ] ) ;
+            sh:path knowledge:disputedBy ] ;
+    sh:targetSubjectsOf knowledge:disputedBy .
+
+shape:exemplifiesPropertyShape a sh:NodeShape ;
+    rdfs:label "Exemplifies property shape"@en ;
+    rdfs:comment "Checks values of knowledge:exemplifies. Object is an instance of the pattern or principle."@en ;
+    sh:property [ sh:or ( [ sh:class knowledge:Pattern ] [ sh:class knowledge:Principle ] ) ;
+            sh:path knowledge:exemplifies ] ;
+    sh:targetSubjectsOf knowledge:exemplifies .
+
+shape:explainsPropertyShape a sh:NodeShape ;
+    rdfs:label "Explains property shape"@en ;
+    rdfs:comment "Checks values of knowledge:explains. Gives explanatory material."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#KnowledgeObject> ;
+            sh:path knowledge:explains ] ;
+    sh:targetSubjectsOf knowledge:explains .
+
+shape:generalizesPropertyShape a sh:NodeShape ;
+    rdfs:label "Generalizes property shape"@en ;
+    rdfs:comment "Checks values of knowledge:generalizes. Broader concept; subproperty of `core:generalizes`."@en ;
+    sh:property [ sh:class knowledge:Concept ;
+            sh:path knowledge:generalizes ] ;
+    sh:targetSubjectsOf knowledge:generalizes .
+
+shape:hasPartPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Part property shape"@en ;
+    rdfs:comment "Checks values of knowledge:hasPart. Knowledge containment."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#KnowledgeObject> ;
+            sh:path knowledge:hasPart ] ;
+    sh:targetSubjectsOf knowledge:hasPart .
+
+shape:illustratesPropertyShape a sh:NodeShape ;
+    rdfs:label "Illustrates property shape"@en ;
+    rdfs:comment "Checks values of knowledge:illustrates. Example shows the object."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#KnowledgeObject> ;
+            sh:path knowledge:illustrates ] ;
+    sh:targetSubjectsOf knowledge:illustrates .
+
+shape:inferredByPropertyShape a sh:NodeShape ;
+    rdfs:label "Inferred By property shape"@en ;
+    rdfs:comment "Checks values of knowledge:inferredBy. Inference process that produced it."@en ;
+    sh:property [ sh:class prov:Activity ;
+            sh:path knowledge:inferredBy ] ;
+    sh:targetSubjectsOf knowledge:inferredBy .
+
+shape:motivatesPropertyShape a sh:NodeShape ;
+    rdfs:label "Motivates property shape"@en ;
+    rdfs:comment "Checks values of knowledge:motivates. Gives reason for an object or decision."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#KnowledgeObject> ;
+            sh:path knowledge:motivates ] ;
+    sh:targetSubjectsOf knowledge:motivates .
+
+shape:narrowerThanPropertyShape a sh:NodeShape ;
+    rdfs:label "Narrower Than property shape"@en ;
+    rdfs:comment "Checks values of knowledge:narrowerThan. Taxonomic specialization; map to `skos:narrower`."@en ;
+    sh:property [ sh:class knowledge:Concept ;
+            sh:path knowledge:narrowerThan ] ;
+    sh:targetSubjectsOf knowledge:narrowerThan .
+
+shape:notApplicableToPropertyShape a sh:NodeShape ;
+    rdfs:label "Not Applicable To property shape"@en ;
+    rdfs:comment "Checks values of knowledge:notApplicableTo. Explicit exclusion."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#KnowledgeObject> ;
+            sh:path knowledge:notApplicableTo ] ;
+    sh:targetSubjectsOf knowledge:notApplicableTo .
+
+shape:requiresPropertyShape a sh:NodeShape ;
+    rdfs:label "Requires property shape"@en ;
+    rdfs:comment "Checks values of knowledge:requires. Knowledge prerequisite."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#KnowledgeObject> ;
+            sh:path knowledge:requires ] ;
+    sh:targetSubjectsOf knowledge:requires .
+
+shape:specializesPropertyShape a sh:NodeShape ;
+    rdfs:label "Specializes property shape"@en ;
+    rdfs:comment "Checks values of knowledge:specializes. Narrower concept; subproperty of `core:specializes`."@en ;
+    sh:property [ sh:class knowledge:Concept ;
+            sh:path knowledge:specializes ] ;
+    sh:targetSubjectsOf knowledge:specializes .
+
+shape:supersedesPropertyShape a sh:NodeShape ;
+    rdfs:label "Supersedes property shape"@en ;
+    rdfs:comment "Checks values of knowledge:supersedes. Replaces an older claim or object."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#KnowledgeObject> ;
+            sh:path knowledge:supersedes ] ;
+    sh:targetSubjectsOf knowledge:supersedes .
+
+shape:supportsPropertyShape a sh:NodeShape ;
+    rdfs:label "Supports property shape"@en ;
+    rdfs:comment "Checks values of knowledge:supports. Provides support."@en ;
+    sh:property [ sh:class knowledge:Claim ;
+            sh:path knowledge:supports ] ;
+    sh:targetSubjectsOf knowledge:supports .
+
+shape:validDuringPropertyShape a sh:NodeShape ;
+    rdfs:label "Valid During property shape"@en ;
+    rdfs:comment "Checks values of knowledge:validDuring. Temporal applicability."@en ;
+    sh:property [ sh:or ( [ sh:class prov:Interval ] [ sh:class <https://schema.example.org/se/time#ProperInterval> ] ) ;
+            sh:path knowledge:validDuring ] ;
+    sh:targetSubjectsOf knowledge:validDuring .
+
+shape:validForVersionPropertyShape a sh:NodeShape ;
+    rdfs:label "Valid For Version property shape"@en ;
+    rdfs:comment "Checks values of knowledge:validForVersion. Software versions to which it applies."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/core#Version> ] [ sh:class <https://schema.example.org/se/technology#VersionRange> ] ) ;
+            sh:path knowledge:validForVersion ] ;
+    sh:targetSubjectsOf knowledge:validForVersion .
+
+shape:verifiedByPropertyShape a sh:NodeShape ;
+    rdfs:label "Verified By property shape"@en ;
+    rdfs:comment "Checks values of knowledge:verifiedBy. Evidence supporting the claim; subproperty of `core:verifiedBy`."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/test#VerificationEvidence> ;
+            sh:path knowledge:verifiedBy ] ;
+    sh:targetSubjectsOf knowledge:verifiedBy .
+

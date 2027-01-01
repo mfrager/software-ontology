@@ -1,0 +1,125 @@
+@prefix deploy: <https://schema.example.org/se/deploy#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/deploy#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:availabilityZonePropertyShape a sh:NodeShape ;
+    rdfs:label "Availability Zone property shape"@en ;
+    rdfs:comment "Checks values of deploy:availabilityZone. Zone."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path deploy:availabilityZone ] ;
+    sh:targetSubjectsOf deploy:availabilityZone .
+
+shape:cpuLimitPropertyShape a sh:NodeShape ;
+    rdfs:label "Cpu Limit property shape"@en ;
+    rdfs:comment "Checks values of deploy:cpuLimit. CPU limit."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path deploy:cpuLimit ] ;
+    sh:targetSubjectsOf deploy:cpuLimit .
+
+shape:cpuRequestPropertyShape a sh:NodeShape ;
+    rdfs:label "Cpu Request property shape"@en ;
+    rdfs:comment "Checks values of deploy:cpuRequest. CPU request."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path deploy:cpuRequest ] ;
+    sh:targetSubjectsOf deploy:cpuRequest .
+
+shape:environmentTypePropertyShape a sh:NodeShape ;
+    rdfs:label "Environment Type property shape"@en ;
+    rdfs:comment "Checks values of deploy:environmentType. Development, test, staging, or production."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path deploy:environmentType ] ;
+    sh:targetSubjectsOf deploy:environmentType .
+
+shape:healthCheckPathPropertyShape a sh:NodeShape ;
+    rdfs:label "Health Check Path property shape"@en ;
+    rdfs:comment "Checks values of deploy:healthCheckPath. Probe path."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path deploy:healthCheckPath ] ;
+    sh:targetSubjectsOf deploy:healthCheckPath .
+
+shape:maintenanceEndPropertyShape a sh:NodeShape ;
+    rdfs:label "Maintenance End property shape"@en ;
+    rdfs:comment "Checks values of deploy:maintenanceEnd. End time."@en ;
+    sh:property [ sh:datatype xsd:dateTime ;
+            sh:path deploy:maintenanceEnd ] ;
+    sh:targetSubjectsOf deploy:maintenanceEnd .
+
+shape:maintenanceStartPropertyShape a sh:NodeShape ;
+    rdfs:label "Maintenance Start property shape"@en ;
+    rdfs:comment "Checks values of deploy:maintenanceStart. Start time."@en ;
+    sh:property [ sh:datatype xsd:dateTime ;
+            sh:path deploy:maintenanceStart ] ;
+    sh:targetSubjectsOf deploy:maintenanceStart .
+
+shape:memoryLimitPropertyShape a sh:NodeShape ;
+    rdfs:label "Memory Limit property shape"@en ;
+    rdfs:comment "Checks values of deploy:memoryLimit. Memory limit."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path deploy:memoryLimit ] ;
+    sh:targetSubjectsOf deploy:memoryLimit .
+
+shape:memoryRequestPropertyShape a sh:NodeShape ;
+    rdfs:label "Memory Request property shape"@en ;
+    rdfs:comment "Checks values of deploy:memoryRequest. Memory request."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path deploy:memoryRequest ] ;
+    sh:targetSubjectsOf deploy:memoryRequest .
+
+shape:objectiveTypePropertyShape a sh:NodeShape ;
+    rdfs:label "Objective Type property shape"@en ;
+    rdfs:comment "Checks values of deploy:objectiveType. `RTO` or `RPO`."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path deploy:objectiveType ] ;
+    sh:targetSubjectsOf deploy:objectiveType .
+
+shape:objectiveValuePropertyShape a sh:NodeShape ;
+    rdfs:label "Objective Value property shape"@en ;
+    rdfs:comment "Checks values of deploy:objectiveValue. Target duration."@en ;
+    sh:property [ sh:datatype xsd:duration ;
+            sh:path deploy:objectiveValue ] ;
+    sh:targetSubjectsOf deploy:objectiveValue .
+
+shape:regionPropertyShape a sh:NodeShape ;
+    rdfs:label "Region property shape"@en ;
+    rdfs:comment "Checks values of deploy:region. Region."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path deploy:region ] ;
+    sh:targetSubjectsOf deploy:region .
+
+shape:replicasPropertyShape a sh:NodeShape ;
+    rdfs:label "Replicas property shape"@en ;
+    rdfs:comment "Checks values of deploy:replicas. Replica count."@en ;
+    sh:property [ sh:datatype xsd:integer ;
+            sh:path deploy:replicas ] ;
+    sh:targetSubjectsOf deploy:replicas .
+
+shape:scalingMaximumPropertyShape a sh:NodeShape ;
+    rdfs:label "Scaling Maximum property shape"@en ;
+    rdfs:comment "Checks values of deploy:scalingMaximum. Maximum instances."@en ;
+    sh:property [ sh:datatype xsd:integer ;
+            sh:path deploy:scalingMaximum ] ;
+    sh:targetSubjectsOf deploy:scalingMaximum .
+
+shape:scalingMinimumPropertyShape a sh:NodeShape ;
+    rdfs:label "Scaling Minimum property shape"@en ;
+    rdfs:comment "Checks values of deploy:scalingMinimum. Minimum instances."@en ;
+    sh:property [ sh:datatype xsd:integer ;
+            sh:path deploy:scalingMinimum ] ;
+    sh:targetSubjectsOf deploy:scalingMinimum .
+
+shape:startupOrderPropertyShape a sh:NodeShape ;
+    rdfs:label "Startup Order property shape"@en ;
+    rdfs:comment "Checks values of deploy:startupOrder. Startup order."@en ;
+    sh:property [ sh:datatype xsd:integer ;
+            sh:path deploy:startupOrder ] ;
+    sh:targetSubjectsOf deploy:startupOrder .
+
+shape:storageCapacityPropertyShape a sh:NodeShape ;
+    rdfs:label "Storage Capacity property shape"@en ;
+    rdfs:comment "Checks values of deploy:storageCapacity. Capacity."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path deploy:storageCapacity ] ;
+    sh:targetSubjectsOf deploy:storageCapacity .
+

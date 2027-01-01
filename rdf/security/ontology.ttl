@@ -1,0 +1,20 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://schema.example.org/se/security> a owl:Ontology ;
+    rdfs:label "Security engineering"@en ;
+    dct:description "Model threats, controls, assumptions, reviews, supply-chain risk, and security evidence. Authorization policy semantics remain in `auth:`."@en ;
+    dct:title "Security engineering"@en ;
+    rdfs:comment "Model threats, controls, assumptions, reviews, supply-chain risk, and security evidence. Authorization policy semantics remain in `auth:`."@en ;
+    owl:imports <https://schema.example.org/se/api>,
+        <https://schema.example.org/se/architecture>,
+        <https://schema.example.org/se/auth>,
+        <https://schema.example.org/se/composition>,
+        <https://schema.example.org/se/core>,
+        <https://schema.example.org/se/data>,
+        <https://schema.example.org/se/requirement>,
+        <https://schema.example.org/se/technology> ;
+    owl:versionIRI <https://schema.example.org/se/security/1.0.0> ;
+    owl:versionInfo "1.0.0" .
+

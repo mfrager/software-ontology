@@ -1,0 +1,143 @@
+@prefix meta: <https://schema.example.org/se/meta#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+meta:alignmentType a owl:ObjectProperty ;
+    rdfs:label "Alignment Type"@en ;
+    rdfs:comment "Exact match, close match, broader, narrower, or related."@en ;
+    rdfs:domain meta:AlignmentAssertion ;
+    rdfs:isDefinedBy <https://schema.example.org/se/meta> ;
+    rdfs:range skos:Concept .
+
+meta:alignsWithVocabulary a owl:ObjectProperty ;
+    rdfs:label "Aligns With Vocabulary"@en ;
+    rdfs:comment "External vocabulary."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first meta:OntologyModule ;
+            rdf:rest ( meta:AlignmentAssertion ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/meta> ;
+    rdfs:range meta:ExternalVocabulary .
+
+meta:definesTerm a owl:ObjectProperty ;
+    rdfs:label "Defines Term"@en ;
+    rdfs:comment "Defined term."@en ;
+    rdfs:domain meta:OntologyModule ;
+    rdfs:isDefinedBy <https://schema.example.org/se/meta> ;
+    rdfs:range meta:TermDefinition .
+
+meta:deprecatedInRelease a owl:ObjectProperty ;
+    rdfs:label "Deprecated In Release"@en ;
+    rdfs:comment "Deprecation release."@en ;
+    rdfs:domain meta:DeprecatedTerm ;
+    rdfs:isDefinedBy <https://schema.example.org/se/meta> ;
+    rdfs:range meta:SchemaRelease .
+
+meta:hasAlignment a owl:ObjectProperty ;
+    rdfs:label "Has Alignment"@en ;
+    rdfs:comment "Alignment assertion."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first meta:TermDefinition ;
+            rdf:rest ( meta:OntologyModule ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/meta> ;
+    rdfs:range meta:AlignmentAssertion .
+
+meta:hasEditorialNote a owl:ObjectProperty ;
+    rdfs:label "Has Editorial Note"@en ;
+    rdfs:comment "Note."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first meta:TermDefinition ;
+            rdf:rest ( meta:OntologyModule ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/meta> ;
+    rdfs:range meta:EditorialNote .
+
+meta:hasImport a owl:ObjectProperty ;
+    rdfs:label "Has Import"@en ;
+    rdfs:comment "Import."@en ;
+    rdfs:domain meta:OntologyModule ;
+    rdfs:isDefinedBy <https://schema.example.org/se/meta> ;
+    rdfs:range meta:ImportDeclaration .
+
+meta:hasValidationShape a owl:ObjectProperty ;
+    rdfs:label "Has Validation Shape"@en ;
+    rdfs:comment "Shape for the term."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first meta:OntologyModule ;
+            rdf:rest ( meta:TermDefinition ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/meta> ;
+    rdfs:range meta:ValidationShape .
+
+meta:importsModule a owl:ObjectProperty ;
+    rdfs:label "Imports Module"@en ;
+    rdfs:comment "Imported module."@en ;
+    rdfs:domain meta:ImportDeclaration ;
+    rdfs:isDefinedBy <https://schema.example.org/se/meta> ;
+    rdfs:range meta:OntologyModule .
+
+meta:includesModule a owl:ObjectProperty ;
+    rdfs:label "Includes Module"@en ;
+    rdfs:comment "Module in release."@en ;
+    rdfs:domain meta:SchemaRelease ;
+    rdfs:isDefinedBy <https://schema.example.org/se/meta> ;
+    rdfs:range meta:OntologyModule .
+
+meta:mappingSource a owl:ObjectProperty ;
+    rdfs:label "Mapping Source"@en ;
+    rdfs:comment "Source term."@en ;
+    rdfs:domain meta:MappingRule ;
+    rdfs:isDefinedBy <https://schema.example.org/se/meta> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first meta:TermDefinition ;
+            rdf:rest ( <https://schema.example.org/se/core#KnowledgeObject> ) ] .
+
+meta:mapsToTerm a owl:ObjectProperty ;
+    rdfs:label "Maps To Term"@en ;
+    rdfs:comment "Target term."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first meta:MappingRule ;
+            rdf:rest ( meta:SemanticMapping ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/meta> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first meta:TermDefinition ;
+            rdf:rest ( meta:ExternalVocabulary ) ] .
+
+meta:proposesTerm a owl:ObjectProperty ;
+    rdfs:label "Proposes Term"@en ;
+    rdfs:comment "Proposed term."@en ;
+    rdfs:domain meta:TermProposal ;
+    rdfs:isDefinedBy <https://schema.example.org/se/meta> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first meta:TermDefinition ;
+            rdf:rest ( <https://schema.example.org/se/core#KnowledgeObject> ) ] .
+
+meta:releaseVersion a owl:ObjectProperty ;
+    rdfs:label "Release Version"@en ;
+    rdfs:comment "Release version."@en ;
+    rdfs:domain meta:SchemaRelease ;
+    rdfs:isDefinedBy <https://schema.example.org/se/meta> ;
+    rdfs:range <https://schema.example.org/se/core#Version> .
+
+meta:replacedByTerm a owl:ObjectProperty ;
+    rdfs:label "Replaced By Term"@en ;
+    rdfs:comment "Replacement term."@en ;
+    rdfs:domain meta:DeprecatedTerm ;
+    rdfs:isDefinedBy <https://schema.example.org/se/meta> ;
+    rdfs:range meta:TermDefinition .
+
+meta:termOwnerModule a owl:ObjectProperty ;
+    rdfs:label "Term Owner Module"@en ;
+    rdfs:comment "Owner module."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first meta:TermDefinition ;
+            rdf:rest ( meta:TermProposal ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/meta> ;
+    rdfs:range meta:OntologyModule .
+
+meta:termStatus a owl:ObjectProperty ;
+    rdfs:label "Term Status"@en ;
+    rdfs:comment "Term status."@en ;
+    rdfs:domain meta:TermDefinition ;
+    rdfs:isDefinedBy <https://schema.example.org/se/meta> ;
+    rdfs:range meta:TermStatus .
+

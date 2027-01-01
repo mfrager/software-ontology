@@ -1,0 +1,41 @@
+@prefix api: <https://schema.example.org/se/api#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+api:operationId a owl:DatatypeProperty ;
+    rdfs:label "Operation Id"@en ;
+    rdfs:comment "Operation identifier."@en ;
+    rdfs:domain api:Operation ;
+    rdfs:isDefinedBy <https://schema.example.org/se/api> ;
+    rdfs:range xsd:string .
+
+api:pagination a owl:DatatypeProperty ;
+    rdfs:label "Pagination"@en ;
+    rdfs:comment "Pagination behavior."@en ;
+    rdfs:domain api:Operation ;
+    rdfs:isDefinedBy <https://schema.example.org/se/api> ;
+    rdfs:range rdf:langString .
+
+api:path a owl:DatatypeProperty ;
+    rdfs:label "Path"@en ;
+    rdfs:comment "URL path."@en ;
+    rdfs:domain api:Endpoint ;
+    rdfs:isDefinedBy <https://schema.example.org/se/api> ;
+    rdfs:range xsd:string .
+
+api:statusCode a owl:DatatypeProperty ;
+    rdfs:label "Status Code"@en ;
+    rdfs:comment "HTTP status."@en ;
+    rdfs:domain api:Response ;
+    rdfs:isDefinedBy <https://schema.example.org/se/api> ;
+    rdfs:range xsd:integer .
+
+api:timeout a owl:DatatypeProperty ;
+    rdfs:label "Timeout"@en ;
+    rdfs:comment "Timeout."@en ;
+    rdfs:domain api:Operation ;
+    rdfs:isDefinedBy <https://schema.example.org/se/api> ;
+    rdfs:range xsd:duration .
+

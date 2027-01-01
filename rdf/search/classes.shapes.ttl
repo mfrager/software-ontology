@@ -1,0 +1,175 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix search: <https://schema.example.org/se/search#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/search#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:ChunkShape a sh:NodeShape ;
+    rdfs:label "Chunk class shape"@en ;
+    rdfs:comment "Checks label and description on search:Chunk instances."@en ;
+    sh:property [ sh:message "Every search:Chunk instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every search:Chunk instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass search:Chunk .
+
+shape:ChunkingStrategyShape a sh:NodeShape ;
+    rdfs:label "Chunking Strategy class shape"@en ;
+    rdfs:comment "Checks label and description on search:ChunkingStrategy instances."@en ;
+    sh:property [ sh:message "Every search:ChunkingStrategy instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every search:ChunkingStrategy instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass search:ChunkingStrategy .
+
+shape:FacetShape a sh:NodeShape ;
+    rdfs:label "Facet class shape"@en ;
+    rdfs:comment "Checks label and description on search:Facet instances."@en ;
+    sh:property [ sh:message "Every search:Facet instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every search:Facet instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass search:Facet .
+
+shape:GoldenQuerySetShape a sh:NodeShape ;
+    rdfs:label "Golden Query Set class shape"@en ;
+    rdfs:comment "Checks label and description on search:GoldenQuerySet instances."@en ;
+    sh:property [ sh:message "Every search:GoldenQuerySet instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every search:GoldenQuerySet instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass search:GoldenQuerySet .
+
+shape:IndexedFieldShape a sh:NodeShape ;
+    rdfs:label "Indexed Field class shape"@en ;
+    rdfs:comment "Checks label and description on search:IndexedField instances."@en ;
+    sh:property [ sh:message "Every search:IndexedField instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every search:IndexedField instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass search:IndexedField .
+
+shape:QueryResultShape a sh:NodeShape ;
+    rdfs:label "Query Result class shape"@en ;
+    rdfs:comment "Checks label and description on search:QueryResult instances."@en ;
+    sh:property [ sh:message "Every search:QueryResult instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every search:QueryResult instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass search:QueryResult .
+
+shape:RankingRuleShape a sh:NodeShape ;
+    rdfs:label "Ranking Rule class shape"@en ;
+    rdfs:comment "Checks label and description on search:RankingRule instances."@en ;
+    sh:property [ sh:message "Every search:RankingRule instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every search:RankingRule instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass search:RankingRule .
+
+shape:RelevanceJudgmentShape a sh:NodeShape ;
+    rdfs:label "Relevance Judgment class shape"@en ;
+    rdfs:comment "Checks label and description on search:RelevanceJudgment instances."@en ;
+    sh:property [ sh:message "Every search:RelevanceJudgment instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every search:RelevanceJudgment instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass search:RelevanceJudgment .
+
+shape:RerankerShape a sh:NodeShape ;
+    rdfs:label "Reranker class shape"@en ;
+    rdfs:comment "Checks label and description on search:Reranker instances."@en ;
+    sh:property [ sh:message "Every search:Reranker instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every search:Reranker instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass search:Reranker .
+
+shape:RetrievalPipelineShape a sh:NodeShape ;
+    rdfs:label "Retrieval Pipeline class shape"@en ;
+    rdfs:comment "Checks label and description on search:RetrievalPipeline instances."@en ;
+    sh:property [ sh:message "Every search:RetrievalPipeline instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every search:RetrievalPipeline instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass search:RetrievalPipeline .
+
+shape:SearchIndexShape a sh:NodeShape ;
+    rdfs:label "Search Index class shape"@en ;
+    rdfs:comment "Checks label and description on search:SearchIndex instances."@en ;
+    sh:property [ sh:message "Every search:SearchIndex instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every search:SearchIndex instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass search:SearchIndex .
+
+shape:SearchQueryShape a sh:NodeShape ;
+    rdfs:label "Search Query class shape"@en ;
+    rdfs:comment "Checks label and description on search:SearchQuery instances."@en ;
+    sh:property [ sh:message "Every search:SearchQuery instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every search:SearchQuery instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass search:SearchQuery .
+
+shape:SynonymSetShape a sh:NodeShape ;
+    rdfs:label "Synonym Set class shape"@en ;
+    rdfs:comment "Checks label and description on search:SynonymSet instances."@en ;
+    sh:property [ sh:message "Every search:SynonymSet instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every search:SynonymSet instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass search:SynonymSet .
+

@@ -1,0 +1,125 @@
+@prefix accessibility: <https://schema.example.org/se/accessibility#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+accessibility:announcesStateChange a owl:ObjectProperty ;
+    rdfs:label "Announces State Change"@en ;
+    rdfs:comment "State announcement."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/ui#Component> ;
+            rdf:rest ( <https://schema.example.org/se/interaction#InteractionPattern> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/accessibility> ;
+    rdfs:range accessibility:ScreenReaderBehavior .
+
+accessibility:conformsToCriterion a owl:ObjectProperty ;
+    rdfs:label "Conforms To Criterion"@en ;
+    rdfs:comment "Conformance target."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/ui#Component> ;
+            rdf:rest ( <https://schema.example.org/se/ui#View> <https://schema.example.org/se/core#Artifact> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/accessibility> ;
+    rdfs:range accessibility:AccessibilityCriterion .
+
+accessibility:hasAccessibleName a owl:ObjectProperty ;
+    rdfs:label "Has Accessible Name"@en ;
+    rdfs:comment "Accessible name."@en ;
+    rdfs:domain <https://schema.example.org/se/ui#Component> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/accessibility> ;
+    rdfs:range accessibility:AccessibleName .
+
+accessibility:hasAccessibleProperty a owl:ObjectProperty ;
+    rdfs:label "Has Accessible Property"@en ;
+    rdfs:comment "Property."@en ;
+    rdfs:domain <https://schema.example.org/se/ui#Component> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/accessibility> ;
+    rdfs:range accessibility:AccessibleProperty .
+
+accessibility:hasAccessibleState a owl:ObjectProperty ;
+    rdfs:label "Has Accessible State"@en ;
+    rdfs:comment "State property."@en ;
+    rdfs:domain <https://schema.example.org/se/ui#Component> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/accessibility> ;
+    rdfs:range accessibility:AccessibleState .
+
+accessibility:hasContrastRequirement a owl:ObjectProperty ;
+    rdfs:label "Has Contrast Requirement"@en ;
+    rdfs:comment "Contrast requirement."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/ui#Component> ;
+            rdf:rest ( <https://schema.example.org/se/design#DesignToken> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/accessibility> ;
+    rdfs:range accessibility:ContrastRequirement .
+
+accessibility:hasFinding a owl:ObjectProperty ;
+    rdfs:label "Has Finding"@en ;
+    rdfs:comment "Finding."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first accessibility:AccessibilityTest ;
+            rdf:rest ( <https://schema.example.org/se/ui#Component> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/accessibility> ;
+    rdfs:range accessibility:AccessibilityFinding .
+
+accessibility:hasFocusOrder a owl:ObjectProperty ;
+    rdfs:label "Has Focus Order"@en ;
+    rdfs:comment "Focus order."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/ui#View> ;
+            rdf:rest ( <https://schema.example.org/se/ui#Component> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/accessibility> ;
+    rdfs:range accessibility:FocusOrder .
+
+accessibility:implementsSemanticRole a owl:ObjectProperty ;
+    rdfs:label "Implements Semantic Role"@en ;
+    rdfs:comment "Semantic role."@en ;
+    rdfs:domain <https://schema.example.org/se/ui#Component> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/accessibility> ;
+    rdfs:range accessibility:SemanticRole .
+
+accessibility:providesAlternativeText a owl:ObjectProperty ;
+    rdfs:label "Provides Alternative Text"@en ;
+    rdfs:comment "Text alternative."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/ui#Component> ;
+            rdf:rest ( <https://schema.example.org/se/bi#Visualization> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/accessibility> ;
+    rdfs:range accessibility:AlternativeText .
+
+accessibility:remediates a owl:ObjectProperty ;
+    rdfs:label "Remediates"@en ;
+    rdfs:comment "Fix link."@en ;
+    rdfs:domain accessibility:AccessibilityFinding ;
+    rdfs:isDefinedBy <https://schema.example.org/se/accessibility> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/ui#Component> ;
+            rdf:rest ( <https://schema.example.org/se/design#DesignConstraint> ) ] .
+
+accessibility:respectsMotionPreference a owl:ObjectProperty ;
+    rdfs:label "Respects Motion Preference"@en ;
+    rdfs:comment "Motion preference."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/interaction#Animation> ;
+            rdf:rest ( <https://schema.example.org/se/ui#Component> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/accessibility> ;
+    rdfs:range accessibility:MotionPreference .
+
+accessibility:supportsKeyboardOperation a owl:ObjectProperty ;
+    rdfs:label "Supports Keyboard Operation"@en ;
+    rdfs:comment "Keyboard operation."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/ui#Component> ;
+            rdf:rest ( <https://schema.example.org/se/interaction#InteractionPattern> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/accessibility> ;
+    rdfs:range accessibility:KeyboardInteraction .
+
+accessibility:testedBy a owl:ObjectProperty ;
+    rdfs:label "Tested By"@en ;
+    rdfs:comment "Test evidence."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/ui#Component> ;
+            rdf:rest ( <https://schema.example.org/se/ui#View> <https://schema.example.org/se/interaction#InteractionPattern> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/accessibility> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/test#AccessibilityTest> ;
+            rdf:rest ( accessibility:AccessibilityTest ) ] .
+

@@ -1,0 +1,167 @@
+@prefix evolution: <https://schema.example.org/se/evolution#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/evolution#> .
+
+shape:competesWithPropertyShape a sh:NodeShape ;
+    rdfs:label "Competes With property shape"@en ;
+    rdfs:comment "Checks values of evolution:competesWith. Competing candidate."@en ;
+    sh:property [ sh:class evolution:CandidateVersion ;
+            sh:path evolution:competesWith ] ;
+    sh:targetSubjectsOf evolution:competesWith .
+
+shape:derivedFromPropertyShape a sh:NodeShape ;
+    rdfs:label "Derived From property shape"@en ;
+    rdfs:comment "Checks values of evolution:derivedFrom. Source version."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/core#Version> ] [ sh:class <https://schema.example.org/se/core#KnowledgeObject> ] ) ;
+            sh:path evolution:derivedFrom ] ;
+    sh:targetSubjectsOf evolution:derivedFrom .
+
+shape:evaluatedByPropertyShape a sh:NodeShape ;
+    rdfs:label "Evaluated By property shape"@en ;
+    rdfs:comment "Checks values of evolution:evaluatedBy. Evaluation."@en ;
+    sh:property [ sh:class evolution:EvaluationRun ;
+            sh:path evolution:evaluatedBy ] ;
+    sh:targetSubjectsOf evolution:evaluatedBy .
+
+shape:evaluatesPropertyShape a sh:NodeShape ;
+    rdfs:label "Evaluates property shape"@en ;
+    rdfs:comment "Checks values of evolution:evaluates. Evaluation target."@en ;
+    sh:property [ sh:or ( [ sh:class evolution:CandidateVersion ] [ sh:class <https://schema.example.org/se/agent#Role> ] [ sh:class <https://schema.example.org/se/core#KnowledgeObject> ] ) ;
+            sh:path evolution:evaluates ] ;
+    sh:targetSubjectsOf evolution:evaluates .
+
+shape:hasCandidatePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Candidate property shape"@en ;
+    rdfs:comment "Checks values of evolution:hasCandidate. Candidate."@en ;
+    sh:property [ sh:class evolution:CandidateVersion ;
+            sh:path evolution:hasCandidate ] ;
+    sh:targetSubjectsOf evolution:hasCandidate .
+
+shape:hasCasePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Case property shape"@en ;
+    rdfs:comment "Checks values of evolution:hasCase. Case."@en ;
+    sh:property [ sh:class evolution:EvaluationCase ;
+            sh:path evolution:hasCase ] ;
+    sh:targetSubjectsOf evolution:hasCase .
+
+shape:hasFitnessProfilePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Fitness Profile property shape"@en ;
+    rdfs:comment "Checks values of evolution:hasFitnessProfile. Fitness profile."@en ;
+    sh:property [ sh:class evolution:FitnessProfile ;
+            sh:path evolution:hasFitnessProfile ] ;
+    sh:targetSubjectsOf evolution:hasFitnessProfile .
+
+shape:hasLineagePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Lineage property shape"@en ;
+    rdfs:comment "Checks values of evolution:hasLineage. Lineage."@en ;
+    sh:property [ sh:class evolution:EvolutionLineage ;
+            sh:path evolution:hasLineage ] ;
+    sh:targetSubjectsOf evolution:hasLineage .
+
+shape:hasPromotionPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Promotion property shape"@en ;
+    rdfs:comment "Checks values of evolution:hasPromotion. Promotion."@en ;
+    sh:property [ sh:class evolution:Promotion ;
+            sh:path evolution:hasPromotion ] ;
+    sh:targetSubjectsOf evolution:hasPromotion .
+
+shape:hasRegressionPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Regression property shape"@en ;
+    rdfs:comment "Checks values of evolution:hasRegression. Regression."@en ;
+    sh:property [ sh:class evolution:Regression ;
+            sh:path evolution:hasRegression ] ;
+    sh:targetSubjectsOf evolution:hasRegression .
+
+shape:hasRollbackPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Rollback property shape"@en ;
+    rdfs:comment "Checks values of evolution:hasRollback. Rollback."@en ;
+    sh:property [ sh:class evolution:Rollback ;
+            sh:path evolution:hasRollback ] ;
+    sh:targetSubjectsOf evolution:hasRollback .
+
+shape:mergedFromPropertyShape a sh:NodeShape ;
+    rdfs:label "Merged From property shape"@en ;
+    rdfs:comment "Checks values of evolution:mergedFrom. Source roles."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/agent#Role> ;
+            sh:path evolution:mergedFrom ] ;
+    sh:targetSubjectsOf evolution:mergedFrom .
+
+shape:mutatesPropertyShape a sh:NodeShape ;
+    rdfs:label "Mutates property shape"@en ;
+    rdfs:comment "Checks values of evolution:mutates. Target of mutation."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#KnowledgeObject> ;
+            sh:path evolution:mutates ] ;
+    sh:targetSubjectsOf evolution:mutates .
+
+shape:outperformsPropertyShape a sh:NodeShape ;
+    rdfs:label "Outperforms property shape"@en ;
+    rdfs:comment "Checks values of evolution:outperforms. Dominance result."@en ;
+    sh:property [ sh:class evolution:CandidateVersion ;
+            sh:path evolution:outperforms ] ;
+    sh:targetSubjectsOf evolution:outperforms .
+
+shape:promotedToPropertyShape a sh:NodeShape ;
+    rdfs:label "Promoted To property shape"@en ;
+    rdfs:comment "Checks values of evolution:promotedTo. Promoted version."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#Version> ;
+            sh:path evolution:promotedTo ] ;
+    sh:targetSubjectsOf evolution:promotedTo .
+
+shape:proposalPropertyShape a sh:NodeShape ;
+    rdfs:label "Proposal property shape"@en ;
+    rdfs:comment "Checks values of evolution:proposal. Governance proposal."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/governance#EvolutionProposal> ;
+            sh:path evolution:proposal ] ;
+    sh:targetSubjectsOf evolution:proposal .
+
+shape:regressesOnPropertyShape a sh:NodeShape ;
+    rdfs:label "Regresses On property shape"@en ;
+    rdfs:comment "Checks values of evolution:regressesOn. Regression axis."@en ;
+    sh:property [ sh:class evolution:FitnessMetric ;
+            sh:path evolution:regressesOn ] ;
+    sh:targetSubjectsOf evolution:regressesOn .
+
+shape:rolledBackToPropertyShape a sh:NodeShape ;
+    rdfs:label "Rolled Back To property shape"@en ;
+    rdfs:comment "Checks values of evolution:rolledBackTo. Rollback target."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#Version> ;
+            sh:path evolution:rolledBackTo ] ;
+    sh:targetSubjectsOf evolution:rolledBackTo .
+
+shape:splitFromPropertyShape a sh:NodeShape ;
+    rdfs:label "Split From property shape"@en ;
+    rdfs:comment "Checks values of evolution:splitFrom. Source role."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/agent#Role> ;
+            sh:path evolution:splitFrom ] ;
+    sh:targetSubjectsOf evolution:splitFrom .
+
+shape:usesDatasetPropertyShape a sh:NodeShape ;
+    rdfs:label "Uses Dataset property shape"@en ;
+    rdfs:comment "Checks values of evolution:usesDataset. Dataset."@en ;
+    sh:property [ sh:class evolution:EvaluationDataset ;
+            sh:path evolution:usesDataset ] ;
+    sh:targetSubjectsOf evolution:usesDataset .
+
+shape:usesFeedbackPropertyShape a sh:NodeShape ;
+    rdfs:label "Uses Feedback property shape"@en ;
+    rdfs:comment "Checks values of evolution:usesFeedback. Feedback source."@en ;
+    sh:property [ sh:class evolution:FeedbackRecord ;
+            sh:path evolution:usesFeedback ] ;
+    sh:targetSubjectsOf evolution:usesFeedback .
+
+shape:usesMetricPropertyShape a sh:NodeShape ;
+    rdfs:label "Uses Metric property shape"@en ;
+    rdfs:comment "Checks values of evolution:usesMetric. Metric."@en ;
+    sh:property [ sh:class evolution:FitnessMetric ;
+            sh:path evolution:usesMetric ] ;
+    sh:targetSubjectsOf evolution:usesMetric .
+
+shape:usesOperatorPropertyShape a sh:NodeShape ;
+    rdfs:label "Uses Operator property shape"@en ;
+    rdfs:comment "Checks values of evolution:usesOperator. Operator."@en ;
+    sh:property [ sh:class evolution:MutationOperator ;
+            sh:path evolution:usesOperator ] ;
+    sh:targetSubjectsOf evolution:usesOperator .
+

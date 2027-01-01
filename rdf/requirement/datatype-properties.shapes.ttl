@@ -1,0 +1,99 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix requirement: <https://schema.example.org/se/requirement#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/requirement#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:acceptanceMethodPropertyShape a sh:NodeShape ;
+    rdfs:label "Acceptance Method property shape"@en ;
+    rdfs:comment "Checks values of requirement:acceptanceMethod. How acceptance is judged."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path requirement:acceptanceMethod ] ;
+    sh:targetSubjectsOf requirement:acceptanceMethod .
+
+shape:changeFrequencyPropertyShape a sh:NodeShape ;
+    rdfs:label "Change Frequency property shape"@en ;
+    rdfs:comment "Checks values of requirement:changeFrequency. Expected rate of change."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path requirement:changeFrequency ] ;
+    sh:targetSubjectsOf requirement:changeFrequency .
+
+shape:criticalityPropertyShape a sh:NodeShape ;
+    rdfs:label "Criticality property shape"@en ;
+    rdfs:comment "Checks values of requirement:criticality. Criticality rating."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path requirement:criticality ] ;
+    sh:targetSubjectsOf requirement:criticality .
+
+shape:givenPropertyShape a sh:NodeShape ;
+    rdfs:label "Given property shape"@en ;
+    rdfs:comment "Checks values of requirement:given. Precondition text."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path requirement:given ] ;
+    sh:targetSubjectsOf requirement:given .
+
+shape:mandatoryPropertyShape a sh:NodeShape ;
+    rdfs:label "Mandatory property shape"@en ;
+    rdfs:comment "Checks values of requirement:mandatory. Mandatory flag."@en ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:path requirement:mandatory ] ;
+    sh:targetSubjectsOf requirement:mandatory .
+
+shape:priorityPropertyShape a sh:NodeShape ;
+    rdfs:label "Priority property shape"@en ;
+    rdfs:comment "Checks values of requirement:priority. Priority, e.g. `requirement:Critical`."@en ;
+    sh:property [ sh:or ( [ sh:datatype xsd:string ] [ sh:class skos:Concept ] ) ;
+            sh:path requirement:priority ] ;
+    sh:targetSubjectsOf requirement:priority .
+
+shape:rationalePropertyShape a sh:NodeShape ;
+    rdfs:label "Rationale property shape"@en ;
+    rdfs:comment "Checks values of requirement:rationale. Why the requirement exists."@en ;
+    sh:property [ sh:datatype rdf:langString ;
+            sh:path requirement:rationale ] ;
+    sh:targetSubjectsOf requirement:rationale .
+
+shape:riskIfUnmetPropertyShape a sh:NodeShape ;
+    rdfs:label "Risk If Unmet property shape"@en ;
+    rdfs:comment "Checks values of requirement:riskIfUnmet. Consequence of failure."@en ;
+    sh:property [ sh:datatype rdf:langString ;
+            sh:path requirement:riskIfUnmet ] ;
+    sh:targetSubjectsOf requirement:riskIfUnmet .
+
+shape:scopePropertyShape a sh:NodeShape ;
+    rdfs:label "Scope property shape"@en ;
+    rdfs:comment "Checks values of requirement:scope. Scope boundary."@en ;
+    sh:property [ sh:datatype rdf:langString ;
+            sh:path requirement:scope ] ;
+    sh:targetSubjectsOf requirement:scope .
+
+shape:thenPropertyShape a sh:NodeShape ;
+    rdfs:label "Then property shape"@en ;
+    rdfs:comment "Checks values of requirement:then. Expected outcome text."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path requirement:then ] ;
+    sh:targetSubjectsOf requirement:then .
+
+shape:verificationMethodPropertyShape a sh:NodeShape ;
+    rdfs:label "Verification Method property shape"@en ;
+    rdfs:comment "Checks values of requirement:verificationMethod. How to verify."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/test#VerificationMethod> ;
+            sh:path requirement:verificationMethod ] ;
+    sh:targetSubjectsOf requirement:verificationMethod .
+
+shape:volatilityPropertyShape a sh:NodeShape ;
+    rdfs:label "Volatility property shape"@en ;
+    rdfs:comment "Checks values of requirement:volatility. Stability measure."@en ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:path requirement:volatility ] ;
+    sh:targetSubjectsOf requirement:volatility .
+
+shape:whenPropertyShape a sh:NodeShape ;
+    rdfs:label "When property shape"@en ;
+    rdfs:comment "Checks values of requirement:when. Action text."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path requirement:when ] ;
+    sh:targetSubjectsOf requirement:when .
+

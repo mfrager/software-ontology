@@ -1,0 +1,202 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix requirement: <https://schema.example.org/se/requirement#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/requirement#> .
+
+shape:allocatedToPropertyShape a sh:NodeShape ;
+    rdfs:label "Allocated To property shape"@en ;
+    rdfs:comment "Checks values of requirement:allocatedTo. Assigned owner or component."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/core#Artifact> ] [ sh:class <https://schema.example.org/se/agent#Role> ] [ sh:class <https://schema.example.org/se/architecture#Subsystem> ] ) ;
+            sh:path requirement:allocatedTo ] ;
+    sh:targetSubjectsOf requirement:allocatedTo .
+
+shape:appliesToPropertyShape a sh:NodeShape ;
+    rdfs:label "Applies To property shape"@en ;
+    rdfs:comment "Checks values of requirement:appliesTo. Target of requirement."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#KnowledgeObject> ;
+            sh:path requirement:appliesTo ] ;
+    sh:targetSubjectsOf requirement:appliesTo .
+
+shape:baselineContainsPropertyShape a sh:NodeShape ;
+    rdfs:label "Baseline Contains property shape"@en ;
+    rdfs:comment "Checks values of requirement:baselineContains. Requirement in baseline."@en ;
+    sh:property [ sh:class requirement:Requirement ;
+            sh:path requirement:baselineContains ] ;
+    sh:targetSubjectsOf requirement:baselineContains .
+
+shape:conflictsWithPropertyShape a sh:NodeShape ;
+    rdfs:label "Conflicts With property shape"@en ;
+    rdfs:comment "Checks values of requirement:conflictsWith. Symmetric conflict."@en ;
+    sh:property [ sh:class requirement:Requirement ;
+            sh:path requirement:conflictsWith ] ;
+    sh:targetSubjectsOf requirement:conflictsWith .
+
+shape:constrainsPropertyShape a sh:NodeShape ;
+    rdfs:label "Constrains property shape"@en ;
+    rdfs:comment "Checks values of requirement:constrains. Limits an artifact or design."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#KnowledgeObject> ;
+            sh:path requirement:constrains ] ;
+    sh:targetSubjectsOf requirement:constrains .
+
+shape:decomposesIntoPropertyShape a sh:NodeShape ;
+    rdfs:label "Decomposes Into property shape"@en ;
+    rdfs:comment "Checks values of requirement:decomposesInto. Parent-child decomposition."@en ;
+    sh:property [ sh:class requirement:Requirement ;
+            sh:path requirement:decomposesInto ] ;
+    sh:targetSubjectsOf requirement:decomposesInto .
+
+shape:dependsOnPropertyShape a sh:NodeShape ;
+    rdfs:label "Depends On property shape"@en ;
+    rdfs:comment "Checks values of requirement:dependsOn. Dependency."@en ;
+    sh:property [ sh:class requirement:Requirement ;
+            sh:path requirement:dependsOn ] ;
+    sh:targetSubjectsOf requirement:dependsOn .
+
+shape:derivedFromPropertyShape a sh:NodeShape ;
+    rdfs:label "Derived From property shape"@en ;
+    rdfs:comment "Checks values of requirement:derivedFrom. Derivation source."@en ;
+    sh:property [ sh:class requirement:Requirement ;
+            sh:path requirement:derivedFrom ] ;
+    sh:targetSubjectsOf requirement:derivedFrom .
+
+shape:hasAcceptanceCriterionPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Acceptance Criterion property shape"@en ;
+    rdfs:comment "Checks values of requirement:hasAcceptanceCriterion. Completion condition."@en ;
+    sh:property [ sh:class requirement:AcceptanceCriterion ;
+            sh:path requirement:hasAcceptanceCriterion ] ;
+    sh:targetSubjectsOf requirement:hasAcceptanceCriterion .
+
+shape:hasBaselinePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Baseline property shape"@en ;
+    rdfs:comment "Checks values of requirement:hasBaseline. Requirement baseline."@en ;
+    sh:property [ sh:class requirement:RequirementBaseline ;
+            sh:path requirement:hasBaseline ] ;
+    sh:targetSubjectsOf requirement:hasBaseline .
+
+shape:hasGoalModelPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Goal Model property shape"@en ;
+    rdfs:comment "Checks values of requirement:hasGoalModel. Goal model."@en ;
+    sh:property [ sh:class requirement:GoalModel ;
+            sh:path requirement:hasGoalModel ] ;
+    sh:targetSubjectsOf requirement:hasGoalModel .
+
+shape:hasGoalPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Goal property shape"@en ;
+    rdfs:comment "Checks values of requirement:hasGoal. Supported goal."@en ;
+    sh:property [ sh:class requirement:Goal ;
+            sh:path requirement:hasGoal ] ;
+    sh:targetSubjectsOf requirement:hasGoal .
+
+shape:hasRiskPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Risk property shape"@en ;
+    rdfs:comment "Checks values of requirement:hasRisk. Risk if unmet."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/security#Risk> ;
+            sh:path requirement:hasRisk ] ;
+    sh:targetSubjectsOf requirement:hasRisk .
+
+shape:hasStakeholderPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Stakeholder property shape"@en ;
+    rdfs:comment "Checks values of requirement:hasStakeholder. Interested party."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/domain#Stakeholder> ;
+            sh:path requirement:hasStakeholder ] ;
+    sh:targetSubjectsOf requirement:hasStakeholder .
+
+shape:hasStatePropertyShape a sh:NodeShape ;
+    rdfs:label "Has State property shape"@en ;
+    rdfs:comment "Checks values of requirement:hasState. Lifecycle state."@en ;
+    sh:property [ sh:class requirement:RequirementState ;
+            sh:path requirement:hasState ] ;
+    sh:targetSubjectsOf requirement:hasState .
+
+shape:hasStepPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Step property shape"@en ;
+    rdfs:comment "Checks values of requirement:hasStep. Scenario step."@en ;
+    sh:property [ sh:class requirement:GivenWhenThenStep ;
+            sh:path requirement:hasStep ] ;
+    sh:targetSubjectsOf requirement:hasStep .
+
+shape:hasSubgoalPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Subgoal property shape"@en ;
+    rdfs:comment "Checks values of requirement:hasSubgoal. Goal decomposition."@en ;
+    sh:property [ sh:class requirement:Goal ;
+            sh:path requirement:hasSubgoal ] ;
+    sh:targetSubjectsOf requirement:hasSubgoal .
+
+shape:hasTraceLinkPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Trace Link property shape"@en ;
+    rdfs:comment "Checks values of requirement:hasTraceLink. Trace link."@en ;
+    sh:property [ sh:class requirement:TraceLink ;
+            sh:path requirement:hasTraceLink ] ;
+    sh:targetSubjectsOf requirement:hasTraceLink .
+
+shape:hasVerificationObligationPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Verification Obligation property shape"@en ;
+    rdfs:comment "Checks values of requirement:hasVerificationObligation. Required verification."@en ;
+    sh:property [ sh:class requirement:VerificationObligation ;
+            sh:path requirement:hasVerificationObligation ] ;
+    sh:targetSubjectsOf requirement:hasVerificationObligation .
+
+shape:implementsPropertyShape a sh:NodeShape ;
+    rdfs:label "Implements property shape"@en ;
+    rdfs:comment "Checks values of requirement:implements. Realizes requirement."@en ;
+    sh:property [ sh:class requirement:Requirement ;
+            sh:path requirement:implements ] ;
+    sh:targetSubjectsOf requirement:implements .
+
+shape:obligationSatisfiedByPropertyShape a sh:NodeShape ;
+    rdfs:label "Obligation Satisfied By property shape"@en ;
+    rdfs:comment "Checks values of requirement:obligationSatisfiedBy. Satisfying evidence."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/test#VerificationEvidence> ;
+            sh:path requirement:obligationSatisfiedBy ] ;
+    sh:targetSubjectsOf requirement:obligationSatisfiedBy .
+
+shape:priorityLevelPropertyShape a sh:NodeShape ;
+    rdfs:label "Priority Level property shape"@en ;
+    rdfs:comment "Checks values of requirement:priorityLevel. Priority classification."@en ;
+    sh:property [ sh:class requirement:PriorityLevel ;
+            sh:path requirement:priorityLevel ] ;
+    sh:targetSubjectsOf requirement:priorityLevel .
+
+shape:refinesPropertyShape a sh:NodeShape ;
+    rdfs:label "Refines property shape"@en ;
+    rdfs:comment "Checks values of requirement:refines. More specific requirement."@en ;
+    sh:property [ sh:class requirement:Requirement ;
+            sh:path requirement:refines ] ;
+    sh:targetSubjectsOf requirement:refines .
+
+shape:satisfiesPropertyShape a sh:NodeShape ;
+    rdfs:label "Satisfies property shape"@en ;
+    rdfs:comment "Checks values of requirement:satisfies. Artifact fulfills requirement; subproperty of `core:satisfies`."@en ;
+    sh:property [ sh:class requirement:Requirement ;
+            sh:path requirement:satisfies ] ;
+    sh:targetSubjectsOf requirement:satisfies .
+
+shape:supersedesPropertyShape a sh:NodeShape ;
+    rdfs:label "Supersedes property shape"@en ;
+    rdfs:comment "Checks values of requirement:supersedes. Replaces older requirement."@en ;
+    sh:property [ sh:class requirement:Requirement ;
+            sh:path requirement:supersedes ] ;
+    sh:targetSubjectsOf requirement:supersedes .
+
+shape:tracesFromPropertyShape a sh:NodeShape ;
+    rdfs:label "Traces From property shape"@en ;
+    rdfs:comment "Checks values of requirement:tracesFrom. Source of trace."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#KnowledgeObject> ;
+            sh:path requirement:tracesFrom ] ;
+    sh:targetSubjectsOf requirement:tracesFrom .
+
+shape:tracesToPropertyShape a sh:NodeShape ;
+    rdfs:label "Traces To property shape"@en ;
+    rdfs:comment "Checks values of requirement:tracesTo. Target of trace."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#KnowledgeObject> ;
+            sh:path requirement:tracesTo ] ;
+    sh:targetSubjectsOf requirement:tracesTo .
+
+shape:verifiesPropertyShape a sh:NodeShape ;
+    rdfs:label "Verifies property shape"@en ;
+    rdfs:comment "Checks values of requirement:verifies. Test covers requirement."@en ;
+    sh:property [ sh:class requirement:Requirement ;
+            sh:path requirement:verifies ] ;
+    sh:targetSubjectsOf requirement:verifies .
+

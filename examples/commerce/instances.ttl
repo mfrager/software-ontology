@@ -1,0 +1,94 @@
+@prefix commerce: <https://schema.example.org/se/commerce#> .
+@prefix ex: <https://schema.example.org/examples/commerce#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+ex:ex11_Refund a commerce:Refund ;
+    rdfs:label "Example Refund"@en ;
+    rdfs:comment "Example instance of commerce:Refund."@en ;
+    commerce:refunds ex:ex5_Payment .
+
+ex:ex16_Tenant a <https://schema.example.org/se/tenancy#Tenant> ;
+    rdfs:label "Example Tenant"@en ;
+    rdfs:comment "Example instance of tenancy:Tenant."@en ;
+    commerce:hasBillingAccount ex:ex1_BillingAccount .
+
+ex:ex8_PriceBook a commerce:PriceBook ;
+    rdfs:label "Example Price Book"@en ;
+    rdfs:comment "Example instance of commerce:PriceBook."@en .
+
+ex:ex9_Product a commerce:Product ;
+    rdfs:label "Example Product"@en ;
+    rdfs:comment "Example instance of commerce:Product."@en ;
+    commerce:hasPlan ex:ex6_Plan ;
+    commerce:hasPrice ex:ex7_Price .
+
+ex:ex10_Quota a commerce:Quota ;
+    rdfs:label "Example Quota"@en ;
+    rdfs:comment "Example instance of commerce:Quota."@en .
+
+ex:ex12_Subscription a commerce:Subscription ;
+    rdfs:label "Example Subscription"@en ;
+    rdfs:comment "Example instance of commerce:Subscription."@en ;
+    commerce:grantsEntitlement ex:ex2_Entitlement ;
+    commerce:subscribesToPlan ex:ex6_Plan .
+
+ex:ex13_TaxRule a commerce:TaxRule ;
+    rdfs:label "Example Tax Rule"@en ;
+    rdfs:comment "Example instance of commerce:TaxRule."@en .
+
+ex:ex14_UsageRecord a commerce:UsageRecord ;
+    rdfs:label "Example Usage Record"@en ;
+    rdfs:comment "Example instance of commerce:UsageRecord."@en ;
+    commerce:usageQuantity ex:ex18_Quantity .
+
+ex:ex15_Capability a <https://schema.example.org/se/core#Capability> ;
+    rdfs:label "Example Capability"@en ;
+    rdfs:comment "Example instance of core:Capability."@en .
+
+ex:ex18_Quantity a <https://schema.example.org/se/measure#Quantity> ;
+    rdfs:label "Example Quantity"@en ;
+    rdfs:comment "Example instance of measure:Quantity."@en .
+
+ex:ex1_BillingAccount a commerce:BillingAccount ;
+    rdfs:label "Example Billing Account"@en ;
+    rdfs:comment "Example instance of commerce:BillingAccount."@en ;
+    commerce:hasInvoice ex:ex3_Invoice ;
+    commerce:hasSubscription ex:ex12_Subscription .
+
+ex:ex2_Entitlement a commerce:Entitlement ;
+    rdfs:label "Example Entitlement"@en ;
+    rdfs:comment "Example instance of commerce:Entitlement."@en ;
+    commerce:entitlesCapability ex:ex15_Capability ;
+    commerce:hasQuota ex:ex10_Quota ;
+    commerce:measuredByMeter ex:ex4_Meter .
+
+ex:ex3_Invoice a commerce:Invoice ;
+    rdfs:label "Example Invoice"@en ;
+    rdfs:comment "Example instance of commerce:Invoice."@en ;
+    commerce:invoiceTotal ex:ex17_MoneyAmount ;
+    commerce:paidBy ex:ex5_Payment .
+
+ex:ex4_Meter a commerce:Meter ;
+    rdfs:label "Example Meter"@en ;
+    rdfs:comment "Example instance of commerce:Meter."@en ;
+    commerce:recordsUsage ex:ex14_UsageRecord .
+
+ex:ex7_Price a commerce:Price ;
+    rdfs:label "Example Price"@en ;
+    rdfs:comment "Example instance of commerce:Price."@en ;
+    commerce:appliesTaxRule ex:ex13_TaxRule ;
+    commerce:priceAmount ex:ex17_MoneyAmount .
+
+ex:ex5_Payment a commerce:Payment ;
+    rdfs:label "Example Payment"@en ;
+    rdfs:comment "Example instance of commerce:Payment."@en ;
+    commerce:paymentAmount ex:ex17_MoneyAmount .
+
+ex:ex6_Plan a commerce:Plan ;
+    rdfs:label "Example Plan"@en ;
+    rdfs:comment "Example instance of commerce:Plan."@en .
+
+ex:ex17_MoneyAmount a <https://schema.example.org/se/measure#MoneyAmount> ;
+    rdfs:label "Example Money Amount"@en ;
+    rdfs:comment "Example instance of measure:MoneyAmount."@en .
+

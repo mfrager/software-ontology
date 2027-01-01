@@ -1,0 +1,217 @@
+@prefix api: <https://schema.example.org/se/api#> .
+@prefix ex: <https://schema.example.org/examples/api#> .
+@prefix ns1: <https://schema.example.org/se/contract#> .
+@prefix ns2: <https://schema.example.org/se/auth#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:ex13_IntegrationAdapter a api:IntegrationAdapter ;
+    rdfs:label "Example Integration Adapter"@en ;
+    rdfs:comment "Example instance of api:IntegrationAdapter."@en .
+
+ex:ex15_MessageChannel a api:MessageChannel ;
+    rdfs:label "Example Message Channel"@en ;
+    rdfs:comment "Example instance of api:MessageChannel."@en .
+
+ex:ex16_MessageSchema a api:MessageSchema ;
+    rdfs:label "Example Message Schema"@en ;
+    rdfs:comment "Example instance of api:MessageSchema."@en .
+
+ex:ex1_API a api:API ;
+    rdfs:label "Example API"@en ;
+    rdfs:comment "Example instance of api:API."@en ;
+    api:deprecation ex:ex31_Version ;
+    api:describedByAsyncAPI ex:ex5_AsyncAPIDescription ;
+    api:describedByOpenAPI ex:ex17_OpenAPIDescription ;
+    api:hasEndpoint ex:ex8_Endpoint ;
+    api:hasRateLimit ex:ex23_RateLimitPolicy ;
+    api:hasResource ex:ex3_APIResource ;
+    api:hasVersionPolicy ex:ex29_VersionPolicy ;
+    api:hasWebhook ex:ex30_Webhook ;
+    api:usesAuthentication ex:ex6_AuthenticationScheme ;
+    api:usesAuthorization ex:ex34_Policy ;
+    ns1:contractVersion ex:ex31_Version ;
+    ns1:inputPort ex:ex35_InputPort ;
+    ns1:outputPort ex:ex36_OutputPort .
+
+ex:ex20_PathParameter a api:PathParameter ;
+    rdfs:label "Example Path Parameter"@en ;
+    rdfs:comment "Example instance of api:PathParameter."@en .
+
+ex:ex22_QueryParameter a api:QueryParameter ;
+    rdfs:label "Example Query Parameter"@en ;
+    rdfs:comment "Example instance of api:QueryParameter."@en .
+
+ex:ex26_Schema a api:Schema ;
+    rdfs:label "Example Schema"@en ;
+    rdfs:comment "Example instance of api:Schema."@en .
+
+ex:ex28_SchemaProperty a api:SchemaProperty ;
+    rdfs:label "Example Schema Property"@en ;
+    rdfs:comment "Example instance of api:SchemaProperty."@en .
+
+ex:ex4_APIService a api:APIService ;
+    rdfs:label "Example APIService"@en ;
+    rdfs:comment "Example instance of api:APIService."@en ;
+    api:consumesMessage ex:ex14_Message ;
+    api:producesMessage ex:ex14_Message .
+
+ex:ex7_Callback a api:Callback ;
+    rdfs:label "Example Callback"@en ;
+    rdfs:comment "Example instance of api:Callback."@en .
+
+ex:ex10_ExternalIntegration a api:ExternalIntegration ;
+    rdfs:label "Example External Integration"@en ;
+    rdfs:comment "Example instance of api:ExternalIntegration."@en .
+
+ex:ex11_HTTPMethod a api:HTTPMethod ;
+    rdfs:label "Example HTTPMethod"@en ;
+    rdfs:comment "Example instance of api:HTTPMethod."@en .
+
+ex:ex12_Header a api:Header ;
+    rdfs:label "Example Header"@en ;
+    rdfs:comment "Example instance of api:Header."@en .
+
+ex:ex17_OpenAPIDescription a api:OpenAPIDescription ;
+    rdfs:label "Example Open APIDescription"@en ;
+    rdfs:comment "Example instance of api:OpenAPIDescription."@en .
+
+ex:ex18_Operation a api:Operation ;
+    rdfs:label "Example Operation"@en ;
+    rdfs:comment "Example instance of api:Operation."@en ;
+    api:callsExternal ex:ex10_ExternalIntegration ;
+    api:hasError ex:ex2_APIError ;
+    api:hasHeader ex:ex12_Header ;
+    api:hasParameter ex:ex19_Parameter ;
+    api:hasRequest ex:ex24_Request ;
+    api:hasResponse ex:ex25_Response ;
+    api:hasSchemaCompatibility ex:ex27_SchemaCompatibility ;
+    api:idempotency ex:ex32_KnowledgeObject ;
+    api:operationId "example"^^xsd:string ;
+    api:pagination "Example text"@en ;
+    api:retryPolicy ex:ex33_RetryPolicy ;
+    api:timeout "PT1H"^^xsd:duration ;
+    ns1:contractVersion ex:ex31_Version ;
+    ns1:inputPort ex:ex35_InputPort ;
+    ns1:outputPort ex:ex36_OutputPort .
+
+ex:ex19_Parameter a api:Parameter ;
+    rdfs:label "Example Parameter"@en ;
+    rdfs:comment "Example instance of api:Parameter."@en .
+
+ex:ex21_Payload a api:Payload ;
+    rdfs:label "Example Payload"@en ;
+    rdfs:comment "Example instance of api:Payload."@en ;
+    ns1:contractVersion ex:ex31_Version ;
+    ns1:inputPort ex:ex35_InputPort ;
+    ns1:outputPort ex:ex36_OutputPort .
+
+ex:ex23_RateLimitPolicy a api:RateLimitPolicy ;
+    rdfs:label "Example Rate Limit Policy"@en ;
+    rdfs:comment "Example instance of api:RateLimitPolicy."@en .
+
+ex:ex24_Request a api:Request ;
+    rdfs:label "Example Request"@en ;
+    rdfs:comment "Example instance of api:Request."@en ;
+    ns1:contractVersion ex:ex31_Version ;
+    ns1:inputPort ex:ex35_InputPort ;
+    ns1:outputPort ex:ex36_OutputPort .
+
+ex:ex25_Response a api:Response ;
+    rdfs:label "Example Response"@en ;
+    rdfs:comment "Example instance of api:Response."@en ;
+    api:statusCode 1 ;
+    ns1:contractVersion ex:ex31_Version ;
+    ns1:inputPort ex:ex35_InputPort ;
+    ns1:outputPort ex:ex36_OutputPort .
+
+ex:ex27_SchemaCompatibility a api:SchemaCompatibility ;
+    rdfs:label "Example Schema Compatibility"@en ;
+    rdfs:comment "Example instance of api:SchemaCompatibility."@en .
+
+ex:ex29_VersionPolicy a api:VersionPolicy ;
+    rdfs:label "Example Version Policy"@en ;
+    rdfs:comment "Example instance of api:VersionPolicy."@en .
+
+ex:ex2_APIError a api:APIError ;
+    rdfs:label "Example APIError"@en ;
+    rdfs:comment "Example instance of api:APIError."@en ;
+    api:hasErrorCode ex:ex9_ErrorCode ;
+    ns1:contractVersion ex:ex31_Version ;
+    ns1:inputPort ex:ex35_InputPort ;
+    ns1:outputPort ex:ex36_OutputPort .
+
+ex:ex30_Webhook a api:Webhook ;
+    rdfs:label "Example Webhook"@en ;
+    rdfs:comment "Example instance of api:Webhook."@en .
+
+ex:ex32_KnowledgeObject a <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:label "Example Knowledge Object"@en ;
+    rdfs:comment "Example instance of core:KnowledgeObject."@en .
+
+ex:ex33_RetryPolicy a <https://schema.example.org/se/event#RetryPolicy> ;
+    rdfs:label "Example Retry Policy"@en ;
+    rdfs:comment "Example instance of event:RetryPolicy."@en .
+
+ex:ex34_Policy a ns2:Policy ;
+    rdfs:label "Example Policy"@en ;
+    rdfs:comment "Example instance of auth:Policy."@en ;
+    ns2:appliesTo ex:ex37_Resource ;
+    ns2:requiresCondition ex:ex39_Condition ;
+    ns2:requiresPermission ex:ex38_Permission .
+
+ex:ex37_Resource a ns2:Resource ;
+    rdfs:label "Example Resource"@en ;
+    rdfs:comment "Example instance of auth:Resource."@en .
+
+ex:ex38_Permission a ns2:Permission ;
+    rdfs:label "Example Permission"@en ;
+    rdfs:comment "Example instance of auth:Permission."@en .
+
+ex:ex39_Condition a ns2:Condition ;
+    rdfs:label "Example Condition"@en ;
+    rdfs:comment "Example instance of auth:Condition."@en .
+
+ex:ex3_APIResource a api:APIResource ;
+    rdfs:label "Example APIResource"@en ;
+    rdfs:comment "Example instance of api:APIResource."@en .
+
+ex:ex5_AsyncAPIDescription a api:AsyncAPIDescription ;
+    rdfs:label "Example Async APIDescription"@en ;
+    rdfs:comment "Example instance of api:AsyncAPIDescription."@en .
+
+ex:ex6_AuthenticationScheme a api:AuthenticationScheme ;
+    rdfs:label "Example Authentication Scheme"@en ;
+    rdfs:comment "Example instance of api:AuthenticationScheme."@en .
+
+ex:ex8_Endpoint a api:Endpoint ;
+    rdfs:label "Example Endpoint"@en ;
+    rdfs:comment "Example instance of api:Endpoint."@en ;
+    api:hasOperation ex:ex18_Operation ;
+    api:method ex:ex11_HTTPMethod ;
+    api:path "example"^^xsd:string .
+
+ex:ex9_ErrorCode a api:ErrorCode ;
+    rdfs:label "Example Error Code"@en ;
+    rdfs:comment "Example instance of api:ErrorCode."@en .
+
+ex:ex14_Message a api:Message ;
+    rdfs:label "Example Message"@en ;
+    rdfs:comment "Example instance of api:Message."@en ;
+    api:hasPayload ex:ex21_Payload ;
+    ns1:contractVersion ex:ex31_Version ;
+    ns1:inputPort ex:ex35_InputPort ;
+    ns1:outputPort ex:ex36_OutputPort .
+
+ex:ex35_InputPort a ns1:InputPort ;
+    rdfs:label "Example Input Port"@en ;
+    rdfs:comment "Example instance of contract:InputPort."@en .
+
+ex:ex36_OutputPort a ns1:OutputPort ;
+    rdfs:label "Example Output Port"@en ;
+    rdfs:comment "Example instance of contract:OutputPort."@en .
+
+ex:ex31_Version a <https://schema.example.org/se/core#Version> ;
+    rdfs:label "Example Version"@en ;
+    rdfs:comment "Example instance of core:Version."@en .
+

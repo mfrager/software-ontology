@@ -1,0 +1,221 @@
+@prefix hardware: <https://schema.example.org/se/hardware#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+hardware:BaseboardManagementController a owl:Class ;
+    rdfs:label "Baseboard Management Controller"@en ;
+    rdfs:comment "Out-of-band management controller."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:subClassOf hardware:HardwareComponent .
+
+hardware:Blade a owl:Class ;
+    rdfs:label "Blade"@en ;
+    rdfs:comment "Modular server in a chassis."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:subClassOf hardware:HardwareAsset .
+
+hardware:CPU a owl:Class ;
+    rdfs:label "CPU"@en ;
+    rdfs:comment "Processor."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:subClassOf hardware:HardwareComponent .
+
+hardware:CPUArchitecture a owl:Class ;
+    rdfs:label "CPUArchitecture"@en ;
+    rdfs:comment "x86-64, ARM64, RISC-V, and similar."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:subClassOf skos:Concept .
+
+hardware:CPUFeature a owl:Class ;
+    rdfs:label "CPUFeature"@en ;
+    rdfs:comment "Instruction set or hardware feature such as virtualization or AES."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+hardware:Chassis a owl:Class ;
+    rdfs:label "Chassis"@en ;
+    rdfs:comment "Physical enclosure."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:subClassOf hardware:HardwareAsset .
+
+hardware:Datacenter a owl:Class ;
+    rdfs:label "Datacenter"@en ;
+    rdfs:comment "Physical facility."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+hardware:DiskDrive a owl:Class ;
+    rdfs:label "Disk Drive"@en ;
+    rdfs:comment "Rotating disk drive."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:subClassOf hardware:StorageDevice .
+
+hardware:Firmware a owl:Class ;
+    rdfs:label "Firmware"@en ;
+    rdfs:comment "Firmware image or definition."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+hardware:FirmwareVersion a owl:Class ;
+    rdfs:label "Firmware Version"@en ;
+    rdfs:comment "Firmware version."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Version> .
+
+hardware:FormFactor a owl:Class ;
+    rdfs:label "Form Factor"@en ;
+    rdfs:comment "Rack unit, tower, blade, or other physical size."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:subClassOf skos:Concept .
+
+hardware:GPU a owl:Class ;
+    rdfs:label "GPU"@en ;
+    rdfs:comment "Graphics or compute accelerator."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:subClassOf hardware:HardwareComponent .
+
+hardware:HardwareLifecycle a owl:Class ;
+    rdfs:label "Hardware Lifecycle"@en ;
+    rdfs:comment "Planned, ordered, in-service, repair, retired, or disposed."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:subClassOf <https://schema.example.org/se/governance#LifecycleState> .
+
+hardware:HardwareModel a owl:Class ;
+    rdfs:label "Hardware Model"@en ;
+    rdfs:comment "Manufacturer model definition."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+hardware:InventoryRecord a owl:Class ;
+    rdfs:label "Inventory Record"@en ;
+    rdfs:comment "Inventory count or observation record."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+hardware:Location a owl:Class ;
+    rdfs:label "Location"@en ;
+    rdfs:comment "Physical location of an asset."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:subClassOf <https://schema.example.org/se/geo#Address> .
+
+hardware:MemoryModule a owl:Class ;
+    rdfs:label "Memory Module"@en ;
+    rdfs:comment "RAM module."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:subClassOf hardware:HardwareComponent .
+
+hardware:MemorySpecification a owl:Class ;
+    rdfs:label "Memory Specification"@en ;
+    rdfs:comment "Capacity, type, and speed."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:subClassOf hardware:HardwareSpecification .
+
+hardware:Motherboard a owl:Class ;
+    rdfs:label "Motherboard"@en ;
+    rdfs:comment "Main circuit board."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:subClassOf hardware:HardwareComponent .
+
+hardware:NetworkInterfaceCard a owl:Class ;
+    rdfs:label "Network Interface Card"@en ;
+    rdfs:comment "Network adapter."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:subClassOf hardware:HardwareComponent .
+
+hardware:NetworkInterfaceType a owl:Class ;
+    rdfs:label "Network Interface Type"@en ;
+    rdfs:comment "Ethernet, fibre, InfiniBand, or wireless."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:subClassOf skos:Concept .
+
+hardware:Peripheral a owl:Class ;
+    rdfs:label "Peripheral"@en ;
+    rdfs:comment "Keyboard, monitor, or other attached device."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:subClassOf hardware:HardwareAsset .
+
+hardware:PhysicalServer a owl:Class ;
+    rdfs:label "Physical Server"@en ;
+    rdfs:comment "Physical server."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:subClassOf hardware:HardwareAsset .
+
+hardware:PowerSpecification a owl:Class ;
+    rdfs:label "Power Specification"@en ;
+    rdfs:comment "Power draw and supply requirement."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:subClassOf hardware:HardwareSpecification .
+
+hardware:PowerSupply a owl:Class ;
+    rdfs:label "Power Supply"@en ;
+    rdfs:comment "Power supply unit."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:subClassOf hardware:HardwareComponent .
+
+hardware:Rack a owl:Class ;
+    rdfs:label "Rack"@en ;
+    rdfs:comment "Equipment rack."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+hardware:SolidStateDrive a owl:Class ;
+    rdfs:label "Solid State Drive"@en ;
+    rdfs:comment "Solid-state drive."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:subClassOf hardware:StorageDevice .
+
+hardware:StorageInterface a owl:Class ;
+    rdfs:label "Storage Interface"@en ;
+    rdfs:comment "SATA, SAS, NVMe, USB, or network storage."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:subClassOf skos:Concept .
+
+hardware:StorageSpecification a owl:Class ;
+    rdfs:label "Storage Specification"@en ;
+    rdfs:comment "Capacity, interface, and media type."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:subClassOf hardware:HardwareSpecification .
+
+hardware:SupportContract a owl:Class ;
+    rdfs:label "Support Contract"@en ;
+    rdfs:comment "Hardware support contract."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:subClassOf <https://schema.example.org/se/contract#Contract> .
+
+hardware:SystemSpecification a owl:Class ;
+    rdfs:label "System Specification"@en ;
+    rdfs:comment "Required or actual specification for a system."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Specification> .
+
+hardware:Warranty a owl:Class ;
+    rdfs:label "Warranty"@en ;
+    rdfs:comment "Warranty coverage."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+hardware:StorageDevice a owl:Class ;
+    rdfs:label "Storage Device"@en ;
+    rdfs:comment "Disk, SSD, NVMe, or other storage device."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:subClassOf hardware:HardwareComponent .
+
+hardware:HardwareSpecification a owl:Class ;
+    rdfs:label "Hardware Specification"@en ;
+    rdfs:comment "Specification for one component or asset."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Specification> .
+
+hardware:HardwareAsset a owl:Class ;
+    rdfs:label "Hardware Asset"@en ;
+    rdfs:comment "Physical asset tracked in inventory."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+hardware:HardwareComponent a owl:Class ;
+    rdfs:label "Hardware Component"@en ;
+    rdfs:comment "Replaceable component inside a system."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:subClassOf hardware:HardwareAsset .
+

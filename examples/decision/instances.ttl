@@ -1,0 +1,72 @@
+@prefix decision: <https://schema.example.org/se/decision#> .
+@prefix ex: <https://schema.example.org/examples/decision#> .
+@prefix ns1: <https://schema.example.org/se/data#> .
+@prefix ns2: <https://schema.example.org/se/core#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:ex2_DecisionModel a decision:DecisionModel ;
+    rdfs:label "Example Decision Model"@en ;
+    rdfs:comment "Example instance of decision:DecisionModel."@en ;
+    decision:appliesToEntity ex:ex11_Entity ;
+    decision:hasInput ex:ex6_InputData ;
+    decision:hasOutput ex:ex7_OutputDecision ;
+    decision:hasRuleSet ex:ex9_RuleSet ;
+    decision:hasRuleVersion ex:ex10_RuleVersion ;
+    decision:producesDecision ex:ex7_OutputDecision ;
+    decision:testedByDecisionTest ex:ex4_DecisionTest .
+
+ex:ex3_DecisionTable a decision:DecisionTable ;
+    rdfs:label "Example Decision Table"@en ;
+    rdfs:comment "Example instance of decision:DecisionTable."@en ;
+    decision:hasHitPolicy ex:ex5_HitPolicy .
+
+ex:ex10_RuleVersion a decision:RuleVersion ;
+    rdfs:label "Example Rule Version"@en ;
+    rdfs:comment "Example instance of decision:RuleVersion."@en .
+
+ex:ex11_Entity a ns1:Entity ;
+    rdfs:label "Example Entity"@en ;
+    rdfs:comment "Example instance of data:Entity."@en ;
+    ns2:name "example"^^xsd:string ;
+    ns1:hasAttribute ex:ex13_Attribute .
+
+ex:ex12_Rule a <https://schema.example.org/se/knowledge#Rule> ;
+    rdfs:label "Example Rule"@en ;
+    rdfs:comment "Example instance of knowledge:Rule."@en ;
+    decision:hasExpression ex:ex8_RuleExpression .
+
+ex:ex13_Attribute a ns1:Attribute ;
+    rdfs:label "Example Attribute"@en ;
+    rdfs:comment "Example instance of data:Attribute."@en .
+
+ex:ex1_DecisionExplanation a decision:DecisionExplanation ;
+    rdfs:label "Example Decision Explanation"@en ;
+    rdfs:comment "Example instance of decision:DecisionExplanation."@en .
+
+ex:ex4_DecisionTest a decision:DecisionTest ;
+    rdfs:label "Example Decision Test"@en ;
+    rdfs:comment "Example instance of decision:DecisionTest."@en .
+
+ex:ex5_HitPolicy a decision:HitPolicy ;
+    rdfs:label "Example Hit Policy"@en ;
+    rdfs:comment "Example instance of decision:HitPolicy."@en .
+
+ex:ex6_InputData a decision:InputData ;
+    rdfs:label "Example Input Data"@en ;
+    rdfs:comment "Example instance of decision:InputData."@en .
+
+ex:ex8_RuleExpression a decision:RuleExpression ;
+    rdfs:label "Example Rule Expression"@en ;
+    rdfs:comment "Example instance of decision:RuleExpression."@en .
+
+ex:ex9_RuleSet a decision:RuleSet ;
+    rdfs:label "Example Rule Set"@en ;
+    rdfs:comment "Example instance of decision:RuleSet."@en ;
+    decision:hasRule ex:ex12_Rule .
+
+ex:ex7_OutputDecision a decision:OutputDecision ;
+    rdfs:label "Example Output Decision"@en ;
+    rdfs:comment "Example instance of decision:OutputDecision."@en ;
+    decision:explainedBy ex:ex1_DecisionExplanation .
+

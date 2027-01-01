@@ -1,0 +1,92 @@
+@prefix comm: <https://schema.example.org/se/comm#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+comm:hasBounce a owl:ObjectProperty ;
+    rdfs:label "Has Bounce"@en ;
+    rdfs:comment "Bounce record."@en ;
+    rdfs:domain comm:EmailMessage ;
+    rdfs:isDefinedBy <https://schema.example.org/se/comm> ;
+    rdfs:range comm:Bounce .
+
+comm:hasDeliveryReceipt a owl:ObjectProperty ;
+    rdfs:label "Has Delivery Receipt"@en ;
+    rdfs:comment "Delivery receipt."@en ;
+    rdfs:domain <https://schema.example.org/se/event#Notification> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/comm> ;
+    rdfs:range comm:DeliveryReceipt .
+
+comm:hasDigest a owl:ObjectProperty ;
+    rdfs:label "Has Digest"@en ;
+    rdfs:comment "Digest definition."@en ;
+    rdfs:domain <https://schema.example.org/se/event#NotificationRule> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/comm> ;
+    rdfs:range comm:Digest .
+
+comm:hasNotificationPreference a owl:ObjectProperty ;
+    rdfs:label "Has Notification Preference"@en ;
+    rdfs:comment "Preference."@en ;
+    rdfs:domain <https://schema.example.org/se/auth#Principal> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/comm> ;
+    rdfs:range comm:NotificationPreference .
+
+comm:hasQuietHours a owl:ObjectProperty ;
+    rdfs:label "Has Quiet Hours"@en ;
+    rdfs:comment "Quiet hours."@en ;
+    rdfs:domain comm:NotificationPreference ;
+    rdfs:isDefinedBy <https://schema.example.org/se/comm> ;
+    rdfs:range comm:QuietHours .
+
+comm:hasVariable a owl:ObjectProperty ;
+    rdfs:label "Has Variable"@en ;
+    rdfs:comment "Template variable."@en ;
+    rdfs:domain comm:MessageTemplate ;
+    rdfs:isDefinedBy <https://schema.example.org/se/comm> ;
+    rdfs:range comm:TemplateVariable .
+
+comm:preferredChannel a owl:ObjectProperty ;
+    rdfs:label "Preferred Channel"@en ;
+    rdfs:comment "Preferred channel."@en ;
+    rdfs:domain comm:NotificationPreference ;
+    rdfs:isDefinedBy <https://schema.example.org/se/comm> ;
+    rdfs:range <https://schema.example.org/se/event#DeliveryChannel> .
+
+comm:sentFrom a owl:ObjectProperty ;
+    rdfs:label "Sent From"@en ;
+    rdfs:comment "Sender identity."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first comm:EmailMessage ;
+            rdf:rest ( comm:SmsMessage ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/comm> ;
+    rdfs:range comm:SenderIdentity .
+
+comm:sentTo a owl:ObjectProperty ;
+    rdfs:label "Sent To"@en ;
+    rdfs:comment "Recipient."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first comm:EmailMessage ;
+            rdf:rest ( comm:SmsMessage comm:PushNotification ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/comm> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/auth#Principal> ;
+            rdf:rest ( <https://schema.example.org/se/domain#BusinessActor> ) ] .
+
+comm:usesProviderConnection a owl:ObjectProperty ;
+    rdfs:label "Uses Provider Connection"@en ;
+    rdfs:comment "Provider connection."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first comm:EmailMessage ;
+            rdf:rest ( comm:SmsMessage comm:PushNotification ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/comm> ;
+    rdfs:range comm:ProviderConnection .
+
+comm:usesTemplate a owl:ObjectProperty ;
+    rdfs:label "Uses Template"@en ;
+    rdfs:comment "Template used."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/event#NotificationRule> ;
+            rdf:rest ( comm:EmailMessage comm:SmsMessage comm:PushNotification ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/comm> ;
+    rdfs:range comm:MessageTemplate .
+

@@ -1,0 +1,179 @@
+@prefix code: <https://schema.example.org/se/code#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+code:Annotation a owl:Class ;
+    rdfs:label "Annotation"@en ;
+    rdfs:comment "Annotation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/code> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+code:Branch a owl:Class ;
+    rdfs:label "Branch"@en ;
+    rdfs:comment "Branch."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/code> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+code:Class a owl:Class ;
+    rdfs:label "Class"@en ;
+    rdfs:comment "Class."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/code> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+code:CodeBlock a owl:Class ;
+    rdfs:label "Code Block"@en ;
+    rdfs:comment "Block of code."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/code> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+code:CodeTemplate a owl:Class ;
+    rdfs:label "Code Template"@en ;
+    rdfs:comment "Code-generation template."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/code> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Template> .
+
+code:Commit a owl:Class ;
+    rdfs:label "Commit"@en ;
+    rdfs:comment "Commit."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/code> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+code:Constant a owl:Class ;
+    rdfs:label "Constant"@en ;
+    rdfs:comment "Constant."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/code> ;
+    rdfs:subClassOf code:Variable .
+
+code:Decorator a owl:Class ;
+    rdfs:label "Decorator"@en ;
+    rdfs:comment "Decorator."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/code> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+code:DependencyReference a owl:Class ;
+    rdfs:label "Dependency Reference"@en ;
+    rdfs:comment "Reference to an external dependency."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/code> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+code:Directory a owl:Class ;
+    rdfs:label "Directory"@en ;
+    rdfs:comment "Directory."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/code> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+code:Enum a owl:Class ;
+    rdfs:label "Enum"@en ;
+    rdfs:comment "Enumeration type."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/code> ;
+    rdfs:subClassOf code:Type .
+
+code:Export a owl:Class ;
+    rdfs:label "Export"@en ;
+    rdfs:comment "Export declaration."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/code> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+code:GeneratedCode a owl:Class ;
+    rdfs:label "Generated Code"@en ;
+    rdfs:comment "Generated code."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/code> ;
+    rdfs:subClassOf code:CodeFragment,
+        code:SourceFile .
+
+code:GenericType a owl:Class ;
+    rdfs:label "Generic Type"@en ;
+    rdfs:comment "Generic or parameterized type."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/code> ;
+    rdfs:subClassOf code:Type .
+
+code:Import a owl:Class ;
+    rdfs:label "Import"@en ;
+    rdfs:comment "Import statement."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/code> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+code:Interface a owl:Class ;
+    rdfs:label "Interface"@en ;
+    rdfs:comment "Code interface."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/code> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+code:Method a owl:Class ;
+    rdfs:label "Method"@en ;
+    rdfs:comment "Method."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/code> ;
+    rdfs:subClassOf code:Function .
+
+code:Module a owl:Class ;
+    rdfs:label "Module"@en ;
+    rdfs:comment "Code module or package unit."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/code> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+code:Namespace a owl:Class ;
+    rdfs:label "Namespace"@en ;
+    rdfs:comment "Code namespace."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/code> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+code:Package a owl:Class ;
+    rdfs:label "Package"@en ;
+    rdfs:comment "Code package."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/code> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+code:PullRequest a owl:Class ;
+    rdfs:label "Pull Request"@en ;
+    rdfs:comment "Pull or merge request."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/code> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+code:Repository a owl:Class ;
+    rdfs:label "Repository"@en ;
+    rdfs:comment "Version-controlled repository."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/code> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+code:Symbol a owl:Class ;
+    rdfs:label "Symbol"@en ;
+    rdfs:comment "Named code symbol; superclass for classes, functions, variables."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/code> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+code:Tag a owl:Class ;
+    rdfs:label "Tag"@en ;
+    rdfs:comment "Tag."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/code> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+code:CodeFragment a owl:Class ;
+    rdfs:label "Code Fragment"@en ;
+    rdfs:comment "Extracted code fragment."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/code> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+code:Function a owl:Class ;
+    rdfs:label "Function"@en ;
+    rdfs:comment "Function."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/code> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+code:SourceFile a owl:Class ;
+    rdfs:label "Source File"@en ;
+    rdfs:comment "Source file."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/code> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+code:Variable a owl:Class ;
+    rdfs:label "Variable"@en ;
+    rdfs:comment "Variable."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/code> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+code:Type a owl:Class ;
+    rdfs:label "Type"@en ;
+    rdfs:comment "Code type."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/code> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+

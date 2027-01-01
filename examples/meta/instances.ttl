@@ -1,0 +1,86 @@
+@prefix ex: <https://schema.example.org/examples/meta#> .
+@prefix meta: <https://schema.example.org/se/meta#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:ex11_TermProposal a meta:TermProposal ;
+    rdfs:label "Example Term Proposal"@en ;
+    rdfs:comment "Example instance of meta:TermProposal."@en ;
+    meta:proposesTerm ex:ex10_TermDefinition .
+
+ex:ex2_DeprecatedTerm a meta:DeprecatedTerm ;
+    rdfs:label "Example Deprecated Term"@en ;
+    rdfs:comment "Example instance of meta:DeprecatedTerm."@en ;
+    meta:deprecatedInRelease ex:ex8_SchemaRelease ;
+    meta:replacedByTerm ex:ex10_TermDefinition .
+
+ex:ex6_MappingRule a meta:MappingRule ;
+    rdfs:label "Example Mapping Rule"@en ;
+    rdfs:comment "Example instance of meta:MappingRule."@en ;
+    meta:mappingExpression "example"^^xsd:string ;
+    meta:mappingSource ex:ex10_TermDefinition ;
+    meta:mapsToTerm ex:ex10_TermDefinition .
+
+ex:ex9_SemanticMapping a meta:SemanticMapping ;
+    rdfs:label "Example Semantic Mapping"@en ;
+    rdfs:comment "Example instance of meta:SemanticMapping."@en .
+
+ex:ex12_TermStatus a meta:TermStatus ;
+    rdfs:label "Example Term Status"@en ;
+    rdfs:comment "Example instance of meta:TermStatus."@en .
+
+ex:ex13_ValidationShape a meta:ValidationShape ;
+    rdfs:label "Example Validation Shape"@en ;
+    rdfs:comment "Example instance of meta:ValidationShape."@en .
+
+ex:ex14_Concept a skos:Concept ;
+    rdfs:label "Example Concept"@en ;
+    rdfs:comment "Example instance of skos:Concept."@en .
+
+ex:ex15_Version a <https://schema.example.org/se/core#Version> ;
+    rdfs:label "Example Version"@en ;
+    rdfs:comment "Example instance of core:Version."@en .
+
+ex:ex1_AlignmentAssertion a meta:AlignmentAssertion ;
+    rdfs:label "Example Alignment Assertion"@en ;
+    rdfs:comment "Example instance of meta:AlignmentAssertion."@en ;
+    meta:alignmentType ex:ex14_Concept .
+
+ex:ex3_EditorialNote a meta:EditorialNote ;
+    rdfs:label "Example Editorial Note"@en ;
+    rdfs:comment "Example instance of meta:EditorialNote."@en .
+
+ex:ex4_ExternalVocabulary a meta:ExternalVocabulary ;
+    rdfs:label "Example External Vocabulary"@en ;
+    rdfs:comment "Example instance of meta:ExternalVocabulary."@en .
+
+ex:ex5_ImportDeclaration a meta:ImportDeclaration ;
+    rdfs:label "Example Import Declaration"@en ;
+    rdfs:comment "Example instance of meta:ImportDeclaration."@en ;
+    meta:importsModule ex:ex7_OntologyModule .
+
+ex:ex8_SchemaRelease a meta:SchemaRelease ;
+    rdfs:label "Example Schema Release"@en ;
+    rdfs:comment "Example instance of meta:SchemaRelease."@en ;
+    meta:includesModule ex:ex7_OntologyModule ;
+    meta:releaseVersion ex:ex15_Version .
+
+ex:ex7_OntologyModule a meta:OntologyModule ;
+    rdfs:label "Example Ontology Module"@en ;
+    rdfs:comment "Example instance of meta:OntologyModule."@en ;
+    meta:alignsWithVocabulary ex:ex4_ExternalVocabulary ;
+    meta:definesTerm ex:ex10_TermDefinition ;
+    meta:hasImport ex:ex5_ImportDeclaration ;
+    meta:hasValidationShape ex:ex13_ValidationShape .
+
+ex:ex10_TermDefinition a meta:TermDefinition ;
+    rdfs:label "Example Term Definition"@en ;
+    rdfs:comment "Example instance of meta:TermDefinition."@en ;
+    meta:hasAlignment ex:ex1_AlignmentAssertion ;
+    meta:hasEditorialNote ex:ex3_EditorialNote ;
+    meta:termIRI "https://example.org/resource"^^xsd:anyURI ;
+    meta:termKind "example"^^xsd:string ;
+    meta:termOwnerModule ex:ex7_OntologyModule ;
+    meta:termStatus ex:ex12_TermStatus .
+

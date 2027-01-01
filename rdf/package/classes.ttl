@@ -1,0 +1,156 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix package: <https://schema.example.org/se/package#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+package:PackageArtifact a owl:Class ;
+    rdfs:label "Package Artifact"@en ;
+    rdfs:comment "Built package file."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> ;
+    rdfs:subClassOf <https://schema.example.org/se/file#FileObject> .
+
+package:PackageBuildInput a owl:Class ;
+    rdfs:label "Package Build Input"@en ;
+    rdfs:comment "Source or build input for a package."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+package:PackageCategory a owl:Class ;
+    rdfs:label "Package Category"@en ;
+    rdfs:comment "Category such as system, runtime, development, or security."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> ;
+    rdfs:subClassOf skos:Concept .
+
+package:PackageChannel a owl:Class ;
+    rdfs:label "Package Channel"@en ;
+    rdfs:comment "Stable, beta, nightly, LTS, or vendor channel."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> ;
+    rdfs:subClassOf skos:Concept .
+
+package:PackageChecksum a owl:Class ;
+    rdfs:label "Package Checksum"@en ;
+    rdfs:comment "Hash or checksum of a package artifact."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+package:PackageConflict a owl:Class ;
+    rdfs:label "Package Conflict"@en ;
+    rdfs:comment "Incompatible packages or versions."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+package:PackageConstraint a owl:Class ;
+    rdfs:label "Package Constraint"@en ;
+    rdfs:comment "Version or architecture constraint."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> ;
+    rdfs:subClassOf <https://schema.example.org/se/contract#DependencyConstraint> .
+
+package:PackageDependency a owl:Class ;
+    rdfs:label "Package Dependency"@en ;
+    rdfs:comment "Required or optional package dependency."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Dependency> .
+
+package:PackageFamily a owl:Class ;
+    rdfs:label "Package Family"@en ;
+    rdfs:comment "Related packages that share a source."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+package:PackageFileList a owl:Class ;
+    rdfs:label "Package File List"@en ;
+    rdfs:comment "Files installed by a package."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+package:PackageFormat a owl:Class ;
+    rdfs:label "Package Format"@en ;
+    rdfs:comment "deb, rpm, apk, nix, wheel, npm, jar, container, or other."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> ;
+    rdfs:subClassOf skos:Concept .
+
+package:PackageGroup a owl:Class ;
+    rdfs:label "Package Group"@en ;
+    rdfs:comment "Named group of packages."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+package:PackageInstallation a owl:Class ;
+    rdfs:label "Package Installation"@en ;
+    rdfs:comment "Record of an installed package."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+package:PackageLifecycle a owl:Class ;
+    rdfs:label "Package Lifecycle"@en ;
+    rdfs:comment "Supported, deprecated, end of life, or removed."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> ;
+    rdfs:subClassOf <https://schema.example.org/se/governance#LifecycleState> .
+
+package:PackageMaintainer a owl:Class ;
+    rdfs:label "Package Maintainer"@en ;
+    rdfs:comment "Maintainer of a package."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> ;
+    rdfs:subClassOf prov:Agent .
+
+package:PackageMetadata a owl:Class ;
+    rdfs:label "Package Metadata"@en ;
+    rdfs:comment "Metadata such as maintainer, license, URL, and checksum."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+package:PackageRecipe a owl:Class ;
+    rdfs:label "Package Recipe"@en ;
+    rdfs:comment "Build recipe or manifest for a package."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Specification> .
+
+package:PackageRepository a owl:Class ;
+    rdfs:label "Package Repository"@en ;
+    rdfs:comment "Repository of packages."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+package:PackageRepositorySigning a owl:Class ;
+    rdfs:label "Package Repository Signing"@en ;
+    rdfs:comment "Repository signature and trust configuration."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+package:PackageSigningKey a owl:Class ;
+    rdfs:label "Package Signing Key"@en ;
+    rdfs:comment "Key used to sign packages."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> ;
+    rdfs:subClassOf <https://schema.example.org/se/security#CryptographicKey> .
+
+package:PackageSource a owl:Class ;
+    rdfs:label "Package Source"@en ;
+    rdfs:comment "Source tree or upstream project."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+package:PackageSpecification a owl:Class ;
+    rdfs:label "Package Specification"@en ;
+    rdfs:comment "Name, version, dependencies, files, and install behavior."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Specification> .
+
+package:PackageUpdate a owl:Class ;
+    rdfs:label "Package Update"@en ;
+    rdfs:comment "Update to an installed package."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> ;
+    rdfs:subClassOf <https://schema.example.org/se/security#DependencyUpdate> .
+
+package:PackageVersion a owl:Class ;
+    rdfs:label "Package Version"@en ;
+    rdfs:comment "Version of a package."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> ;
+    rdfs:subClassOf <https://schema.example.org/se/technology#PackageVersion> .
+
+package:SystemPackage a owl:Class ;
+    rdfs:label "System Package"@en ;
+    rdfs:comment "Installable system or software package."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> ;
+    rdfs:subClassOf <https://schema.example.org/se/technology#Package> .
+

@@ -1,0 +1,250 @@
+@prefix deploy: <https://schema.example.org/se/deploy#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+deploy:Backup a owl:Class ;
+    rdfs:label "Backup"@en ;
+    rdfs:comment "Backup job or backup set."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+deploy:BackupPolicy a owl:Class ;
+    rdfs:label "Backup Policy"@en ;
+    rdfs:comment "Backup rule."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+deploy:BuildDefinition a owl:Class ;
+    rdfs:label "Build Definition"@en ;
+    rdfs:comment "Build instructions."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Specification> .
+
+deploy:CacheInstance a owl:Class ;
+    rdfs:label "Cache Instance"@en ;
+    rdfs:comment "Cache instance."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:subClassOf deploy:InfrastructureResource .
+
+deploy:Certificate a owl:Class ;
+    rdfs:label "Certificate"@en ;
+    rdfs:comment "Certificate."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+deploy:Cluster a owl:Class ;
+    rdfs:label "Cluster"@en ;
+    rdfs:comment "Node cluster."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:subClassOf deploy:InfrastructureResource .
+
+deploy:ConfigurationProfile a owl:Class ;
+    rdfs:label "Configuration Profile"@en ;
+    rdfs:comment "Environment-specific configuration."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+deploy:Container a owl:Class ;
+    rdfs:label "Container"@en ;
+    rdfs:comment "Running container."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:subClassOf deploy:InfrastructureResource .
+
+deploy:ContainerImage a owl:Class ;
+    rdfs:label "Container Image"@en ;
+    rdfs:comment "Container image."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:subClassOf deploy:ReleaseArtifact .
+
+deploy:DatabaseInstance a owl:Class ;
+    rdfs:label "Database Instance"@en ;
+    rdfs:comment "Database instance."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:subClassOf deploy:InfrastructureResource .
+
+deploy:DeploymentConstraint a owl:Class ;
+    rdfs:label "Deployment Constraint"@en ;
+    rdfs:comment "Deployment constraint."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+deploy:DeploymentEvent a owl:Class ;
+    rdfs:label "Deployment Event"@en ;
+    rdfs:comment "Event during deployment."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+deploy:DeploymentPipeline a owl:Class ;
+    rdfs:label "Deployment Pipeline"@en ;
+    rdfs:comment "Delivery pipeline from build to environment."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Specification> .
+
+deploy:DeploymentPlan a owl:Class ;
+    rdfs:label "Deployment Plan"@en ;
+    rdfs:comment "Planned deployment."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Specification> .
+
+deploy:DeploymentTarget a owl:Class ;
+    rdfs:label "Deployment Target"@en ;
+    rdfs:comment "Target of deployment."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+deploy:DisasterRecoveryPlan a owl:Class ;
+    rdfs:label "Disaster Recovery Plan"@en ;
+    rdfs:comment "Recovery plan."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Specification> .
+
+deploy:Environment a owl:Class ;
+    rdfs:label "Environment"@en ;
+    rdfs:comment "Execution environment."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+deploy:EnvironmentVariable a owl:Class ;
+    rdfs:label "Environment Variable"@en ;
+    rdfs:comment "Environment variable."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Parameter> .
+
+deploy:FailoverPlan a owl:Class ;
+    rdfs:label "Failover Plan"@en ;
+    rdfs:comment "Planned failover to a secondary target."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Specification> .
+
+deploy:Gateway a owl:Class ;
+    rdfs:label "Gateway"@en ;
+    rdfs:comment "API or network gateway."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:subClassOf deploy:InfrastructureResource .
+
+deploy:LivenessProbe a owl:Class ;
+    rdfs:label "Liveness Probe"@en ;
+    rdfs:comment "Liveness probe."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:subClassOf deploy:HealthCheck .
+
+deploy:LoadBalancer a owl:Class ;
+    rdfs:label "Load Balancer"@en ;
+    rdfs:comment "Load balancer."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:subClassOf deploy:InfrastructureResource .
+
+deploy:MaintenanceWindow a owl:Class ;
+    rdfs:label "Maintenance Window"@en ;
+    rdfs:comment "Approved time window for maintenance."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+deploy:MessageBrokerInstance a owl:Class ;
+    rdfs:label "Message Broker Instance"@en ;
+    rdfs:comment "Message broker instance."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:subClassOf deploy:InfrastructureResource .
+
+deploy:Network a owl:Class ;
+    rdfs:label "Network"@en ;
+    rdfs:comment "Network."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:subClassOf deploy:InfrastructureResource .
+
+deploy:Node a owl:Class ;
+    rdfs:label "Node"@en ;
+    rdfs:comment "Host node."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:subClassOf deploy:InfrastructureResource .
+
+deploy:PromotionPath a owl:Class ;
+    rdfs:label "Promotion Path"@en ;
+    rdfs:comment "Ordered environments for artifact promotion."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+deploy:ReadinessProbe a owl:Class ;
+    rdfs:label "Readiness Probe"@en ;
+    rdfs:comment "Readiness probe."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:subClassOf deploy:HealthCheck .
+
+deploy:RecoveryObjective a owl:Class ;
+    rdfs:label "Recovery Objective"@en ;
+    rdfs:comment "Recovery time objective (RTO) or recovery point objective (RPO)."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+deploy:Release a owl:Class ;
+    rdfs:label "Release"@en ;
+    rdfs:comment "Release record."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+deploy:Replication a owl:Class ;
+    rdfs:label "Replication"@en ;
+    rdfs:comment "Replication between stores or sites."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+deploy:RestorePoint a owl:Class ;
+    rdfs:label "Restore Point"@en ;
+    rdfs:comment "Point from which data or a system can be restored."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+deploy:RollbackPlan a owl:Class ;
+    rdfs:label "Rollback Plan"@en ;
+    rdfs:comment "Rollback plan."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Specification> .
+
+deploy:ScalingPolicy a owl:Class ;
+    rdfs:label "Scaling Policy"@en ;
+    rdfs:comment "Scaling rule."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+deploy:Secret a owl:Class ;
+    rdfs:label "Secret"@en ;
+    rdfs:comment "Secret value reference, never the literal credential in a template."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+deploy:ServiceDeployment a owl:Class ;
+    rdfs:label "Service Deployment"@en ;
+    rdfs:comment "Deployment of a service."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:subClassOf deploy:Deployment .
+
+deploy:StorageVolume a owl:Class ;
+    rdfs:label "Storage Volume"@en ;
+    rdfs:comment "Storage volume."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:subClassOf deploy:InfrastructureResource .
+
+deploy:Deployment a owl:Class ;
+    rdfs:label "Deployment"@en ;
+    rdfs:comment "Deployment action or record."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+deploy:ReleaseArtifact a owl:Class ;
+    rdfs:label "Release Artifact"@en ;
+    rdfs:comment "Released binary or package."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:subClassOf <https://schema.example.org/se/artifact#BinaryArtifact> .
+
+deploy:HealthCheck a owl:Class ;
+    rdfs:label "Health Check"@en ;
+    rdfs:comment "Health check definition."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+deploy:InfrastructureResource a owl:Class ;
+    rdfs:label "Infrastructure Resource"@en ;
+    rdfs:comment "Infrastructure resource."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+

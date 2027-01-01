@@ -1,0 +1,83 @@
+@prefix data: <https://schema.example.org/se/data#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+data:Confidential a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Confidential"@en ;
+    rdfs:comment "Data classification: Confidential."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> .
+
+data:Internal a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Internal"@en ;
+    rdfs:comment "Data classification: Internal."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> .
+
+data:ManyToMany a owl:NamedIndividual,
+        data:Cardinality ;
+    rdfs:label "Many To Many"@en ;
+    rdfs:comment "Data relationship cardinality: Many To Many."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> .
+
+data:ManyToOne a owl:NamedIndividual,
+        data:Cardinality ;
+    rdfs:label "Many To One"@en ;
+    rdfs:comment "Data relationship cardinality: Many To One."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> .
+
+data:One a owl:NamedIndividual,
+        data:Cardinality ;
+    rdfs:label "One"@en ;
+    rdfs:comment "Data relationship cardinality: One."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> .
+
+data:OneOrMany a owl:NamedIndividual,
+        data:Cardinality ;
+    rdfs:label "One Or Many"@en ;
+    rdfs:comment "Data relationship cardinality: One Or Many."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> .
+
+data:OneToMany a owl:NamedIndividual,
+        data:Cardinality ;
+    rdfs:label "One To Many"@en ;
+    rdfs:comment "Data relationship cardinality: One To Many."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> .
+
+data:OneToOne a owl:NamedIndividual,
+        data:Cardinality ;
+    rdfs:label "One To One"@en ;
+    rdfs:comment "Data relationship cardinality: One To One."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> .
+
+data:PersonalData a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Personal Data"@en ;
+    rdfs:comment "Data classification: Personal Data."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> .
+
+data:Public a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Public"@en ;
+    rdfs:comment "Data classification: Public."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> .
+
+data:Restricted a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Restricted"@en ;
+    rdfs:comment "Data classification: Restricted."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> .
+
+data:ZeroOrMany a owl:NamedIndividual,
+        data:Cardinality ;
+    rdfs:label "Zero Or Many"@en ;
+    rdfs:comment "Data relationship cardinality: Zero Or Many."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> .
+
+data:ZeroOrOne a owl:NamedIndividual,
+        data:Cardinality ;
+    rdfs:label "Zero Or One"@en ;
+    rdfs:comment "Data relationship cardinality: Zero Or One."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> .
+

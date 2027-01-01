@@ -1,0 +1,27 @@
+@prefix comm: <https://schema.example.org/se/comm#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/comm#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:deliveryStatusPropertyShape a sh:NodeShape ;
+    rdfs:label "Delivery Status property shape"@en ;
+    rdfs:comment "Checks values of comm:deliveryStatus. Delivered, failed, queued, or read."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path comm:deliveryStatus ] ;
+    sh:targetSubjectsOf comm:deliveryStatus .
+
+shape:templateBodyPropertyShape a sh:NodeShape ;
+    rdfs:label "Template Body property shape"@en ;
+    rdfs:comment "Checks values of comm:templateBody. Message body."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path comm:templateBody ] ;
+    sh:targetSubjectsOf comm:templateBody .
+
+shape:templateSubjectPropertyShape a sh:NodeShape ;
+    rdfs:label "Template Subject property shape"@en ;
+    rdfs:comment "Checks values of comm:templateSubject. Message subject."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path comm:templateSubject ] ;
+    sh:targetSubjectsOf comm:templateSubject .
+

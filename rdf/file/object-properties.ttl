@@ -1,0 +1,78 @@
+@prefix file: <https://schema.example.org/se/file#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+file:hasBlob a owl:ObjectProperty ;
+    rdfs:label "Has Blob"@en ;
+    rdfs:comment "Binary content."@en ;
+    rdfs:domain file:FileObject ;
+    rdfs:isDefinedBy <https://schema.example.org/se/file> ;
+    rdfs:range file:Blob .
+
+file:hasFilePermission a owl:ObjectProperty ;
+    rdfs:label "Has File Permission"@en ;
+    rdfs:comment "Permission policy."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first file:FileObject ;
+            rdf:rest ( file:StorageLocation ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/file> ;
+    rdfs:range file:FilePermission .
+
+file:hasMalwareScan a owl:ObjectProperty ;
+    rdfs:label "Has Malware Scan"@en ;
+    rdfs:comment "Malware scan."@en ;
+    rdfs:domain file:FileObject ;
+    rdfs:isDefinedBy <https://schema.example.org/se/file> ;
+    rdfs:range file:MalwareScan .
+
+file:hasRendition a owl:ObjectProperty ;
+    rdfs:label "Has Rendition"@en ;
+    rdfs:comment "Rendition."@en ;
+    rdfs:domain file:MediaAsset ;
+    rdfs:isDefinedBy <https://schema.example.org/se/file> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first file:Rendition ;
+            rdf:rest ( file:Thumbnail ) ] .
+
+file:hasUploadSession a owl:ObjectProperty ;
+    rdfs:label "Has Upload Session"@en ;
+    rdfs:comment "Upload session."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/auth#Principal> ;
+            rdf:rest ( file:FileObject ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/file> ;
+    rdfs:range file:UploadSession .
+
+file:hasVersion a owl:ObjectProperty ;
+    rdfs:label "Has Version"@en ;
+    rdfs:comment "File version."@en ;
+    rdfs:domain file:FileObject ;
+    rdfs:isDefinedBy <https://schema.example.org/se/file> ;
+    rdfs:range file:FileVersion .
+
+file:renditionOf a owl:ObjectProperty ;
+    rdfs:label "Rendition Of"@en ;
+    rdfs:comment "Source asset."@en ;
+    rdfs:domain file:Rendition ;
+    rdfs:isDefinedBy <https://schema.example.org/se/file> ;
+    rdfs:range file:MediaAsset .
+
+file:storedAt a owl:ObjectProperty ;
+    rdfs:label "Stored At"@en ;
+    rdfs:comment "Storage location."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first file:FileObject ;
+            rdf:rest ( file:Blob ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/file> ;
+    rdfs:range file:StorageLocation .
+
+file:uploadedBy a owl:ObjectProperty ;
+    rdfs:label "Uploaded By"@en ;
+    rdfs:comment "Uploader."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first file:FileObject ;
+            rdf:rest ( file:UploadSession ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/file> ;
+    rdfs:range <https://schema.example.org/se/auth#Principal> .
+

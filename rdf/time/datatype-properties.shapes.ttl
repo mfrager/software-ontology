@@ -1,0 +1,34 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/time#> .
+@prefix time1: <https://schema.example.org/se/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:durationValuePropertyShape a sh:NodeShape ;
+    rdfs:label "Duration Value property shape"@en ;
+    rdfs:comment "Checks values of time:durationValue. Duration."@en ;
+    sh:property [ sh:datatype xsd:duration ;
+            sh:path time1:durationValue ] ;
+    sh:targetSubjectsOf time1:durationValue .
+
+shape:endTimePropertyShape a sh:NodeShape ;
+    rdfs:label "End Time property shape"@en ;
+    rdfs:comment "Checks values of time:endTime. End."@en ;
+    sh:property [ sh:datatype xsd:dateTime ;
+            sh:path time1:endTime ] ;
+    sh:targetSubjectsOf time1:endTime .
+
+shape:recurrenceExpressionPropertyShape a sh:NodeShape ;
+    rdfs:label "Recurrence Expression property shape"@en ;
+    rdfs:comment "Checks values of time:recurrenceExpression. Recurrence expression."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path time1:recurrenceExpression ] ;
+    sh:targetSubjectsOf time1:recurrenceExpression .
+
+shape:startTimePropertyShape a sh:NodeShape ;
+    rdfs:label "Start Time property shape"@en ;
+    rdfs:comment "Checks values of time:startTime. Start."@en ;
+    sh:property [ sh:datatype xsd:dateTime ;
+            sh:path time1:startTime ] ;
+    sh:targetSubjectsOf time1:startTime .
+

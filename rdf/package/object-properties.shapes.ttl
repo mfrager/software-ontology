@@ -1,0 +1,210 @@
+@prefix package: <https://schema.example.org/se/package#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/package#> .
+
+shape:belongsToGroupPropertyShape a sh:NodeShape ;
+    rdfs:label "Belongs To Group property shape"@en ;
+    rdfs:comment "Checks values of package:belongsToGroup. Group membership."@en ;
+    sh:property [ sh:class package:PackageGroup ;
+            sh:path package:belongsToGroup ] ;
+    sh:targetSubjectsOf package:belongsToGroup .
+
+shape:conflictsWithPackagePropertyShape a sh:NodeShape ;
+    rdfs:label "Conflicts With Package property shape"@en ;
+    rdfs:comment "Checks values of package:conflictsWithPackage. Conflicting package."@en ;
+    sh:property [ sh:class package:SystemPackage ;
+            sh:path package:conflictsWithPackage ] ;
+    sh:targetSubjectsOf package:conflictsWithPackage .
+
+shape:dependsOnPackagePropertyShape a sh:NodeShape ;
+    rdfs:label "Depends On Package property shape"@en ;
+    rdfs:comment "Checks values of package:dependsOnPackage. Required package."@en ;
+    sh:property [ sh:or ( [ sh:class package:SystemPackage ] [ sh:class package:PackageVersion ] ) ;
+            sh:path package:dependsOnPackage ] ;
+    sh:targetSubjectsOf package:dependsOnPackage .
+
+shape:fromRepositoryPropertyShape a sh:NodeShape ;
+    rdfs:label "From Repository property shape"@en ;
+    rdfs:comment "Checks values of package:fromRepository. Repository."@en ;
+    sh:property [ sh:class package:PackageRepository ;
+            sh:path package:fromRepository ] ;
+    sh:targetSubjectsOf package:fromRepository .
+
+shape:hasArtifactPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Artifact property shape"@en ;
+    rdfs:comment "Checks values of package:hasArtifact. Built package file."@en ;
+    sh:property [ sh:class package:PackageArtifact ;
+            sh:path package:hasArtifact ] ;
+    sh:targetSubjectsOf package:hasArtifact .
+
+shape:hasBuildInputPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Build Input property shape"@en ;
+    rdfs:comment "Checks values of package:hasBuildInput. Build input."@en ;
+    sh:property [ sh:or ( [ sh:class package:PackageBuildInput ] [ sh:class <https://schema.example.org/se/source#Source> ] ) ;
+            sh:path package:hasBuildInput ] ;
+    sh:targetSubjectsOf package:hasBuildInput .
+
+shape:hasChecksumPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Checksum property shape"@en ;
+    rdfs:comment "Checks values of package:hasChecksum. Checksum."@en ;
+    sh:property [ sh:class package:PackageChecksum ;
+            sh:path package:hasChecksum ] ;
+    sh:targetSubjectsOf package:hasChecksum .
+
+shape:hasDependencyPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Dependency property shape"@en ;
+    rdfs:comment "Checks values of package:hasDependency. Package dependency."@en ;
+    sh:property [ sh:class package:PackageDependency ;
+            sh:path package:hasDependency ] ;
+    sh:targetSubjectsOf package:hasDependency .
+
+shape:hasFileListPropertyShape a sh:NodeShape ;
+    rdfs:label "Has File List property shape"@en ;
+    rdfs:comment "Checks values of package:hasFileList. File list."@en ;
+    sh:property [ sh:class package:PackageFileList ;
+            sh:path package:hasFileList ] ;
+    sh:targetSubjectsOf package:hasFileList .
+
+shape:hasFormatPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Format property shape"@en ;
+    rdfs:comment "Checks values of package:hasFormat. Package format."@en ;
+    sh:property [ sh:class package:PackageFormat ;
+            sh:path package:hasFormat ] ;
+    sh:targetSubjectsOf package:hasFormat .
+
+shape:hasLicensePropertyShape a sh:NodeShape ;
+    rdfs:label "Has License property shape"@en ;
+    rdfs:comment "Checks values of package:hasLicense. License."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/license#License> ;
+            sh:path package:hasLicense ] ;
+    sh:targetSubjectsOf package:hasLicense .
+
+shape:hasMetadataPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Metadata property shape"@en ;
+    rdfs:comment "Checks values of package:hasMetadata. Package metadata."@en ;
+    sh:property [ sh:class package:PackageMetadata ;
+            sh:path package:hasMetadata ] ;
+    sh:targetSubjectsOf package:hasMetadata .
+
+shape:hasRecipePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Recipe property shape"@en ;
+    rdfs:comment "Checks values of package:hasRecipe. Build recipe."@en ;
+    sh:property [ sh:class package:PackageRecipe ;
+            sh:path package:hasRecipe ] ;
+    sh:targetSubjectsOf package:hasRecipe .
+
+shape:hasSourcePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Source property shape"@en ;
+    rdfs:comment "Checks values of package:hasSource. Upstream source."@en ;
+    sh:property [ sh:class package:PackageSource ;
+            sh:path package:hasSource ] ;
+    sh:targetSubjectsOf package:hasSource .
+
+shape:hasSpecificationPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Specification property shape"@en ;
+    rdfs:comment "Checks values of package:hasSpecification. Package specification."@en ;
+    sh:property [ sh:class package:PackageSpecification ;
+            sh:path package:hasSpecification ] ;
+    sh:targetSubjectsOf package:hasSpecification .
+
+shape:hasUpdatePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Update property shape"@en ;
+    rdfs:comment "Checks values of package:hasUpdate. Available or applied update."@en ;
+    sh:property [ sh:class package:PackageUpdate ;
+            sh:path package:hasUpdate ] ;
+    sh:targetSubjectsOf package:hasUpdate .
+
+shape:hasVersionPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Version property shape"@en ;
+    rdfs:comment "Checks values of package:hasVersion. Package version."@en ;
+    sh:property [ sh:class package:PackageVersion ;
+            sh:path package:hasVersion ] ;
+    sh:targetSubjectsOf package:hasVersion .
+
+shape:inCategoryPropertyShape a sh:NodeShape ;
+    rdfs:label "In Category property shape"@en ;
+    rdfs:comment "Checks values of package:inCategory. Category."@en ;
+    sh:property [ sh:class package:PackageCategory ;
+            sh:path package:inCategory ] ;
+    sh:targetSubjectsOf package:inCategory .
+
+shape:inChannelPropertyShape a sh:NodeShape ;
+    rdfs:label "In Channel property shape"@en ;
+    rdfs:comment "Checks values of package:inChannel. Release channel."@en ;
+    sh:property [ sh:class package:PackageChannel ;
+            sh:path package:inChannel ] ;
+    sh:targetSubjectsOf package:inChannel .
+
+shape:inFamilyPropertyShape a sh:NodeShape ;
+    rdfs:label "In Family property shape"@en ;
+    rdfs:comment "Checks values of package:inFamily. Family."@en ;
+    sh:property [ sh:class package:PackageFamily ;
+            sh:path package:inFamily ] ;
+    sh:targetSubjectsOf package:inFamily .
+
+shape:installedOnPropertyShape a sh:NodeShape ;
+    rdfs:label "Installed On property shape"@en ;
+    rdfs:comment "Checks values of package:installedOn. Installation target."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/os#OperatingSystemSpecification> ] [ sh:class <https://schema.example.org/se/runtime#RuntimeInstance> ] [ sh:class <https://schema.example.org/se/hardware#PhysicalServer> ] ) ;
+            sh:path package:installedOn ] ;
+    sh:targetSubjectsOf package:installedOn .
+
+shape:installedVersionPropertyShape a sh:NodeShape ;
+    rdfs:label "Installed Version property shape"@en ;
+    rdfs:comment "Checks values of package:installedVersion. Installed version."@en ;
+    sh:property [ sh:class package:PackageVersion ;
+            sh:path package:installedVersion ] ;
+    sh:targetSubjectsOf package:installedVersion .
+
+shape:installsPackagePropertyShape a sh:NodeShape ;
+    rdfs:label "Installs Package property shape"@en ;
+    rdfs:comment "Checks values of package:installsPackage. Installed package."@en ;
+    sh:property [ sh:or ( [ sh:class package:SystemPackage ] [ sh:class package:PackageVersion ] ) ;
+            sh:path package:installsPackage ] ;
+    sh:targetSubjectsOf package:installsPackage .
+
+shape:lifecycleStatePropertyShape a sh:NodeShape ;
+    rdfs:label "Lifecycle State property shape"@en ;
+    rdfs:comment "Checks values of package:lifecycleState. Lifecycle state."@en ;
+    sh:property [ sh:class package:PackageLifecycle ;
+            sh:path package:lifecycleState ] ;
+    sh:targetSubjectsOf package:lifecycleState .
+
+shape:maintainedByPropertyShape a sh:NodeShape ;
+    rdfs:label "Maintained By property shape"@en ;
+    rdfs:comment "Checks values of package:maintainedBy. Maintainer."@en ;
+    sh:property [ sh:or ( [ sh:class package:PackageMaintainer ] [ sh:class prov:Agent ] ) ;
+            sh:path package:maintainedBy ] ;
+    sh:targetSubjectsOf package:maintainedBy .
+
+shape:packageArchitecturePropertyShape a sh:NodeShape ;
+    rdfs:label "Package Architecture property shape"@en ;
+    rdfs:comment "Checks values of package:packageArchitecture. Target architecture."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/hardware#CPUArchitecture> ;
+            sh:path package:packageArchitecture ] ;
+    sh:targetSubjectsOf package:packageArchitecture .
+
+shape:packageSizePropertyShape a sh:NodeShape ;
+    rdfs:label "Package Size property shape"@en ;
+    rdfs:comment "Checks values of package:packageSize. Package size."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/measure#Quantity> ;
+            sh:path package:packageSize ] ;
+    sh:targetSubjectsOf package:packageSize .
+
+shape:signedByPropertyShape a sh:NodeShape ;
+    rdfs:label "Signed By property shape"@en ;
+    rdfs:comment "Checks values of package:signedBy. Signing key."@en ;
+    sh:property [ sh:or ( [ sh:class package:PackageSigningKey ] [ sh:class <https://schema.example.org/se/security#CryptographicKey> ] ) ;
+            sh:path package:signedBy ] ;
+    sh:targetSubjectsOf package:signedBy .
+
+shape:versionConstraintPropertyShape a sh:NodeShape ;
+    rdfs:label "Version Constraint property shape"@en ;
+    rdfs:comment "Checks values of package:versionConstraint. Version constraint."@en ;
+    sh:property [ sh:or ( [ sh:class package:PackageConstraint ] [ sh:class <https://schema.example.org/se/contract#DependencyConstraint> ] ) ;
+            sh:path package:versionConstraint ] ;
+    sh:targetSubjectsOf package:versionConstraint .
+

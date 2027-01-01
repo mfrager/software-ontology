@@ -1,0 +1,40 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix runtime: <https://schema.example.org/se/runtime#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+runtime:cpuRequest a owl:DatatypeProperty ;
+    rdfs:label "Cpu Request"@en ;
+    rdfs:comment "CPU request."@en ;
+    rdfs:domain runtime:ResourceRequirement ;
+    rdfs:isDefinedBy <https://schema.example.org/se/runtime> ;
+    rdfs:range xsd:string .
+
+runtime:memoryRequest a owl:DatatypeProperty ;
+    rdfs:label "Memory Request"@en ;
+    rdfs:comment "Memory request."@en ;
+    rdfs:domain runtime:ResourceRequirement ;
+    rdfs:isDefinedBy <https://schema.example.org/se/runtime> ;
+    rdfs:range xsd:string .
+
+runtime:rotationEnd a owl:DatatypeProperty ;
+    rdfs:label "Rotation End"@en ;
+    rdfs:comment "End time."@en ;
+    rdfs:domain runtime:OnCallRotation ;
+    rdfs:isDefinedBy <https://schema.example.org/se/runtime> ;
+    rdfs:range xsd:dateTime .
+
+runtime:rotationStart a owl:DatatypeProperty ;
+    rdfs:label "Rotation Start"@en ;
+    rdfs:comment "Start time."@en ;
+    rdfs:domain runtime:OnCallRotation ;
+    rdfs:isDefinedBy <https://schema.example.org/se/runtime> ;
+    rdfs:range xsd:dateTime .
+
+runtime:storageRequest a owl:DatatypeProperty ;
+    rdfs:label "Storage Request"@en ;
+    rdfs:comment "Storage request."@en ;
+    rdfs:domain runtime:ResourceRequirement ;
+    rdfs:isDefinedBy <https://schema.example.org/se/runtime> ;
+    rdfs:range xsd:string .
+

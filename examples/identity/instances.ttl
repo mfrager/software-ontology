@@ -1,0 +1,83 @@
+@prefix ex: <https://schema.example.org/examples/identity#> .
+@prefix identity: <https://schema.example.org/se/identity#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:ex11_RefreshToken a identity:RefreshToken ;
+    rdfs:label "Example Refresh Token"@en ;
+    rdfs:comment "Example instance of identity:RefreshToken."@en .
+
+ex:ex13_ServiceAccount a identity:ServiceAccount ;
+    rdfs:label "Example Service Account"@en ;
+    rdfs:comment "Example instance of identity:ServiceAccount."@en .
+
+ex:ex16_UserAccount a identity:UserAccount ;
+    rdfs:label "Example User Account"@en ;
+    rdfs:comment "Example instance of identity:UserAccount."@en ;
+    identity:hasRecoveryMethod ex:ex10_RecoveryMethod ;
+    identity:usesPasswordPolicy ex:ex9_PasswordPolicy .
+
+ex:ex3_AuthenticationEvent a identity:AuthenticationEvent ;
+    rdfs:label "Example Authentication Event"@en ;
+    rdfs:comment "Example instance of identity:AuthenticationEvent."@en ;
+    identity:authEventTime "2026-01-01T00:00:00+00:00"^^xsd:dateTime ;
+    identity:authResult "example"^^xsd:string ;
+    identity:authenticatedBy ex:ex7_IdentityProvider .
+
+ex:ex5_Federation a identity:Federation ;
+    rdfs:label "Example Federation"@en ;
+    rdfs:comment "Example instance of identity:Federation."@en .
+
+ex:ex6_IdentityLink a identity:IdentityLink ;
+    rdfs:label "Example Identity Link"@en ;
+    rdfs:comment "Example instance of identity:IdentityLink."@en ;
+    identity:linkedIdentity ex:ex15_Subject .
+
+ex:ex8_MFAEnrollment a identity:MFAEnrollment ;
+    rdfs:label "Example MFAEnrollment"@en ;
+    rdfs:comment "Example instance of identity:MFAEnrollment."@en .
+
+ex:ex10_RecoveryMethod a identity:RecoveryMethod ;
+    rdfs:label "Example Recovery Method"@en ;
+    rdfs:comment "Example instance of identity:RecoveryMethod."@en .
+
+ex:ex12_SSOConnection a identity:SSOConnection ;
+    rdfs:label "Example SSOConnection"@en ;
+    rdfs:comment "Example instance of identity:SSOConnection."@en .
+
+ex:ex14_Session a identity:Session ;
+    rdfs:label "Example Session"@en ;
+    rdfs:comment "Example instance of identity:Session."@en ;
+    identity:issuedToken ex:ex1_AccessToken ;
+    identity:sessionExpiresAt "2026-01-01T00:00:00+00:00"^^xsd:dateTime .
+
+ex:ex1_AccessToken a identity:AccessToken ;
+    rdfs:label "Example Access Token"@en ;
+    rdfs:comment "Example instance of identity:AccessToken."@en .
+
+ex:ex2_AuthFactor a identity:AuthFactor ;
+    rdfs:label "Example Auth Factor"@en ;
+    rdfs:comment "Example instance of identity:AuthFactor."@en .
+
+ex:ex4_Credential a identity:Credential ;
+    rdfs:label "Example Credential"@en ;
+    rdfs:comment "Example instance of identity:Credential."@en ;
+    identity:authenticatesAs ex:ex15_Subject .
+
+ex:ex9_PasswordPolicy a identity:PasswordPolicy ;
+    rdfs:label "Example Password Policy"@en ;
+    rdfs:comment "Example instance of identity:PasswordPolicy."@en .
+
+ex:ex15_Subject a identity:Subject ;
+    rdfs:label "Example Subject"@en ;
+    rdfs:comment "Example instance of identity:Subject."@en ;
+    identity:enrolledFactor ex:ex2_AuthFactor ;
+    identity:hasCredential ex:ex4_Credential ;
+    identity:hasSession ex:ex14_Session .
+
+ex:ex7_IdentityProvider a identity:IdentityProvider ;
+    rdfs:label "Example Identity Provider"@en ;
+    rdfs:comment "Example instance of identity:IdentityProvider."@en ;
+    identity:federatesWith ex:ex7_IdentityProvider ;
+    identity:hasSSOConnection ex:ex12_SSOConnection .
+

@@ -1,0 +1,109 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix search: <https://schema.example.org/se/search#> .
+
+search:chunkedBy a owl:ObjectProperty ;
+    rdfs:label "Chunked By"@en ;
+    rdfs:comment "Chunking strategy."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/core#KnowledgeObject> ;
+            rdf:rest ( search:SearchIndex ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/search> ;
+    rdfs:range search:ChunkingStrategy .
+
+search:hasChunk a owl:ObjectProperty ;
+    rdfs:label "Has Chunk"@en ;
+    rdfs:comment "Chunk of content."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/source#Source> ;
+            rdf:rest ( <https://schema.example.org/se/core#KnowledgeObject> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/search> ;
+    rdfs:range search:Chunk .
+
+search:hasFacet a owl:ObjectProperty ;
+    rdfs:label "Has Facet"@en ;
+    rdfs:comment "Facet."@en ;
+    rdfs:domain search:SearchIndex ;
+    rdfs:isDefinedBy <https://schema.example.org/se/search> ;
+    rdfs:range search:Facet .
+
+search:hasGoldenQuerySet a owl:ObjectProperty ;
+    rdfs:label "Has Golden Query Set"@en ;
+    rdfs:comment "Golden queries."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first search:SearchIndex ;
+            rdf:rest ( search:RetrievalPipeline ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/search> ;
+    rdfs:range search:GoldenQuerySet .
+
+search:hasIndexedField a owl:ObjectProperty ;
+    rdfs:label "Has Indexed Field"@en ;
+    rdfs:comment "Indexed field."@en ;
+    rdfs:domain search:SearchIndex ;
+    rdfs:isDefinedBy <https://schema.example.org/se/search> ;
+    rdfs:range search:IndexedField .
+
+search:hasRankingRule a owl:ObjectProperty ;
+    rdfs:label "Has Ranking Rule"@en ;
+    rdfs:comment "Ranking rule."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first search:SearchIndex ;
+            rdf:rest ( search:RetrievalPipeline ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/search> ;
+    rdfs:range search:RankingRule .
+
+search:hasSynonymSet a owl:ObjectProperty ;
+    rdfs:label "Has Synonym Set"@en ;
+    rdfs:comment "Synonym set."@en ;
+    rdfs:domain search:SearchIndex ;
+    rdfs:isDefinedBy <https://schema.example.org/se/search> ;
+    rdfs:range search:SynonymSet .
+
+search:inPipeline a owl:ObjectProperty ;
+    rdfs:label "In Pipeline"@en ;
+    rdfs:comment "Pipeline membership."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first search:SearchQuery ;
+            rdf:rest ( search:Chunk ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/search> ;
+    rdfs:range search:RetrievalPipeline .
+
+search:indexesDocument a owl:ObjectProperty ;
+    rdfs:label "Indexes Document"@en ;
+    rdfs:comment "Indexed content."@en ;
+    rdfs:domain search:SearchIndex ;
+    rdfs:isDefinedBy <https://schema.example.org/se/search> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/source#Source> ;
+            rdf:rest ( <https://schema.example.org/se/documentation#DocumentationPage> <https://schema.example.org/se/core#KnowledgeObject> ) ] .
+
+search:judgedRelevant a owl:ObjectProperty ;
+    rdfs:label "Judged Relevant"@en ;
+    rdfs:comment "Judged item."@en ;
+    rdfs:domain search:RelevanceJudgment ;
+    rdfs:isDefinedBy <https://schema.example.org/se/search> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first search:QueryResult ;
+            rdf:rest ( <https://schema.example.org/se/core#KnowledgeObject> ) ] .
+
+search:rerankedBy a owl:ObjectProperty ;
+    rdfs:label "Reranked By"@en ;
+    rdfs:comment "Reranker."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first search:QueryResult ;
+            rdf:rest ( search:RetrievalPipeline ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/search> ;
+    rdfs:range search:Reranker .
+
+search:retrievedBy a owl:ObjectProperty ;
+    rdfs:label "Retrieved By"@en ;
+    rdfs:comment "Retrieved by."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first search:Chunk ;
+            rdf:rest ( <https://schema.example.org/se/core#KnowledgeObject> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/search> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first search:RetrievalPipeline ;
+            rdf:rest ( search:SearchQuery ) ] .
+

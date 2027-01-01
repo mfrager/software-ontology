@@ -1,0 +1,74 @@
+@prefix design: <https://schema.example.org/se/design#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+design:aliasOf a owl:ObjectProperty ;
+    rdfs:label "Alias Of"@en ;
+    rdfs:comment "Alias target."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first design:DesignToken ;
+            rdf:rest ( design:TokenAlias ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> ;
+    rdfs:range design:DesignToken .
+
+design:belongsToGroup a owl:ObjectProperty ;
+    rdfs:label "Belongs To Group"@en ;
+    rdfs:comment "Group membership."@en ;
+    rdfs:domain design:DesignToken ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> ;
+    rdfs:range design:TokenGroup .
+
+design:belongsToTheme a owl:ObjectProperty ;
+    rdfs:label "Belongs To Theme"@en ;
+    rdfs:comment "Theme membership."@en ;
+    rdfs:domain design:DesignToken ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> ;
+    rdfs:range design:Theme .
+
+design:conformsToDesignRule a owl:ObjectProperty ;
+    rdfs:label "Conforms To Design Rule"@en ;
+    rdfs:comment "Design rule conformance."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/ui#Component> ;
+            rdf:rest ( <https://schema.example.org/se/ui#ViewTemplate> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> ;
+    rdfs:range design:DesignConstraint .
+
+design:hasVariant a owl:ObjectProperty ;
+    rdfs:label "Has Variant"@en ;
+    rdfs:comment "Variant."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first design:Theme ;
+            rdf:rest ( <https://schema.example.org/se/ui#Component> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first design:ThemeVariant ;
+            rdf:rest ( design:ComponentVariant ) ] .
+
+design:hasVisualState a owl:ObjectProperty ;
+    rdfs:label "Has Visual State"@en ;
+    rdfs:comment "State styling."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first design:ComponentStyle ;
+            rdf:rest ( design:ComponentVariant ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> ;
+    rdfs:range design:VisualState .
+
+design:prefersReducedMotion a owl:ObjectProperty ;
+    rdfs:label "Prefers Reduced Motion"@en ;
+    rdfs:comment "Reduced motion behavior."@en ;
+    rdfs:domain design:DesignConstraint ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> ;
+    rdfs:range <https://schema.example.org/se/accessibility#MotionPreference> .
+
+design:semanticRole a owl:ObjectProperty ;
+    rdfs:label "Semantic Role"@en ;
+    rdfs:comment "Semantic role."@en ;
+    rdfs:domain design:DesignToken ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first skos:Concept ;
+            rdf:rest ( design:SemanticToken ) ] .
+

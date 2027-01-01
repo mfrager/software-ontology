@@ -1,0 +1,14 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://schema.example.org/se/file> a owl:Ontology ;
+    rdfs:label "Files and media"@en ;
+    dct:description "Model uploaded files, blobs, media assets, storage locations, renditions, and malware scans."@en ;
+    dct:title "Files and media"@en ;
+    rdfs:comment "Model uploaded files, blobs, media assets, storage locations, renditions, and malware scans."@en ;
+    owl:imports <https://schema.example.org/se/auth>,
+        <https://schema.example.org/se/core> ;
+    owl:versionIRI <https://schema.example.org/se/file/1.0.0> ;
+    owl:versionInfo "1.0.0" .
+

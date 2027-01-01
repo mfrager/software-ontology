@@ -1,0 +1,184 @@
+@prefix code: <https://schema.example.org/se/code#> .
+@prefix ex: <https://schema.example.org/examples/code#> .
+@prefix ns1: <https://schema.example.org/se/auth#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:ex10_DependencyReference a code:DependencyReference ;
+    rdfs:label "Example Dependency Reference"@en ;
+    rdfs:comment "Example instance of code:DependencyReference."@en .
+
+ex:ex11_Directory a code:Directory ;
+    rdfs:label "Example Directory"@en ;
+    rdfs:comment "Example instance of code:Directory."@en .
+
+ex:ex12_Enum a code:Enum ;
+    rdfs:label "Example Enum"@en ;
+    rdfs:comment "Example instance of code:Enum."@en .
+
+ex:ex15_GeneratedCode a code:GeneratedCode ;
+    rdfs:label "Example Generated Code"@en ;
+    rdfs:comment "Example instance of code:GeneratedCode."@en ;
+    code:generatedFrom ex:ex6_CodeTemplate .
+
+ex:ex16_GenericType a code:GenericType ;
+    rdfs:label "Example Generic Type"@en ;
+    rdfs:comment "Example instance of code:GenericType."@en .
+
+ex:ex1_Annotation a code:Annotation ;
+    rdfs:label "Example Annotation"@en ;
+    rdfs:comment "Example instance of code:Annotation."@en .
+
+ex:ex20_Module a code:Module ;
+    rdfs:label "Example Module"@en ;
+    rdfs:comment "Example instance of code:Module."@en .
+
+ex:ex21_Namespace a code:Namespace ;
+    rdfs:label "Example Namespace"@en ;
+    rdfs:comment "Example instance of code:Namespace."@en .
+
+ex:ex22_Package a code:Package ;
+    rdfs:label "Example Package"@en ;
+    rdfs:comment "Example instance of code:Package."@en .
+
+ex:ex23_PullRequest a code:PullRequest ;
+    rdfs:label "Example Pull Request"@en ;
+    rdfs:comment "Example instance of code:PullRequest."@en .
+
+ex:ex24_Repository a code:Repository ;
+    rdfs:label "Example Repository"@en ;
+    rdfs:comment "Example instance of code:Repository."@en .
+
+ex:ex25_SourceFile a code:SourceFile ;
+    rdfs:label "Example Source File"@en ;
+    rdfs:comment "Example instance of code:SourceFile."@en ;
+    code:codeHash "example"^^xsd:string ;
+    code:containsSymbol ex:ex26_Symbol ;
+    code:declares ex:ex26_Symbol ;
+    code:exports ex:ex13_Export ;
+    code:generated true ;
+    code:hasFilePath "example"^^xsd:string ;
+    code:imports ex:ex17_Import ;
+    code:language ex:ex30_ProgrammingLanguage .
+
+ex:ex27_Tag a code:Tag ;
+    rdfs:label "Example Tag"@en ;
+    rdfs:comment "Example instance of code:Tag."@en .
+
+ex:ex28_Type a code:Type ;
+    rdfs:label "Example Type"@en ;
+    rdfs:comment "Example instance of code:Type."@en .
+
+ex:ex29_Variable a code:Variable ;
+    rdfs:label "Example Variable"@en ;
+    rdfs:comment "Example instance of code:Variable."@en .
+
+ex:ex2_Branch a code:Branch ;
+    rdfs:label "Example Branch"@en ;
+    rdfs:comment "Example instance of code:Branch."@en .
+
+ex:ex33_KnowledgeObject a <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:label "Example Knowledge Object"@en ;
+    rdfs:comment "Example instance of core:KnowledgeObject."@en ;
+    code:referencesSymbol ex:ex26_Symbol .
+
+ex:ex4_CodeBlock a code:CodeBlock ;
+    rdfs:label "Example Code Block"@en ;
+    rdfs:comment "Example instance of code:CodeBlock."@en .
+
+ex:ex5_CodeFragment a code:CodeFragment ;
+    rdfs:label "Example Code Fragment"@en ;
+    rdfs:comment "Example instance of code:CodeFragment."@en .
+
+ex:ex7_Commit a code:Commit ;
+    rdfs:label "Example Commit"@en ;
+    rdfs:comment "Example instance of code:Commit."@en .
+
+ex:ex8_Constant a code:Constant ;
+    rdfs:label "Example Constant"@en ;
+    rdfs:comment "Example instance of code:Constant."@en .
+
+ex:ex9_Decorator a code:Decorator ;
+    rdfs:label "Example Decorator"@en ;
+    rdfs:comment "Example instance of code:Decorator."@en .
+
+ex:ex13_Export a code:Export ;
+    rdfs:label "Example Export"@en ;
+    rdfs:comment "Example instance of code:Export."@en .
+
+ex:ex14_Function a code:Function ;
+    rdfs:label "Example Function"@en ;
+    rdfs:comment "Example instance of code:Function."@en ;
+    code:calls ex:ex14_Function ;
+    code:signature "example"^^xsd:string .
+
+ex:ex17_Import a code:Import ;
+    rdfs:label "Example Import"@en ;
+    rdfs:comment "Example instance of code:Import."@en .
+
+ex:ex18_Interface a code:Interface ;
+    rdfs:label "Example Interface"@en ;
+    rdfs:comment "Example instance of code:Interface."@en .
+
+ex:ex19_Method a code:Method ;
+    rdfs:label "Example Method"@en ;
+    rdfs:comment "Example instance of code:Method."@en ;
+    code:overrides ex:ex19_Method .
+
+ex:ex30_ProgrammingLanguage a <https://schema.example.org/se/technology#ProgrammingLanguage> ;
+    rdfs:label "Example Programming Language"@en ;
+    rdfs:comment "Example instance of technology:ProgrammingLanguage."@en .
+
+ex:ex31_Policy a ns1:Policy ;
+    rdfs:label "Example Policy"@en ;
+    rdfs:comment "Example instance of auth:Policy."@en ;
+    ns1:appliesTo ex:ex35_Resource ;
+    ns1:requiresCondition ex:ex37_Condition ;
+    ns1:requiresPermission ex:ex36_Permission .
+
+ex:ex34_TestSuite a <https://schema.example.org/se/test#TestSuite> ;
+    rdfs:label "Example Test Suite"@en ;
+    rdfs:comment "Example instance of test:TestSuite."@en .
+
+ex:ex35_Resource a ns1:Resource ;
+    rdfs:label "Example Resource"@en ;
+    rdfs:comment "Example instance of auth:Resource."@en .
+
+ex:ex36_Permission a ns1:Permission ;
+    rdfs:label "Example Permission"@en ;
+    rdfs:comment "Example instance of auth:Permission."@en .
+
+ex:ex37_Condition a ns1:Condition ;
+    rdfs:label "Example Condition"@en ;
+    rdfs:comment "Example instance of auth:Condition."@en .
+
+ex:ex6_CodeTemplate a code:CodeTemplate ;
+    rdfs:label "Example Code Template"@en ;
+    rdfs:comment "Example instance of code:CodeTemplate."@en .
+
+ex:ex32_Table a <https://schema.example.org/se/data#Table> ;
+    rdfs:label "Example Table"@en ;
+    rdfs:comment "Example instance of data:Table."@en .
+
+ex:ex3_Class a code:Class ;
+    rdfs:label "Example Class"@en ;
+    rdfs:comment "Example instance of code:Class."@en ;
+    code:implementsInterface ex:ex18_Interface ;
+    code:inheritsFrom ex:ex3_Class ;
+    code:instantiates ex:ex3_Class .
+
+ex:ex26_Symbol a code:Symbol ;
+    rdfs:label "Example Symbol"@en ;
+    rdfs:comment "Example instance of code:Symbol."@en ;
+    code:complexity 0.5 ;
+    code:deprecated true ;
+    code:hasSymbolName "example"^^xsd:string ;
+    code:protectedBy ex:ex31_Policy ;
+    code:qualifiedName "example"^^xsd:string ;
+    code:readsFrom ex:ex32_Table ;
+    code:sourceRange "example"^^xsd:string ;
+    code:testCoverage 0.5 ;
+    code:testedBy ex:ex34_TestSuite ;
+    code:visibility "example"^^xsd:string ;
+    code:writesTo ex:ex32_Table .
+

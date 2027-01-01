@@ -1,0 +1,20 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://schema.example.org/se/support> a owl:Ontology ;
+    rdfs:label "Support and service management"@en ;
+    dct:description "Model support cases, queues, service levels, escalations, knowledge articles, defects, triage, and root-cause records."@en ;
+    dct:title "Support and service management"@en ;
+    rdfs:comment "Model support cases, queues, service levels, escalations, knowledge articles, defects, triage, and root-cause records."@en ;
+    owl:imports <https://schema.example.org/se/agent>,
+        <https://schema.example.org/se/auth>,
+        <https://schema.example.org/se/contract>,
+        <https://schema.example.org/se/core>,
+        <https://schema.example.org/se/delivery>,
+        <https://schema.example.org/se/documentation>,
+        <https://schema.example.org/se/domain>,
+        <https://schema.example.org/se/runtime> ;
+    owl:versionIRI <https://schema.example.org/se/support/1.0.0> ;
+    owl:versionInfo "1.0.0" .
+

@@ -1,0 +1,308 @@
+@prefix bi: <https://schema.example.org/se/bi#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/bi#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+shape:accessibilityAlternativePropertyShape a sh:NodeShape ;
+    rdfs:label "Accessibility Alternative property shape"@en ;
+    rdfs:comment "Checks values of bi:accessibilityAlternative. Accessible alternative."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/accessibility#AccessibleName> ] [ sh:datatype rdf:langString ] ) ;
+            sh:path bi:accessibilityAlternative ] ;
+    sh:targetSubjectsOf bi:accessibilityAlternative .
+
+shape:aggregationPropertyShape a sh:NodeShape ;
+    rdfs:label "Aggregation property shape"@en ;
+    rdfs:comment "Checks values of bi:aggregation. Aggregation operation."@en ;
+    sh:property [ sh:class bi:Aggregation ;
+            sh:path bi:aggregation ] ;
+    sh:targetSubjectsOf bi:aggregation .
+
+shape:axisSemanticPropertyShape a sh:NodeShape ;
+    rdfs:label "Axis Semantic property shape"@en ;
+    rdfs:comment "Checks values of bi:axisSemantic. Axis meaning."@en ;
+    sh:property [ sh:or ( [ sh:class bi:Dimension ] [ sh:class bi:Metric ] ) ;
+            sh:path bi:axisSemantic ] ;
+    sh:targetSubjectsOf bi:axisSemantic .
+
+shape:cachePolicyPropertyShape a sh:NodeShape ;
+    rdfs:label "Cache Policy property shape"@en ;
+    rdfs:comment "Checks values of bi:cachePolicy. Cache policy."@en ;
+    sh:property [ sh:class bi:RefreshPolicy ;
+            sh:path bi:cachePolicy ] ;
+    sh:targetSubjectsOf bi:cachePolicy .
+
+shape:chartFamilyPropertyShape a sh:NodeShape ;
+    rdfs:label "Chart Family property shape"@en ;
+    rdfs:comment "Checks values of bi:chartFamily. Chart family."@en ;
+    sh:property [ sh:class bi:ChartType ;
+            sh:path bi:chartFamily ] ;
+    sh:targetSubjectsOf bi:chartFamily .
+
+shape:colorSemanticPropertyShape a sh:NodeShape ;
+    rdfs:label "Color Semantic property shape"@en ;
+    rdfs:comment "Checks values of bi:colorSemantic. Color meaning."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/design#TokenAlias> ] [ sh:class skos:Concept ] ) ;
+            sh:path bi:colorSemantic ] ;
+    sh:targetSubjectsOf bi:colorSemantic .
+
+shape:comparisonPeriodPropertyShape a sh:NodeShape ;
+    rdfs:label "Comparison Period property shape"@en ;
+    rdfs:comment "Checks values of bi:comparisonPeriod. Comparison window."@en ;
+    sh:property [ sh:class bi:TimeWindow ;
+            sh:path bi:comparisonPeriod ] ;
+    sh:targetSubjectsOf bi:comparisonPeriod .
+
+shape:containsDimensionPropertyShape a sh:NodeShape ;
+    rdfs:label "Contains Dimension property shape"@en ;
+    rdfs:comment "Checks values of bi:containsDimension. Dimension in model."@en ;
+    sh:property [ sh:or ( [ sh:class bi:Dimension ] [ sh:class bi:TimeDimension ] ) ;
+            sh:path bi:containsDimension ] ;
+    sh:targetSubjectsOf bi:containsDimension .
+
+shape:containsMetricPropertyShape a sh:NodeShape ;
+    rdfs:label "Contains Metric property shape"@en ;
+    rdfs:comment "Checks values of bi:containsMetric. Included metric."@en ;
+    sh:property [ sh:or ( [ sh:class bi:Metric ] [ sh:class bi:KPI ] ) ;
+            sh:path bi:containsMetric ] ;
+    sh:targetSubjectsOf bi:containsMetric .
+
+shape:containsVisualizationPropertyShape a sh:NodeShape ;
+    rdfs:label "Contains Visualization property shape"@en ;
+    rdfs:comment "Checks values of bi:containsVisualization. Included visualization."@en ;
+    sh:property [ sh:class bi:Visualization ;
+            sh:path bi:containsVisualization ] ;
+    sh:targetSubjectsOf bi:containsVisualization .
+
+shape:containsWidgetPropertyShape a sh:NodeShape ;
+    rdfs:label "Contains Widget property shape"@en ;
+    rdfs:comment "Checks values of bi:containsWidget. Widget containment."@en ;
+    sh:property [ sh:class bi:DashboardWidget ;
+            sh:path bi:containsWidget ] ;
+    sh:targetSubjectsOf bi:containsWidget .
+
+shape:crossFilterPropertyShape a sh:NodeShape ;
+    rdfs:label "Cross Filter property shape"@en ;
+    rdfs:comment "Checks values of bi:crossFilter. Cross-filter."@en ;
+    sh:property [ sh:or ( [ sh:class bi:Visualization ] [ sh:class bi:Filter ] ) ;
+            sh:path bi:crossFilter ] ;
+    sh:targetSubjectsOf bi:crossFilter .
+
+shape:deliveryTargetPropertyShape a sh:NodeShape ;
+    rdfs:label "Delivery Target property shape"@en ;
+    rdfs:comment "Checks values of bi:deliveryTarget. Delivery target."@en ;
+    sh:property [ sh:or ( [ sh:class bi:DistributionList ] [ sh:class <https://schema.example.org/se/auth#Principal> ] [ sh:class <https://schema.example.org/se/event#DeliveryChannel> ] ) ;
+            sh:path bi:deliveryTarget ] ;
+    sh:targetSubjectsOf bi:deliveryTarget .
+
+shape:denominatorPropertyShape a sh:NodeShape ;
+    rdfs:label "Denominator property shape"@en ;
+    rdfs:comment "Checks values of bi:denominator. Denominator."@en ;
+    sh:property [ sh:or ( [ sh:class bi:MetricComponent ] [ sh:class bi:Measure ] ) ;
+            sh:path bi:denominator ] ;
+    sh:targetSubjectsOf bi:denominator .
+
+shape:drillDownPropertyShape a sh:NodeShape ;
+    rdfs:label "Drill Down property shape"@en ;
+    rdfs:comment "Checks values of bi:drillDown. Drill-down target."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/ui#View> ] [ sh:class bi:Dimension ] ) ;
+            sh:path bi:drillDown ] ;
+    sh:targetSubjectsOf bi:drillDown .
+
+shape:embeddedInPropertyShape a sh:NodeShape ;
+    rdfs:label "Embedded In property shape"@en ;
+    rdfs:comment "Checks values of bi:embeddedIn. Host view."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/ui#View> ] [ sh:class <https://schema.example.org/se/ui#Workspace> ] ) ;
+            sh:path bi:embeddedIn ] ;
+    sh:targetSubjectsOf bi:embeddedIn .
+
+shape:embeddedReportPropertyShape a sh:NodeShape ;
+    rdfs:label "Embedded Report property shape"@en ;
+    rdfs:comment "Checks values of bi:embeddedReport. Embedded report."@en ;
+    sh:property [ sh:class bi:EmbeddedReport ;
+            sh:path bi:embeddedReport ] ;
+    sh:targetSubjectsOf bi:embeddedReport .
+
+shape:excludesCriterionPropertyShape a sh:NodeShape ;
+    rdfs:label "Excludes Criterion property shape"@en ;
+    rdfs:comment "Checks values of bi:excludesCriterion. Exclusion rule."@en ;
+    sh:property [ sh:class bi:Filter ;
+            sh:path bi:excludesCriterion ] ;
+    sh:targetSubjectsOf bi:excludesCriterion .
+
+shape:exportFormatPropertyShape a sh:NodeShape ;
+    rdfs:label "Export Format property shape"@en ;
+    rdfs:comment "Checks values of bi:exportFormat. Export format."@en ;
+    sh:property [ sh:class bi:ExportFormat ;
+            sh:path bi:exportFormat ] ;
+    sh:targetSubjectsOf bi:exportFormat .
+
+shape:filterPropertyShape a sh:NodeShape ;
+    rdfs:label "Filter property shape"@en ;
+    rdfs:comment "Checks values of bi:filter. Population filter."@en ;
+    sh:property [ sh:class bi:Filter ;
+            sh:path bi:filter ] ;
+    sh:targetSubjectsOf bi:filter .
+
+shape:formulaPropertyShape a sh:NodeShape ;
+    rdfs:label "Formula property shape"@en ;
+    rdfs:comment "Checks values of bi:formula. Structured expression."@en ;
+    sh:property [ sh:or ( [ sh:class bi:MetricFormula ] [ sh:class bi:SemanticExpression ] ) ;
+            sh:path bi:formula ] ;
+    sh:targetSubjectsOf bi:formula .
+
+shape:groupableByPropertyShape a sh:NodeShape ;
+    rdfs:label "Groupable By property shape"@en ;
+    rdfs:comment "Checks values of bi:groupableBy. Allowed grouping."@en ;
+    sh:property [ sh:class bi:Dimension ;
+            sh:path bi:groupableBy ] ;
+    sh:targetSubjectsOf bi:groupableBy .
+
+shape:hasAnnotationPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Annotation property shape"@en ;
+    rdfs:comment "Checks values of bi:hasAnnotation. Narrative annotation."@en ;
+    sh:property [ sh:class bi:NarrativeAnnotation ;
+            sh:path bi:hasAnnotation ] ;
+    sh:targetSubjectsOf bi:hasAnnotation .
+
+shape:hasDefinitionPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Definition property shape"@en ;
+    rdfs:comment "Checks values of bi:hasDefinition. Definition body."@en ;
+    sh:property [ sh:or ( [ sh:class bi:MetricDefinition ] [ sh:class bi:MetricFormula ] ) ;
+            sh:path bi:hasDefinition ] ;
+    sh:targetSubjectsOf bi:hasDefinition .
+
+shape:hasMetricDefinitionPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Metric Definition property shape"@en ;
+    rdfs:comment "Checks values of bi:hasMetricDefinition. Metric definition."@en ;
+    sh:property [ sh:or ( [ sh:class bi:Metric ] [ sh:class bi:MetricDefinition ] ) ;
+            sh:path bi:hasMetricDefinition ] ;
+    sh:targetSubjectsOf bi:hasMetricDefinition .
+
+shape:hasSchedulePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Schedule property shape"@en ;
+    rdfs:comment "Checks values of bi:hasSchedule. Schedule."@en ;
+    sh:property [ sh:class bi:ReportSchedule ;
+            sh:path bi:hasSchedule ] ;
+    sh:targetSubjectsOf bi:hasSchedule .
+
+shape:hasSubscriptionPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Subscription property shape"@en ;
+    rdfs:comment "Checks values of bi:hasSubscription. Subscription."@en ;
+    sh:property [ sh:class bi:ReportSubscription ;
+            sh:path bi:hasSubscription ] ;
+    sh:targetSubjectsOf bi:hasSubscription .
+
+shape:hasWriteBackRulePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Write Back Rule property shape"@en ;
+    rdfs:comment "Checks values of bi:hasWriteBackRule. Write-back rule."@en ;
+    sh:property [ sh:class bi:WriteBackRule ;
+            sh:path bi:hasWriteBackRule ] ;
+    sh:targetSubjectsOf bi:hasWriteBackRule .
+
+shape:includesCriterionPropertyShape a sh:NodeShape ;
+    rdfs:label "Includes Criterion property shape"@en ;
+    rdfs:comment "Checks values of bi:includesCriterion. Inclusion rule."@en ;
+    sh:property [ sh:class bi:Filter ;
+            sh:path bi:includesCriterion ] ;
+    sh:targetSubjectsOf bi:includesCriterion .
+
+shape:measuresPropertyShape a sh:NodeShape ;
+    rdfs:label "Measures property shape"@en ;
+    rdfs:comment "Checks values of bi:measures. Measured data."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/data#Attribute> ] [ sh:class <https://schema.example.org/se/data#Entity> ] [ sh:class bi:Measure ] ) ;
+            sh:path bi:measures ] ;
+    sh:targetSubjectsOf bi:measures .
+
+shape:numeratorPropertyShape a sh:NodeShape ;
+    rdfs:label "Numerator property shape"@en ;
+    rdfs:comment "Checks values of bi:numerator. Numerator."@en ;
+    sh:property [ sh:or ( [ sh:class bi:MetricComponent ] [ sh:class bi:Measure ] ) ;
+            sh:path bi:numerator ] ;
+    sh:targetSubjectsOf bi:numerator .
+
+shape:operandPropertyShape a sh:NodeShape ;
+    rdfs:label "Operand property shape"@en ;
+    rdfs:comment "Checks values of bi:operand. Operand."@en ;
+    sh:property [ sh:or ( [ sh:class bi:Measure ] [ sh:class bi:Dimension ] [ sh:class bi:Metric ] [ sh:class bi:SemanticExpression ] ) ;
+            sh:path bi:operand ] ;
+    sh:targetSubjectsOf bi:operand .
+
+shape:populationPropertyShape a sh:NodeShape ;
+    rdfs:label "Population property shape"@en ;
+    rdfs:comment "Checks values of bi:population. Measured population."@en ;
+    sh:property [ sh:or ( [ sh:class bi:Filter ] [ sh:class bi:Segment ] [ sh:class <https://schema.example.org/se/data#Entity> ] ) ;
+            sh:path bi:population ] ;
+    sh:targetSubjectsOf bi:population .
+
+shape:producesExportPropertyShape a sh:NodeShape ;
+    rdfs:label "Produces Export property shape"@en ;
+    rdfs:comment "Checks values of bi:producesExport. Export output."@en ;
+    sh:property [ sh:class bi:ReportExport ;
+            sh:path bi:producesExport ] ;
+    sh:targetSubjectsOf bi:producesExport .
+
+shape:refreshedByPropertyShape a sh:NodeShape ;
+    rdfs:label "Refreshed By property shape"@en ;
+    rdfs:comment "Checks values of bi:refreshedBy. Refresh policy."@en ;
+    sh:property [ sh:class bi:RefreshPolicy ;
+            sh:path bi:refreshedBy ] ;
+    sh:targetSubjectsOf bi:refreshedBy .
+
+shape:securityPolicyPropertyShape a sh:NodeShape ;
+    rdfs:label "Security Policy property shape"@en ;
+    rdfs:comment "Checks values of bi:securityPolicy. Security filter."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/auth#Policy> ;
+            sh:path bi:securityPolicy ] ;
+    sh:targetSubjectsOf bi:securityPolicy .
+
+shape:seriesPropertyShape a sh:NodeShape ;
+    rdfs:label "Series property shape"@en ;
+    rdfs:comment "Checks values of bi:series. Data series."@en ;
+    sh:property [ sh:or ( [ sh:class bi:Metric ] [ sh:class bi:Dimension ] ) ;
+            sh:path bi:series ] ;
+    sh:targetSubjectsOf bi:series .
+
+shape:subscribedByPropertyShape a sh:NodeShape ;
+    rdfs:label "Subscribed By property shape"@en ;
+    rdfs:comment "Checks values of bi:subscribedBy. Subscriber."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/auth#Principal> ] [ sh:class bi:DistributionList ] ) ;
+            sh:path bi:subscribedBy ] ;
+    sh:targetSubjectsOf bi:subscribedBy .
+
+shape:thresholdLinePropertyShape a sh:NodeShape ;
+    rdfs:label "Threshold Line property shape"@en ;
+    rdfs:comment "Checks values of bi:thresholdLine. Threshold line."@en ;
+    sh:property [ sh:class bi:Threshold ;
+            sh:path bi:thresholdLine ] ;
+    sh:targetSubjectsOf bi:thresholdLine .
+
+shape:traversesRelationshipPropertyShape a sh:NodeShape ;
+    rdfs:label "Traverses Relationship property shape"@en ;
+    rdfs:comment "Checks values of bi:traversesRelationship. Relationship traversal."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/data#Relationship> ;
+            sh:path bi:traversesRelationship ] ;
+    sh:targetSubjectsOf bi:traversesRelationship .
+
+shape:visualizesMetricPropertyShape a sh:NodeShape ;
+    rdfs:label "Visualizes Metric property shape"@en ;
+    rdfs:comment "Checks values of bi:visualizesMetric. Metric shown."@en ;
+    sh:property [ sh:class bi:Metric ;
+            sh:path bi:visualizesMetric ] ;
+    sh:targetSubjectsOf bi:visualizesMetric .
+
+shape:writeBackConditionPropertyShape a sh:NodeShape ;
+    rdfs:label "Write Back Condition property shape"@en ;
+    rdfs:comment "Checks values of bi:writeBackCondition. Condition for write-back."@en ;
+    sh:property [ sh:or ( [ sh:class bi:Filter ] [ sh:class <https://schema.example.org/se/core#Constraint> ] ) ;
+            sh:path bi:writeBackCondition ] ;
+    sh:targetSubjectsOf bi:writeBackCondition .
+
+shape:writeBackTargetPropertyShape a sh:NodeShape ;
+    rdfs:label "Write Back Target property shape"@en ;
+    rdfs:comment "Checks values of bi:writeBackTarget. Write-back target."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/data#Table> ] [ sh:class <https://schema.example.org/se/data#Entity> ] [ sh:class <https://schema.example.org/se/data#DataProduct> ] ) ;
+            sh:path bi:writeBackTarget ] ;
+    sh:targetSubjectsOf bi:writeBackTarget .
+

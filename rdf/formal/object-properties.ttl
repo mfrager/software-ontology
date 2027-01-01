@@ -1,0 +1,111 @@
+@prefix formal: <https://schema.example.org/se/formal#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+formal:assumes a owl:ObjectProperty ;
+    rdfs:label "Assumes"@en ;
+    rdfs:comment "Assumption."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first formal:FormalSpecification ;
+            rdf:rest ( <https://schema.example.org/se/contract#Contract> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/formal> ;
+    rdfs:range formal:Assumption .
+
+formal:dischargesObligation a owl:ObjectProperty ;
+    rdfs:label "Discharges Obligation"@en ;
+    rdfs:comment "Discharged obligation."@en ;
+    rdfs:domain formal:Proof ;
+    rdfs:isDefinedBy <https://schema.example.org/se/formal> ;
+    rdfs:range formal:ProofObligation .
+
+formal:guarantees a owl:ObjectProperty ;
+    rdfs:label "Guarantees"@en ;
+    rdfs:comment "Guarantee."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first formal:FormalSpecification ;
+            rdf:rest ( <https://schema.example.org/se/contract#Contract> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/formal> ;
+    rdfs:range formal:Guarantee .
+
+formal:hasProofObligation a owl:ObjectProperty ;
+    rdfs:label "Has Proof Obligation"@en ;
+    rdfs:comment "Proof obligation."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first formal:FormalSpecification ;
+            rdf:rest ( <https://schema.example.org/se/contract#Contract> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/formal> ;
+    rdfs:range formal:ProofObligation .
+
+formal:hasTemporalProperty a owl:ObjectProperty ;
+    rdfs:label "Has Temporal Property"@en ;
+    rdfs:comment "Temporal property."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first formal:FormalSpecification ;
+            rdf:rest ( <https://schema.example.org/se/contract#Contract> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/formal> ;
+    rdfs:range formal:TemporalProperty .
+
+formal:modelChecks a owl:ObjectProperty ;
+    rdfs:label "Model Checks"@en ;
+    rdfs:comment "Checked model."@en ;
+    rdfs:domain formal:ModelCheckRun ;
+    rdfs:isDefinedBy <https://schema.example.org/se/formal> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first formal:FormalSpecification ;
+            rdf:rest ( <https://schema.example.org/se/core#Artifact> ) ] .
+
+formal:producesCounterexample a owl:ObjectProperty ;
+    rdfs:label "Produces Counterexample"@en ;
+    rdfs:comment "Counterexample."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first formal:ModelCheckRun ;
+            rdf:rest ( formal:SymbolicExecutionRun ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/formal> ;
+    rdfs:range formal:CounterexampleTrace .
+
+formal:provesProperty a owl:ObjectProperty ;
+    rdfs:label "Proves Property"@en ;
+    rdfs:comment "Proved property."@en ;
+    rdfs:domain formal:Proof ;
+    rdfs:isDefinedBy <https://schema.example.org/se/formal> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first formal:TemporalProperty ;
+            rdf:rest ( <https://schema.example.org/se/core#Constraint> ) ] .
+
+formal:refinedBy a owl:ObjectProperty ;
+    rdfs:label "Refined By"@en ;
+    rdfs:comment "Refining specification."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first formal:FormalSpecification ;
+            rdf:rest ( <https://schema.example.org/se/core#Specification> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/formal> ;
+    rdfs:range formal:FormalSpecification .
+
+formal:refinesSpecification a owl:ObjectProperty ;
+    rdfs:label "Refines Specification"@en ;
+    rdfs:comment "Refined specification."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first formal:FormalSpecification ;
+            rdf:rest ( formal:Refinement ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/formal> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first formal:FormalSpecification ;
+            rdf:rest ( <https://schema.example.org/se/core#Specification> ) ] .
+
+formal:usesSpecificationLanguage a owl:ObjectProperty ;
+    rdfs:label "Uses Specification Language"@en ;
+    rdfs:comment "Specification language."@en ;
+    rdfs:domain formal:FormalSpecification ;
+    rdfs:isDefinedBy <https://schema.example.org/se/formal> ;
+    rdfs:range formal:SpecificationLanguage .
+
+formal:violatesProperty a owl:ObjectProperty ;
+    rdfs:label "Violates Property"@en ;
+    rdfs:comment "Violated property."@en ;
+    rdfs:domain formal:CounterexampleTrace ;
+    rdfs:isDefinedBy <https://schema.example.org/se/formal> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first formal:TemporalProperty ;
+            rdf:rest ( <https://schema.example.org/se/core#Constraint> ) ] .
+

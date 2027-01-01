@@ -1,0 +1,17 @@
+@prefix api: <https://schema.example.org/se/api#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/api#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:SchemaCompatibilityIndividualShape a sh:NodeShape ;
+    rdfs:label "Schema Compatibility individual shape"@en ;
+    rdfs:comment "Checks label and description on api:SchemaCompatibility individuals."@en ;
+    sh:property [ sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass api:SchemaCompatibility .
+

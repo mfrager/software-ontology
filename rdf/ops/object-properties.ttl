@@ -1,0 +1,342 @@
+@prefix ops: <https://schema.example.org/se/ops#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+ops:alertRouteTarget a owl:ObjectProperty ;
+    rdfs:label "Alert Route Target"@en ;
+    rdfs:comment "Route target."@en ;
+    rdfs:domain ops:AlertRoute ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first ops:OperationsTeam ;
+            rdf:rest ( <https://schema.example.org/se/auth#Principal> <https://schema.example.org/se/runtime#OnCallSchedule> ) ] .
+
+ops:approvedByBoard a owl:ObjectProperty ;
+    rdfs:label "Approved By Board"@en ;
+    rdfs:comment "Approving board."@en ;
+    rdfs:domain ops:ChangeRecord ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:range ops:ChangeAdvisoryBoard .
+
+ops:baselineIncludes a owl:ObjectProperty ;
+    rdfs:label "Baseline Includes"@en ;
+    rdfs:comment "CI in baseline."@en ;
+    rdfs:domain ops:ConfigurationBaseline ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:range ops:ConfigurationItem .
+
+ops:changeOf a owl:ObjectProperty ;
+    rdfs:label "Change Of"@en ;
+    rdfs:comment "Changed item."@en ;
+    rdfs:domain ops:ChangeRecord ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first ops:ConfigurationItem ;
+            rdf:rest ( <https://schema.example.org/se/devops#ChangeRequest> ) ] .
+
+ops:configurationOf a owl:ObjectProperty ;
+    rdfs:label "Configuration Of"@en ;
+    rdfs:comment "Represented asset or service."@en ;
+    rdfs:domain ops:ConfigurationItem ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/core#Artifact> ;
+            rdf:rest ( <https://schema.example.org/se/deploy#InfrastructureResource> <https://schema.example.org/se/hardware#HardwareAsset> ) ] .
+
+ops:executesRunbook a owl:ObjectProperty ;
+    rdfs:label "Executes Runbook"@en ;
+    rdfs:comment "Executed runbook."@en ;
+    rdfs:domain ops:RunbookExecution ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/documentation#Runbook> ;
+            rdf:rest ( <https://schema.example.org/se/runtime#Runbook> ) ] .
+
+ops:fulfilledBy a owl:ObjectProperty ;
+    rdfs:label "Fulfilled By"@en ;
+    rdfs:comment "Fulfillment record."@en ;
+    rdfs:domain ops:ServiceRequest ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first ops:ServiceDeskTicket ;
+            rdf:rest ( <https://schema.example.org/se/delivery#WorkItem> ) ] .
+
+ops:handoverTo a owl:ObjectProperty ;
+    rdfs:label "Handover To"@en ;
+    rdfs:comment "Receiving team or shift."@en ;
+    rdfs:domain ops:Handover ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first ops:OperationsTeam ;
+            rdf:rest ( ops:Shift ) ] .
+
+ops:hasAlertRoute a owl:ObjectProperty ;
+    rdfs:label "Has Alert Route"@en ;
+    rdfs:comment "Alert route."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/observe#Alert> ;
+            rdf:rest ( ops:OperationsTeam ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:range ops:AlertRoute .
+
+ops:hasBaseline a owl:ObjectProperty ;
+    rdfs:label "Has Baseline"@en ;
+    rdfs:comment "Configuration baseline."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first ops:CMDB ;
+            rdf:rest ( <https://schema.example.org/se/architecture#System> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:range ops:ConfigurationBaseline .
+
+ops:hasCapacityReview a owl:ObjectProperty ;
+    rdfs:label "Has Capacity Review"@en ;
+    rdfs:comment "Capacity review."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/runtime#RuntimeService> ;
+            rdf:rest ( <https://schema.example.org/se/architecture#System> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:range ops:CapacityReview .
+
+ops:hasCatalogItem a owl:ObjectProperty ;
+    rdfs:label "Has Catalog Item"@en ;
+    rdfs:comment "Catalog item."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first ops:ServiceCatalog ;
+            rdf:rest ( <https://schema.example.org/se/delivery#Project> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:range ops:ServiceCatalogItem .
+
+ops:hasChangeRecord a owl:ObjectProperty ;
+    rdfs:label "Has Change Record"@en ;
+    rdfs:comment "Change record."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first ops:ConfigurationItem ;
+            rdf:rest ( <https://schema.example.org/se/core#Artifact> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:range ops:ChangeRecord .
+
+ops:hasConfigurationItem a owl:ObjectProperty ;
+    rdfs:label "Has Configuration Item"@en ;
+    rdfs:comment "Configuration item."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first ops:CMDB ;
+            rdf:rest ( <https://schema.example.org/se/architecture#System> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:range ops:ConfigurationItem .
+
+ops:hasCorrectiveAction a owl:ObjectProperty ;
+    rdfs:label "Has Corrective Action"@en ;
+    rdfs:comment "Corrective action."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first ops:ProblemRecord ;
+            rdf:rest ( <https://schema.example.org/se/security#SecurityFinding> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:range ops:CorrectiveAction .
+
+ops:hasEscalationMatrix a owl:ObjectProperty ;
+    rdfs:label "Has Escalation Matrix"@en ;
+    rdfs:comment "Escalation matrix."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first ops:OperationsTeam ;
+            rdf:rest ( <https://schema.example.org/se/runtime#RuntimeService> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:range ops:EscalationMatrix .
+
+ops:hasHandover a owl:ObjectProperty ;
+    rdfs:label "Has Handover"@en ;
+    rdfs:comment "Handover."@en ;
+    rdfs:domain ops:Shift ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:range ops:Handover .
+
+ops:hasHealthReview a owl:ObjectProperty ;
+    rdfs:label "Has Health Review"@en ;
+    rdfs:comment "Health review."@en ;
+    rdfs:domain <https://schema.example.org/se/runtime#RuntimeService> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:range ops:ServiceHealthReview .
+
+ops:hasIncidentRecord a owl:ObjectProperty ;
+    rdfs:label "Has Incident Record"@en ;
+    rdfs:comment "Incident record."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first ops:ConfigurationItem ;
+            rdf:rest ( <https://schema.example.org/se/runtime#RuntimeService> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:range ops:IncidentRecord .
+
+ops:hasMaintenancePlan a owl:ObjectProperty ;
+    rdfs:label "Has Maintenance Plan"@en ;
+    rdfs:comment "Maintenance plan."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/runtime#RuntimeService> ;
+            rdf:rest ( <https://schema.example.org/se/architecture#System> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:range ops:MaintenancePlan .
+
+ops:hasMaintenanceTask a owl:ObjectProperty ;
+    rdfs:label "Has Maintenance Task"@en ;
+    rdfs:comment "Maintenance task."@en ;
+    rdfs:domain ops:MaintenancePlan ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:range ops:MaintenanceTask .
+
+ops:hasOperationalRisk a owl:ObjectProperty ;
+    rdfs:label "Has Operational Risk"@en ;
+    rdfs:comment "Operational risk."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/runtime#RuntimeService> ;
+            rdf:rest ( ops:ConfigurationItem ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:range ops:OperationalRisk .
+
+ops:hasOperationsTeam a owl:ObjectProperty ;
+    rdfs:label "Has Operations Team"@en ;
+    rdfs:comment "Operating team."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/runtime#RuntimeService> ;
+            rdf:rest ( ops:ConfigurationItem ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:range ops:OperationsTeam .
+
+ops:hasPostmortem a owl:ObjectProperty ;
+    rdfs:label "Has Postmortem"@en ;
+    rdfs:comment "Postmortem."@en ;
+    rdfs:domain ops:IncidentRecord ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:range ops:Postmortem .
+
+ops:hasProblemRecord a owl:ObjectProperty ;
+    rdfs:label "Has Problem Record"@en ;
+    rdfs:comment "Problem record."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first ops:IncidentRecord ;
+            rdf:rest ( ops:ConfigurationItem ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:range ops:ProblemRecord .
+
+ops:hasReadinessReview a owl:ObjectProperty ;
+    rdfs:label "Has Readiness Review"@en ;
+    rdfs:comment "Readiness review."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/deploy#Release> ;
+            rdf:rest ( <https://schema.example.org/se/runtime#RuntimeService> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:range ops:OperationalReadinessReview .
+
+ops:hasRelationship a owl:ObjectProperty ;
+    rdfs:label "Has Relationship"@en ;
+    rdfs:comment "CI relationship."@en ;
+    rdfs:domain ops:ConfigurationItem ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:range ops:ConfigurationRelationship .
+
+ops:hasShift a owl:ObjectProperty ;
+    rdfs:label "Has Shift"@en ;
+    rdfs:comment "Shift."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first ops:OperationsTeam ;
+            rdf:rest ( ops:ShiftSchedule ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:range ops:Shift .
+
+ops:hasShiftSchedule a owl:ObjectProperty ;
+    rdfs:label "Has Shift Schedule"@en ;
+    rdfs:comment "Shift schedule."@en ;
+    rdfs:domain ops:OperationsTeam ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:range ops:ShiftSchedule .
+
+ops:hasTimelineEntry a owl:ObjectProperty ;
+    rdfs:label "Has Timeline Entry"@en ;
+    rdfs:comment "Timeline entry."@en ;
+    rdfs:domain ops:IncidentRecord ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:range ops:IncidentTimelineEntry .
+
+ops:incidentOf a owl:ObjectProperty ;
+    rdfs:label "Incident Of"@en ;
+    rdfs:comment "Affected item."@en ;
+    rdfs:domain ops:IncidentRecord ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first ops:ConfigurationItem ;
+            rdf:rest ( <https://schema.example.org/se/runtime#RuntimeService> ) ] .
+
+ops:maintenanceFor a owl:ObjectProperty ;
+    rdfs:label "Maintenance For"@en ;
+    rdfs:comment "Maintained item."@en ;
+    rdfs:domain ops:MaintenanceTask ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first ops:ConfigurationItem ;
+            rdf:rest ( <https://schema.example.org/se/runtime#RuntimeService> ) ] .
+
+ops:maintenanceWindow a owl:ObjectProperty ;
+    rdfs:label "Maintenance Window"@en ;
+    rdfs:comment "Window."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first ops:MaintenanceTask ;
+            rdf:rest ( ops:MaintenancePlan ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:range <https://schema.example.org/se/deploy#MaintenanceWindow> .
+
+ops:postmortemAction a owl:ObjectProperty ;
+    rdfs:label "Postmortem Action"@en ;
+    rdfs:comment "Follow-up action."@en ;
+    rdfs:domain ops:Postmortem ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first ops:ActionItem ;
+            rdf:rest ( ops:CorrectiveAction ) ] .
+
+ops:problemHasKnownError a owl:ObjectProperty ;
+    rdfs:label "Problem Has Known Error"@en ;
+    rdfs:comment "Known error."@en ;
+    rdfs:domain ops:ProblemRecord ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:range ops:KnownError .
+
+ops:relatedCI a owl:ObjectProperty ;
+    rdfs:label "Related CI"@en ;
+    rdfs:comment "Related CI."@en ;
+    rdfs:domain ops:ConfigurationRelationship ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:range ops:ConfigurationItem .
+
+ops:requestedBy a owl:ObjectProperty ;
+    rdfs:label "Requested By"@en ;
+    rdfs:comment "Requester."@en ;
+    rdfs:domain ops:ServiceRequest ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/auth#Principal> ;
+            rdf:rest ( <https://schema.example.org/se/domain#BusinessActor> ) ] .
+
+ops:requestsService a owl:ObjectProperty ;
+    rdfs:label "Requests Service"@en ;
+    rdfs:comment "Requested service."@en ;
+    rdfs:domain ops:ServiceRequest ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:range ops:ServiceCatalogItem .
+
+ops:runbookFor a owl:ObjectProperty ;
+    rdfs:label "Runbook For"@en ;
+    rdfs:comment "For incident."@en ;
+    rdfs:domain ops:RunbookExecution ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first ops:IncidentRecord ;
+            rdf:rest ( <https://schema.example.org/se/runtime#OperationalIncident> ) ] .
+
+ops:shiftMember a owl:ObjectProperty ;
+    rdfs:label "Shift Member"@en ;
+    rdfs:comment "Shift member."@en ;
+    rdfs:domain ops:Shift ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/auth#Principal> ;
+            rdf:rest ( prov:Agent ) ] .
+

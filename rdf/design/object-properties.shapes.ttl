@@ -1,0 +1,63 @@
+@prefix design: <https://schema.example.org/se/design#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/design#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+shape:aliasOfPropertyShape a sh:NodeShape ;
+    rdfs:label "Alias Of property shape"@en ;
+    rdfs:comment "Checks values of design:aliasOf. Alias target."@en ;
+    sh:property [ sh:class design:DesignToken ;
+            sh:path design:aliasOf ] ;
+    sh:targetSubjectsOf design:aliasOf .
+
+shape:belongsToGroupPropertyShape a sh:NodeShape ;
+    rdfs:label "Belongs To Group property shape"@en ;
+    rdfs:comment "Checks values of design:belongsToGroup. Group membership."@en ;
+    sh:property [ sh:class design:TokenGroup ;
+            sh:path design:belongsToGroup ] ;
+    sh:targetSubjectsOf design:belongsToGroup .
+
+shape:belongsToThemePropertyShape a sh:NodeShape ;
+    rdfs:label "Belongs To Theme property shape"@en ;
+    rdfs:comment "Checks values of design:belongsToTheme. Theme membership."@en ;
+    sh:property [ sh:class design:Theme ;
+            sh:path design:belongsToTheme ] ;
+    sh:targetSubjectsOf design:belongsToTheme .
+
+shape:conformsToDesignRulePropertyShape a sh:NodeShape ;
+    rdfs:label "Conforms To Design Rule property shape"@en ;
+    rdfs:comment "Checks values of design:conformsToDesignRule. Design rule conformance."@en ;
+    sh:property [ sh:class design:DesignConstraint ;
+            sh:path design:conformsToDesignRule ] ;
+    sh:targetSubjectsOf design:conformsToDesignRule .
+
+shape:hasVariantPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Variant property shape"@en ;
+    rdfs:comment "Checks values of design:hasVariant. Variant."@en ;
+    sh:property [ sh:or ( [ sh:class design:ThemeVariant ] [ sh:class design:ComponentVariant ] ) ;
+            sh:path design:hasVariant ] ;
+    sh:targetSubjectsOf design:hasVariant .
+
+shape:hasVisualStatePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Visual State property shape"@en ;
+    rdfs:comment "Checks values of design:hasVisualState. State styling."@en ;
+    sh:property [ sh:class design:VisualState ;
+            sh:path design:hasVisualState ] ;
+    sh:targetSubjectsOf design:hasVisualState .
+
+shape:prefersReducedMotionPropertyShape a sh:NodeShape ;
+    rdfs:label "Prefers Reduced Motion property shape"@en ;
+    rdfs:comment "Checks values of design:prefersReducedMotion. Reduced motion behavior."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/accessibility#MotionPreference> ;
+            sh:path design:prefersReducedMotion ] ;
+    sh:targetSubjectsOf design:prefersReducedMotion .
+
+shape:semanticRolePropertyShape a sh:NodeShape ;
+    rdfs:label "Semantic Role property shape"@en ;
+    rdfs:comment "Checks values of design:semanticRole. Semantic role."@en ;
+    sh:property [ sh:or ( [ sh:class skos:Concept ] [ sh:class design:SemanticToken ] ) ;
+            sh:path design:semanticRole ] ;
+    sh:targetSubjectsOf design:semanticRole .
+

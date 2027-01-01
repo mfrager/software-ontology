@@ -1,0 +1,153 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/ui#> .
+@prefix ui: <https://schema.example.org/se/ui#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:columnOrderPropertyShape a sh:NodeShape ;
+    rdfs:label "Column Order property shape"@en ;
+    rdfs:comment "Checks values of ui:columnOrder. Column order."@en ;
+    sh:property [ sh:datatype xsd:integer ;
+            sh:path ui:columnOrder ] ;
+    sh:targetSubjectsOf ui:columnOrder .
+
+shape:columnSpanPropertyShape a sh:NodeShape ;
+    rdfs:label "Column Span property shape"@en ;
+    rdfs:comment "Checks values of ui:columnSpan. Grid column span."@en ;
+    sh:property [ sh:datatype xsd:integer ;
+            sh:path ui:columnSpan ] ;
+    sh:targetSubjectsOf ui:columnSpan .
+
+shape:directionPropertyShape a sh:NodeShape ;
+    rdfs:label "Direction property shape"@en ;
+    rdfs:comment "Checks values of ui:direction. Row, column, or other."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path ui:direction ] ;
+    sh:targetSubjectsOf ui:direction .
+
+shape:distributionPropertyShape a sh:NodeShape ;
+    rdfs:label "Distribution property shape"@en ;
+    rdfs:comment "Checks values of ui:distribution. Space distribution."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path ui:distribution ] ;
+    sh:targetSubjectsOf ui:distribution .
+
+shape:gapPropertyShape a sh:NodeShape ;
+    rdfs:label "Gap property shape"@en ;
+    rdfs:comment "Checks values of ui:gap. Gap token or value."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path ui:gap ] ;
+    sh:targetSubjectsOf ui:gap .
+
+shape:gridColumnsPropertyShape a sh:NodeShape ;
+    rdfs:label "Grid Columns property shape"@en ;
+    rdfs:comment "Checks values of ui:gridColumns. Column definition."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path ui:gridColumns ] ;
+    sh:targetSubjectsOf ui:gridColumns .
+
+shape:gridRowsPropertyShape a sh:NodeShape ;
+    rdfs:label "Grid Rows property shape"@en ;
+    rdfs:comment "Checks values of ui:gridRows. Row definition."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path ui:gridRows ] ;
+    sh:targetSubjectsOf ui:gridRows .
+
+shape:heightPropertyShape a sh:NodeShape ;
+    rdfs:label "Height property shape"@en ;
+    rdfs:comment "Checks values of ui:height. Height."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path ui:height ] ;
+    sh:targetSubjectsOf ui:height .
+
+shape:marginPropertyShape a sh:NodeShape ;
+    rdfs:label "Margin property shape"@en ;
+    rdfs:comment "Checks values of ui:margin. Margin token or value."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path ui:margin ] ;
+    sh:targetSubjectsOf ui:margin .
+
+shape:maxHeightPropertyShape a sh:NodeShape ;
+    rdfs:label "Max Height property shape"@en ;
+    rdfs:comment "Checks values of ui:maxHeight. Maximum height."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path ui:maxHeight ] ;
+    sh:targetSubjectsOf ui:maxHeight .
+
+shape:maxWidthPropertyShape a sh:NodeShape ;
+    rdfs:label "Max Width property shape"@en ;
+    rdfs:comment "Checks values of ui:maxWidth. Maximum width."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path ui:maxWidth ] ;
+    sh:targetSubjectsOf ui:maxWidth .
+
+shape:minHeightPropertyShape a sh:NodeShape ;
+    rdfs:label "Min Height property shape"@en ;
+    rdfs:comment "Checks values of ui:minHeight. Minimum height."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path ui:minHeight ] ;
+    sh:targetSubjectsOf ui:minHeight .
+
+shape:minWidthPropertyShape a sh:NodeShape ;
+    rdfs:label "Min Width property shape"@en ;
+    rdfs:comment "Checks values of ui:minWidth. Minimum width."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path ui:minWidth ] ;
+    sh:targetSubjectsOf ui:minWidth .
+
+shape:overflowPropertyShape a sh:NodeShape ;
+    rdfs:label "Overflow property shape"@en ;
+    rdfs:comment "Checks values of ui:overflow. Overflow mode."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path ui:overflow ] ;
+    sh:targetSubjectsOf ui:overflow .
+
+shape:paddingPropertyShape a sh:NodeShape ;
+    rdfs:label "Padding property shape"@en ;
+    rdfs:comment "Checks values of ui:padding. Padding token or value."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path ui:padding ] ;
+    sh:targetSubjectsOf ui:padding .
+
+shape:rowSpanPropertyShape a sh:NodeShape ;
+    rdfs:label "Row Span property shape"@en ;
+    rdfs:comment "Checks values of ui:rowSpan. Grid row span."@en ;
+    sh:property [ sh:datatype xsd:integer ;
+            sh:path ui:rowSpan ] ;
+    sh:targetSubjectsOf ui:rowSpan .
+
+shape:stickyPropertyShape a sh:NodeShape ;
+    rdfs:label "Sticky property shape"@en ;
+    rdfs:comment "Checks values of ui:sticky. Sticky flag."@en ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:path ui:sticky ] ;
+    sh:targetSubjectsOf ui:sticky .
+
+shape:supportsKeyboardPropertyShape a sh:NodeShape ;
+    rdfs:label "Supports Keyboard property shape"@en ;
+    rdfs:comment "Checks values of ui:supportsKeyboard. Keyboard support."@en ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:path ui:supportsKeyboard ] ;
+    sh:targetSubjectsOf ui:supportsKeyboard .
+
+shape:supportsResponsiveLayoutPropertyShape a sh:NodeShape ;
+    rdfs:label "Supports Responsive Layout property shape"@en ;
+    rdfs:comment "Checks values of ui:supportsResponsiveLayout. Responsive support."@en ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:path ui:supportsResponsiveLayout ] ;
+    sh:targetSubjectsOf ui:supportsResponsiveLayout .
+
+shape:visibilityPropertyShape a sh:NodeShape ;
+    rdfs:label "Visibility property shape"@en ;
+    rdfs:comment "Checks values of ui:visibility. Visibility condition."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path ui:visibility ] ;
+    sh:targetSubjectsOf ui:visibility .
+
+shape:widthPropertyShape a sh:NodeShape ;
+    rdfs:label "Width property shape"@en ;
+    rdfs:comment "Checks values of ui:width. Width."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path ui:width ] ;
+    sh:targetSubjectsOf ui:width .
+

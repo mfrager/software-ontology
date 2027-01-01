@@ -1,0 +1,13 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://schema.example.org/se/technology> a owl:Ontology ;
+    rdfs:label "Technology"@en ;
+    dct:description "Keep technical knowledge current and version-aware."@en ;
+    dct:title "Technology"@en ;
+    rdfs:comment "Keep technical knowledge current and version-aware."@en ;
+    owl:imports <https://schema.example.org/se/core> ;
+    owl:versionIRI <https://schema.example.org/se/technology/1.0.0> ;
+    owl:versionInfo "1.0.0" .
+

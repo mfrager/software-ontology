@@ -1,0 +1,14 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://schema.example.org/se/code> a owl:Ontology ;
+    rdfs:label "Source code"@en ;
+    dct:description "Describe actual code and link it to design, contracts, data, and tests."@en ;
+    dct:title "Source code"@en ;
+    rdfs:comment "Describe actual code and link it to design, contracts, data, and tests."@en ;
+    owl:imports <https://schema.example.org/se/core>,
+        <https://schema.example.org/se/technology> ;
+    owl:versionIRI <https://schema.example.org/se/code/1.0.0> ;
+    owl:versionInfo "1.0.0" .
+

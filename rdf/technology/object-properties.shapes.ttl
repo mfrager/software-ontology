@@ -1,0 +1,90 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/technology#> .
+@prefix technology: <https://schema.example.org/se/technology#> .
+
+shape:compatibleWithPropertyShape a sh:NodeShape ;
+    rdfs:label "Compatible With property shape"@en ;
+    rdfs:comment "Checks values of technology:compatibleWith. General compatibility."@en ;
+    sh:property [ sh:class technology:Technology ;
+            sh:path technology:compatibleWith ] ;
+    sh:targetSubjectsOf technology:compatibleWith .
+
+shape:dependsOnPackagePropertyShape a sh:NodeShape ;
+    rdfs:label "Depends On Package property shape"@en ;
+    rdfs:comment "Checks values of technology:dependsOnPackage. Dependency."@en ;
+    sh:property [ sh:or ( [ sh:class technology:Package ] [ sh:class technology:PackageVersion ] ) ;
+            sh:path technology:dependsOnPackage ] ;
+    sh:targetSubjectsOf technology:dependsOnPackage .
+
+shape:deprecatedInPropertyShape a sh:NodeShape ;
+    rdfs:label "Deprecated In property shape"@en ;
+    rdfs:comment "Checks values of technology:deprecatedIn. Deprecation version."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#Version> ;
+            sh:path technology:deprecatedIn ] ;
+    sh:targetSubjectsOf technology:deprecatedIn .
+
+shape:hasVersionPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Version property shape"@en ;
+    rdfs:comment "Checks values of technology:hasVersion. Version."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#Version> ;
+            sh:path technology:hasVersion ] ;
+    sh:targetSubjectsOf technology:hasVersion .
+
+shape:implementsSpecificationPropertyShape a sh:NodeShape ;
+    rdfs:label "Implements Specification property shape"@en ;
+    rdfs:comment "Checks values of technology:implementsSpecification. Specification realization."@en ;
+    sh:property [ sh:or ( [ sh:class technology:Specification ] [ sh:class technology:Standard ] ) ;
+            sh:path technology:implementsSpecification ] ;
+    sh:targetSubjectsOf technology:implementsSpecification .
+
+shape:introducedInPropertyShape a sh:NodeShape ;
+    rdfs:label "Introduced In property shape"@en ;
+    rdfs:comment "Checks values of technology:introducedIn. Introduction version."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#Version> ;
+            sh:path technology:introducedIn ] ;
+    sh:targetSubjectsOf technology:introducedIn .
+
+shape:providesCapabilityPropertyShape a sh:NodeShape ;
+    rdfs:label "Provides Capability property shape"@en ;
+    rdfs:comment "Checks values of technology:providesCapability. Provided capability."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#Capability> ;
+            sh:path technology:providesCapability ] ;
+    sh:targetSubjectsOf technology:providesCapability .
+
+shape:removedInPropertyShape a sh:NodeShape ;
+    rdfs:label "Removed In property shape"@en ;
+    rdfs:comment "Checks values of technology:removedIn. Removal version."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#Version> ;
+            sh:path technology:removedIn ] ;
+    sh:targetSubjectsOf technology:removedIn .
+
+shape:replacedByPropertyShape a sh:NodeShape ;
+    rdfs:label "Replaced By property shape"@en ;
+    rdfs:comment "Checks values of technology:replacedBy. Replacement."@en ;
+    sh:property [ sh:class technology:Technology ;
+            sh:path technology:replacedBy ] ;
+    sh:targetSubjectsOf technology:replacedBy .
+
+shape:requiresVersionPropertyShape a sh:NodeShape ;
+    rdfs:label "Requires Version property shape"@en ;
+    rdfs:comment "Checks values of technology:requiresVersion. Version requirement."@en ;
+    sh:property [ sh:or ( [ sh:class technology:VersionRange ] [ sh:class <https://schema.example.org/se/core#Version> ] ) ;
+            sh:path technology:requiresVersion ] ;
+    sh:targetSubjectsOf technology:requiresVersion .
+
+shape:runsOnPropertyShape a sh:NodeShape ;
+    rdfs:label "Runs On property shape"@en ;
+    rdfs:comment "Checks values of technology:runsOn. Hosting or execution."@en ;
+    sh:property [ sh:or ( [ sh:class technology:Platform ] [ sh:class technology:Runtime ] ) ;
+            sh:path technology:runsOn ] ;
+    sh:targetSubjectsOf technology:runsOn .
+
+shape:supportsLanguagePropertyShape a sh:NodeShape ;
+    rdfs:label "Supports Language property shape"@en ;
+    rdfs:comment "Checks values of technology:supportsLanguage. Language support."@en ;
+    sh:property [ sh:class technology:ProgrammingLanguage ;
+            sh:path technology:supportsLanguage ] ;
+    sh:targetSubjectsOf technology:supportsLanguage .
+

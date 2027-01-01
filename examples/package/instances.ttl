@@ -1,0 +1,154 @@
+@prefix ex: <https://schema.example.org/examples/package#> .
+@prefix package: <https://schema.example.org/se/package#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:ex13_PackageInstallation a package:PackageInstallation ;
+    rdfs:label "Example Package Installation"@en ;
+    rdfs:comment "Example instance of package:PackageInstallation."@en ;
+    package:hasUpdate ex:ex23_PackageUpdate ;
+    package:installedOn ex:ex27_OperatingSystemSpecification ;
+    package:installedVersion ex:ex24_PackageVersion ;
+    package:installsPackage ex:ex25_SystemPackage .
+
+ex:ex19_PackageRepositorySigning a package:PackageRepositorySigning ;
+    rdfs:label "Example Package Repository Signing"@en ;
+    rdfs:comment "Example instance of package:PackageRepositorySigning."@en .
+
+ex:ex6_PackageConflict a package:PackageConflict ;
+    rdfs:label "Example Package Conflict"@en ;
+    rdfs:comment "Example instance of package:PackageConflict."@en ;
+    package:conflictsWithPackage ex:ex25_SystemPackage .
+
+ex:ex10_PackageFileList a package:PackageFileList ;
+    rdfs:label "Example Package File List"@en ;
+    rdfs:comment "Example instance of package:PackageFileList."@en .
+
+ex:ex11_PackageFormat a package:PackageFormat ;
+    rdfs:label "Example Package Format"@en ;
+    rdfs:comment "Example instance of package:PackageFormat."@en .
+
+ex:ex12_PackageGroup a package:PackageGroup ;
+    rdfs:label "Example Package Group"@en ;
+    rdfs:comment "Example instance of package:PackageGroup."@en .
+
+ex:ex14_PackageLifecycle a package:PackageLifecycle ;
+    rdfs:label "Example Package Lifecycle"@en ;
+    rdfs:comment "Example instance of package:PackageLifecycle."@en .
+
+ex:ex15_PackageMaintainer a package:PackageMaintainer ;
+    rdfs:label "Example Package Maintainer"@en ;
+    rdfs:comment "Example instance of package:PackageMaintainer."@en .
+
+ex:ex16_PackageMetadata a package:PackageMetadata ;
+    rdfs:label "Example Package Metadata"@en ;
+    rdfs:comment "Example instance of package:PackageMetadata."@en .
+
+ex:ex17_PackageRecipe a package:PackageRecipe ;
+    rdfs:label "Example Package Recipe"@en ;
+    rdfs:comment "Example instance of package:PackageRecipe."@en ;
+    package:hasBuildInput ex:ex2_PackageBuildInput .
+
+ex:ex18_PackageRepository a package:PackageRepository ;
+    rdfs:label "Example Package Repository"@en ;
+    rdfs:comment "Example instance of package:PackageRepository."@en .
+
+ex:ex1_PackageArtifact a package:PackageArtifact ;
+    rdfs:label "Example Package Artifact"@en ;
+    rdfs:comment "Example instance of package:PackageArtifact."@en ;
+    package:hasChecksum ex:ex5_PackageChecksum ;
+    package:packageSize ex:ex29_Quantity ;
+    package:signedBy ex:ex20_PackageSigningKey .
+
+ex:ex20_PackageSigningKey a package:PackageSigningKey ;
+    rdfs:label "Example Package Signing Key"@en ;
+    rdfs:comment "Example instance of package:PackageSigningKey."@en .
+
+ex:ex21_PackageSource a package:PackageSource ;
+    rdfs:label "Example Package Source"@en ;
+    rdfs:comment "Example instance of package:PackageSource."@en .
+
+ex:ex22_PackageSpecification a package:PackageSpecification ;
+    rdfs:label "Example Package Specification"@en ;
+    rdfs:comment "Example instance of package:PackageSpecification."@en .
+
+ex:ex23_PackageUpdate a package:PackageUpdate ;
+    rdfs:label "Example Package Update"@en ;
+    rdfs:comment "Example instance of package:PackageUpdate."@en .
+
+ex:ex26_License a <https://schema.example.org/se/license#License> ;
+    rdfs:label "Example License"@en ;
+    rdfs:comment "Example instance of license:License."@en .
+
+ex:ex27_OperatingSystemSpecification a <https://schema.example.org/se/os#OperatingSystemSpecification> ;
+    rdfs:label "Example Operating System Specification"@en ;
+    rdfs:comment "Example instance of os:OperatingSystemSpecification."@en .
+
+ex:ex28_CPUArchitecture a <https://schema.example.org/se/hardware#CPUArchitecture> ;
+    rdfs:label "Example CPUArchitecture"@en ;
+    rdfs:comment "Example instance of hardware:CPUArchitecture."@en .
+
+ex:ex29_Quantity a <https://schema.example.org/se/measure#Quantity> ;
+    rdfs:label "Example Quantity"@en ;
+    rdfs:comment "Example instance of measure:Quantity."@en .
+
+ex:ex2_PackageBuildInput a package:PackageBuildInput ;
+    rdfs:label "Example Package Build Input"@en ;
+    rdfs:comment "Example instance of package:PackageBuildInput."@en .
+
+ex:ex3_PackageCategory a package:PackageCategory ;
+    rdfs:label "Example Package Category"@en ;
+    rdfs:comment "Example instance of package:PackageCategory."@en .
+
+ex:ex4_PackageChannel a package:PackageChannel ;
+    rdfs:label "Example Package Channel"@en ;
+    rdfs:comment "Example instance of package:PackageChannel."@en .
+
+ex:ex5_PackageChecksum a package:PackageChecksum ;
+    rdfs:label "Example Package Checksum"@en ;
+    rdfs:comment "Example instance of package:PackageChecksum."@en ;
+    package:checksumValue "example"^^xsd:string .
+
+ex:ex7_PackageConstraint a package:PackageConstraint ;
+    rdfs:label "Example Package Constraint"@en ;
+    rdfs:comment "Example instance of package:PackageConstraint."@en .
+
+ex:ex8_PackageDependency a package:PackageDependency ;
+    rdfs:label "Example Package Dependency"@en ;
+    rdfs:comment "Example instance of package:PackageDependency."@en ;
+    package:dependsOnPackage ex:ex25_SystemPackage ;
+    package:versionConstraint ex:ex7_PackageConstraint .
+
+ex:ex9_PackageFamily a package:PackageFamily ;
+    rdfs:label "Example Package Family"@en ;
+    rdfs:comment "Example instance of package:PackageFamily."@en .
+
+ex:ex24_PackageVersion a package:PackageVersion ;
+    rdfs:label "Example Package Version"@en ;
+    rdfs:comment "Example instance of package:PackageVersion."@en ;
+    package:hasArtifact ex:ex1_PackageArtifact ;
+    package:inChannel ex:ex4_PackageChannel ;
+    package:packageArchitecture ex:ex28_CPUArchitecture ;
+    package:packageEpoch 1 ;
+    package:packageRelease "example"^^xsd:string .
+
+ex:ex25_SystemPackage a package:SystemPackage ;
+    rdfs:label "Example System Package"@en ;
+    rdfs:comment "Example instance of package:SystemPackage."@en ;
+    package:belongsToGroup ex:ex12_PackageGroup ;
+    package:fromRepository ex:ex18_PackageRepository ;
+    package:hasDependency ex:ex8_PackageDependency ;
+    package:hasFileList ex:ex10_PackageFileList ;
+    package:hasFormat ex:ex11_PackageFormat ;
+    package:hasLicense ex:ex26_License ;
+    package:hasMetadata ex:ex16_PackageMetadata ;
+    package:hasRecipe ex:ex17_PackageRecipe ;
+    package:hasSource ex:ex21_PackageSource ;
+    package:hasSpecification ex:ex22_PackageSpecification ;
+    package:hasVersion ex:ex24_PackageVersion ;
+    package:inCategory ex:ex3_PackageCategory ;
+    package:inFamily ex:ex9_PackageFamily ;
+    package:lifecycleState ex:ex14_PackageLifecycle ;
+    package:maintainedBy ex:ex15_PackageMaintainer ;
+    package:packageName "example"^^xsd:string .
+

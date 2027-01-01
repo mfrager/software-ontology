@@ -1,0 +1,90 @@
+@prefix formal: <https://schema.example.org/se/formal#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/formal#> .
+
+shape:assumesPropertyShape a sh:NodeShape ;
+    rdfs:label "Assumes property shape"@en ;
+    rdfs:comment "Checks values of formal:assumes. Assumption."@en ;
+    sh:property [ sh:class formal:Assumption ;
+            sh:path formal:assumes ] ;
+    sh:targetSubjectsOf formal:assumes .
+
+shape:dischargesObligationPropertyShape a sh:NodeShape ;
+    rdfs:label "Discharges Obligation property shape"@en ;
+    rdfs:comment "Checks values of formal:dischargesObligation. Discharged obligation."@en ;
+    sh:property [ sh:class formal:ProofObligation ;
+            sh:path formal:dischargesObligation ] ;
+    sh:targetSubjectsOf formal:dischargesObligation .
+
+shape:guaranteesPropertyShape a sh:NodeShape ;
+    rdfs:label "Guarantees property shape"@en ;
+    rdfs:comment "Checks values of formal:guarantees. Guarantee."@en ;
+    sh:property [ sh:class formal:Guarantee ;
+            sh:path formal:guarantees ] ;
+    sh:targetSubjectsOf formal:guarantees .
+
+shape:hasProofObligationPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Proof Obligation property shape"@en ;
+    rdfs:comment "Checks values of formal:hasProofObligation. Proof obligation."@en ;
+    sh:property [ sh:class formal:ProofObligation ;
+            sh:path formal:hasProofObligation ] ;
+    sh:targetSubjectsOf formal:hasProofObligation .
+
+shape:hasTemporalPropertyPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Temporal Property property shape"@en ;
+    rdfs:comment "Checks values of formal:hasTemporalProperty. Temporal property."@en ;
+    sh:property [ sh:class formal:TemporalProperty ;
+            sh:path formal:hasTemporalProperty ] ;
+    sh:targetSubjectsOf formal:hasTemporalProperty .
+
+shape:modelChecksPropertyShape a sh:NodeShape ;
+    rdfs:label "Model Checks property shape"@en ;
+    rdfs:comment "Checks values of formal:modelChecks. Checked model."@en ;
+    sh:property [ sh:or ( [ sh:class formal:FormalSpecification ] [ sh:class <https://schema.example.org/se/core#Artifact> ] ) ;
+            sh:path formal:modelChecks ] ;
+    sh:targetSubjectsOf formal:modelChecks .
+
+shape:producesCounterexamplePropertyShape a sh:NodeShape ;
+    rdfs:label "Produces Counterexample property shape"@en ;
+    rdfs:comment "Checks values of formal:producesCounterexample. Counterexample."@en ;
+    sh:property [ sh:class formal:CounterexampleTrace ;
+            sh:path formal:producesCounterexample ] ;
+    sh:targetSubjectsOf formal:producesCounterexample .
+
+shape:provesPropertyPropertyShape a sh:NodeShape ;
+    rdfs:label "Proves Property property shape"@en ;
+    rdfs:comment "Checks values of formal:provesProperty. Proved property."@en ;
+    sh:property [ sh:or ( [ sh:class formal:TemporalProperty ] [ sh:class <https://schema.example.org/se/core#Constraint> ] ) ;
+            sh:path formal:provesProperty ] ;
+    sh:targetSubjectsOf formal:provesProperty .
+
+shape:refinedByPropertyShape a sh:NodeShape ;
+    rdfs:label "Refined By property shape"@en ;
+    rdfs:comment "Checks values of formal:refinedBy. Refining specification."@en ;
+    sh:property [ sh:class formal:FormalSpecification ;
+            sh:path formal:refinedBy ] ;
+    sh:targetSubjectsOf formal:refinedBy .
+
+shape:refinesSpecificationPropertyShape a sh:NodeShape ;
+    rdfs:label "Refines Specification property shape"@en ;
+    rdfs:comment "Checks values of formal:refinesSpecification. Refined specification."@en ;
+    sh:property [ sh:or ( [ sh:class formal:FormalSpecification ] [ sh:class <https://schema.example.org/se/core#Specification> ] ) ;
+            sh:path formal:refinesSpecification ] ;
+    sh:targetSubjectsOf formal:refinesSpecification .
+
+shape:usesSpecificationLanguagePropertyShape a sh:NodeShape ;
+    rdfs:label "Uses Specification Language property shape"@en ;
+    rdfs:comment "Checks values of formal:usesSpecificationLanguage. Specification language."@en ;
+    sh:property [ sh:class formal:SpecificationLanguage ;
+            sh:path formal:usesSpecificationLanguage ] ;
+    sh:targetSubjectsOf formal:usesSpecificationLanguage .
+
+shape:violatesPropertyPropertyShape a sh:NodeShape ;
+    rdfs:label "Violates Property property shape"@en ;
+    rdfs:comment "Checks values of formal:violatesProperty. Violated property."@en ;
+    sh:property [ sh:or ( [ sh:class formal:TemporalProperty ] [ sh:class <https://schema.example.org/se/core#Constraint> ] ) ;
+            sh:path formal:violatesProperty ] ;
+    sh:targetSubjectsOf formal:violatesProperty .
+

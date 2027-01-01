@@ -1,0 +1,106 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix taxonomy: <https://schema.example.org/se/taxonomy#> .
+
+taxonomy:AbstractionLevelScheme a owl:NamedIndividual,
+        taxonomy:ConceptScheme ;
+    rdfs:label "Abstraction Level Scheme"@en ;
+    rdfs:comment "Abstraction levels"@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/taxonomy> .
+
+taxonomy:ArchitecturePatternScheme a owl:NamedIndividual,
+        taxonomy:ConceptScheme ;
+    rdfs:label "Architecture Pattern Scheme"@en ;
+    rdfs:comment "Architecture patterns"@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/taxonomy> .
+
+taxonomy:ArtifactCategoryScheme a owl:NamedIndividual,
+        taxonomy:ConceptScheme ;
+    rdfs:label "Artifact Category Scheme"@en ;
+    rdfs:comment "Artifact categories"@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/taxonomy> .
+
+taxonomy:BusinessDomainScheme a owl:NamedIndividual,
+        taxonomy:ConceptScheme ;
+    rdfs:label "Business Domain Scheme"@en ;
+    rdfs:comment "Business domains"@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/taxonomy> .
+
+taxonomy:CompatibilityDimensionScheme a owl:NamedIndividual,
+        taxonomy:ConceptScheme ;
+    rdfs:label "Compatibility Dimension Scheme"@en ;
+    rdfs:comment "Compatibility dimensions"@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/taxonomy> .
+
+taxonomy:ComponentFamilyScheme a owl:NamedIndividual,
+        taxonomy:ConceptScheme ;
+    rdfs:label "Component Family Scheme"@en ;
+    rdfs:comment "Component families"@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/taxonomy> .
+
+taxonomy:DataClassificationScheme a owl:NamedIndividual,
+        taxonomy:ConceptScheme ;
+    rdfs:label "Data Classification Scheme"@en ;
+    rdfs:comment "Data classifications"@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/taxonomy> .
+
+taxonomy:EngineeringDomainScheme a owl:NamedIndividual,
+        taxonomy:ConceptScheme ;
+    rdfs:label "Engineering Domain Scheme"@en ;
+    rdfs:comment "Engineering domains (`core:EngineeringDomain` individuals)"@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/taxonomy> .
+
+taxonomy:InteractionFamilyScheme a owl:NamedIndividual,
+        taxonomy:ConceptScheme ;
+    rdfs:label "Interaction Family Scheme"@en ;
+    rdfs:comment "Interaction families"@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/taxonomy> .
+
+taxonomy:LifecycleStateScheme a owl:NamedIndividual,
+        taxonomy:ConceptScheme ;
+    rdfs:label "Lifecycle State Scheme"@en ;
+    rdfs:comment "Lifecycle states"@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/taxonomy> .
+
+taxonomy:MaturityLevelScheme a owl:NamedIndividual,
+        taxonomy:ConceptScheme ;
+    rdfs:label "Maturity Level Scheme"@en ;
+    rdfs:comment "Maturity levels"@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/taxonomy> .
+
+taxonomy:QualityAttributeScheme a owl:NamedIndividual,
+        taxonomy:ConceptScheme ;
+    rdfs:label "Quality Attribute Scheme"@en ;
+    rdfs:comment "Quality attributes"@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/taxonomy> .
+
+taxonomy:SecurityControlFamilyScheme a owl:NamedIndividual,
+        taxonomy:ConceptScheme ;
+    rdfs:label "Security Control Family Scheme"@en ;
+    rdfs:comment "Security control families"@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/taxonomy> .
+
+taxonomy:SourceAuthorityScheme a owl:NamedIndividual,
+        taxonomy:ConceptScheme ;
+    rdfs:label "Source Authority Scheme"@en ;
+    rdfs:comment "Source authority categories"@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/taxonomy> .
+
+taxonomy:TechnologyCategoryScheme a owl:NamedIndividual,
+        taxonomy:ConceptScheme ;
+    rdfs:label "Technology Category Scheme"@en ;
+    rdfs:comment "Technology categories"@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/taxonomy> .
+
+taxonomy:VerificationMethodScheme a owl:NamedIndividual,
+        taxonomy:ConceptScheme ;
+    rdfs:label "Verification Method Scheme"@en ;
+    rdfs:comment "Verification methods"@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/taxonomy> .
+
+taxonomy:ViewFamilyScheme a owl:NamedIndividual,
+        taxonomy:ConceptScheme ;
+    rdfs:label "View Family Scheme"@en ;
+    rdfs:comment "UI view families"@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/taxonomy> .
+

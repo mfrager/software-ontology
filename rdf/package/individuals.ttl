@@ -1,0 +1,100 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix package: <https://schema.example.org/se/package#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+package:ApplicationCategory a owl:NamedIndividual,
+        package:PackageCategory ;
+    rdfs:label "Application Category"@en ;
+    rdfs:comment "Package category: Application Category."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> .
+
+package:ContainerCategory a owl:NamedIndividual,
+        package:PackageCategory ;
+    rdfs:label "Container Category"@en ;
+    rdfs:comment "Package category: Container Category."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> .
+
+package:DatabaseCategory a owl:NamedIndividual,
+        package:PackageCategory ;
+    rdfs:label "Database Category"@en ;
+    rdfs:comment "Package category: Database Category."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> .
+
+package:DesktopCategory a owl:NamedIndividual,
+        package:PackageCategory ;
+    rdfs:label "Desktop Category"@en ;
+    rdfs:comment "Package category: Desktop Category."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> .
+
+package:DevelopmentCategory a owl:NamedIndividual,
+        package:PackageCategory ;
+    rdfs:label "Development Category"@en ;
+    rdfs:comment "Package category: Development Category."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> .
+
+package:DocumentationCategory a owl:NamedIndividual,
+        package:PackageCategory ;
+    rdfs:label "Documentation Category"@en ;
+    rdfs:comment "Package category: Documentation Category."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> .
+
+package:DriverCategory a owl:NamedIndividual,
+        package:PackageCategory ;
+    rdfs:label "Driver Category"@en ;
+    rdfs:comment "Package category: Driver Category."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> .
+
+package:FirmwareCategory a owl:NamedIndividual,
+        package:PackageCategory ;
+    rdfs:label "Firmware Category"@en ;
+    rdfs:comment "Package category: Firmware Category."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> .
+
+package:KernelModuleCategory a owl:NamedIndividual,
+        package:PackageCategory ;
+    rdfs:label "Kernel Module Category"@en ;
+    rdfs:comment "Package category: Kernel Module Category."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> .
+
+package:LibraryCategory a owl:NamedIndividual,
+        package:PackageCategory ;
+    rdfs:label "Library Category"@en ;
+    rdfs:comment "Package category: Library Category."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> .
+
+package:NetworkCategory a owl:NamedIndividual,
+        package:PackageCategory ;
+    rdfs:label "Network Category"@en ;
+    rdfs:comment "Package category: Network Category."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> .
+
+package:RuntimeCategory a owl:NamedIndividual,
+        package:PackageCategory ;
+    rdfs:label "Runtime Category"@en ;
+    rdfs:comment "Package category: Runtime Category."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> .
+
+package:SecurityCategory a owl:NamedIndividual,
+        package:PackageCategory ;
+    rdfs:label "Security Category"@en ;
+    rdfs:comment "Package category: Security Category."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> .
+
+package:ServerCategory a owl:NamedIndividual,
+        package:PackageCategory ;
+    rdfs:label "Server Category"@en ;
+    rdfs:comment "Package category: Server Category."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> .
+
+package:SystemPackageCategory a owl:NamedIndividual,
+        package:PackageCategory ;
+    rdfs:label "System Package Category"@en ;
+    rdfs:comment "Package category: System Package Category."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> .
+
+package:UtilityCategory a owl:NamedIndividual,
+        package:PackageCategory ;
+    rdfs:label "Utility Category"@en ;
+    rdfs:comment "Package category: Utility Category."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> .
+

@@ -1,0 +1,142 @@
+@prefix os: <https://schema.example.org/se/os#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+os:BootLoader a owl:Class ;
+    rdfs:label "Boot Loader"@en ;
+    rdfs:comment "Boot loader such as GRUB or systemd-boot."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/os> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+os:Filesystem a owl:Class ;
+    rdfs:label "Filesystem"@en ;
+    rdfs:comment "Filesystem type such as ext4, xfs, zfs, or ntfs."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/os> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+os:InitSystem a owl:Class ;
+    rdfs:label "Init System"@en ;
+    rdfs:comment "Service manager such as systemd or OpenRC."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/os> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+os:Kernel a owl:Class ;
+    rdfs:label "Kernel"@en ;
+    rdfs:comment "OS kernel."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/os> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+os:KernelModule a owl:Class ;
+    rdfs:label "Kernel Module"@en ;
+    rdfs:comment "Loadable kernel module."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/os> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+os:KernelVersion a owl:Class ;
+    rdfs:label "Kernel Version"@en ;
+    rdfs:comment "Kernel release version."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/os> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Version> .
+
+os:MountPoint a owl:Class ;
+    rdfs:label "Mount Point"@en ;
+    rdfs:comment "Path where a filesystem is mounted."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/os> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+os:OSConfiguration a owl:Class ;
+    rdfs:label "OSConfiguration"@en ;
+    rdfs:comment "Concrete OS configuration file or setting."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/os> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+os:OSDistribution a owl:Class ;
+    rdfs:label "OSDistribution"@en ;
+    rdfs:comment "Specific distribution such as Ubuntu, Debian, RHEL, or Alpine."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/os> ;
+    rdfs:subClassOf os:OSFamily .
+
+os:OSImage a owl:Class ;
+    rdfs:label "OSImage"@en ;
+    rdfs:comment "Bootable or container base image."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/os> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+os:OSLifecycle a owl:Class ;
+    rdfs:label "OSLifecycle"@en ;
+    rdfs:comment "Supported, maintenance, extended support, or end of life."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/os> ;
+    rdfs:subClassOf <https://schema.example.org/se/governance#LifecycleState> .
+
+os:OSProfile a owl:Class ;
+    rdfs:label "OSProfile"@en ;
+    rdfs:comment "Hardened or role-specific OS configuration profile."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/os> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+os:OSVersion a owl:Class ;
+    rdfs:label "OSVersion"@en ;
+    rdfs:comment "OS release version."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/os> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Version> .
+
+os:OperatingSystemSpecification a owl:Class ;
+    rdfs:label "Operating System Specification"@en ;
+    rdfs:comment "Required or actual operating system configuration."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/os> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Specification> .
+
+os:PackageManagerSpec a owl:Class ;
+    rdfs:label "Package Manager Spec"@en ;
+    rdfs:comment "Package manager supported by the OS."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/os> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Specification> .
+
+os:Partition a owl:Class ;
+    rdfs:label "Partition"@en ;
+    rdfs:comment "Disk partition."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/os> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+os:PatchLevel a owl:Class ;
+    rdfs:label "Patch Level"@en ;
+    rdfs:comment "Applied OS or kernel patch set."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/os> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+os:RepositoryConfig a owl:Class ;
+    rdfs:label "Repository Config"@en ;
+    rdfs:comment "OS package repository configuration."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/os> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+os:SecurityProfile a owl:Class ;
+    rdfs:label "Security Profile"@en ;
+    rdfs:comment "SELinux, AppArmor, or other security profile."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/os> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Specification> .
+
+os:SystemGroup a owl:Class ;
+    rdfs:label "System Group"@en ;
+    rdfs:comment "OS group."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/os> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+os:SystemService a owl:Class ;
+    rdfs:label "System Service"@en ;
+    rdfs:comment "Managed OS service or daemon."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/os> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+os:SystemUser a owl:Class ;
+    rdfs:label "System User"@en ;
+    rdfs:comment "OS user account."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/os> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+os:OSFamily a owl:Class ;
+    rdfs:label "OSFamily"@en ;
+    rdfs:comment "Linux, Windows, BSD, macOS, or other family."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/os> ;
+    rdfs:subClassOf <https://schema.example.org/se/technology#OperatingSystem> .
+

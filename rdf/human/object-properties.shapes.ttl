@@ -1,0 +1,105 @@
+@prefix human: <https://schema.example.org/se/human#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/human#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:cognitiveLoadValuePropertyShape a sh:NodeShape ;
+    rdfs:label "Cognitive Load Value property shape"@en ;
+    rdfs:comment "Checks values of human:cognitiveLoadValue. Load measure."@en ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:path human:cognitiveLoadValue ] ;
+    sh:targetSubjectsOf human:cognitiveLoadValue .
+
+shape:completionRatePropertyShape a sh:NodeShape ;
+    rdfs:label "Completion Rate property shape"@en ;
+    rdfs:comment "Checks values of human:completionRate. Completion rate."@en ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:path human:completionRate ] ;
+    sh:targetSubjectsOf human:completionRate .
+
+shape:hasErrorRecoveryPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Error Recovery property shape"@en ;
+    rdfs:comment "Checks values of human:hasErrorRecovery. Recovery behavior."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/interaction#ErrorRecovery> ;
+            sh:path human:hasErrorRecovery ] ;
+    sh:targetSubjectsOf human:hasErrorRecovery .
+
+shape:hasExpectedDurationPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Expected Duration property shape"@en ;
+    rdfs:comment "Checks values of human:hasExpectedDuration. Expected duration."@en ;
+    sh:property [ sh:datatype xsd:duration ;
+            sh:path human:hasExpectedDuration ] ;
+    sh:targetSubjectsOf human:hasExpectedDuration .
+
+shape:hasInteractionCostPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Interaction Cost property shape"@en ;
+    rdfs:comment "Checks values of human:hasInteractionCost. Cost."@en ;
+    sh:property [ sh:class human:InteractionCost ;
+            sh:path human:hasInteractionCost ] ;
+    sh:targetSubjectsOf human:hasInteractionCost .
+
+shape:hasStepPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Step property shape"@en ;
+    rdfs:comment "Checks values of human:hasStep. Step."@en ;
+    sh:property [ sh:class human:UserTask ;
+            sh:path human:hasStep ] ;
+    sh:targetSubjectsOf human:hasStep .
+
+shape:hasUsabilityConstraintPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Usability Constraint property shape"@en ;
+    rdfs:comment "Checks values of human:hasUsabilityConstraint. Usability constraint."@en ;
+    sh:property [ sh:or ( [ sh:class human:UsabilityRequirement ] [ sh:class <https://schema.example.org/se/core#Constraint> ] ) ;
+            sh:path human:hasUsabilityConstraint ] ;
+    sh:targetSubjectsOf human:hasUsabilityConstraint .
+
+shape:measuredByPropertyShape a sh:NodeShape ;
+    rdfs:label "Measured By property shape"@en ;
+    rdfs:comment "Checks values of human:measuredBy. Measurement."@en ;
+    sh:property [ sh:class human:UsabilityMetric ;
+            sh:path human:measuredBy ] ;
+    sh:targetSubjectsOf human:measuredBy .
+
+shape:measuresTaskPropertyShape a sh:NodeShape ;
+    rdfs:label "Measures Task property shape"@en ;
+    rdfs:comment "Checks values of human:measuresTask. Measured task."@en ;
+    sh:property [ sh:class human:UserTask ;
+            sh:path human:measuresTask ] ;
+    sh:targetSubjectsOf human:measuresTask .
+
+shape:performedByPropertyShape a sh:NodeShape ;
+    rdfs:label "Performed By property shape"@en ;
+    rdfs:comment "Checks values of human:performedBy. Actor."@en ;
+    sh:property [ sh:or ( [ sh:class human:UserPersona ] [ sh:class human:UserRole ] ) ;
+            sh:path human:performedBy ] ;
+    sh:targetSubjectsOf human:performedBy .
+
+shape:reportsErrorPropertyShape a sh:NodeShape ;
+    rdfs:label "Reports Error property shape"@en ;
+    rdfs:comment "Checks values of human:reportsError. Reported error."@en ;
+    sh:property [ sh:class human:UserError ;
+            sh:path human:reportsError ] ;
+    sh:targetSubjectsOf human:reportsError .
+
+shape:requiresKnowledgePropertyShape a sh:NodeShape ;
+    rdfs:label "Requires Knowledge property shape"@en ;
+    rdfs:comment "Checks values of human:requiresKnowledge. Required user knowledge."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/knowledge#Concept> ;
+            sh:path human:requiresKnowledge ] ;
+    sh:targetSubjectsOf human:requiresKnowledge .
+
+shape:supportsUserGoalPropertyShape a sh:NodeShape ;
+    rdfs:label "Supports User Goal property shape"@en ;
+    rdfs:comment "Checks values of human:supportsUserGoal. Supported goal."@en ;
+    sh:property [ sh:class human:UserGoal ;
+            sh:path human:supportsUserGoal ] ;
+    sh:targetSubjectsOf human:supportsUserGoal .
+
+shape:testedByPropertyShape a sh:NodeShape ;
+    rdfs:label "Tested By property shape"@en ;
+    rdfs:comment "Checks values of human:testedBy. Usability test."@en ;
+    sh:property [ sh:class human:UsabilityTest ;
+            sh:path human:testedBy ] ;
+    sh:targetSubjectsOf human:testedBy .
+

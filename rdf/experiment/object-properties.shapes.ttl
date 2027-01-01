@@ -1,0 +1,104 @@
+@prefix experiment: <https://schema.example.org/se/experiment#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/experiment#> .
+
+shape:assignedSubjectPropertyShape a sh:NodeShape ;
+    rdfs:label "Assigned Subject property shape"@en ;
+    rdfs:comment "Checks values of experiment:assignedSubject. Assigned subject."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/auth#Principal> ] [ sh:class <https://schema.example.org/se/tenancy#Tenant> ] ) ;
+            sh:path experiment:assignedSubject ] ;
+    sh:targetSubjectsOf experiment:assignedSubject .
+
+shape:assignedToVariantPropertyShape a sh:NodeShape ;
+    rdfs:label "Assigned To Variant property shape"@en ;
+    rdfs:comment "Checks values of experiment:assignedToVariant. Assigned variant."@en ;
+    sh:property [ sh:class experiment:ExperimentVariant ;
+            sh:path experiment:assignedToVariant ] ;
+    sh:targetSubjectsOf experiment:assignedToVariant .
+
+shape:constrainsFeaturePropertyShape a sh:NodeShape ;
+    rdfs:label "Constrains Feature property shape"@en ;
+    rdfs:comment "Checks values of experiment:constrainsFeature. Constrained feature."@en ;
+    sh:property [ sh:or ( [ sh:class experiment:FeatureFlag ] [ sh:class <https://schema.example.org/se/core#KnowledgeObject> ] ) ;
+            sh:path experiment:constrainsFeature ] ;
+    sh:targetSubjectsOf experiment:constrainsFeature .
+
+shape:exposesVariantPropertyShape a sh:NodeShape ;
+    rdfs:label "Exposes Variant property shape"@en ;
+    rdfs:comment "Checks values of experiment:exposesVariant. Exposed variant."@en ;
+    sh:property [ sh:class experiment:ExperimentVariant ;
+            sh:path experiment:exposesVariant ] ;
+    sh:targetSubjectsOf experiment:exposesVariant .
+
+shape:guardedByPropertyShape a sh:NodeShape ;
+    rdfs:label "Guarded By property shape"@en ;
+    rdfs:comment "Checks values of experiment:guardedBy. Guardrail metric."@en ;
+    sh:property [ sh:class experiment:GuardrailMetric ;
+            sh:path experiment:guardedBy ] ;
+    sh:targetSubjectsOf experiment:guardedBy .
+
+shape:hasExposurePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Exposure property shape"@en ;
+    rdfs:comment "Checks values of experiment:hasExposure. Exposure record."@en ;
+    sh:property [ sh:class experiment:ExposureRecord ;
+            sh:path experiment:hasExposure ] ;
+    sh:targetSubjectsOf experiment:hasExposure .
+
+shape:hasFeatureConstraintPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Feature Constraint property shape"@en ;
+    rdfs:comment "Checks values of experiment:hasFeatureConstraint. Feature constraint."@en ;
+    sh:property [ sh:class experiment:FeatureConstraint ;
+            sh:path experiment:hasFeatureConstraint ] ;
+    sh:targetSubjectsOf experiment:hasFeatureConstraint .
+
+shape:hasFeatureModelPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Feature Model property shape"@en ;
+    rdfs:comment "Checks values of experiment:hasFeatureModel. Feature model."@en ;
+    sh:property [ sh:class experiment:FeatureModel ;
+            sh:path experiment:hasFeatureModel ] ;
+    sh:targetSubjectsOf experiment:hasFeatureModel .
+
+shape:hasRulePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Rule property shape"@en ;
+    rdfs:comment "Checks values of experiment:hasRule. Flag rule."@en ;
+    sh:property [ sh:class experiment:FlagRule ;
+            sh:path experiment:hasRule ] ;
+    sh:targetSubjectsOf experiment:hasRule .
+
+shape:measuresExperimentPropertyShape a sh:NodeShape ;
+    rdfs:label "Measures Experiment property shape"@en ;
+    rdfs:comment "Checks values of experiment:measuresExperiment. Experiment metric."@en ;
+    sh:property [ sh:class experiment:ExperimentMetric ;
+            sh:path experiment:measuresExperiment ] ;
+    sh:targetSubjectsOf experiment:measuresExperiment .
+
+shape:promotedFlagPropertyShape a sh:NodeShape ;
+    rdfs:label "Promoted Flag property shape"@en ;
+    rdfs:comment "Checks values of experiment:promotedFlag. Promoted flag."@en ;
+    sh:property [ sh:class experiment:FeatureFlag ;
+            sh:path experiment:promotedFlag ] ;
+    sh:targetSubjectsOf experiment:promotedFlag .
+
+shape:targetSegmentPropertyShape a sh:NodeShape ;
+    rdfs:label "Target Segment property shape"@en ;
+    rdfs:comment "Checks values of experiment:targetSegment. Target segment."@en ;
+    sh:property [ sh:class experiment:TargetSegment ;
+            sh:path experiment:targetSegment ] ;
+    sh:targetSubjectsOf experiment:targetSegment .
+
+shape:targetsFlagPropertyShape a sh:NodeShape ;
+    rdfs:label "Targets Flag property shape"@en ;
+    rdfs:comment "Checks values of experiment:targetsFlag. Target flag."@en ;
+    sh:property [ sh:class experiment:FeatureFlag ;
+            sh:path experiment:targetsFlag ] ;
+    sh:targetSubjectsOf experiment:targetsFlag .
+
+shape:validInConfigurationPropertyShape a sh:NodeShape ;
+    rdfs:label "Valid In Configuration property shape"@en ;
+    rdfs:comment "Checks values of experiment:validInConfiguration. Allowed configuration."@en ;
+    sh:property [ sh:or ( [ sh:class experiment:ConfigurationSpace ] [ sh:class experiment:ValidConfiguration ] ) ;
+            sh:path experiment:validInConfiguration ] ;
+    sh:targetSubjectsOf experiment:validInConfiguration .
+

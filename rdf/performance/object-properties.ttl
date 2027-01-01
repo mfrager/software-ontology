@@ -1,0 +1,90 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix performance: <https://schema.example.org/se/performance#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+performance:hasBaseline a owl:ObjectProperty ;
+    rdfs:label "Has Baseline"@en ;
+    rdfs:comment "Baseline."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/core#Artifact> ;
+            rdf:rest ( <https://schema.example.org/se/runtime#RuntimeService> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/performance> ;
+    rdfs:range performance:PerformanceBaseline .
+
+performance:hasCapacityPlan a owl:ObjectProperty ;
+    rdfs:label "Has Capacity Plan"@en ;
+    rdfs:comment "Capacity plan."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/architecture#System> ;
+            rdf:rest ( <https://schema.example.org/se/runtime#RuntimeService> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/performance> ;
+    rdfs:range performance:CapacityPlan .
+
+performance:hasResourceUtilization a owl:ObjectProperty ;
+    rdfs:label "Has Resource Utilization"@en ;
+    rdfs:comment "Resource utilization."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/runtime#RuntimeInstance> ;
+            rdf:rest ( performance:Benchmark ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/performance> ;
+    rdfs:range performance:ResourceUtilization .
+
+performance:hasWorkloadModel a owl:ObjectProperty ;
+    rdfs:label "Has Workload Model"@en ;
+    rdfs:comment "Workload model."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/core#Artifact> ;
+            rdf:rest ( <https://schema.example.org/se/architecture#System> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/performance> ;
+    rdfs:range performance:WorkloadModel .
+
+performance:identifiedBottleneck a owl:ObjectProperty ;
+    rdfs:label "Identified Bottleneck"@en ;
+    rdfs:comment "Bottleneck."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first performance:Benchmark ;
+            rdf:rest ( performance:PerformanceTestRun ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/performance> ;
+    rdfs:range performance:Bottleneck .
+
+performance:measuredByBenchmark a owl:ObjectProperty ;
+    rdfs:label "Measured By Benchmark"@en ;
+    rdfs:comment "Benchmark."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/core#Artifact> ;
+            rdf:rest ( <https://schema.example.org/se/api#Operation> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/performance> ;
+    rdfs:range performance:Benchmark .
+
+performance:modelsWorkload a owl:ObjectProperty ;
+    rdfs:label "Models Workload"@en ;
+    rdfs:comment "Modeled workload."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first performance:LoadProfile ;
+            rdf:rest ( performance:WorkloadModel ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/performance> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/requirement#Requirement> ;
+            rdf:rest ( <https://schema.example.org/se/architecture#System> ) ] .
+
+performance:setsBudget a owl:ObjectProperty ;
+    rdfs:label "Sets Budget"@en ;
+    rdfs:comment "Target operation."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first performance:LatencyBudget ;
+            rdf:rest ( performance:ThroughputTarget ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/performance> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/api#Operation> ;
+            rdf:rest ( <https://schema.example.org/se/ui#View> <https://schema.example.org/se/runtime#RuntimeService> ) ] .
+
+performance:utilizationResource a owl:ObjectProperty ;
+    rdfs:label "Utilization Resource"@en ;
+    rdfs:comment "Resource measured."@en ;
+    rdfs:domain performance:ResourceUtilization ;
+    rdfs:isDefinedBy <https://schema.example.org/se/performance> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/deploy#InfrastructureResource> ;
+            rdf:rest ( <https://schema.example.org/se/core#Capability> ) ] .
+

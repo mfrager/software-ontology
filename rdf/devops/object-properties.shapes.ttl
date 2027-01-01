@@ -1,0 +1,279 @@
+@prefix devops: <https://schema.example.org/se/devops#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/devops#> .
+
+shape:changeTargetsPropertyShape a sh:NodeShape ;
+    rdfs:label "Change Targets property shape"@en ;
+    rdfs:comment "Checks values of devops:changeTargets. Change target."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/core#Artifact> ] [ sh:class <https://schema.example.org/se/deploy#Environment> ] [ sh:class devops:IaCStack ] ) ;
+            sh:path devops:changeTargets ] ;
+    sh:targetSubjectsOf devops:changeTargets .
+
+shape:checksOutSourcePropertyShape a sh:NodeShape ;
+    rdfs:label "Checks Out Source property shape"@en ;
+    rdfs:comment "Checks values of devops:checksOutSource. Source checkout."@en ;
+    sh:property [ sh:or ( [ sh:class devops:SourceCheckout ] [ sh:class <https://schema.example.org/se/code#Repository> ] ) ;
+            sh:path devops:checksOutSource ] ;
+    sh:targetSubjectsOf devops:checksOutSource .
+
+shape:containsReleasePropertyShape a sh:NodeShape ;
+    rdfs:label "Contains Release property shape"@en ;
+    rdfs:comment "Checks values of devops:containsRelease. Released artifact."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/deploy#Release> ] [ sh:class devops:BuildArtifact ] ) ;
+            sh:path devops:containsRelease ] ;
+    sh:targetSubjectsOf devops:containsRelease .
+
+shape:detectedDriftPropertyShape a sh:NodeShape ;
+    rdfs:label "Detected Drift property shape"@en ;
+    rdfs:comment "Checks values of devops:detectedDrift. Drift finding."@en ;
+    sh:property [ sh:class devops:DriftFinding ;
+            sh:path devops:detectedDrift ] ;
+    sh:targetSubjectsOf devops:detectedDrift .
+
+shape:driftResourcePropertyShape a sh:NodeShape ;
+    rdfs:label "Drift Resource property shape"@en ;
+    rdfs:comment "Checks values of devops:driftResource. Drifted resource."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/deploy#InfrastructureResource> ] [ sh:class <https://schema.example.org/se/core#Artifact> ] ) ;
+            sh:path devops:driftResource ] ;
+    sh:targetSubjectsOf devops:driftResource .
+
+shape:fromEnvironmentPropertyShape a sh:NodeShape ;
+    rdfs:label "From Environment property shape"@en ;
+    rdfs:comment "Checks values of devops:fromEnvironment. Source environment."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/deploy#Environment> ;
+            sh:path devops:fromEnvironment ] ;
+    sh:targetSubjectsOf devops:fromEnvironment .
+
+shape:gateConditionPropertyShape a sh:NodeShape ;
+    rdfs:label "Gate Condition property shape"@en ;
+    rdfs:comment "Checks values of devops:gateCondition. Gate condition."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/core#Constraint> ] [ sh:class <https://schema.example.org/se/test#TestSuite> ] ) ;
+            sh:path devops:gateCondition ] ;
+    sh:targetSubjectsOf devops:gateCondition .
+
+shape:hasChangeRequestPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Change Request property shape"@en ;
+    rdfs:comment "Checks values of devops:hasChangeRequest. Change request."@en ;
+    sh:property [ sh:class devops:ChangeRequest ;
+            sh:path devops:hasChangeRequest ] ;
+    sh:targetSubjectsOf devops:hasChangeRequest .
+
+shape:hasCommitStatusPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Commit Status property shape"@en ;
+    rdfs:comment "Checks values of devops:hasCommitStatus. Commit status."@en ;
+    sh:property [ sh:class devops:CommitStatus ;
+            sh:path devops:hasCommitStatus ] ;
+    sh:targetSubjectsOf devops:hasCommitStatus .
+
+shape:hasDeploymentStagePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Deployment Stage property shape"@en ;
+    rdfs:comment "Checks values of devops:hasDeploymentStage. Deployment stage."@en ;
+    sh:property [ sh:class devops:DeploymentStage ;
+            sh:path devops:hasDeploymentStage ] ;
+    sh:targetSubjectsOf devops:hasDeploymentStage .
+
+shape:hasDriftDetectionPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Drift Detection property shape"@en ;
+    rdfs:comment "Checks values of devops:hasDriftDetection. Drift check."@en ;
+    sh:property [ sh:class devops:DriftDetection ;
+            sh:path devops:hasDriftDetection ] ;
+    sh:targetSubjectsOf devops:hasDriftDetection .
+
+shape:hasIaCPlanPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Ia CPlan property shape"@en ;
+    rdfs:comment "Checks values of devops:hasIaCPlan. IaC plan."@en ;
+    sh:property [ sh:class devops:IaCPlan ;
+            sh:path devops:hasIaCPlan ] ;
+    sh:targetSubjectsOf devops:hasIaCPlan .
+
+shape:hasIaCStatePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Ia CState property shape"@en ;
+    rdfs:comment "Checks values of devops:hasIaCState. IaC state."@en ;
+    sh:property [ sh:class devops:IaCState ;
+            sh:path devops:hasIaCState ] ;
+    sh:targetSubjectsOf devops:hasIaCState .
+
+shape:hasJobPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Job property shape"@en ;
+    rdfs:comment "Checks values of devops:hasJob. Stage job."@en ;
+    sh:property [ sh:class devops:PipelineJob ;
+            sh:path devops:hasJob ] ;
+    sh:targetSubjectsOf devops:hasJob .
+
+shape:hasPipelinePolicyPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Pipeline Policy property shape"@en ;
+    rdfs:comment "Checks values of devops:hasPipelinePolicy. Pipeline policy."@en ;
+    sh:property [ sh:class devops:PipelinePolicy ;
+            sh:path devops:hasPipelinePolicy ] ;
+    sh:targetSubjectsOf devops:hasPipelinePolicy .
+
+shape:hasQualityGatePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Quality Gate property shape"@en ;
+    rdfs:comment "Checks values of devops:hasQualityGate. Quality gate."@en ;
+    sh:property [ sh:class devops:QualityGate ;
+            sh:path devops:hasQualityGate ] ;
+    sh:targetSubjectsOf devops:hasQualityGate .
+
+shape:hasReleaseTrainPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Release Train property shape"@en ;
+    rdfs:comment "Checks values of devops:hasReleaseTrain. Release train."@en ;
+    sh:property [ sh:class devops:ReleaseTrain ;
+            sh:path devops:hasReleaseTrain ] ;
+    sh:targetSubjectsOf devops:hasReleaseTrain .
+
+shape:hasRollbackActionPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Rollback Action property shape"@en ;
+    rdfs:comment "Checks values of devops:hasRollbackAction. Rollback action."@en ;
+    sh:property [ sh:class devops:RollbackAction ;
+            sh:path devops:hasRollbackAction ] ;
+    sh:targetSubjectsOf devops:hasRollbackAction .
+
+shape:hasStagePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Stage property shape"@en ;
+    rdfs:comment "Checks values of devops:hasStage. Pipeline stage."@en ;
+    sh:property [ sh:class devops:PipelineStage ;
+            sh:path devops:hasStage ] ;
+    sh:targetSubjectsOf devops:hasStage .
+
+shape:hasStepPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Step property shape"@en ;
+    rdfs:comment "Checks values of devops:hasStep. Job step."@en ;
+    sh:property [ sh:class devops:PipelineStep ;
+            sh:path devops:hasStep ] ;
+    sh:targetSubjectsOf devops:hasStep .
+
+shape:hasTestStagePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Test Stage property shape"@en ;
+    rdfs:comment "Checks values of devops:hasTestStage. Test stage."@en ;
+    sh:property [ sh:class devops:TestStage ;
+            sh:path devops:hasTestStage ] ;
+    sh:targetSubjectsOf devops:hasTestStage .
+
+shape:hasTriggerPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Trigger property shape"@en ;
+    rdfs:comment "Checks values of devops:hasTrigger. Pipeline trigger."@en ;
+    sh:property [ sh:class devops:PipelineTrigger ;
+            sh:path devops:hasTrigger ] ;
+    sh:targetSubjectsOf devops:hasTrigger .
+
+shape:hasVariablePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Variable property shape"@en ;
+    rdfs:comment "Checks values of devops:hasVariable. Variable."@en ;
+    sh:property [ sh:class devops:PipelineVariable ;
+            sh:path devops:hasVariable ] ;
+    sh:targetSubjectsOf devops:hasVariable .
+
+shape:jobNeedsJobPropertyShape a sh:NodeShape ;
+    rdfs:label "Job Needs Job property shape"@en ;
+    rdfs:comment "Checks values of devops:jobNeedsJob. Job dependency."@en ;
+    sh:property [ sh:class devops:PipelineJob ;
+            sh:path devops:jobNeedsJob ] ;
+    sh:targetSubjectsOf devops:jobNeedsJob .
+
+shape:managedByStackPropertyShape a sh:NodeShape ;
+    rdfs:label "Managed By Stack property shape"@en ;
+    rdfs:comment "Checks values of devops:managedByStack. Managing stack."@en ;
+    sh:property [ sh:class devops:IaCStack ;
+            sh:path devops:managedByStack ] ;
+    sh:targetSubjectsOf devops:managedByStack .
+
+shape:planAppliesToPropertyShape a sh:NodeShape ;
+    rdfs:label "Plan Applies To property shape"@en ;
+    rdfs:comment "Checks values of devops:planAppliesTo. Planned change target."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/deploy#InfrastructureResource> ] [ sh:class <https://schema.example.org/se/deploy#Environment> ] [ sh:class devops:IaCStack ] ) ;
+            sh:path devops:planAppliesTo ] ;
+    sh:targetSubjectsOf devops:planAppliesTo .
+
+shape:producedArtifactPropertyShape a sh:NodeShape ;
+    rdfs:label "Produced Artifact property shape"@en ;
+    rdfs:comment "Checks values of devops:producedArtifact. Produced artifact."@en ;
+    sh:property [ sh:class devops:BuildArtifact ;
+            sh:path devops:producedArtifact ] ;
+    sh:targetSubjectsOf devops:producedArtifact .
+
+shape:promotesArtifactPropertyShape a sh:NodeShape ;
+    rdfs:label "Promotes Artifact property shape"@en ;
+    rdfs:comment "Checks values of devops:promotesArtifact. Promoted artifact."@en ;
+    sh:property [ sh:or ( [ sh:class devops:BuildArtifact ] [ sh:class <https://schema.example.org/se/deploy#ReleaseArtifact> ] ) ;
+            sh:path devops:promotesArtifact ] ;
+    sh:targetSubjectsOf devops:promotesArtifact .
+
+shape:referencesSecretPropertyShape a sh:NodeShape ;
+    rdfs:label "References Secret property shape"@en ;
+    rdfs:comment "Checks values of devops:referencesSecret. Secret reference."@en ;
+    sh:property [ sh:or ( [ sh:class devops:SecretReference ] [ sh:class <https://schema.example.org/se/deploy#Secret> ] ) ;
+            sh:path devops:referencesSecret ] ;
+    sh:targetSubjectsOf devops:referencesSecret .
+
+shape:runsOnRunnerPropertyShape a sh:NodeShape ;
+    rdfs:label "Runs On Runner property shape"@en ;
+    rdfs:comment "Checks values of devops:runsOnRunner. Runner."@en ;
+    sh:property [ sh:class devops:BuildRunner ;
+            sh:path devops:runsOnRunner ] ;
+    sh:targetSubjectsOf devops:runsOnRunner .
+
+shape:runsPipelinePropertyShape a sh:NodeShape ;
+    rdfs:label "Runs Pipeline property shape"@en ;
+    rdfs:comment "Checks values of devops:runsPipeline. Pipeline run."@en ;
+    sh:property [ sh:class devops:Pipeline ;
+            sh:path devops:runsPipeline ] ;
+    sh:targetSubjectsOf devops:runsPipeline .
+
+shape:syncsRepositoryPropertyShape a sh:NodeShape ;
+    rdfs:label "Syncs Repository property shape"@en ;
+    rdfs:comment "Checks values of devops:syncsRepository. Synced repository or target."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/code#Repository> ] [ sh:class <https://schema.example.org/se/deploy#DeploymentTarget> ] ) ;
+            sh:path devops:syncsRepository ] ;
+    sh:targetSubjectsOf devops:syncsRepository .
+
+shape:toEnvironmentPropertyShape a sh:NodeShape ;
+    rdfs:label "To Environment property shape"@en ;
+    rdfs:comment "Checks values of devops:toEnvironment. Target environment."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/deploy#Environment> ;
+            sh:path devops:toEnvironment ] ;
+    sh:targetSubjectsOf devops:toEnvironment .
+
+shape:triggeredByCommitPropertyShape a sh:NodeShape ;
+    rdfs:label "Triggered By Commit property shape"@en ;
+    rdfs:comment "Checks values of devops:triggeredByCommit. Source commit."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/code#Commit> ;
+            sh:path devops:triggeredByCommit ] ;
+    sh:targetSubjectsOf devops:triggeredByCommit .
+
+shape:triggeredByPullRequestPropertyShape a sh:NodeShape ;
+    rdfs:label "Triggered By Pull Request property shape"@en ;
+    rdfs:comment "Checks values of devops:triggeredByPullRequest. Pull request."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/code#PullRequest> ;
+            sh:path devops:triggeredByPullRequest ] ;
+    sh:targetSubjectsOf devops:triggeredByPullRequest .
+
+shape:usesBuildCachePropertyShape a sh:NodeShape ;
+    rdfs:label "Uses Build Cache property shape"@en ;
+    rdfs:comment "Checks values of devops:usesBuildCache. Build cache."@en ;
+    sh:property [ sh:class devops:BuildCache ;
+            sh:path devops:usesBuildCache ] ;
+    sh:targetSubjectsOf devops:usesBuildCache .
+
+shape:usesBuildEnvironmentPropertyShape a sh:NodeShape ;
+    rdfs:label "Uses Build Environment property shape"@en ;
+    rdfs:comment "Checks values of devops:usesBuildEnvironment. Build environment."@en ;
+    sh:property [ sh:class devops:BuildEnvironment ;
+            sh:path devops:usesBuildEnvironment ] ;
+    sh:targetSubjectsOf devops:usesBuildEnvironment .
+
+shape:usesConfigAsCodePropertyShape a sh:NodeShape ;
+    rdfs:label "Uses Config As Code property shape"@en ;
+    rdfs:comment "Checks values of devops:usesConfigAsCode. Configuration as code."@en ;
+    sh:property [ sh:class devops:ConfigAsCode ;
+            sh:path devops:usesConfigAsCode ] ;
+    sh:targetSubjectsOf devops:usesConfigAsCode .
+
+shape:usesIaCModulePropertyShape a sh:NodeShape ;
+    rdfs:label "Uses Ia CModule property shape"@en ;
+    rdfs:comment "Checks values of devops:usesIaCModule. IaC module."@en ;
+    sh:property [ sh:class devops:IaCModule ;
+            sh:path devops:usesIaCModule ] ;
+    sh:targetSubjectsOf devops:usesIaCModule .
+

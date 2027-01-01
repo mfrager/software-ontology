@@ -1,0 +1,134 @@
+@prefix domain: <https://schema.example.org/se/domain#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+domain:changesStateOf a owl:ObjectProperty ;
+    rdfs:label "Changes State Of"@en ;
+    rdfs:comment "Changes business state."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first domain:BusinessEvent ;
+            rdf:rest ( domain:BusinessProcess ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/domain> ;
+    rdfs:range domain:BusinessEntity .
+
+domain:containsCapability a owl:ObjectProperty ;
+    rdfs:label "Contains Capability"@en ;
+    rdfs:comment "Capability ownership."@en ;
+    rdfs:domain domain:BusinessDomain ;
+    rdfs:isDefinedBy <https://schema.example.org/se/domain> ;
+    rdfs:range domain:BusinessCapability .
+
+domain:containsDomain a owl:ObjectProperty ;
+    rdfs:label "Contains Domain"@en ;
+    rdfs:comment "Domain containment."@en ;
+    rdfs:domain domain:BusinessDomain ;
+    rdfs:isDefinedBy <https://schema.example.org/se/domain> ;
+    rdfs:range domain:Subdomain .
+
+domain:dependsOnCapability a owl:ObjectProperty ;
+    rdfs:label "Depends On Capability"@en ;
+    rdfs:comment "Capability dependency."@en ;
+    rdfs:domain domain:BusinessCapability ;
+    rdfs:isDefinedBy <https://schema.example.org/se/domain> ;
+    rdfs:range domain:BusinessCapability .
+
+domain:governs a owl:ObjectProperty ;
+    rdfs:label "Governs"@en ;
+    rdfs:comment "Policy scope."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first domain:BusinessPolicy ;
+            rdf:rest ( domain:BusinessRule ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/domain> ;
+    rdfs:range <https://schema.example.org/se/core#KnowledgeObject> .
+
+domain:hasLifecycle a owl:ObjectProperty ;
+    rdfs:label "Has Lifecycle"@en ;
+    rdfs:comment "Lifecycle of entity."@en ;
+    rdfs:domain domain:BusinessEntity ;
+    rdfs:isDefinedBy <https://schema.example.org/se/domain> ;
+    rdfs:range domain:BusinessLifecycle .
+
+domain:hasState a owl:ObjectProperty ;
+    rdfs:label "Has State"@en ;
+    rdfs:comment "State membership."@en ;
+    rdfs:domain domain:BusinessLifecycle ;
+    rdfs:isDefinedBy <https://schema.example.org/se/domain> ;
+    rdfs:range domain:BusinessState .
+
+domain:hasTransition a owl:ObjectProperty ;
+    rdfs:label "Has Transition"@en ;
+    rdfs:comment "Allowed transition."@en ;
+    rdfs:domain domain:BusinessLifecycle ;
+    rdfs:isDefinedBy <https://schema.example.org/se/domain> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/data#Transition> ;
+            rdf:rest ( domain:BusinessTransition ) ] .
+
+domain:measuredBy a owl:ObjectProperty ;
+    rdfs:label "Measured By"@en ;
+    rdfs:comment "Measurement link."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first domain:BusinessObjective ;
+            rdf:rest ( domain:BusinessCapability ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/domain> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/bi#Metric> ;
+            rdf:rest ( domain:BusinessMetric ) ] .
+
+domain:ownsBusinessObject a owl:ObjectProperty ;
+    rdfs:label "Owns Business Object"@en ;
+    rdfs:comment "Ownership."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first domain:BusinessEntity ;
+            rdf:rest ( domain:BusinessActor ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/domain> ;
+    rdfs:range domain:BusinessObject .
+
+domain:participatesInProcess a owl:ObjectProperty ;
+    rdfs:label "Participates In Process"@en ;
+    rdfs:comment "Participation."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first domain:BusinessActor ;
+            rdf:rest ( domain:BusinessRole ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/domain> ;
+    rdfs:range domain:BusinessProcess .
+
+domain:producesOutcome a owl:ObjectProperty ;
+    rdfs:label "Produces Outcome"@en ;
+    rdfs:comment "Result produced."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first domain:BusinessProcess ;
+            rdf:rest ( domain:BusinessCapability ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/domain> ;
+    rdfs:range domain:BusinessOutcome .
+
+domain:realizesCapability a owl:ObjectProperty ;
+    rdfs:label "Realizes Capability"@en ;
+    rdfs:comment "Implements a business capability."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/core#Artifact> ;
+            rdf:rest ( domain:BusinessProcess ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/domain> ;
+    rdfs:range domain:BusinessCapability .
+
+domain:supportsProcess a owl:ObjectProperty ;
+    rdfs:label "Supports Process"@en ;
+    rdfs:comment "Enables a process."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first domain:BusinessCapability ;
+            rdf:rest ( <https://schema.example.org/se/core#Artifact> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/domain> ;
+    rdfs:range domain:BusinessProcess .
+
+domain:triggers a owl:ObjectProperty ;
+    rdfs:label "Triggers"@en ;
+    rdfs:comment "Initiates a process or event."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first domain:BusinessEvent ;
+            rdf:rest ( domain:BusinessProcess ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/domain> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first domain:BusinessProcess ;
+            rdf:rest ( <https://schema.example.org/se/event#EventType> ) ] .
+

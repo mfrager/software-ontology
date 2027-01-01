@@ -1,0 +1,51 @@
+@prefix ex: <https://schema.example.org/examples/geo#> .
+@prefix geo1: <https://schema.example.org/se/geo#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:ex4_GeoCollection a geo1:GeoCollection ;
+    rdfs:label "Example Geo Collection"@en ;
+    rdfs:comment "Example instance of geo:GeoCollection."@en ;
+    geo1:containsPlace ex:ex2_Country .
+
+ex:ex7_Region a geo1:Region ;
+    rdfs:label "Example Region"@en ;
+    rdfs:comment "Example instance of geo:Region."@en ;
+    geo1:hasBoundary ex:ex3_GeoBoundary ;
+    geo1:hasJurisdiction ex:ex6_Jurisdiction .
+
+ex:ex8_ResidencyZone a geo1:ResidencyZone ;
+    rdfs:label "Example Residency Zone"@en ;
+    rdfs:comment "Example instance of geo:ResidencyZone."@en ;
+    geo1:isResidencyZone true .
+
+ex:ex9_BusinessActor a <https://schema.example.org/se/domain#BusinessActor> ;
+    rdfs:label "Example Business Actor"@en ;
+    rdfs:comment "Example instance of domain:BusinessActor."@en ;
+    geo1:hasAddress ex:ex1_Address .
+
+ex:ex1_Address a geo1:Address ;
+    rdfs:label "Example Address"@en ;
+    rdfs:comment "Example instance of geo:Address."@en ;
+    geo1:hasGeoPoint ex:ex5_GeoPoint ;
+    geo1:locatedIn ex:ex2_Country ;
+    geo1:postalCode "example"^^xsd:string .
+
+ex:ex3_GeoBoundary a geo1:GeoBoundary ;
+    rdfs:label "Example Geo Boundary"@en ;
+    rdfs:comment "Example instance of geo:GeoBoundary."@en .
+
+ex:ex5_GeoPoint a geo1:GeoPoint ;
+    rdfs:label "Example Geo Point"@en ;
+    rdfs:comment "Example instance of geo:GeoPoint."@en ;
+    geo1:latitude 0.5 ;
+    geo1:longitude 0.5 .
+
+ex:ex6_Jurisdiction a geo1:Jurisdiction ;
+    rdfs:label "Example Jurisdiction"@en ;
+    rdfs:comment "Example instance of geo:Jurisdiction."@en .
+
+ex:ex2_Country a geo1:Country ;
+    rdfs:label "Example Country"@en ;
+    rdfs:comment "Example instance of geo:Country."@en .
+

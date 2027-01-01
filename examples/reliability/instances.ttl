@@ -1,0 +1,78 @@
+@prefix ex: <https://schema.example.org/examples/reliability#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix reliability: <https://schema.example.org/se/reliability#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:ex13_RuntimeService a <https://schema.example.org/se/runtime#RuntimeService> ;
+    rdfs:label "Example Runtime Service"@en ;
+    rdfs:comment "Example instance of runtime:RuntimeService."@en ;
+    reliability:hasDegradationMode ex:ex5_DegradationMode ;
+    reliability:hasFallbackPolicy ex:ex8_FallbackPolicy ;
+    reliability:hasRetryBudget ex:ex12_RetryBudget ;
+    reliability:testedByChaos ex:ex3_ChaosExperiment .
+
+ex:ex14_Artifact a <https://schema.example.org/se/core#Artifact> ;
+    rdfs:label "Example Artifact"@en ;
+    rdfs:comment "Example instance of core:Artifact."@en ;
+    reliability:hasFailureMode ex:ex6_FailureMode .
+
+ex:ex15_System a <https://schema.example.org/se/architecture#System> ;
+    rdfs:label "Example System"@en ;
+    rdfs:comment "Example instance of architecture:System."@en ;
+    reliability:hasFaultTree ex:ex10_FaultTree .
+
+ex:ex2_Bulkhead a reliability:Bulkhead ;
+    rdfs:label "Example Bulkhead"@en ;
+    rdfs:comment "Example instance of reliability:Bulkhead."@en .
+
+ex:ex7_FailurePropagation a reliability:FailurePropagation ;
+    rdfs:label "Example Failure Propagation"@en ;
+    rdfs:comment "Example instance of reliability:FailurePropagation."@en .
+
+ex:ex10_FaultTree a reliability:FaultTree ;
+    rdfs:label "Example Fault Tree"@en ;
+    rdfs:comment "Example instance of reliability:FaultTree."@en ;
+    reliability:containsFault ex:ex6_FailureMode .
+
+ex:ex11_ResilienceTest a reliability:ResilienceTest ;
+    rdfs:label "Example Resilience Test"@en ;
+    rdfs:comment "Example instance of reliability:ResilienceTest."@en .
+
+ex:ex12_RetryBudget a reliability:RetryBudget ;
+    rdfs:label "Example Retry Budget"@en ;
+    rdfs:comment "Example instance of reliability:RetryBudget."@en ;
+    reliability:retryLimit 1 .
+
+ex:ex1_BlastRadius a reliability:BlastRadius ;
+    rdfs:label "Example Blast Radius"@en ;
+    rdfs:comment "Example instance of reliability:BlastRadius."@en .
+
+ex:ex3_ChaosExperiment a reliability:ChaosExperiment ;
+    rdfs:label "Example Chaos Experiment"@en ;
+    rdfs:comment "Example instance of reliability:ChaosExperiment."@en ;
+    reliability:injectsFault ex:ex9_FaultInjection .
+
+ex:ex4_CircuitBreaker a reliability:CircuitBreaker ;
+    rdfs:label "Example Circuit Breaker"@en ;
+    rdfs:comment "Example instance of reliability:CircuitBreaker."@en .
+
+ex:ex5_DegradationMode a reliability:DegradationMode ;
+    rdfs:label "Example Degradation Mode"@en ;
+    rdfs:comment "Example instance of reliability:DegradationMode."@en .
+
+ex:ex8_FallbackPolicy a reliability:FallbackPolicy ;
+    rdfs:label "Example Fallback Policy"@en ;
+    rdfs:comment "Example instance of reliability:FallbackPolicy."@en .
+
+ex:ex9_FaultInjection a reliability:FaultInjection ;
+    rdfs:label "Example Fault Injection"@en ;
+    rdfs:comment "Example instance of reliability:FaultInjection."@en .
+
+ex:ex6_FailureMode a reliability:FailureMode ;
+    rdfs:label "Example Failure Mode"@en ;
+    rdfs:comment "Example instance of reliability:FailureMode."@en ;
+    reliability:hasBlastRadius ex:ex1_BlastRadius ;
+    reliability:mitigatedBy ex:ex4_CircuitBreaker ;
+    reliability:propagatesTo ex:ex6_FailureMode ;
+    reliability:testedByResilienceTest ex:ex11_ResilienceTest .
+

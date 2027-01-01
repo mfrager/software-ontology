@@ -1,0 +1,104 @@
+@prefix identity: <https://schema.example.org/se/identity#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+identity:authenticatedBy a owl:ObjectProperty ;
+    rdfs:label "Authenticated By"@en ;
+    rdfs:comment "Authenticator."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first identity:AuthenticationEvent ;
+            rdf:rest ( identity:Session ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/identity> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first identity:IdentityProvider ;
+            rdf:rest ( identity:AuthFactor ) ] .
+
+identity:authenticatesAs a owl:ObjectProperty ;
+    rdfs:label "Authenticates As"@en ;
+    rdfs:comment "Authenticated subject."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first identity:Credential ;
+            rdf:rest ( identity:Session ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/identity> ;
+    rdfs:range identity:Subject .
+
+identity:enrolledFactor a owl:ObjectProperty ;
+    rdfs:label "Enrolled Factor"@en ;
+    rdfs:comment "Enrolled factor."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first identity:Subject ;
+            rdf:rest ( identity:UserAccount ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/identity> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first identity:AuthFactor ;
+            rdf:rest ( identity:MFAEnrollment ) ] .
+
+identity:federatesWith a owl:ObjectProperty ;
+    rdfs:label "Federates With"@en ;
+    rdfs:comment "Federation partner."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first identity:IdentityProvider ;
+            rdf:rest ( identity:Subject ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/identity> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first identity:IdentityProvider ;
+            rdf:rest ( identity:Federation ) ] .
+
+identity:hasCredential a owl:ObjectProperty ;
+    rdfs:label "Has Credential"@en ;
+    rdfs:comment "Credential."@en ;
+    rdfs:domain identity:Subject ;
+    rdfs:isDefinedBy <https://schema.example.org/se/identity> ;
+    rdfs:range identity:Credential .
+
+identity:hasRecoveryMethod a owl:ObjectProperty ;
+    rdfs:label "Has Recovery Method"@en ;
+    rdfs:comment "Recovery method."@en ;
+    rdfs:domain identity:UserAccount ;
+    rdfs:isDefinedBy <https://schema.example.org/se/identity> ;
+    rdfs:range identity:RecoveryMethod .
+
+identity:hasSSOConnection a owl:ObjectProperty ;
+    rdfs:label "Has SSOConnection"@en ;
+    rdfs:comment "SSO connection."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first identity:IdentityProvider ;
+            rdf:rest ( <https://schema.example.org/se/domain#BusinessDomain> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/identity> ;
+    rdfs:range identity:SSOConnection .
+
+identity:hasSession a owl:ObjectProperty ;
+    rdfs:label "Has Session"@en ;
+    rdfs:comment "Active session."@en ;
+    rdfs:domain identity:Subject ;
+    rdfs:isDefinedBy <https://schema.example.org/se/identity> ;
+    rdfs:range identity:Session .
+
+identity:issuedToken a owl:ObjectProperty ;
+    rdfs:label "Issued Token"@en ;
+    rdfs:comment "Issued token."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first identity:Session ;
+            rdf:rest ( identity:IdentityProvider ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/identity> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first identity:AccessToken ;
+            rdf:rest ( identity:RefreshToken ) ] .
+
+identity:linkedIdentity a owl:ObjectProperty ;
+    rdfs:label "Linked Identity"@en ;
+    rdfs:comment "Linked subject."@en ;
+    rdfs:domain identity:IdentityLink ;
+    rdfs:isDefinedBy <https://schema.example.org/se/identity> ;
+    rdfs:range identity:Subject .
+
+identity:usesPasswordPolicy a owl:ObjectProperty ;
+    rdfs:label "Uses Password Policy"@en ;
+    rdfs:comment "Password policy."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first identity:UserAccount ;
+            rdf:rest ( identity:IdentityProvider ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/identity> ;
+    rdfs:range identity:PasswordPolicy .
+

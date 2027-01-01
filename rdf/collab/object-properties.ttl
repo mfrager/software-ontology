@@ -1,0 +1,122 @@
+@prefix collab: <https://schema.example.org/se/collab#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+collab:authoredBy a owl:ObjectProperty ;
+    rdfs:label "Authored By"@en ;
+    rdfs:comment "Author."@en ;
+    rdfs:domain collab:Comment ;
+    rdfs:isDefinedBy <https://schema.example.org/se/collab> ;
+    rdfs:range <https://schema.example.org/se/auth#Principal> .
+
+collab:commentOn a owl:ObjectProperty ;
+    rdfs:label "Comment On"@en ;
+    rdfs:comment "Commented object."@en ;
+    rdfs:domain collab:Comment ;
+    rdfs:isDefinedBy <https://schema.example.org/se/collab> ;
+    rdfs:range <https://schema.example.org/se/core#KnowledgeObject> .
+
+collab:follows a owl:ObjectProperty ;
+    rdfs:label "Follows"@en ;
+    rdfs:comment "Followed object."@en ;
+    rdfs:domain collab:Subscription ;
+    rdfs:isDefinedBy <https://schema.example.org/se/collab> ;
+    rdfs:range <https://schema.example.org/se/core#KnowledgeObject> .
+
+collab:hasComment a owl:ObjectProperty ;
+    rdfs:label "Has Comment"@en ;
+    rdfs:comment "Comment."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first collab:Thread ;
+            rdf:rest ( <https://schema.example.org/se/core#KnowledgeObject> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/collab> ;
+    rdfs:range collab:Comment .
+
+collab:hasCursor a owl:ObjectProperty ;
+    rdfs:label "Has Cursor"@en ;
+    rdfs:comment "Live cursor."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first collab:Presence ;
+            rdf:rest ( <https://schema.example.org/se/ui#View> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/collab> ;
+    rdfs:range collab:Cursor .
+
+collab:hasFeed a owl:ObjectProperty ;
+    rdfs:label "Has Feed"@en ;
+    rdfs:comment "Activity feed."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/ui#View> ;
+            rdf:rest ( collab:Subscription ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/collab> ;
+    rdfs:range collab:ActivityFeed .
+
+collab:hasPresence a owl:ObjectProperty ;
+    rdfs:label "Has Presence"@en ;
+    rdfs:comment "Presence state."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/ui#View> ;
+            rdf:rest ( collab:ActivityFeed ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/collab> ;
+    rdfs:range collab:Presence .
+
+collab:hasReaction a owl:ObjectProperty ;
+    rdfs:label "Has Reaction"@en ;
+    rdfs:comment "Reaction."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first collab:Comment ;
+            rdf:rest ( <https://schema.example.org/se/core#KnowledgeObject> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/collab> ;
+    rdfs:range collab:Reaction .
+
+collab:inThread a owl:ObjectProperty ;
+    rdfs:label "In Thread"@en ;
+    rdfs:comment "Thread membership."@en ;
+    rdfs:domain collab:Comment ;
+    rdfs:isDefinedBy <https://schema.example.org/se/collab> ;
+    rdfs:range collab:Thread .
+
+collab:mentions a owl:ObjectProperty ;
+    rdfs:label "Mentions"@en ;
+    rdfs:comment "Mentioned principal."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first collab:Comment ;
+            rdf:rest ( collab:Mention ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/collab> ;
+    rdfs:range <https://schema.example.org/se/auth#Principal> .
+
+collab:presenceUser a owl:ObjectProperty ;
+    rdfs:label "Presence User"@en ;
+    rdfs:comment "Present user."@en ;
+    rdfs:domain collab:Presence ;
+    rdfs:isDefinedBy <https://schema.example.org/se/collab> ;
+    rdfs:range <https://schema.example.org/se/auth#Principal> .
+
+collab:reactsTo a owl:ObjectProperty ;
+    rdfs:label "Reacts To"@en ;
+    rdfs:comment "Reacted object."@en ;
+    rdfs:domain collab:Reaction ;
+    rdfs:isDefinedBy <https://schema.example.org/se/collab> ;
+    rdfs:range <https://schema.example.org/se/core#KnowledgeObject> .
+
+collab:sharePermission a owl:ObjectProperty ;
+    rdfs:label "Share Permission"@en ;
+    rdfs:comment "Share permission."@en ;
+    rdfs:domain collab:ShareLink ;
+    rdfs:isDefinedBy <https://schema.example.org/se/collab> ;
+    rdfs:range collab:SharePermission .
+
+collab:sharedVia a owl:ObjectProperty ;
+    rdfs:label "Shared Via"@en ;
+    rdfs:comment "Share link."@en ;
+    rdfs:domain <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/collab> ;
+    rdfs:range collab:ShareLink .
+
+collab:subscribedBy a owl:ObjectProperty ;
+    rdfs:label "Subscribed By"@en ;
+    rdfs:comment "Subscriber."@en ;
+    rdfs:domain collab:Subscription ;
+    rdfs:isDefinedBy <https://schema.example.org/se/collab> ;
+    rdfs:range <https://schema.example.org/se/auth#Principal> .
+

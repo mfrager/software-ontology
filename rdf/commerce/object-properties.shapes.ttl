@@ -1,0 +1,132 @@
+@prefix commerce: <https://schema.example.org/se/commerce#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/commerce#> .
+
+shape:appliesTaxRulePropertyShape a sh:NodeShape ;
+    rdfs:label "Applies Tax Rule property shape"@en ;
+    rdfs:comment "Checks values of commerce:appliesTaxRule. Tax rule."@en ;
+    sh:property [ sh:class commerce:TaxRule ;
+            sh:path commerce:appliesTaxRule ] ;
+    sh:targetSubjectsOf commerce:appliesTaxRule .
+
+shape:entitlesCapabilityPropertyShape a sh:NodeShape ;
+    rdfs:label "Entitles Capability property shape"@en ;
+    rdfs:comment "Checks values of commerce:entitlesCapability. Enabled capability or feature."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/core#Capability> ] [ sh:class <https://schema.example.org/se/experiment#FeatureFlag> ] ) ;
+            sh:path commerce:entitlesCapability ] ;
+    sh:targetSubjectsOf commerce:entitlesCapability .
+
+shape:grantsEntitlementPropertyShape a sh:NodeShape ;
+    rdfs:label "Grants Entitlement property shape"@en ;
+    rdfs:comment "Checks values of commerce:grantsEntitlement. Entitlement."@en ;
+    sh:property [ sh:class commerce:Entitlement ;
+            sh:path commerce:grantsEntitlement ] ;
+    sh:targetSubjectsOf commerce:grantsEntitlement .
+
+shape:hasBillingAccountPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Billing Account property shape"@en ;
+    rdfs:comment "Checks values of commerce:hasBillingAccount. Billing account."@en ;
+    sh:property [ sh:class commerce:BillingAccount ;
+            sh:path commerce:hasBillingAccount ] ;
+    sh:targetSubjectsOf commerce:hasBillingAccount .
+
+shape:hasInvoicePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Invoice property shape"@en ;
+    rdfs:comment "Checks values of commerce:hasInvoice. Invoice."@en ;
+    sh:property [ sh:class commerce:Invoice ;
+            sh:path commerce:hasInvoice ] ;
+    sh:targetSubjectsOf commerce:hasInvoice .
+
+shape:hasPlanPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Plan property shape"@en ;
+    rdfs:comment "Checks values of commerce:hasPlan. Product plan."@en ;
+    sh:property [ sh:class commerce:Plan ;
+            sh:path commerce:hasPlan ] ;
+    sh:targetSubjectsOf commerce:hasPlan .
+
+shape:hasPricePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Price property shape"@en ;
+    rdfs:comment "Checks values of commerce:hasPrice. Price."@en ;
+    sh:property [ sh:class commerce:Price ;
+            sh:path commerce:hasPrice ] ;
+    sh:targetSubjectsOf commerce:hasPrice .
+
+shape:hasQuotaPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Quota property shape"@en ;
+    rdfs:comment "Checks values of commerce:hasQuota. Quota."@en ;
+    sh:property [ sh:class commerce:Quota ;
+            sh:path commerce:hasQuota ] ;
+    sh:targetSubjectsOf commerce:hasQuota .
+
+shape:hasSubscriptionPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Subscription property shape"@en ;
+    rdfs:comment "Checks values of commerce:hasSubscription. Subscription."@en ;
+    sh:property [ sh:class commerce:Subscription ;
+            sh:path commerce:hasSubscription ] ;
+    sh:targetSubjectsOf commerce:hasSubscription .
+
+shape:invoiceTotalPropertyShape a sh:NodeShape ;
+    rdfs:label "Invoice Total property shape"@en ;
+    rdfs:comment "Checks values of commerce:invoiceTotal. Invoice total."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/measure#MoneyAmount> ;
+            sh:path commerce:invoiceTotal ] ;
+    sh:targetSubjectsOf commerce:invoiceTotal .
+
+shape:measuredByMeterPropertyShape a sh:NodeShape ;
+    rdfs:label "Measured By Meter property shape"@en ;
+    rdfs:comment "Checks values of commerce:measuredByMeter. Meter."@en ;
+    sh:property [ sh:class commerce:Meter ;
+            sh:path commerce:measuredByMeter ] ;
+    sh:targetSubjectsOf commerce:measuredByMeter .
+
+shape:paidByPropertyShape a sh:NodeShape ;
+    rdfs:label "Paid By property shape"@en ;
+    rdfs:comment "Checks values of commerce:paidBy. Payment."@en ;
+    sh:property [ sh:class commerce:Payment ;
+            sh:path commerce:paidBy ] ;
+    sh:targetSubjectsOf commerce:paidBy .
+
+shape:paymentAmountPropertyShape a sh:NodeShape ;
+    rdfs:label "Payment Amount property shape"@en ;
+    rdfs:comment "Checks values of commerce:paymentAmount. Paid amount."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/measure#MoneyAmount> ;
+            sh:path commerce:paymentAmount ] ;
+    sh:targetSubjectsOf commerce:paymentAmount .
+
+shape:priceAmountPropertyShape a sh:NodeShape ;
+    rdfs:label "Price Amount property shape"@en ;
+    rdfs:comment "Checks values of commerce:priceAmount. Amount."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/measure#MoneyAmount> ;
+            sh:path commerce:priceAmount ] ;
+    sh:targetSubjectsOf commerce:priceAmount .
+
+shape:recordsUsagePropertyShape a sh:NodeShape ;
+    rdfs:label "Records Usage property shape"@en ;
+    rdfs:comment "Checks values of commerce:recordsUsage. Usage record."@en ;
+    sh:property [ sh:class commerce:UsageRecord ;
+            sh:path commerce:recordsUsage ] ;
+    sh:targetSubjectsOf commerce:recordsUsage .
+
+shape:refundsPropertyShape a sh:NodeShape ;
+    rdfs:label "Refunds property shape"@en ;
+    rdfs:comment "Checks values of commerce:refunds. Refunded payment."@en ;
+    sh:property [ sh:or ( [ sh:class commerce:Payment ] [ sh:class commerce:Invoice ] ) ;
+            sh:path commerce:refunds ] ;
+    sh:targetSubjectsOf commerce:refunds .
+
+shape:subscribesToPlanPropertyShape a sh:NodeShape ;
+    rdfs:label "Subscribes To Plan property shape"@en ;
+    rdfs:comment "Checks values of commerce:subscribesToPlan. Subscribed plan."@en ;
+    sh:property [ sh:class commerce:Plan ;
+            sh:path commerce:subscribesToPlan ] ;
+    sh:targetSubjectsOf commerce:subscribesToPlan .
+
+shape:usageQuantityPropertyShape a sh:NodeShape ;
+    rdfs:label "Usage Quantity property shape"@en ;
+    rdfs:comment "Checks values of commerce:usageQuantity. Usage amount."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/measure#Quantity> ;
+            sh:path commerce:usageQuantity ] ;
+    sh:targetSubjectsOf commerce:usageQuantity .
+

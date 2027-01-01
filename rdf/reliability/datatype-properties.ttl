@@ -1,0 +1,12 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix reliability: <https://schema.example.org/se/reliability#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+reliability:retryLimit a owl:DatatypeProperty ;
+    rdfs:label "Retry Limit"@en ;
+    rdfs:comment "Maximum retries."@en ;
+    rdfs:domain reliability:RetryBudget ;
+    rdfs:isDefinedBy <https://schema.example.org/se/reliability> ;
+    rdfs:range xsd:integer .
+

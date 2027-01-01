@@ -1,0 +1,15 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://schema.example.org/se/collab> a owl:Ontology ;
+    rdfs:label "Collaboration"@en ;
+    dct:description "Model comments, threads, mentions, reactions, sharing, presence, subscriptions, and activity feeds."@en ;
+    dct:title "Collaboration"@en ;
+    rdfs:comment "Model comments, threads, mentions, reactions, sharing, presence, subscriptions, and activity feeds."@en ;
+    owl:imports <https://schema.example.org/se/auth>,
+        <https://schema.example.org/se/core>,
+        <https://schema.example.org/se/ui> ;
+    owl:versionIRI <https://schema.example.org/se/collab/1.0.0> ;
+    owl:versionInfo "1.0.0" .
+

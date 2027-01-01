@@ -1,0 +1,412 @@
+@prefix event: <https://schema.example.org/se/event#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+event:about a owl:ObjectProperty ;
+    rdfs:label "About"@en ;
+    rdfs:comment "Subject entity."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first event:ActivityRecord ;
+            rdf:rest ( event:Event ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:range <https://schema.example.org/se/core#KnowledgeObject> .
+
+event:assignedByRule a owl:ObjectProperty ;
+    rdfs:label "Assigned By Rule"@en ;
+    rdfs:comment "Assignment rule."@en ;
+    rdfs:domain event:HumanTask ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:range event:AssigneeRule .
+
+event:assignedTo a owl:ObjectProperty ;
+    rdfs:label "Assigned To"@en ;
+    rdfs:comment "Task assignee."@en ;
+    rdfs:domain event:HumanTask ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/auth#Principal> ;
+            rdf:rest ( <https://schema.example.org/se/auth#Role> <https://schema.example.org/se/agent#Role> ) ] .
+
+event:branchesTo a owl:ObjectProperty ;
+    rdfs:label "Branches To"@en ;
+    rdfs:comment "Branch target."@en ;
+    rdfs:domain event:WorkflowStep ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first event:WorkflowBranch ;
+            rdf:rest ( event:WorkflowStep ) ] .
+
+event:catalogOwner a owl:ObjectProperty ;
+    rdfs:label "Catalog Owner"@en ;
+    rdfs:comment "Catalog owner."@en ;
+    rdfs:domain event:EventCatalogEntry ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:range prov:Agent .
+
+event:compensatesFor a owl:ObjectProperty ;
+    rdfs:label "Compensates For"@en ;
+    rdfs:comment "Compensated action."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first event:WorkflowCompensation ;
+            rdf:rest ( event:CompensationAction ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first event:WorkflowStep ;
+            rdf:rest ( event:EventType ) ] .
+
+event:consumedBy a owl:ObjectProperty ;
+    rdfs:label "Consumed By"@en ;
+    rdfs:comment "Consumer."@en ;
+    rdfs:domain event:EventType ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:range event:EventConsumer .
+
+event:consumesEvent a owl:ObjectProperty ;
+    rdfs:label "Consumes Event"@en ;
+    rdfs:comment "Consumed event."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first event:WorkflowStep ;
+            rdf:rest ( event:WorkflowTrigger ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:range event:EventType .
+
+event:deliversVia a owl:ObjectProperty ;
+    rdfs:label "Delivers Via"@en ;
+    rdfs:comment "Channel."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first event:NotificationRule ;
+            rdf:rest ( event:Notification ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:range event:DeliveryChannel .
+
+event:deliverySemantics a owl:ObjectProperty ;
+    rdfs:label "Delivery Semantics"@en ;
+    rdfs:comment "Delivery guarantee."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first event:Subscription ;
+            rdf:rest ( event:EventChannel ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:range event:DeliverySemantics .
+
+event:eventVersion a owl:ObjectProperty ;
+    rdfs:label "Event Version"@en ;
+    rdfs:comment "Schema version."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first event:EventType ;
+            rdf:rest ( event:EventSchema ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:range <https://schema.example.org/se/core#Version> .
+
+event:executes a owl:ObjectProperty ;
+    rdfs:label "Executes"@en ;
+    rdfs:comment "Executed action."@en ;
+    rdfs:domain event:WorkflowStep ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:range event:WorkflowAction .
+
+event:handledBy a owl:ObjectProperty ;
+    rdfs:label "Handled By"@en ;
+    rdfs:comment "Handler."@en ;
+    rdfs:domain event:EventType ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:range event:EventHandler .
+
+event:hasActivityType a owl:ObjectProperty ;
+    rdfs:label "Has Activity Type"@en ;
+    rdfs:comment "Activity category."@en ;
+    rdfs:domain event:ActivityRecord ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:range event:ActivityType .
+
+event:hasCatalogEntry a owl:ObjectProperty ;
+    rdfs:label "Has Catalog Entry"@en ;
+    rdfs:comment "Catalog entry."@en ;
+    rdfs:domain event:EventType ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:range event:EventCatalogEntry .
+
+event:hasCompensation a owl:ObjectProperty ;
+    rdfs:label "Has Compensation"@en ;
+    rdfs:comment "Compensation action."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first event:EventType ;
+            rdf:rest ( event:WorkflowStep ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:range event:CompensationAction .
+
+event:hasCondition a owl:ObjectProperty ;
+    rdfs:label "Has Condition"@en ;
+    rdfs:comment "Condition."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first event:WorkflowStep ;
+            rdf:rest ( event:WorkflowBranch ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:range event:WorkflowCondition .
+
+event:hasDeadLetterQueue a owl:ObjectProperty ;
+    rdfs:label "Has Dead Letter Queue"@en ;
+    rdfs:comment "Dead-letter target."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first event:Subscription ;
+            rdf:rest ( event:EventChannel ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:range event:DeadLetterQueue .
+
+event:hasEscalationPolicy a owl:ObjectProperty ;
+    rdfs:label "Has Escalation Policy"@en ;
+    rdfs:comment "Escalation policy."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first event:HumanTask ;
+            rdf:rest ( event:WorkflowApproval ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first event:EscalationPolicy ;
+            rdf:rest ( <https://schema.example.org/se/runtime#EscalationPolicy> ) ] .
+
+event:hasFailure a owl:ObjectProperty ;
+    rdfs:label "Has Failure"@en ;
+    rdfs:comment "Failure."@en ;
+    rdfs:domain event:WorkflowInstance ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:range event:WorkflowFailure .
+
+event:hasIdempotencyRule a owl:ObjectProperty ;
+    rdfs:label "Has Idempotency Rule"@en ;
+    rdfs:comment "Idempotency rule."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first event:EventType ;
+            rdf:rest ( event:EventHandler ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:range event:IdempotencyRule .
+
+event:hasOrderingRule a owl:ObjectProperty ;
+    rdfs:label "Has Ordering Rule"@en ;
+    rdfs:comment "Ordering rule."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first event:EventType ;
+            rdf:rest ( event:EventChannel ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:range event:OrderingRule .
+
+event:hasProcessManager a owl:ObjectProperty ;
+    rdfs:label "Has Process Manager"@en ;
+    rdfs:comment "Process manager."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first event:EventType ;
+            rdf:rest ( event:WorkflowDefinition ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:range event:ProcessManager .
+
+event:hasProjection a owl:ObjectProperty ;
+    rdfs:label "Has Projection"@en ;
+    rdfs:comment "Derived projection."@en ;
+    rdfs:domain event:EventType ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:range event:Projection .
+
+event:hasResult a owl:ObjectProperty ;
+    rdfs:label "Has Result"@en ;
+    rdfs:comment "Result."@en ;
+    rdfs:domain event:WorkflowInstance ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:range event:WorkflowResult .
+
+event:hasRetryPolicy a owl:ObjectProperty ;
+    rdfs:label "Has Retry Policy"@en ;
+    rdfs:comment "Retry policy."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first event:Subscription ;
+            rdf:rest ( event:EventHandler event:EventChannel ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:range event:RetryPolicy .
+
+event:hasSchema a owl:ObjectProperty ;
+    rdfs:label "Has Schema"@en ;
+    rdfs:comment "Event payload schema."@en ;
+    rdfs:domain event:EventType ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:range event:EventSchema .
+
+event:hasSnapshot a owl:ObjectProperty ;
+    rdfs:label "Has Snapshot"@en ;
+    rdfs:comment "Snapshot."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first event:EventStore ;
+            rdf:rest ( event:Projection ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:range event:EventSnapshot .
+
+event:hasStep a owl:ObjectProperty ;
+    rdfs:label "Has Step"@en ;
+    rdfs:comment "Step membership."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first event:Workflow ;
+            rdf:rest ( event:WorkflowDefinition ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:range event:WorkflowStep .
+
+event:hasUpcastRule a owl:ObjectProperty ;
+    rdfs:label "Has Upcast Rule"@en ;
+    rdfs:comment "Upcast rule."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first event:EventSchema ;
+            rdf:rest ( event:EventType ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:range event:SchemaUpcastRule .
+
+event:joinsWith a owl:ObjectProperty ;
+    rdfs:label "Joins With"@en ;
+    rdfs:comment "Join target."@en ;
+    rdfs:domain event:WorkflowJoin ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:range event:WorkflowStep .
+
+event:notificationTemplate a owl:ObjectProperty ;
+    rdfs:label "Notification Template"@en ;
+    rdfs:comment "Notification content."@en ;
+    rdfs:domain event:NotificationRule ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/ui#ViewTemplate> ;
+            rdf:rest ( <https://schema.example.org/se/documentation#DocumentationPage> ) ] .
+
+event:notifies a owl:ObjectProperty ;
+    rdfs:label "Notifies"@en ;
+    rdfs:comment "Recipient."@en ;
+    rdfs:domain event:NotificationRule ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/auth#Principal> ;
+            rdf:rest ( <https://schema.example.org/se/domain#BusinessRole> ) ] .
+
+event:performedBy a owl:ObjectProperty ;
+    rdfs:label "Performed By"@en ;
+    rdfs:comment "Actor."@en ;
+    rdfs:domain event:ActivityRecord ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/auth#Principal> ;
+            rdf:rest ( prov:Agent ) ] .
+
+event:producedBy a owl:ObjectProperty ;
+    rdfs:label "Produced By"@en ;
+    rdfs:comment "Producer."@en ;
+    rdfs:domain event:EventType ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:range event:EventProducer .
+
+event:producesEvent a owl:ObjectProperty ;
+    rdfs:label "Produces Event"@en ;
+    rdfs:comment "Produced event."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first event:WorkflowStep ;
+            rdf:rest ( event:WorkflowAction ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:range event:EventType .
+
+event:projectsTo a owl:ObjectProperty ;
+    rdfs:label "Projects To"@en ;
+    rdfs:comment "Projection target."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first event:Subscription ;
+            rdf:rest ( event:EventProjection ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first event:Projection ;
+            rdf:rest ( <https://schema.example.org/se/ui#View> <https://schema.example.org/se/data#ReadModel> ) ] .
+
+event:requiredPermission a owl:ObjectProperty ;
+    rdfs:label "Required Permission"@en ;
+    rdfs:comment "Authorization requirement."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first event:Subscription ;
+            rdf:rest ( event:EventType ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:range <https://schema.example.org/se/auth#Permission> .
+
+event:runsInParallelWith a owl:ObjectProperty ;
+    rdfs:label "Runs In Parallel With"@en ;
+    rdfs:comment "Parallel relation."@en ;
+    rdfs:domain event:WorkflowStep ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:range event:WorkflowStep .
+
+event:snapshotOf a owl:ObjectProperty ;
+    rdfs:label "Snapshot Of"@en ;
+    rdfs:comment "Snapshot source."@en ;
+    rdfs:domain event:EventSnapshot ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first event:EventStore ;
+            rdf:rest ( <https://schema.example.org/se/bi#QueryDefinition> ) ] .
+
+event:subscribesTo a owl:ObjectProperty ;
+    rdfs:label "Subscribes To"@en ;
+    rdfs:comment "Subscribed event types."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first event:Subscription ;
+            rdf:rest ( <https://schema.example.org/se/ui#View> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:range event:EventType .
+
+event:triggerEvent a owl:ObjectProperty ;
+    rdfs:label "Trigger Event"@en ;
+    rdfs:comment "Event trigger."@en ;
+    rdfs:domain event:WorkflowTrigger ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:range event:EventType .
+
+event:triggeredBy a owl:ObjectProperty ;
+    rdfs:label "Triggered By"@en ;
+    rdfs:comment "Trigger."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first event:Workflow ;
+            rdf:rest ( event:WorkflowDefinition ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:range event:WorkflowTrigger .
+
+event:triggeredByEvent a owl:ObjectProperty ;
+    rdfs:label "Triggered By Event"@en ;
+    rdfs:comment "Triggering event."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first event:NotificationRule ;
+            rdf:rest ( event:ActivityType ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:range event:EventType .
+
+event:upcastFromVersion a owl:ObjectProperty ;
+    rdfs:label "Upcast From Version"@en ;
+    rdfs:comment "Source version."@en ;
+    rdfs:domain event:SchemaUpcastRule ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/core#Version> ;
+            rdf:rest ( event:EventSchema ) ] .
+
+event:upcastToVersion a owl:ObjectProperty ;
+    rdfs:label "Upcast To Version"@en ;
+    rdfs:comment "Target version."@en ;
+    rdfs:domain event:SchemaUpcastRule ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/core#Version> ;
+            rdf:rest ( event:EventSchema ) ] .
+
+event:usesVariable a owl:ObjectProperty ;
+    rdfs:label "Uses Variable"@en ;
+    rdfs:comment "Variable."@en ;
+    rdfs:domain event:WorkflowStep ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:range event:WorkflowVariable .
+
+event:waitsFor a owl:ObjectProperty ;
+    rdfs:label "Waits For"@en ;
+    rdfs:comment "Wait condition."@en ;
+    rdfs:domain event:WorkflowStep ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first event:EventType ;
+            rdf:rest ( event:WorkflowStep ) ] .
+

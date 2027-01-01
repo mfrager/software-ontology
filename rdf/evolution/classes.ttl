@@ -1,0 +1,148 @@
+@prefix evolution: <https://schema.example.org/se/evolution#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+evolution:CandidateVersion a owl:Class ;
+    rdfs:label "Candidate Version"@en ;
+    rdfs:comment "Candidate revision under evaluation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/evolution> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Version> .
+
+evolution:ContractMutation a owl:Class ;
+    rdfs:label "Contract Mutation"@en ;
+    rdfs:comment "Change to a contract."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/evolution> ;
+    rdfs:subClassOf evolution:Mutation .
+
+evolution:EvaluationCase a owl:Class ;
+    rdfs:label "Evaluation Case"@en ;
+    rdfs:comment "One evaluation task."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/evolution> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+evolution:EvaluationDataset a owl:Class ;
+    rdfs:label "Evaluation Dataset"@en ;
+    rdfs:comment "Set of evaluation cases."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/evolution> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+evolution:EvaluationRun a owl:Class ;
+    rdfs:label "Evaluation Run"@en ;
+    rdfs:comment "Execution of an evaluation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/evolution> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+evolution:EvolutionLineage a owl:Class ;
+    rdfs:label "Evolution Lineage"@en ;
+    rdfs:comment "Lineage across evolution steps."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/evolution> ;
+    rdfs:subClassOf <https://schema.example.org/se/governance#ArtifactLineage> .
+
+evolution:EvolutionProcess a owl:Class ;
+    rdfs:label "Evolution Process"@en ;
+    rdfs:comment "Overall improvement process."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/evolution> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+evolution:FeedbackRecord a owl:Class ;
+    rdfs:label "Feedback Record"@en ;
+    rdfs:comment "Feedback used for improvement."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/evolution> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+evolution:FitnessMetric a owl:Class ;
+    rdfs:label "Fitness Metric"@en ;
+    rdfs:comment "Optimization measure."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/evolution> ;
+    rdfs:subClassOf <https://schema.example.org/se/quality#QualityMetric> .
+
+evolution:FitnessProfile a owl:Class ;
+    rdfs:label "Fitness Profile"@en ;
+    rdfs:comment "Multi-dimensional fitness result."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/evolution> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+evolution:MutationOperator a owl:Class ;
+    rdfs:label "Mutation Operator"@en ;
+    rdfs:comment "Method that produces a mutation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/evolution> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+evolution:OptimizationExperiment a owl:Class ;
+    rdfs:label "Optimization Experiment"@en ;
+    rdfs:comment "One experiment."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/evolution> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+evolution:ParetoFrontier a owl:Class ;
+    rdfs:label "Pareto Frontier"@en ;
+    rdfs:comment "Set of non-dominated candidates."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/evolution> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+evolution:Promotion a owl:Class ;
+    rdfs:label "Promotion"@en ;
+    rdfs:comment "Promotion decision."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/evolution> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+evolution:PromptMutation a owl:Class ;
+    rdfs:label "Prompt Mutation"@en ;
+    rdfs:comment "Change to a prompt."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/evolution> ;
+    rdfs:subClassOf evolution:Mutation .
+
+evolution:Regression a owl:Class ;
+    rdfs:label "Regression"@en ;
+    rdfs:comment "Loss of performance."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/evolution> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+evolution:RoleCreation a owl:Class ;
+    rdfs:label "Role Creation"@en ;
+    rdfs:comment "Create a role."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/evolution> ;
+    rdfs:subClassOf evolution:Mutation .
+
+evolution:RoleMerge a owl:Class ;
+    rdfs:label "Role Merge"@en ;
+    rdfs:comment "Merge roles."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/evolution> ;
+    rdfs:subClassOf evolution:Mutation .
+
+evolution:RoleRetirement a owl:Class ;
+    rdfs:label "Role Retirement"@en ;
+    rdfs:comment "Retire a role."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/evolution> ;
+    rdfs:subClassOf evolution:Mutation .
+
+evolution:RoleSplit a owl:Class ;
+    rdfs:label "Role Split"@en ;
+    rdfs:comment "Split one role into several."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/evolution> ;
+    rdfs:subClassOf evolution:Mutation .
+
+evolution:Rollback a owl:Class ;
+    rdfs:label "Rollback"@en ;
+    rdfs:comment "Reversion to a previous version."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/evolution> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+evolution:ToolMutation a owl:Class ;
+    rdfs:label "Tool Mutation"@en ;
+    rdfs:comment "Change to a tool set."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/evolution> ;
+    rdfs:subClassOf evolution:Mutation .
+
+evolution:WorkflowMutation a owl:Class ;
+    rdfs:label "Workflow Mutation"@en ;
+    rdfs:comment "Change to a workflow."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/evolution> ;
+    rdfs:subClassOf evolution:Mutation .
+
+evolution:Mutation a owl:Class ;
+    rdfs:label "Mutation"@en ;
+    rdfs:comment "Proposed change to knowledge, role, template, or system."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/evolution> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+

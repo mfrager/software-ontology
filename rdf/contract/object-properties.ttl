@@ -1,0 +1,219 @@
+@prefix contract: <https://schema.example.org/se/contract#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+contract:assumes a owl:ObjectProperty ;
+    rdfs:label "Assumes"@en ;
+    rdfs:comment "Contract assumption."@en ;
+    rdfs:domain contract:Contract ;
+    rdfs:isDefinedBy <https://schema.example.org/se/contract> ;
+    rdfs:range contract:ContractAssumption .
+
+contract:compatibleWithContract a owl:ObjectProperty,
+        owl:SymmetricProperty ;
+    rdfs:label "Compatible With Contract"@en ;
+    rdfs:comment "Compatible contracts."@en ;
+    rdfs:domain contract:Contract ;
+    rdfs:isDefinedBy <https://schema.example.org/se/contract> ;
+    rdfs:range contract:Contract .
+
+contract:compatibleWithVersion a owl:ObjectProperty ;
+    rdfs:label "Compatible With Version"@en ;
+    rdfs:comment "Compatible interface version."@en ;
+    rdfs:domain contract:InterfaceVersion ;
+    rdfs:isDefinedBy <https://schema.example.org/se/contract> ;
+    rdfs:range contract:InterfaceVersion .
+
+contract:consumes a owl:ObjectProperty ;
+    rdfs:label "Consumes"@en ;
+    rdfs:comment "Consumed interface."@en ;
+    rdfs:domain <https://schema.example.org/se/core#Artifact> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/contract> ;
+    rdfs:range contract:Interface .
+
+contract:contractVersion a owl:ObjectProperty ;
+    rdfs:label "Contract Version"@en ;
+    rdfs:comment "Contract version."@en ;
+    rdfs:domain contract:Contract ;
+    rdfs:isDefinedBy <https://schema.example.org/se/contract> ;
+    rdfs:range <https://schema.example.org/se/core#Version> .
+
+contract:exposes a owl:ObjectProperty ;
+    rdfs:label "Exposes"@en ;
+    rdfs:comment "Exposed interface; subproperty of `core:hasInterface`."@en ;
+    rdfs:domain <https://schema.example.org/se/core#Artifact> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/contract> ;
+    rdfs:range contract:Interface ;
+    rdfs:subPropertyOf <https://schema.example.org/se/core#hasInterface> .
+
+contract:guarantees a owl:ObjectProperty ;
+    rdfs:label "Guarantees"@en ;
+    rdfs:comment "Contract guarantee."@en ;
+    rdfs:domain contract:Contract ;
+    rdfs:isDefinedBy <https://schema.example.org/se/contract> ;
+    rdfs:range contract:ContractGuarantee .
+
+contract:hasConstraint a owl:ObjectProperty ;
+    rdfs:label "Has Constraint"@en ;
+    rdfs:comment "Constraint."@en ;
+    rdfs:domain contract:Contract ;
+    rdfs:isDefinedBy <https://schema.example.org/se/contract> ;
+    rdfs:range <https://schema.example.org/se/core#Constraint> .
+
+contract:hasErrorBehavior a owl:ObjectProperty ;
+    rdfs:label "Has Error Behavior"@en ;
+    rdfs:comment "Failure contract."@en ;
+    rdfs:domain contract:Contract ;
+    rdfs:isDefinedBy <https://schema.example.org/se/contract> ;
+    rdfs:range contract:ErrorContract .
+
+contract:hasInput a owl:ObjectProperty ;
+    rdfs:label "Has Input"@en ;
+    rdfs:comment "Accepted input."@en ;
+    rdfs:domain contract:Interface ;
+    rdfs:isDefinedBy <https://schema.example.org/se/contract> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first contract:DataContract ;
+            rdf:rest ( contract:Schema ) ] .
+
+contract:hasInterfaceVersion a owl:ObjectProperty ;
+    rdfs:label "Has Interface Version"@en ;
+    rdfs:comment "Interface version."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first contract:Interface ;
+            rdf:rest ( contract:Contract ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/contract> ;
+    rdfs:range contract:InterfaceVersion .
+
+contract:hasInvariant a owl:ObjectProperty ;
+    rdfs:label "Has Invariant"@en ;
+    rdfs:comment "Invariant."@en ;
+    rdfs:domain contract:Contract ;
+    rdfs:isDefinedBy <https://schema.example.org/se/contract> ;
+    rdfs:range <https://schema.example.org/se/core#Invariant> .
+
+contract:hasLivenessObligation a owl:ObjectProperty ;
+    rdfs:label "Has Liveness Obligation"@en ;
+    rdfs:comment "Liveness obligation."@en ;
+    rdfs:domain contract:TemporalContract ;
+    rdfs:isDefinedBy <https://schema.example.org/se/contract> ;
+    rdfs:range contract:LivenessObligation .
+
+contract:hasOutput a owl:ObjectProperty ;
+    rdfs:label "Has Output"@en ;
+    rdfs:comment "Produced output."@en ;
+    rdfs:domain contract:Interface ;
+    rdfs:isDefinedBy <https://schema.example.org/se/contract> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first contract:DataContract ;
+            rdf:rest ( contract:Schema ) ] .
+
+contract:hasPort a owl:ObjectProperty ;
+    rdfs:label "Has Port"@en ;
+    rdfs:comment "Port."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first contract:Interface ;
+            rdf:rest ( <https://schema.example.org/se/core#Artifact> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/contract> ;
+    rdfs:range <https://schema.example.org/se/core#Port> .
+
+contract:hasPostcondition a owl:ObjectProperty ;
+    rdfs:label "Has Postcondition"@en ;
+    rdfs:comment "Postcondition."@en ;
+    rdfs:domain contract:Contract ;
+    rdfs:isDefinedBy <https://schema.example.org/se/contract> ;
+    rdfs:range contract:Postcondition .
+
+contract:hasPrecondition a owl:ObjectProperty ;
+    rdfs:label "Has Precondition"@en ;
+    rdfs:comment "Precondition."@en ;
+    rdfs:domain contract:Contract ;
+    rdfs:isDefinedBy <https://schema.example.org/se/contract> ;
+    rdfs:range contract:Precondition .
+
+contract:hasProperty a owl:ObjectProperty ;
+    rdfs:label "Has Property"@en ;
+    rdfs:comment "Schema property."@en ;
+    rdfs:domain contract:Schema ;
+    rdfs:isDefinedBy <https://schema.example.org/se/contract> ;
+    rdfs:range contract:SchemaProperty .
+
+contract:hasProtocol a owl:ObjectProperty ;
+    rdfs:label "Has Protocol"@en ;
+    rdfs:comment "Protocol."@en ;
+    rdfs:domain contract:Contract ;
+    rdfs:isDefinedBy <https://schema.example.org/se/contract> ;
+    rdfs:range contract:Protocol .
+
+contract:hasSafetyObligation a owl:ObjectProperty ;
+    rdfs:label "Has Safety Obligation"@en ;
+    rdfs:comment "Safety obligation."@en ;
+    rdfs:domain contract:TemporalContract ;
+    rdfs:isDefinedBy <https://schema.example.org/se/contract> ;
+    rdfs:range contract:SafetyObligation .
+
+contract:hasTemporalObligation a owl:ObjectProperty ;
+    rdfs:label "Has Temporal Obligation"@en ;
+    rdfs:comment "Temporal obligation."@en ;
+    rdfs:domain contract:TemporalContract ;
+    rdfs:isDefinedBy <https://schema.example.org/se/contract> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first contract:SafetyObligation ;
+            rdf:rest ( contract:LivenessObligation ) ] .
+
+contract:inputPort a owl:ObjectProperty ;
+    rdfs:label "Input Port"@en ;
+    rdfs:comment "Input port."@en ;
+    rdfs:domain contract:Contract ;
+    rdfs:isDefinedBy <https://schema.example.org/se/contract> ;
+    rdfs:range contract:InputPort .
+
+contract:outputPort a owl:ObjectProperty ;
+    rdfs:label "Output Port"@en ;
+    rdfs:comment "Output port."@en ;
+    rdfs:domain contract:Contract ;
+    rdfs:isDefinedBy <https://schema.example.org/se/contract> ;
+    rdfs:range contract:OutputPort .
+
+contract:parentSchema a owl:ObjectProperty ;
+    rdfs:label "Parent Schema"@en ;
+    rdfs:comment "Schema inheritance."@en ;
+    rdfs:domain contract:Schema ;
+    rdfs:isDefinedBy <https://schema.example.org/se/contract> ;
+    rdfs:range contract:Schema .
+
+contract:propertyType a owl:ObjectProperty ;
+    rdfs:label "Property Type"@en ;
+    rdfs:comment "Property type."@en ;
+    rdfs:domain contract:SchemaProperty ;
+    rdfs:isDefinedBy <https://schema.example.org/se/contract> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/data#DataType> ;
+            rdf:rest ( contract:Schema ) ] .
+
+contract:refinedBy a owl:ObjectProperty ;
+    rdfs:label "Refined By"@en ;
+    rdfs:comment "Refining contract."@en ;
+    rdfs:domain contract:Contract ;
+    rdfs:isDefinedBy <https://schema.example.org/se/contract> ;
+    rdfs:range contract:Contract .
+
+contract:refinesContract a owl:ObjectProperty ;
+    rdfs:label "Refines Contract"@en ;
+    rdfs:comment "Refined contract."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first contract:Contract ;
+            rdf:rest ( contract:RefinementLink ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/contract> ;
+    rdfs:range contract:Contract .
+
+contract:underCondition a owl:ObjectProperty ;
+    rdfs:label "Under Condition"@en ;
+    rdfs:comment "Condition under which guarantee holds."@en ;
+    rdfs:domain contract:ContractGuarantee ;
+    rdfs:isDefinedBy <https://schema.example.org/se/contract> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first contract:ContractAssumption ;
+            rdf:rest ( <https://schema.example.org/se/core#Constraint> ) ] .
+

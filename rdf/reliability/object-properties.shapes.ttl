@@ -1,0 +1,90 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix reliability: <https://schema.example.org/se/reliability#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/reliability#> .
+
+shape:containsFaultPropertyShape a sh:NodeShape ;
+    rdfs:label "Contains Fault property shape"@en ;
+    rdfs:comment "Checks values of reliability:containsFault. Fault in tree."@en ;
+    sh:property [ sh:class reliability:FailureMode ;
+            sh:path reliability:containsFault ] ;
+    sh:targetSubjectsOf reliability:containsFault .
+
+shape:hasBlastRadiusPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Blast Radius property shape"@en ;
+    rdfs:comment "Checks values of reliability:hasBlastRadius. Blast radius."@en ;
+    sh:property [ sh:class reliability:BlastRadius ;
+            sh:path reliability:hasBlastRadius ] ;
+    sh:targetSubjectsOf reliability:hasBlastRadius .
+
+shape:hasDegradationModePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Degradation Mode property shape"@en ;
+    rdfs:comment "Checks values of reliability:hasDegradationMode. Degradation mode."@en ;
+    sh:property [ sh:class reliability:DegradationMode ;
+            sh:path reliability:hasDegradationMode ] ;
+    sh:targetSubjectsOf reliability:hasDegradationMode .
+
+shape:hasFailureModePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Failure Mode property shape"@en ;
+    rdfs:comment "Checks values of reliability:hasFailureMode. Failure mode."@en ;
+    sh:property [ sh:class reliability:FailureMode ;
+            sh:path reliability:hasFailureMode ] ;
+    sh:targetSubjectsOf reliability:hasFailureMode .
+
+shape:hasFallbackPolicyPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Fallback Policy property shape"@en ;
+    rdfs:comment "Checks values of reliability:hasFallbackPolicy. Fallback policy."@en ;
+    sh:property [ sh:class reliability:FallbackPolicy ;
+            sh:path reliability:hasFallbackPolicy ] ;
+    sh:targetSubjectsOf reliability:hasFallbackPolicy .
+
+shape:hasFaultTreePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Fault Tree property shape"@en ;
+    rdfs:comment "Checks values of reliability:hasFaultTree. Fault tree."@en ;
+    sh:property [ sh:class reliability:FaultTree ;
+            sh:path reliability:hasFaultTree ] ;
+    sh:targetSubjectsOf reliability:hasFaultTree .
+
+shape:hasRetryBudgetPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Retry Budget property shape"@en ;
+    rdfs:comment "Checks values of reliability:hasRetryBudget. Retry budget."@en ;
+    sh:property [ sh:class reliability:RetryBudget ;
+            sh:path reliability:hasRetryBudget ] ;
+    sh:targetSubjectsOf reliability:hasRetryBudget .
+
+shape:injectsFaultPropertyShape a sh:NodeShape ;
+    rdfs:label "Injects Fault property shape"@en ;
+    rdfs:comment "Checks values of reliability:injectsFault. Injected fault."@en ;
+    sh:property [ sh:class reliability:FaultInjection ;
+            sh:path reliability:injectsFault ] ;
+    sh:targetSubjectsOf reliability:injectsFault .
+
+shape:mitigatedByPropertyShape a sh:NodeShape ;
+    rdfs:label "Mitigated By property shape"@en ;
+    rdfs:comment "Checks values of reliability:mitigatedBy. Mitigation."@en ;
+    sh:property [ sh:or ( [ sh:class reliability:CircuitBreaker ] [ sh:class reliability:Bulkhead ] [ sh:class reliability:FallbackPolicy ] ) ;
+            sh:path reliability:mitigatedBy ] ;
+    sh:targetSubjectsOf reliability:mitigatedBy .
+
+shape:propagatesToPropertyShape a sh:NodeShape ;
+    rdfs:label "Propagates To property shape"@en ;
+    rdfs:comment "Checks values of reliability:propagatesTo. Failure propagation."@en ;
+    sh:property [ sh:class reliability:FailureMode ;
+            sh:path reliability:propagatesTo ] ;
+    sh:targetSubjectsOf reliability:propagatesTo .
+
+shape:testedByChaosPropertyShape a sh:NodeShape ;
+    rdfs:label "Tested By Chaos property shape"@en ;
+    rdfs:comment "Checks values of reliability:testedByChaos. Chaos experiment."@en ;
+    sh:property [ sh:class reliability:ChaosExperiment ;
+            sh:path reliability:testedByChaos ] ;
+    sh:targetSubjectsOf reliability:testedByChaos .
+
+shape:testedByResilienceTestPropertyShape a sh:NodeShape ;
+    rdfs:label "Tested By Resilience Test property shape"@en ;
+    rdfs:comment "Checks values of reliability:testedByResilienceTest. Resilience test."@en ;
+    sh:property [ sh:class reliability:ResilienceTest ;
+            sh:path reliability:testedByResilienceTest ] ;
+    sh:targetSubjectsOf reliability:testedByResilienceTest .
+

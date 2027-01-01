@@ -1,0 +1,24 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://schema.example.org/se/package> a owl:Ontology ;
+    rdfs:label "System packages"@en ;
+    dct:description "Model system and software packages, package specs, categories, repositories, dependencies, installation, updates, signatures, and packaging metadata."@en ;
+    dct:title "System packages"@en ;
+    rdfs:comment "Model system and software packages, package specs, categories, repositories, dependencies, installation, updates, signatures, and packaging metadata."@en ;
+    owl:imports <https://schema.example.org/se/contract>,
+        <https://schema.example.org/se/core>,
+        <https://schema.example.org/se/file>,
+        <https://schema.example.org/se/governance>,
+        <https://schema.example.org/se/hardware>,
+        <https://schema.example.org/se/license>,
+        <https://schema.example.org/se/measure>,
+        <https://schema.example.org/se/os>,
+        <https://schema.example.org/se/runtime>,
+        <https://schema.example.org/se/security>,
+        <https://schema.example.org/se/source>,
+        <https://schema.example.org/se/technology> ;
+    owl:versionIRI <https://schema.example.org/se/package/1.0.0> ;
+    owl:versionInfo "1.0.0" .
+

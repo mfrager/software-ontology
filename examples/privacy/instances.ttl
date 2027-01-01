@@ -1,0 +1,120 @@
+@prefix ex: <https://schema.example.org/examples/privacy#> .
+@prefix ns1: <https://schema.example.org/se/contract#> .
+@prefix ns2: <https://schema.example.org/se/data#> .
+@prefix ns3: <https://schema.example.org/se/core#> .
+@prefix privacy: <https://schema.example.org/se/privacy#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:ex11_PIIIdentifier a privacy:PIIIdentifier ;
+    rdfs:label "Example PIIIdentifier"@en ;
+    rdfs:comment "Example instance of privacy:PIIIdentifier."@en .
+
+ex:ex13_ProcessingActivity a privacy:ProcessingActivity ;
+    rdfs:label "Example Processing Activity"@en ;
+    rdfs:comment "Example instance of privacy:ProcessingActivity."@en ;
+    privacy:collectsData ex:ex17_Entity ;
+    privacy:hasImpactAssessment ex:ex12_PrivacyImpactAssessment ;
+    privacy:hasLegalBasis ex:ex9_LegalBasis ;
+    privacy:hasProcessingRecord ex:ex7_DataProcessingRecord ;
+    privacy:processesData ex:ex17_Entity ;
+    privacy:requiresConsent ex:ex3_ConsentPurpose ;
+    privacy:requiresDPA ex:ex6_DataProcessingAgreement .
+
+ex:ex14_PseudonymizationTechnique a privacy:PseudonymizationTechnique ;
+    rdfs:label "Example Pseudonymization Technique"@en ;
+    rdfs:comment "Example instance of privacy:PseudonymizationTechnique."@en ;
+    privacy:pseudonymizes ex:ex16_Attribute .
+
+ex:ex1_AnonymizationTechnique a privacy:AnonymizationTechnique ;
+    rdfs:label "Example Anonymization Technique"@en ;
+    rdfs:comment "Example instance of privacy:AnonymizationTechnique."@en ;
+    privacy:anonymizes ex:ex16_Attribute .
+
+ex:ex4_ConsentWithdrawal a privacy:ConsentWithdrawal ;
+    rdfs:label "Example Consent Withdrawal"@en ;
+    rdfs:comment "Example instance of privacy:ConsentWithdrawal."@en ;
+    privacy:withdrawsConsent ex:ex2_Consent .
+
+ex:ex5_CrossBorderTransfer a privacy:CrossBorderTransfer ;
+    rdfs:label "Example Cross Border Transfer"@en ;
+    rdfs:comment "Example instance of privacy:CrossBorderTransfer."@en ;
+    privacy:transferFromJurisdiction ex:ex19_Jurisdiction ;
+    privacy:transferToJurisdiction ex:ex19_Jurisdiction ;
+    privacy:transfersAcrossBorder ex:ex17_Entity .
+
+ex:ex8_DataSubjectRequest a privacy:DataSubjectRequest ;
+    rdfs:label "Example Data Subject Request"@en ;
+    rdfs:comment "Example instance of privacy:DataSubjectRequest."@en ;
+    privacy:requestType "example"^^xsd:string ;
+    privacy:requestedData ex:ex17_Entity ;
+    privacy:subjectOfRequest ex:ex18_Principal .
+
+ex:ex10_LegalHold a privacy:LegalHold ;
+    rdfs:label "Example Legal Hold"@en ;
+    rdfs:comment "Example instance of privacy:LegalHold."@en .
+
+ex:ex12_PrivacyImpactAssessment a privacy:PrivacyImpactAssessment ;
+    rdfs:label "Example Privacy Impact Assessment"@en ;
+    rdfs:comment "Example instance of privacy:PrivacyImpactAssessment."@en .
+
+ex:ex15_RetentionRule a privacy:RetentionRule ;
+    rdfs:label "Example Retention Rule"@en ;
+    rdfs:comment "Example instance of privacy:RetentionRule."@en ;
+    privacy:retentionPeriod "PT1H"^^xsd:duration .
+
+ex:ex18_Principal a <https://schema.example.org/se/auth#Principal> ;
+    rdfs:label "Example Principal"@en ;
+    rdfs:comment "Example instance of auth:Principal."@en .
+
+ex:ex20_InputPort a ns1:InputPort ;
+    rdfs:label "Example Input Port"@en ;
+    rdfs:comment "Example instance of contract:InputPort."@en .
+
+ex:ex21_OutputPort a ns1:OutputPort ;
+    rdfs:label "Example Output Port"@en ;
+    rdfs:comment "Example instance of contract:OutputPort."@en .
+
+ex:ex22_Version a ns3:Version ;
+    rdfs:label "Example Version"@en ;
+    rdfs:comment "Example instance of core:Version."@en .
+
+ex:ex2_Consent a privacy:Consent ;
+    rdfs:label "Example Consent"@en ;
+    rdfs:comment "Example instance of privacy:Consent."@en .
+
+ex:ex3_ConsentPurpose a privacy:ConsentPurpose ;
+    rdfs:label "Example Consent Purpose"@en ;
+    rdfs:comment "Example instance of privacy:ConsentPurpose."@en .
+
+ex:ex6_DataProcessingAgreement a privacy:DataProcessingAgreement ;
+    rdfs:label "Example Data Processing Agreement"@en ;
+    rdfs:comment "Example instance of privacy:DataProcessingAgreement."@en ;
+    ns1:contractVersion ex:ex22_Version ;
+    ns1:inputPort ex:ex20_InputPort ;
+    ns1:outputPort ex:ex21_OutputPort .
+
+ex:ex7_DataProcessingRecord a privacy:DataProcessingRecord ;
+    rdfs:label "Example Data Processing Record"@en ;
+    rdfs:comment "Example instance of privacy:DataProcessingRecord."@en .
+
+ex:ex9_LegalBasis a privacy:LegalBasis ;
+    rdfs:label "Example Legal Basis"@en ;
+    rdfs:comment "Example instance of privacy:LegalBasis."@en .
+
+ex:ex19_Jurisdiction a <https://schema.example.org/se/geo#Jurisdiction> ;
+    rdfs:label "Example Jurisdiction"@en ;
+    rdfs:comment "Example instance of geo:Jurisdiction."@en .
+
+ex:ex16_Attribute a ns2:Attribute ;
+    rdfs:label "Example Attribute"@en ;
+    rdfs:comment "Example instance of data:Attribute."@en .
+
+ex:ex17_Entity a ns2:Entity ;
+    rdfs:label "Example Entity"@en ;
+    rdfs:comment "Example instance of data:Entity."@en ;
+    ns3:name "example"^^xsd:string ;
+    ns2:hasAttribute ex:ex16_Attribute ;
+    privacy:hasLegalHold ex:ex10_LegalHold ;
+    privacy:retainedUnder ex:ex15_RetentionRule .
+

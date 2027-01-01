@@ -1,0 +1,94 @@
+@prefix human: <https://schema.example.org/se/human#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+human:CognitiveLoad a owl:Class ;
+    rdfs:label "Cognitive Load"@en ;
+    rdfs:comment "Mental effort measure."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/human> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+human:InteractionContext a owl:Class ;
+    rdfs:label "Interaction Context"@en ;
+    rdfs:comment "Situation of use."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/human> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+human:InteractionCost a owl:Class ;
+    rdfs:label "Interaction Cost"@en ;
+    rdfs:comment "Time, clicks, and effort to interact."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/human> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+human:TaskCompletion a owl:Class ;
+    rdfs:label "Task Completion"@en ;
+    rdfs:comment "Completion record."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/human> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+human:UsabilityMetric a owl:Class ;
+    rdfs:label "Usability Metric"@en ;
+    rdfs:comment "Measured usability."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/human> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+human:UsabilityRequirement a owl:Class ;
+    rdfs:label "Usability Requirement"@en ;
+    rdfs:comment "Usability obligation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/human> ;
+    rdfs:subClassOf <https://schema.example.org/se/requirement#NonFunctionalRequirement> .
+
+human:UsabilityTest a owl:Class ;
+    rdfs:label "Usability Test"@en ;
+    rdfs:comment "Usability test."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/human> ;
+    rdfs:subClassOf <https://schema.example.org/se/test#TestCase> .
+
+human:UserError a owl:Class ;
+    rdfs:label "User Error"@en ;
+    rdfs:comment "Error made by a user."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/human> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+human:UserFeedback a owl:Class ;
+    rdfs:label "User Feedback"@en ;
+    rdfs:comment "Feedback from users."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/human> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+human:UserGoal a owl:Class ;
+    rdfs:label "User Goal"@en ;
+    rdfs:comment "Desired user outcome."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/human> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+human:UserJourney a owl:Class ;
+    rdfs:label "User Journey"@en ;
+    rdfs:comment "Sequence of tasks over time."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/human> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+human:UserPersona a owl:Class ;
+    rdfs:label "User Persona"@en ;
+    rdfs:comment "Archetypal user description."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/human> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+human:UserRole a owl:Class ;
+    rdfs:label "User Role"@en ;
+    rdfs:comment "User's role."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/human> ;
+    rdfs:subClassOf <https://schema.example.org/se/domain#BusinessRole> .
+
+human:UserTask a owl:Class ;
+    rdfs:label "User Task"@en ;
+    rdfs:comment "Unit of user work."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/human> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+human:UserWorkflow a owl:Class ;
+    rdfs:label "User Workflow"@en ;
+    rdfs:comment "User-facing workflow."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/human> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+

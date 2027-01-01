@@ -1,0 +1,110 @@
+@prefix ex: <https://schema.example.org/examples/provenance#> .
+@prefix ns1: <https://schema.example.org/se/source#> .
+@prefix ns2: <https://schema.example.org/se/test#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix provenance: <https://schema.example.org/se/provenance#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:ex1_ClaimContext a provenance:ClaimContext ;
+    rdfs:label "Example Claim Context"@en ;
+    rdfs:comment "Example instance of provenance:ClaimContext."@en .
+
+ex:ex2_DerivationRecord a provenance:DerivationRecord ;
+    rdfs:label "Example Derivation Record"@en ;
+    rdfs:comment "Example instance of provenance:DerivationRecord."@en .
+
+ex:ex3_EngineeringActivity a provenance:EngineeringActivity ;
+    rdfs:label "Example Engineering Activity"@en ;
+    rdfs:comment "Example instance of provenance:EngineeringActivity."@en .
+
+ex:ex4_Evidence a provenance:Evidence ;
+    rdfs:label "Example Evidence"@en ;
+    rdfs:comment "Example instance of provenance:Evidence."@en .
+
+ex:ex6_ProvenanceRecord a provenance:ProvenanceRecord ;
+    rdfs:label "Example Provenance Record"@en ;
+    rdfs:comment "Example instance of provenance:ProvenanceRecord."@en ;
+    provenance:recordedAt "2026-01-01T00:00:00+00:00"^^xsd:dateTime .
+
+ex:ex7_SourceSnapshot a provenance:SourceSnapshot ;
+    rdfs:label "Example Source Snapshot"@en ;
+    rdfs:comment "Example instance of provenance:SourceSnapshot."@en ;
+    ns1:authorityLevel ex:ex19_SourceAuthority ;
+    ns1:retrievedAt "2026-01-01T00:00:00+00:00"^^xsd:dateTime ;
+    ns1:sourceURL "https://example.org/resource"^^xsd:anyURI .
+
+ex:ex8_StatementAnnotation a provenance:StatementAnnotation ;
+    rdfs:label "Example Statement Annotation"@en ;
+    rdfs:comment "Example instance of provenance:StatementAnnotation."@en ;
+    provenance:annotationObject ex:ex9_KnowledgeObject ;
+    provenance:annotationProperty ex:ex10_Property ;
+    provenance:annotationSubject ex:ex11_Statement ;
+    provenance:assertedBy ex:ex12_Agent ;
+    provenance:confidence 0.5 ;
+    provenance:disputedBy ex:ex12_Agent ;
+    provenance:inContext ex:ex14_NamedGraph ;
+    provenance:inferredBy ex:ex13_Activity ;
+    provenance:provenance ex:ex9_KnowledgeObject ;
+    provenance:verifiedBy ex:ex16_VerificationEvidence .
+
+ex:ex10_Property a rdf:Property ;
+    rdfs:label "Example Property"@en ;
+    rdfs:comment "Example instance of rdf:Property."@en .
+
+ex:ex11_Statement a rdf:Statement ;
+    rdfs:label "Example Statement"@en ;
+    rdfs:comment "Example instance of rdf:Statement."@en .
+
+ex:ex14_NamedGraph a prov:NamedGraph ;
+    rdfs:label "Example Named Graph"@en ;
+    rdfs:comment "Example instance of prov:NamedGraph."@en .
+
+ex:ex15_Concept a skos:Concept ;
+    rdfs:label "Example Concept"@en ;
+    rdfs:comment "Example instance of skos:Concept."@en .
+
+ex:ex16_VerificationEvidence a ns2:VerificationEvidence ;
+    rdfs:label "Example Verification Evidence"@en ;
+    rdfs:comment "Example instance of test:VerificationEvidence."@en ;
+    ns2:actualOutcome "Example text"@en ;
+    ns2:artifactVersion ex:ex17_Version ;
+    ns2:testedConfiguration ex:ex18_TestedConfiguration ;
+    ns2:timestamp "2026-01-01T00:00:00+00:00"^^xsd:dateTime .
+
+ex:ex17_Version a <https://schema.example.org/se/core#Version> ;
+    rdfs:label "Example Version"@en ;
+    rdfs:comment "Example instance of core:Version."@en .
+
+ex:ex18_TestedConfiguration a ns2:TestedConfiguration ;
+    rdfs:label "Example Tested Configuration"@en ;
+    rdfs:comment "Example instance of test:TestedConfiguration."@en .
+
+ex:ex19_SourceAuthority a ns1:SourceAuthority ;
+    rdfs:label "Example Source Authority"@en ;
+    rdfs:comment "Example instance of source:SourceAuthority."@en .
+
+ex:ex5_KnowledgeSource a provenance:KnowledgeSource ;
+    rdfs:label "Example Knowledge Source"@en ;
+    rdfs:comment "Example instance of provenance:KnowledgeSource."@en ;
+    provenance:sourceType ex:ex15_Concept .
+
+ex:ex13_Activity a prov:Activity ;
+    rdfs:label "Example Activity"@en ;
+    rdfs:comment "Example instance of prov:Activity."@en .
+
+ex:ex12_Agent a prov:Agent ;
+    rdfs:label "Example Agent"@en ;
+    rdfs:comment "Example instance of prov:Agent."@en .
+
+ex:ex9_KnowledgeObject a <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:label "Example Knowledge Object"@en ;
+    rdfs:comment "Example instance of core:KnowledgeObject."@en ;
+    provenance:attributedTo ex:ex12_Agent ;
+    provenance:derivedFrom ex:ex9_KnowledgeObject ;
+    provenance:generatedBy ex:ex13_Activity ;
+    provenance:hasConfidence 0.5 ;
+    provenance:hasSource ex:ex5_KnowledgeSource .
+

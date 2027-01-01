@@ -1,0 +1,111 @@
+@prefix architecture: <https://schema.example.org/se/architecture#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+architecture:applicability a owl:DatatypeProperty ;
+    rdfs:label "Applicability"@en ;
+    rdfs:comment "When to use."@en ;
+    rdfs:domain architecture:ArchitecturePattern ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:range rdf:langString .
+
+architecture:collaboration a owl:DatatypeProperty ;
+    rdfs:label "Collaboration"@en ;
+    rdfs:comment "How participants work together."@en ;
+    rdfs:domain architecture:ArchitecturePattern ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:range rdf:langString .
+
+architecture:consequence a owl:DatatypeProperty ;
+    rdfs:label "Consequence"@en ;
+    rdfs:comment "Resulting qualities and costs."@en ;
+    rdfs:domain architecture:ArchitecturePattern ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:range rdf:langString .
+
+architecture:context a owl:DatatypeProperty ;
+    rdfs:label "Context"@en ;
+    rdfs:comment "Situation where it applies."@en ;
+    rdfs:domain architecture:ArchitecturePattern ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:range rdf:langString .
+
+architecture:decisionConsequence a owl:DatatypeProperty ;
+    rdfs:label "Decision Consequence"@en ;
+    rdfs:comment "Expected result."@en ;
+    rdfs:domain architecture:ArchitecturalDecision ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:range rdf:langString .
+
+architecture:decisionContext a owl:DatatypeProperty ;
+    rdfs:label "Decision Context"@en ;
+    rdfs:comment "Situation of decision."@en ;
+    rdfs:domain architecture:ArchitecturalDecision ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:range rdf:langString .
+
+architecture:force a owl:DatatypeProperty ;
+    rdfs:label "Force"@en ;
+    rdfs:comment "Competing forces; repeatable."@en ;
+    rdfs:domain architecture:ArchitecturePattern ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:range rdf:langString .
+
+architecture:knownLimitation a owl:DatatypeProperty ;
+    rdfs:label "Known Limitation"@en ;
+    rdfs:comment "Known limit."@en ;
+    rdfs:domain architecture:ArchitecturePattern ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:range rdf:langString .
+
+architecture:problem a owl:DatatypeProperty ;
+    rdfs:label "Problem"@en ;
+    rdfs:comment "Problem solved."@en ;
+    rdfs:domain architecture:ArchitecturePattern ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:range rdf:langString .
+
+architecture:rationale a owl:DatatypeProperty ;
+    rdfs:label "Rationale"@en ;
+    rdfs:comment "Reason for choice."@en ;
+    rdfs:domain architecture:ArchitecturalDecision ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:range rdf:langString .
+
+architecture:response a owl:DatatypeProperty ;
+    rdfs:label "Response"@en ;
+    rdfs:comment "Expected response."@en ;
+    rdfs:domain architecture:QualityAttributeScenario ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:range rdf:langString .
+
+architecture:responseMeasure a owl:DatatypeProperty ;
+    rdfs:label "Response Measure"@en ;
+    rdfs:comment "Measurable response."@en ;
+    rdfs:domain architecture:QualityAttributeScenario ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:range xsd:string .
+
+architecture:scenarioEnvironment a owl:DatatypeProperty ;
+    rdfs:label "Scenario Environment"@en ;
+    rdfs:comment "Context of the scenario."@en ;
+    rdfs:domain architecture:QualityAttributeScenario ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:range rdf:langString .
+
+architecture:solution a owl:DatatypeProperty ;
+    rdfs:label "Solution"@en ;
+    rdfs:comment "Core solution."@en ;
+    rdfs:domain architecture:ArchitecturePattern ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:range rdf:langString .
+
+architecture:stimulus a owl:DatatypeProperty ;
+    rdfs:label "Stimulus"@en ;
+    rdfs:comment "Event that starts the scenario."@en ;
+    rdfs:domain architecture:QualityAttributeScenario ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:range rdf:langString .
+

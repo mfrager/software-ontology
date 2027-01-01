@@ -1,0 +1,214 @@
+@prefix identity: <https://schema.example.org/se/identity#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/identity#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:AccessTokenShape a sh:NodeShape ;
+    rdfs:label "Access Token class shape"@en ;
+    rdfs:comment "Checks label and description on identity:AccessToken instances."@en ;
+    sh:property [ sh:message "Every identity:AccessToken instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every identity:AccessToken instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass identity:AccessToken .
+
+shape:AuthFactorShape a sh:NodeShape ;
+    rdfs:label "Auth Factor class shape"@en ;
+    rdfs:comment "Checks label and description on identity:AuthFactor instances."@en ;
+    sh:property [ sh:message "Every identity:AuthFactor instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every identity:AuthFactor instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass identity:AuthFactor .
+
+shape:AuthenticationEventShape a sh:NodeShape ;
+    rdfs:label "Authentication Event class shape"@en ;
+    rdfs:comment "Checks label and description on identity:AuthenticationEvent instances."@en ;
+    sh:property [ sh:message "Every identity:AuthenticationEvent instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every identity:AuthenticationEvent instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass identity:AuthenticationEvent .
+
+shape:CredentialShape a sh:NodeShape ;
+    rdfs:label "Credential class shape"@en ;
+    rdfs:comment "Checks label and description on identity:Credential instances."@en ;
+    sh:property [ sh:message "Every identity:Credential instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every identity:Credential instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass identity:Credential .
+
+shape:FederationShape a sh:NodeShape ;
+    rdfs:label "Federation class shape"@en ;
+    rdfs:comment "Checks label and description on identity:Federation instances."@en ;
+    sh:property [ sh:message "Every identity:Federation instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every identity:Federation instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass identity:Federation .
+
+shape:IdentityLinkShape a sh:NodeShape ;
+    rdfs:label "Identity Link class shape"@en ;
+    rdfs:comment "Checks label and description on identity:IdentityLink instances."@en ;
+    sh:property [ sh:message "Every identity:IdentityLink instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every identity:IdentityLink instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass identity:IdentityLink .
+
+shape:IdentityProviderShape a sh:NodeShape ;
+    rdfs:label "Identity Provider class shape"@en ;
+    rdfs:comment "Checks label and description on identity:IdentityProvider instances."@en ;
+    sh:property [ sh:message "Every identity:IdentityProvider instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every identity:IdentityProvider instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass identity:IdentityProvider .
+
+shape:MFAEnrollmentShape a sh:NodeShape ;
+    rdfs:label "MFAEnrollment class shape"@en ;
+    rdfs:comment "Checks label and description on identity:MFAEnrollment instances."@en ;
+    sh:property [ sh:message "Every identity:MFAEnrollment instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every identity:MFAEnrollment instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass identity:MFAEnrollment .
+
+shape:PasswordPolicyShape a sh:NodeShape ;
+    rdfs:label "Password Policy class shape"@en ;
+    rdfs:comment "Checks label and description on identity:PasswordPolicy instances."@en ;
+    sh:property [ sh:message "Every identity:PasswordPolicy instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every identity:PasswordPolicy instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass identity:PasswordPolicy .
+
+shape:RecoveryMethodShape a sh:NodeShape ;
+    rdfs:label "Recovery Method class shape"@en ;
+    rdfs:comment "Checks label and description on identity:RecoveryMethod instances."@en ;
+    sh:property [ sh:message "Every identity:RecoveryMethod instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every identity:RecoveryMethod instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass identity:RecoveryMethod .
+
+shape:RefreshTokenShape a sh:NodeShape ;
+    rdfs:label "Refresh Token class shape"@en ;
+    rdfs:comment "Checks label and description on identity:RefreshToken instances."@en ;
+    sh:property [ sh:message "Every identity:RefreshToken instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every identity:RefreshToken instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass identity:RefreshToken .
+
+shape:SSOConnectionShape a sh:NodeShape ;
+    rdfs:label "SSOConnection class shape"@en ;
+    rdfs:comment "Checks label and description on identity:SSOConnection instances."@en ;
+    sh:property [ sh:message "Every identity:SSOConnection instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every identity:SSOConnection instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass identity:SSOConnection .
+
+shape:ServiceAccountShape a sh:NodeShape ;
+    rdfs:label "Service Account class shape"@en ;
+    rdfs:comment "Checks label and description on identity:ServiceAccount instances."@en ;
+    sh:property [ sh:message "Every identity:ServiceAccount instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every identity:ServiceAccount instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass identity:ServiceAccount .
+
+shape:SessionShape a sh:NodeShape ;
+    rdfs:label "Session class shape"@en ;
+    rdfs:comment "Checks label and description on identity:Session instances."@en ;
+    sh:property [ sh:message "Every identity:Session instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every identity:Session instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass identity:Session .
+
+shape:SubjectShape a sh:NodeShape ;
+    rdfs:label "Subject class shape"@en ;
+    rdfs:comment "Checks label and description on identity:Subject instances."@en ;
+    sh:property [ sh:message "Every identity:Subject instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every identity:Subject instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass identity:Subject .
+
+shape:UserAccountShape a sh:NodeShape ;
+    rdfs:label "User Account class shape"@en ;
+    rdfs:comment "Checks label and description on identity:UserAccount instances."@en ;
+    sh:property [ sh:message "Every identity:UserAccount instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every identity:UserAccount instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass identity:UserAccount .
+

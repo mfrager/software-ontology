@@ -1,0 +1,160 @@
+@prefix auth: <https://schema.example.org/se/auth#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/auth#> .
+
+shape:appliesToPropertyShape a sh:NodeShape ;
+    rdfs:label "Applies To property shape"@en ;
+    rdfs:comment "Checks values of auth:appliesTo. Policy scope."@en ;
+    sh:property [ sh:or ( [ sh:class auth:Resource ] [ sh:class auth:ResourceType ] [ sh:class <https://schema.example.org/se/data#Entity> ] [ sh:class <https://schema.example.org/se/ui#View> ] ) ;
+            sh:path auth:appliesTo ] ;
+    sh:targetSubjectsOf auth:appliesTo .
+
+shape:auditedByPropertyShape a sh:NodeShape ;
+    rdfs:label "Audited By property shape"@en ;
+    rdfs:comment "Checks values of auth:auditedBy. Audit evidence."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/test#TestCase> ] [ sh:class <https://schema.example.org/se/security#SecurityReview> ] ) ;
+            sh:path auth:auditedBy ] ;
+    sh:targetSubjectsOf auth:auditedBy .
+
+shape:constrainedByPropertyShape a sh:NodeShape ;
+    rdfs:label "Constrained By property shape"@en ;
+    rdfs:comment "Checks values of auth:constrainedBy. Constraint."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/core#Constraint> ] [ sh:class auth:SeparationOfDutyConstraint ] ) ;
+            sh:path auth:constrainedBy ] ;
+    sh:targetSubjectsOf auth:constrainedBy .
+
+shape:decidedForPropertyShape a sh:NodeShape ;
+    rdfs:label "Decided For property shape"@en ;
+    rdfs:comment "Checks values of auth:decidedFor. Subject/object."@en ;
+    sh:property [ sh:or ( [ sh:class auth:Principal ] [ sh:class auth:Resource ] ) ;
+            sh:path auth:decidedFor ] ;
+    sh:targetSubjectsOf auth:decidedFor .
+
+shape:delegatesToPropertyShape a sh:NodeShape ;
+    rdfs:label "Delegates To property shape"@en ;
+    rdfs:comment "Checks values of auth:delegatesTo. Delegation."@en ;
+    sh:property [ sh:or ( [ sh:class auth:Principal ] [ sh:class auth:Role ] ) ;
+            sh:path auth:delegatesTo ] ;
+    sh:targetSubjectsOf auth:delegatesTo .
+
+shape:deniesPropertyShape a sh:NodeShape ;
+    rdfs:label "Denies property shape"@en ;
+    rdfs:comment "Checks values of auth:denies. Denies."@en ;
+    sh:property [ sh:or ( [ sh:class auth:Permission ] [ sh:class auth:Action ] ) ;
+            sh:path auth:denies ] ;
+    sh:targetSubjectsOf auth:denies .
+
+shape:evaluatesPropertyShape a sh:NodeShape ;
+    rdfs:label "Evaluates property shape"@en ;
+    rdfs:comment "Checks values of auth:evaluates. Evaluates."@en ;
+    sh:property [ sh:or ( [ sh:class auth:Condition ] [ sh:class auth:AccessContext ] ) ;
+            sh:path auth:evaluates ] ;
+    sh:targetSubjectsOf auth:evaluates .
+
+shape:grantsPermissionPropertyShape a sh:NodeShape ;
+    rdfs:label "Grants Permission property shape"@en ;
+    rdfs:comment "Checks values of auth:grantsPermission. Grants permission."@en ;
+    sh:property [ sh:class auth:Permission ;
+            sh:path auth:grantsPermission ] ;
+    sh:targetSubjectsOf auth:grantsPermission .
+
+shape:grantsPropertyShape a sh:NodeShape ;
+    rdfs:label "Grants property shape"@en ;
+    rdfs:comment "Checks values of auth:grants. Grants."@en ;
+    sh:property [ sh:or ( [ sh:class auth:Permission ] [ sh:class auth:Action ] ) ;
+            sh:path auth:grants ] ;
+    sh:targetSubjectsOf auth:grants .
+
+shape:hasObligationPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Obligation property shape"@en ;
+    rdfs:comment "Checks values of auth:hasObligation. Obligation."@en ;
+    sh:property [ sh:class auth:Obligation ;
+            sh:path auth:hasObligation ] ;
+    sh:targetSubjectsOf auth:hasObligation .
+
+shape:hasPrincipalPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Principal property shape"@en ;
+    rdfs:comment "Checks values of auth:hasPrincipal. Grantee."@en ;
+    sh:property [ sh:class auth:Principal ;
+            sh:path auth:hasPrincipal ] ;
+    sh:targetSubjectsOf auth:hasPrincipal .
+
+shape:hasRolePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Role property shape"@en ;
+    rdfs:comment "Checks values of auth:hasRole. Role assignment."@en ;
+    sh:property [ sh:class auth:Role ;
+            sh:path auth:hasRole ] ;
+    sh:targetSubjectsOf auth:hasRole .
+
+shape:hasScopePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Scope property shape"@en ;
+    rdfs:comment "Checks values of auth:hasScope. Scope."@en ;
+    sh:property [ sh:class auth:Scope ;
+            sh:path auth:hasScope ] ;
+    sh:targetSubjectsOf auth:hasScope .
+
+shape:inheritsFromPropertyShape a sh:NodeShape ;
+    rdfs:label "Inherits From property shape"@en ;
+    rdfs:comment "Checks values of auth:inheritsFrom. Inheritance."@en ;
+    sh:property [ sh:or ( [ sh:class auth:Role ] [ sh:class auth:Policy ] ) ;
+            sh:path auth:inheritsFrom ] ;
+    sh:targetSubjectsOf auth:inheritsFrom .
+
+shape:operationPropertyShape a sh:NodeShape ;
+    rdfs:label "Operation property shape"@en ;
+    rdfs:comment "Checks values of auth:operation. Operation verb."@en ;
+    sh:property [ sh:class auth:Action ;
+            sh:path auth:operation ] ;
+    sh:targetSubjectsOf auth:operation .
+
+shape:overridesPropertyShape a sh:NodeShape ;
+    rdfs:label "Overrides property shape"@en ;
+    rdfs:comment "Checks values of auth:overrides. Override."@en ;
+    sh:property [ sh:class auth:Policy ;
+            sh:path auth:overrides ] ;
+    sh:targetSubjectsOf auth:overrides .
+
+shape:reportsDecisionPropertyShape a sh:NodeShape ;
+    rdfs:label "Reports Decision property shape"@en ;
+    rdfs:comment "Checks values of auth:reportsDecision. Source policy."@en ;
+    sh:property [ sh:or ( [ sh:class auth:Policy ] [ sh:class auth:PolicyRule ] ) ;
+            sh:path auth:reportsDecision ] ;
+    sh:targetSubjectsOf auth:reportsDecision .
+
+shape:requiresConditionPropertyShape a sh:NodeShape ;
+    rdfs:label "Requires Condition property shape"@en ;
+    rdfs:comment "Checks values of auth:requiresCondition. Condition."@en ;
+    sh:property [ sh:class auth:Condition ;
+            sh:path auth:requiresCondition ] ;
+    sh:targetSubjectsOf auth:requiresCondition .
+
+shape:requiresPermissionPropertyShape a sh:NodeShape ;
+    rdfs:label "Requires Permission property shape"@en ;
+    rdfs:comment "Checks values of auth:requiresPermission. Needed permission."@en ;
+    sh:property [ sh:class auth:Permission ;
+            sh:path auth:requiresPermission ] ;
+    sh:targetSubjectsOf auth:requiresPermission .
+
+shape:requiresRelationshipPropertyShape a sh:NodeShape ;
+    rdfs:label "Requires Relationship property shape"@en ;
+    rdfs:comment "Checks values of auth:requiresRelationship. Needed relation."@en ;
+    sh:property [ sh:or ( [ sh:class auth:Relationship ] [ sh:class auth:OwnershipRelationship ] ) ;
+            sh:path auth:requiresRelationship ] ;
+    sh:targetSubjectsOf auth:requiresRelationship .
+
+shape:resourceTypePropertyShape a sh:NodeShape ;
+    rdfs:label "Resource Type property shape"@en ;
+    rdfs:comment "Checks values of auth:resourceType. Protected type."@en ;
+    sh:property [ sh:or ( [ sh:class auth:ResourceType ] [ sh:class <https://schema.example.org/se/data#Entity> ] ) ;
+            sh:path auth:resourceType ] ;
+    sh:targetSubjectsOf auth:resourceType .
+
+shape:usesPolicyPropertyShape a sh:NodeShape ;
+    rdfs:label "Uses Policy property shape"@en ;
+    rdfs:comment "Checks values of auth:usesPolicy. Applies policy."@en ;
+    sh:property [ sh:class auth:Policy ;
+            sh:path auth:usesPolicy ] ;
+    sh:targetSubjectsOf auth:usesPolicy .
+

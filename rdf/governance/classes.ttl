@@ -1,0 +1,162 @@
+@prefix governance: <https://schema.example.org/se/governance#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+governance:AccessPolicy a owl:Class ;
+    rdfs:label "Access Policy"@en ;
+    rdfs:comment "Library access policy."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> ;
+    rdfs:subClassOf <https://schema.example.org/se/auth#Policy> .
+
+governance:Approval a owl:Class ;
+    rdfs:label "Approval"@en ;
+    rdfs:comment "Approval decision."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+governance:ArtifactLineage a owl:Class ;
+    rdfs:label "Artifact Lineage"@en ;
+    rdfs:comment "Derivation and version history."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+governance:ArtifactOwner a owl:Class ;
+    rdfs:label "Artifact Owner"@en ;
+    rdfs:comment "Owner of an artifact."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> ;
+    rdfs:subClassOf prov:Agent .
+
+governance:ChangeImpact a owl:Class ;
+    rdfs:label "Change Impact"@en ;
+    rdfs:comment "Impact of a change; cross-cutting bridge object."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+governance:ChangeLog a owl:Class ;
+    rdfs:label "Change Log"@en ;
+    rdfs:comment "Log of changes."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+governance:ChangeProposal a owl:Class ;
+    rdfs:label "Change Proposal"@en ;
+    rdfs:comment "Proposed change."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+governance:Contribution a owl:Class ;
+    rdfs:label "Contribution"@en ;
+    rdfs:comment "Contribution to the library."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+governance:Deprecation a owl:Class ;
+    rdfs:label "Deprecation"@en ;
+    rdfs:comment "Deprecation notice."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+governance:EvolutionProposal a owl:Class ;
+    rdfs:label "Evolution Proposal"@en ;
+    rdfs:comment "Proposed library improvement."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+governance:Library a owl:Class ;
+    rdfs:label "Library"@en ;
+    rdfs:comment "The knowledge library as a whole."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+governance:LibraryCollection a owl:Class ;
+    rdfs:label "Library Collection"@en ;
+    rdfs:comment "Curated collection of entries."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+governance:LibraryEntry a owl:Class ;
+    rdfs:label "Library Entry"@en ;
+    rdfs:comment "Entry linking a resource into the library."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+governance:LibraryMaintainer a owl:Class ;
+    rdfs:label "Library Maintainer"@en ;
+    rdfs:comment "Maintainer of the library."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> ;
+    rdfs:subClassOf prov:Agent .
+
+governance:LibraryRelease a owl:Class ;
+    rdfs:label "Library Release"@en ;
+    rdfs:comment "Versioned library release."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+governance:LibrarySnapshot a owl:Class ;
+    rdfs:label "Library Snapshot"@en ;
+    rdfs:comment "Immutable library state capture."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+governance:LifecycleState a owl:Class ;
+    rdfs:label "Lifecycle State"@en ;
+    rdfs:comment "Lifecycle state."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> ;
+    rdfs:subClassOf skos:Concept .
+
+governance:MaturityDimension a owl:Class ;
+    rdfs:label "Maturity Dimension"@en ;
+    rdfs:comment "Separate maturity dimension."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> ;
+    rdfs:subClassOf skos:Concept .
+
+governance:MaturityLevel a owl:Class ;
+    rdfs:label "Maturity Level"@en ;
+    rdfs:comment "Maturity level."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> ;
+    rdfs:subClassOf skos:Concept .
+
+governance:Publication a owl:Class ;
+    rdfs:label "Publication"@en ;
+    rdfs:comment "Publication event/record."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+governance:Rejection a owl:Class ;
+    rdfs:label "Rejection"@en ;
+    rdfs:comment "Rejection decision."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+governance:ReleaseNote a owl:Class ;
+    rdfs:label "Release Note"@en ;
+    rdfs:comment "Release notes."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+governance:Replacement a owl:Class ;
+    rdfs:label "Replacement"@en ;
+    rdfs:comment "Replacement record."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+governance:Retirement a owl:Class ;
+    rdfs:label "Retirement"@en ;
+    rdfs:comment "Retirement record."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+governance:Review a owl:Class ;
+    rdfs:label "Review"@en ;
+    rdfs:comment "Review process or record."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+governance:ReviewComment a owl:Class ;
+    rdfs:label "Review Comment"@en ;
+    rdfs:comment "Comment in a review."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+

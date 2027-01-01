@@ -1,0 +1,182 @@
+@prefix hardware: <https://schema.example.org/se/hardware#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/hardware#> .
+
+shape:componentOfPropertyShape a sh:NodeShape ;
+    rdfs:label "Component Of property shape"@en ;
+    rdfs:comment "Checks values of hardware:componentOf. Parent asset."@en ;
+    sh:property [ sh:class hardware:HardwareAsset ;
+            sh:path hardware:componentOf ] ;
+    sh:targetSubjectsOf hardware:componentOf .
+
+shape:cpuArchitecturePropertyShape a sh:NodeShape ;
+    rdfs:label "Cpu Architecture property shape"@en ;
+    rdfs:comment "Checks values of hardware:cpuArchitecture. CPU architecture."@en ;
+    sh:property [ sh:class hardware:CPUArchitecture ;
+            sh:path hardware:cpuArchitecture ] ;
+    sh:targetSubjectsOf hardware:cpuArchitecture .
+
+shape:firmwareVersionPropertyShape a sh:NodeShape ;
+    rdfs:label "Firmware Version property shape"@en ;
+    rdfs:comment "Checks values of hardware:firmwareVersion. Firmware version."@en ;
+    sh:property [ sh:or ( [ sh:class hardware:FirmwareVersion ] [ sh:class <https://schema.example.org/se/core#Version> ] ) ;
+            sh:path hardware:firmwareVersion ] ;
+    sh:targetSubjectsOf hardware:firmwareVersion .
+
+shape:formFactorPropertyShape a sh:NodeShape ;
+    rdfs:label "Form Factor property shape"@en ;
+    rdfs:comment "Checks values of hardware:formFactor. Physical form factor."@en ;
+    sh:property [ sh:class hardware:FormFactor ;
+            sh:path hardware:formFactor ] ;
+    sh:targetSubjectsOf hardware:formFactor .
+
+shape:hasCPUFeaturePropertyShape a sh:NodeShape ;
+    rdfs:label "Has CPUFeature property shape"@en ;
+    rdfs:comment "Checks values of hardware:hasCPUFeature. CPU feature."@en ;
+    sh:property [ sh:class hardware:CPUFeature ;
+            sh:path hardware:hasCPUFeature ] ;
+    sh:targetSubjectsOf hardware:hasCPUFeature .
+
+shape:hasComponentPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Component property shape"@en ;
+    rdfs:comment "Checks values of hardware:hasComponent. Installed or supported component."@en ;
+    sh:property [ sh:class hardware:HardwareComponent ;
+            sh:path hardware:hasComponent ] ;
+    sh:targetSubjectsOf hardware:hasComponent .
+
+shape:hasComponentSpecificationPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Component Specification property shape"@en ;
+    rdfs:comment "Checks values of hardware:hasComponentSpecification. Component specification."@en ;
+    sh:property [ sh:class hardware:HardwareSpecification ;
+            sh:path hardware:hasComponentSpecification ] ;
+    sh:targetSubjectsOf hardware:hasComponentSpecification .
+
+shape:hasFirmwarePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Firmware property shape"@en ;
+    rdfs:comment "Checks values of hardware:hasFirmware. Firmware."@en ;
+    sh:property [ sh:or ( [ sh:class hardware:Firmware ] [ sh:class hardware:FirmwareVersion ] ) ;
+            sh:path hardware:hasFirmware ] ;
+    sh:targetSubjectsOf hardware:hasFirmware .
+
+shape:hasGPUPropertyShape a sh:NodeShape ;
+    rdfs:label "Has GPU property shape"@en ;
+    rdfs:comment "Checks values of hardware:hasGPU. GPU."@en ;
+    sh:property [ sh:class hardware:GPU ;
+            sh:path hardware:hasGPU ] ;
+    sh:targetSubjectsOf hardware:hasGPU .
+
+shape:hasInventoryRecordPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Inventory Record property shape"@en ;
+    rdfs:comment "Checks values of hardware:hasInventoryRecord. Inventory record."@en ;
+    sh:property [ sh:class hardware:InventoryRecord ;
+            sh:path hardware:hasInventoryRecord ] ;
+    sh:targetSubjectsOf hardware:hasInventoryRecord .
+
+shape:hasLifecycleStatePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Lifecycle State property shape"@en ;
+    rdfs:comment "Checks values of hardware:hasLifecycleState. Lifecycle state."@en ;
+    sh:property [ sh:class hardware:HardwareLifecycle ;
+            sh:path hardware:hasLifecycleState ] ;
+    sh:targetSubjectsOf hardware:hasLifecycleState .
+
+shape:hasModelPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Model property shape"@en ;
+    rdfs:comment "Checks values of hardware:hasModel. Model."@en ;
+    sh:property [ sh:class hardware:HardwareModel ;
+            sh:path hardware:hasModel ] ;
+    sh:targetSubjectsOf hardware:hasModel .
+
+shape:hasNICPropertyShape a sh:NodeShape ;
+    rdfs:label "Has NIC property shape"@en ;
+    rdfs:comment "Checks values of hardware:hasNIC. Network adapter."@en ;
+    sh:property [ sh:class hardware:NetworkInterfaceCard ;
+            sh:path hardware:hasNIC ] ;
+    sh:targetSubjectsOf hardware:hasNIC .
+
+shape:hasSupportContractPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Support Contract property shape"@en ;
+    rdfs:comment "Checks values of hardware:hasSupportContract. Support contract."@en ;
+    sh:property [ sh:class hardware:SupportContract ;
+            sh:path hardware:hasSupportContract ] ;
+    sh:targetSubjectsOf hardware:hasSupportContract .
+
+shape:hasSystemSpecificationPropertyShape a sh:NodeShape ;
+    rdfs:label "Has System Specification property shape"@en ;
+    rdfs:comment "Checks values of hardware:hasSystemSpecification. System specification."@en ;
+    sh:property [ sh:class hardware:SystemSpecification ;
+            sh:path hardware:hasSystemSpecification ] ;
+    sh:targetSubjectsOf hardware:hasSystemSpecification .
+
+shape:hasWarrantyPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Warranty property shape"@en ;
+    rdfs:comment "Checks values of hardware:hasWarranty. Warranty."@en ;
+    sh:property [ sh:class hardware:Warranty ;
+            sh:path hardware:hasWarranty ] ;
+    sh:targetSubjectsOf hardware:hasWarranty .
+
+shape:hostsVirtualMachinePropertyShape a sh:NodeShape ;
+    rdfs:label "Hosts Virtual Machine property shape"@en ;
+    rdfs:comment "Checks values of hardware:hostsVirtualMachine. Hosted runtime."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/runtime#RuntimeInstance> ] [ sh:class <https://schema.example.org/se/deploy#Node> ] ) ;
+            sh:path hardware:hostsVirtualMachine ] ;
+    sh:targetSubjectsOf hardware:hostsVirtualMachine .
+
+shape:installedInPropertyShape a sh:NodeShape ;
+    rdfs:label "Installed In property shape"@en ;
+    rdfs:comment "Checks values of hardware:installedIn. Physical placement."@en ;
+    sh:property [ sh:or ( [ sh:class hardware:HardwareAsset ] [ sh:class hardware:Rack ] [ sh:class hardware:Datacenter ] ) ;
+            sh:path hardware:installedIn ] ;
+    sh:targetSubjectsOf hardware:installedIn .
+
+shape:locatedInPropertyShape a sh:NodeShape ;
+    rdfs:label "Located In property shape"@en ;
+    rdfs:comment "Checks values of hardware:locatedIn. Location."@en ;
+    sh:property [ sh:or ( [ sh:class hardware:Location ] [ sh:class hardware:Datacenter ] ) ;
+            sh:path hardware:locatedIn ] ;
+    sh:targetSubjectsOf hardware:locatedIn .
+
+shape:manufacturerPropertyShape a sh:NodeShape ;
+    rdfs:label "Manufacturer property shape"@en ;
+    rdfs:comment "Checks values of hardware:manufacturer. Manufacturer."@en ;
+    sh:property [ sh:class prov:Agent ;
+            sh:path hardware:manufacturer ] ;
+    sh:targetSubjectsOf hardware:manufacturer .
+
+shape:memoryCapacityPropertyShape a sh:NodeShape ;
+    rdfs:label "Memory Capacity property shape"@en ;
+    rdfs:comment "Checks values of hardware:memoryCapacity. Memory capacity."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/measure#Quantity> ;
+            sh:path hardware:memoryCapacity ] ;
+    sh:targetSubjectsOf hardware:memoryCapacity .
+
+shape:nicTypePropertyShape a sh:NodeShape ;
+    rdfs:label "Nic Type property shape"@en ;
+    rdfs:comment "Checks values of hardware:nicType. Interface type."@en ;
+    sh:property [ sh:class hardware:NetworkInterfaceType ;
+            sh:path hardware:nicType ] ;
+    sh:targetSubjectsOf hardware:nicType .
+
+shape:powerCapacityPropertyShape a sh:NodeShape ;
+    rdfs:label "Power Capacity property shape"@en ;
+    rdfs:comment "Checks values of hardware:powerCapacity. Power capacity or draw."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/measure#Quantity> ;
+            sh:path hardware:powerCapacity ] ;
+    sh:targetSubjectsOf hardware:powerCapacity .
+
+shape:storageCapacityPropertyShape a sh:NodeShape ;
+    rdfs:label "Storage Capacity property shape"@en ;
+    rdfs:comment "Checks values of hardware:storageCapacity. Storage capacity."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/measure#Quantity> ;
+            sh:path hardware:storageCapacity ] ;
+    sh:targetSubjectsOf hardware:storageCapacity .
+
+shape:storageInterfacePropertyShape a sh:NodeShape ;
+    rdfs:label "Storage Interface property shape"@en ;
+    rdfs:comment "Checks values of hardware:storageInterface. Storage interface."@en ;
+    sh:property [ sh:class hardware:StorageInterface ;
+            sh:path hardware:storageInterface ] ;
+    sh:targetSubjectsOf hardware:storageInterface .
+

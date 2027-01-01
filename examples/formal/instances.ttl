@@ -1,0 +1,92 @@
+@prefix ex: <https://schema.example.org/examples/formal#> .
+@prefix formal: <https://schema.example.org/se/formal#> .
+@prefix ns1: <https://schema.example.org/se/test#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:ex10_Refinement a formal:Refinement ;
+    rdfs:label "Example Refinement"@en ;
+    rdfs:comment "Example instance of formal:Refinement."@en .
+
+ex:ex11_SafetyProperty a formal:SafetyProperty ;
+    rdfs:label "Example Safety Property"@en ;
+    rdfs:comment "Example instance of formal:SafetyProperty."@en .
+
+ex:ex13_SymbolicExecutionRun a formal:SymbolicExecutionRun ;
+    rdfs:label "Example Symbolic Execution Run"@en ;
+    rdfs:comment "Example instance of formal:SymbolicExecutionRun."@en .
+
+ex:ex5_InvariantProof a formal:InvariantProof ;
+    rdfs:label "Example Invariant Proof"@en ;
+    rdfs:comment "Example instance of formal:InvariantProof."@en ;
+    ns1:actualOutcome "Example text"@en ;
+    ns1:artifactVersion ex:ex15_Version ;
+    ns1:testedConfiguration ex:ex16_TestedConfiguration ;
+    ns1:timestamp "2026-01-01T00:00:00+00:00"^^xsd:dateTime .
+
+ex:ex6_LivenessProperty a formal:LivenessProperty ;
+    rdfs:label "Example Liveness Property"@en ;
+    rdfs:comment "Example instance of formal:LivenessProperty."@en .
+
+ex:ex7_ModelCheckRun a formal:ModelCheckRun ;
+    rdfs:label "Example Model Check Run"@en ;
+    rdfs:comment "Example instance of formal:ModelCheckRun."@en ;
+    formal:modelChecks ex:ex3_FormalSpecification ;
+    formal:producesCounterexample ex:ex2_CounterexampleTrace .
+
+ex:ex8_Proof a formal:Proof ;
+    rdfs:label "Example Proof"@en ;
+    rdfs:comment "Example instance of formal:Proof."@en ;
+    formal:dischargesObligation ex:ex9_ProofObligation ;
+    formal:provesProperty ex:ex14_TemporalProperty ;
+    ns1:actualOutcome "Example text"@en ;
+    ns1:artifactVersion ex:ex15_Version ;
+    ns1:testedConfiguration ex:ex16_TestedConfiguration ;
+    ns1:timestamp "2026-01-01T00:00:00+00:00"^^xsd:dateTime .
+
+ex:ex12_SpecificationLanguage a formal:SpecificationLanguage ;
+    rdfs:label "Example Specification Language"@en ;
+    rdfs:comment "Example instance of formal:SpecificationLanguage."@en .
+
+ex:ex1_Assumption a formal:Assumption ;
+    rdfs:label "Example Assumption"@en ;
+    rdfs:comment "Example instance of formal:Assumption."@en .
+
+ex:ex2_CounterexampleTrace a formal:CounterexampleTrace ;
+    rdfs:label "Example Counterexample Trace"@en ;
+    rdfs:comment "Example instance of formal:CounterexampleTrace."@en ;
+    formal:violatesProperty ex:ex14_TemporalProperty .
+
+ex:ex4_Guarantee a formal:Guarantee ;
+    rdfs:label "Example Guarantee"@en ;
+    rdfs:comment "Example instance of formal:Guarantee."@en .
+
+ex:ex15_Version a <https://schema.example.org/se/core#Version> ;
+    rdfs:label "Example Version"@en ;
+    rdfs:comment "Example instance of core:Version."@en .
+
+ex:ex16_TestedConfiguration a ns1:TestedConfiguration ;
+    rdfs:label "Example Tested Configuration"@en ;
+    rdfs:comment "Example instance of test:TestedConfiguration."@en .
+
+ex:ex9_ProofObligation a formal:ProofObligation ;
+    rdfs:label "Example Proof Obligation"@en ;
+    rdfs:comment "Example instance of formal:ProofObligation."@en .
+
+ex:ex14_TemporalProperty a formal:TemporalProperty ;
+    rdfs:label "Example Temporal Property"@en ;
+    rdfs:comment "Example instance of formal:TemporalProperty."@en ;
+    formal:isLivenessProperty true ;
+    formal:isSafetyProperty true .
+
+ex:ex3_FormalSpecification a formal:FormalSpecification ;
+    rdfs:label "Example Formal Specification"@en ;
+    rdfs:comment "Example instance of formal:FormalSpecification."@en ;
+    formal:assumes ex:ex1_Assumption ;
+    formal:guarantees ex:ex4_Guarantee ;
+    formal:hasProofObligation ex:ex9_ProofObligation ;
+    formal:hasTemporalProperty ex:ex14_TemporalProperty ;
+    formal:refinedBy ex:ex3_FormalSpecification ;
+    formal:refinesSpecification ex:ex3_FormalSpecification ;
+    formal:usesSpecificationLanguage ex:ex12_SpecificationLanguage .
+

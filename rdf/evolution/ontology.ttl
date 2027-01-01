@@ -1,0 +1,16 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://schema.example.org/se/evolution> a owl:Ontology ;
+    rdfs:label "System evolution"@en ;
+    dct:description "Represent GEPA-style prompt and role optimization, controlled mutations, evaluation, and promotion. No agent certifies its own change."@en ;
+    dct:title "System evolution"@en ;
+    rdfs:comment "Represent GEPA-style prompt and role optimization, controlled mutations, evaluation, and promotion. No agent certifies its own change."@en ;
+    owl:imports <https://schema.example.org/se/agent>,
+        <https://schema.example.org/se/core>,
+        <https://schema.example.org/se/governance>,
+        <https://schema.example.org/se/quality> ;
+    owl:versionIRI <https://schema.example.org/se/evolution/1.0.0> ;
+    owl:versionInfo "1.0.0" .
+

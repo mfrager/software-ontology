@@ -1,0 +1,201 @@
+@prefix auth: <https://schema.example.org/se/auth#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+auth:appliesTo a owl:ObjectProperty ;
+    rdfs:label "Applies To"@en ;
+    rdfs:comment "Policy scope."@en ;
+    rdfs:domain auth:Policy ;
+    rdfs:isDefinedBy <https://schema.example.org/se/auth> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first auth:Resource ;
+            rdf:rest ( auth:ResourceType <https://schema.example.org/se/data#Entity> <https://schema.example.org/se/ui#View> ) ] .
+
+auth:auditedBy a owl:ObjectProperty ;
+    rdfs:label "Audited By"@en ;
+    rdfs:comment "Audit evidence."@en ;
+    rdfs:domain auth:Policy ;
+    rdfs:isDefinedBy <https://schema.example.org/se/auth> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/test#TestCase> ;
+            rdf:rest ( <https://schema.example.org/se/security#SecurityReview> ) ] .
+
+auth:constrainedBy a owl:ObjectProperty ;
+    rdfs:label "Constrained By"@en ;
+    rdfs:comment "Constraint."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first auth:Policy ;
+            rdf:rest ( auth:Role ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/auth> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/core#Constraint> ;
+            rdf:rest ( auth:SeparationOfDutyConstraint ) ] .
+
+auth:decidedFor a owl:ObjectProperty ;
+    rdfs:label "Decided For"@en ;
+    rdfs:comment "Subject/object."@en ;
+    rdfs:domain auth:Decision ;
+    rdfs:isDefinedBy <https://schema.example.org/se/auth> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first auth:Principal ;
+            rdf:rest ( auth:Resource ) ] .
+
+auth:delegatesTo a owl:ObjectProperty ;
+    rdfs:label "Delegates To"@en ;
+    rdfs:comment "Delegation."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first auth:Principal ;
+            rdf:rest ( auth:Role ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/auth> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first auth:Principal ;
+            rdf:rest ( auth:Role ) ] .
+
+auth:denies a owl:ObjectProperty ;
+    rdfs:label "Denies"@en ;
+    rdfs:comment "Denies."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first auth:Policy ;
+            rdf:rest ( auth:PolicyRule ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/auth> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first auth:Permission ;
+            rdf:rest ( auth:Action ) ] .
+
+auth:evaluates a owl:ObjectProperty ;
+    rdfs:label "Evaluates"@en ;
+    rdfs:comment "Evaluates."@en ;
+    rdfs:domain auth:Policy ;
+    rdfs:isDefinedBy <https://schema.example.org/se/auth> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first auth:Condition ;
+            rdf:rest ( auth:AccessContext ) ] .
+
+auth:grants a owl:ObjectProperty ;
+    rdfs:label "Grants"@en ;
+    rdfs:comment "Grants."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first auth:Policy ;
+            rdf:rest ( auth:Role ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/auth> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first auth:Permission ;
+            rdf:rest ( auth:Action ) ] .
+
+auth:grantsPermission a owl:ObjectProperty ;
+    rdfs:label "Grants Permission"@en ;
+    rdfs:comment "Grants permission."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first auth:Role ;
+            rdf:rest ( auth:Grant ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/auth> ;
+    rdfs:range auth:Permission .
+
+auth:hasObligation a owl:ObjectProperty ;
+    rdfs:label "Has Obligation"@en ;
+    rdfs:comment "Obligation."@en ;
+    rdfs:domain auth:Policy ;
+    rdfs:isDefinedBy <https://schema.example.org/se/auth> ;
+    rdfs:range auth:Obligation .
+
+auth:hasPrincipal a owl:ObjectProperty ;
+    rdfs:label "Has Principal"@en ;
+    rdfs:comment "Grantee."@en ;
+    rdfs:domain auth:Grant ;
+    rdfs:isDefinedBy <https://schema.example.org/se/auth> ;
+    rdfs:range auth:Principal .
+
+auth:hasRole a owl:ObjectProperty ;
+    rdfs:label "Has Role"@en ;
+    rdfs:comment "Role assignment."@en ;
+    rdfs:domain auth:Principal ;
+    rdfs:isDefinedBy <https://schema.example.org/se/auth> ;
+    rdfs:range auth:Role .
+
+auth:hasScope a owl:ObjectProperty ;
+    rdfs:label "Has Scope"@en ;
+    rdfs:comment "Scope."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first auth:Grant ;
+            rdf:rest ( auth:Policy ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/auth> ;
+    rdfs:range auth:Scope .
+
+auth:inheritsFrom a owl:ObjectProperty ;
+    rdfs:label "Inherits From"@en ;
+    rdfs:comment "Inheritance."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first auth:Role ;
+            rdf:rest ( auth:Policy ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/auth> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first auth:Role ;
+            rdf:rest ( auth:Policy ) ] .
+
+auth:operation a owl:ObjectProperty ;
+    rdfs:label "Operation"@en ;
+    rdfs:comment "Operation verb."@en ;
+    rdfs:domain auth:Permission ;
+    rdfs:isDefinedBy <https://schema.example.org/se/auth> ;
+    rdfs:range auth:Action .
+
+auth:overrides a owl:ObjectProperty ;
+    rdfs:label "Overrides"@en ;
+    rdfs:comment "Override."@en ;
+    rdfs:domain auth:Policy ;
+    rdfs:isDefinedBy <https://schema.example.org/se/auth> ;
+    rdfs:range auth:Policy .
+
+auth:reportsDecision a owl:ObjectProperty ;
+    rdfs:label "Reports Decision"@en ;
+    rdfs:comment "Source policy."@en ;
+    rdfs:domain auth:Decision ;
+    rdfs:isDefinedBy <https://schema.example.org/se/auth> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first auth:Policy ;
+            rdf:rest ( auth:PolicyRule ) ] .
+
+auth:requiresCondition a owl:ObjectProperty ;
+    rdfs:label "Requires Condition"@en ;
+    rdfs:comment "Condition."@en ;
+    rdfs:domain auth:Policy ;
+    rdfs:isDefinedBy <https://schema.example.org/se/auth> ;
+    rdfs:range auth:Condition .
+
+auth:requiresPermission a owl:ObjectProperty ;
+    rdfs:label "Requires Permission"@en ;
+    rdfs:comment "Needed permission."@en ;
+    rdfs:domain auth:Policy ;
+    rdfs:isDefinedBy <https://schema.example.org/se/auth> ;
+    rdfs:range auth:Permission .
+
+auth:requiresRelationship a owl:ObjectProperty ;
+    rdfs:label "Requires Relationship"@en ;
+    rdfs:comment "Needed relation."@en ;
+    rdfs:domain auth:Policy ;
+    rdfs:isDefinedBy <https://schema.example.org/se/auth> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first auth:Relationship ;
+            rdf:rest ( auth:OwnershipRelationship ) ] .
+
+auth:resourceType a owl:ObjectProperty ;
+    rdfs:label "Resource Type"@en ;
+    rdfs:comment "Protected type."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first auth:Permission ;
+            rdf:rest ( auth:Policy ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/auth> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first auth:ResourceType ;
+            rdf:rest ( <https://schema.example.org/se/data#Entity> ) ] .
+
+auth:usesPolicy a owl:ObjectProperty ;
+    rdfs:label "Uses Policy"@en ;
+    rdfs:comment "Applies policy."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/ui#View> ;
+            rdf:rest ( <https://schema.example.org/se/contract#Contract> <https://schema.example.org/se/data#Table> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/auth> ;
+    rdfs:range auth:Policy .
+

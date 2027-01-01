@@ -1,0 +1,217 @@
+@prefix artifact: <https://schema.example.org/se/artifact#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/artifact#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+shape:componentFamilyPropertyShape a sh:NodeShape ;
+    rdfs:label "Component Family property shape"@en ;
+    rdfs:comment "Checks values of artifact:componentFamily. Component family."@en ;
+    sh:property [ sh:class skos:Concept ;
+            sh:path artifact:componentFamily ] ;
+    sh:targetSubjectsOf artifact:componentFamily .
+
+shape:componentKindPropertyShape a sh:NodeShape ;
+    rdfs:label "Component Kind property shape"@en ;
+    rdfs:comment "Checks values of artifact:componentKind. Component kind."@en ;
+    sh:property [ sh:class skos:Concept ;
+            sh:path artifact:componentKind ] ;
+    sh:targetSubjectsOf artifact:componentKind .
+
+shape:consumesInterfacePropertyShape a sh:NodeShape ;
+    rdfs:label "Consumes Interface property shape"@en ;
+    rdfs:comment "Checks values of artifact:consumesInterface. Consumed interface."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#Interface> ;
+            sh:path artifact:consumesInterface ] ;
+    sh:targetSubjectsOf artifact:consumesInterface .
+
+shape:excludesCapabilityPropertyShape a sh:NodeShape ;
+    rdfs:label "Excludes Capability property shape"@en ;
+    rdfs:comment "Checks values of artifact:excludesCapability. Capability explicitly not provided."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#Capability> ;
+            sh:path artifact:excludesCapability ] ;
+    sh:targetSubjectsOf artifact:excludesCapability .
+
+shape:exposesInterfacePropertyShape a sh:NodeShape ;
+    rdfs:label "Exposes Interface property shape"@en ;
+    rdfs:comment "Checks values of artifact:exposesInterface. Exposed interface."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#Interface> ;
+            sh:path artifact:exposesInterface ] ;
+    sh:targetSubjectsOf artifact:exposesInterface .
+
+shape:hasBuildArtifactPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Build Artifact property shape"@en ;
+    rdfs:comment "Checks values of artifact:hasBuildArtifact. Built result."@en ;
+    sh:property [ sh:or ( [ sh:class artifact:BinaryArtifact ] [ sh:class <https://schema.example.org/se/deploy#ReleaseArtifact> ] ) ;
+            sh:path artifact:hasBuildArtifact ] ;
+    sh:targetSubjectsOf artifact:hasBuildArtifact .
+
+shape:hasBuildDefinitionPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Build Definition property shape"@en ;
+    rdfs:comment "Checks values of artifact:hasBuildDefinition. Build instructions."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/deploy#BuildDefinition> ;
+            sh:path artifact:hasBuildDefinition ] ;
+    sh:targetSubjectsOf artifact:hasBuildDefinition .
+
+shape:hasConfigurationPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Configuration property shape"@en ;
+    rdfs:comment "Checks values of artifact:hasConfiguration. Configuration."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/core#Parameter> ] [ sh:class artifact:ConfigurationArtifact ] ) ;
+            sh:path artifact:hasConfiguration ] ;
+    sh:targetSubjectsOf artifact:hasConfiguration .
+
+shape:hasDependencyPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Dependency property shape"@en ;
+    rdfs:comment "Checks values of artifact:hasDependency. Dependencies."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/core#Dependency> ] [ sh:class <https://schema.example.org/se/technology#PackageVersion> ] ) ;
+            sh:path artifact:hasDependency ] ;
+    sh:targetSubjectsOf artifact:hasDependency .
+
+shape:hasDocumentationPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Documentation property shape"@en ;
+    rdfs:comment "Checks values of artifact:hasDocumentation. Documentation."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/documentation#DocumentationPage> ] [ sh:class <https://schema.example.org/se/knowledge#Documentation> ] ) ;
+            sh:path artifact:hasDocumentation ] ;
+    sh:targetSubjectsOf artifact:hasDocumentation .
+
+shape:hasEntryPointPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Entry Point property shape"@en ;
+    rdfs:comment "Checks values of artifact:hasEntryPoint. Entry point."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/code#Function> ] [ sh:class <https://schema.example.org/se/code#Export> ] ) ;
+            sh:path artifact:hasEntryPoint ] ;
+    sh:targetSubjectsOf artifact:hasEntryPoint .
+
+shape:hasExportPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Export property shape"@en ;
+    rdfs:comment "Checks values of artifact:hasExport. Public export."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/code#Export> ;
+            sh:path artifact:hasExport ] ;
+    sh:targetSubjectsOf artifact:hasExport .
+
+shape:hasGeneratedArtifactPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Generated Artifact property shape"@en ;
+    rdfs:comment "Checks values of artifact:hasGeneratedArtifact. Generated output."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#Artifact> ;
+            sh:path artifact:hasGeneratedArtifact ] ;
+    sh:targetSubjectsOf artifact:hasGeneratedArtifact .
+
+shape:hasImplementationLanguagePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Implementation Language property shape"@en ;
+    rdfs:comment "Checks values of artifact:hasImplementationLanguage. Language."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/technology#ProgrammingLanguage> ;
+            sh:path artifact:hasImplementationLanguage ] ;
+    sh:targetSubjectsOf artifact:hasImplementationLanguage .
+
+shape:hasImplementationPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Implementation property shape"@en ;
+    rdfs:comment "Checks values of artifact:hasImplementation. Reference implementation."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#Implementation> ;
+            sh:path artifact:hasImplementation ] ;
+    sh:targetSubjectsOf artifact:hasImplementation .
+
+shape:hasImplementationReferencePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Implementation Reference property shape"@en ;
+    rdfs:comment "Checks values of artifact:hasImplementationReference. Code location."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/code#SourceFile> ] [ sh:class <https://schema.example.org/se/source#Repository> ] ) ;
+            sh:path artifact:hasImplementationReference ] ;
+    sh:targetSubjectsOf artifact:hasImplementationReference .
+
+shape:hasInputPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Input property shape"@en ;
+    rdfs:comment "Checks values of artifact:hasInput. Input."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/contract#DataContract> ] [ sh:class <https://schema.example.org/se/core#Parameter> ] ) ;
+            sh:path artifact:hasInput ] ;
+    sh:targetSubjectsOf artifact:hasInput .
+
+shape:hasLifecyclePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Lifecycle property shape"@en ;
+    rdfs:comment "Checks values of artifact:hasLifecycle. Lifecycle behavior."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/data#Lifecycle> ] [ sh:class <https://schema.example.org/se/governance#LifecycleState> ] ) ;
+            sh:path artifact:hasLifecycle ] ;
+    sh:targetSubjectsOf artifact:hasLifecycle .
+
+shape:hasObservabilityBehaviorPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Observability Behavior property shape"@en ;
+    rdfs:comment "Checks values of artifact:hasObservabilityBehavior. Logs, metrics, traces."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/observe#ObservabilityContract> ;
+            sh:path artifact:hasObservabilityBehavior ] ;
+    sh:targetSubjectsOf artifact:hasObservabilityBehavior .
+
+shape:hasOutputPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Output property shape"@en ;
+    rdfs:comment "Checks values of artifact:hasOutput. Output."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/contract#DataContract> ;
+            sh:path artifact:hasOutput ] ;
+    sh:targetSubjectsOf artifact:hasOutput .
+
+shape:hasPackagePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Package property shape"@en ;
+    rdfs:comment "Checks values of artifact:hasPackage. Distribution package."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/code#Package> ] [ sh:class <https://schema.example.org/se/technology#Package> ] ) ;
+            sh:path artifact:hasPackage ] ;
+    sh:targetSubjectsOf artifact:hasPackage .
+
+shape:hasPublicInterfacePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Public Interface property shape"@en ;
+    rdfs:comment "Checks values of artifact:hasPublicInterface. Public boundary."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#Interface> ;
+            sh:path artifact:hasPublicInterface ] ;
+    sh:targetSubjectsOf artifact:hasPublicInterface .
+
+shape:hasResourceRequirementPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Resource Requirement property shape"@en ;
+    rdfs:comment "Checks values of artifact:hasResourceRequirement. CPU, memory, storage, and other needs."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/runtime#ResourceRequirement> ;
+            sh:path artifact:hasResourceRequirement ] ;
+    sh:targetSubjectsOf artifact:hasResourceRequirement .
+
+shape:hasRuntimeDefinitionPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Runtime Definition property shape"@en ;
+    rdfs:comment "Checks values of artifact:hasRuntimeDefinition. Runtime description."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/runtime#RuntimeDefinition> ;
+            sh:path artifact:hasRuntimeDefinition ] ;
+    sh:targetSubjectsOf artifact:hasRuntimeDefinition .
+
+shape:hasRuntimeVersionPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Runtime Version property shape"@en ;
+    rdfs:comment "Checks values of artifact:hasRuntimeVersion. Target runtime version."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/technology#RuntimeVersion> ] [ sh:class <https://schema.example.org/se/core#Version> ] ) ;
+            sh:path artifact:hasRuntimeVersion ] ;
+    sh:targetSubjectsOf artifact:hasRuntimeVersion .
+
+shape:hasSecurityAssumptionPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Security Assumption property shape"@en ;
+    rdfs:comment "Checks values of artifact:hasSecurityAssumption. Trust or security assumption."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/security#SecurityAssumption> ;
+            sh:path artifact:hasSecurityAssumption ] ;
+    sh:targetSubjectsOf artifact:hasSecurityAssumption .
+
+shape:hasSlotPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Slot property shape"@en ;
+    rdfs:comment "Checks values of artifact:hasSlot. Named replaceable region."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/ui#Slot> ;
+            sh:path artifact:hasSlot ] ;
+    sh:targetSubjectsOf artifact:hasSlot .
+
+shape:hasSourceCodePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Source Code property shape"@en ;
+    rdfs:comment "Checks values of artifact:hasSourceCode. Implementation source."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/code#SourceFile> ] [ sh:class <https://schema.example.org/se/code#CodeFragment> ] ) ;
+            sh:path artifact:hasSourceCode ] ;
+    sh:targetSubjectsOf artifact:hasSourceCode .
+
+shape:hasTargetPlatformPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Target Platform property shape"@en ;
+    rdfs:comment "Checks values of artifact:hasTargetPlatform. Target platform."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/technology#Platform> ;
+            sh:path artifact:hasTargetPlatform ] ;
+    sh:targetSubjectsOf artifact:hasTargetPlatform .
+
+shape:hasTestedConfigurationPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Tested Configuration property shape"@en ;
+    rdfs:comment "Checks values of artifact:hasTestedConfiguration. Configuration covered by tests."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/test#TestedConfiguration> ;
+            sh:path artifact:hasTestedConfiguration ] ;
+    sh:targetSubjectsOf artifact:hasTestedConfiguration .
+

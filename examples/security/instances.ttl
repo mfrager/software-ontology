@@ -1,0 +1,357 @@
+@prefix ex: <https://schema.example.org/examples/security#> .
+@prefix ns1: <https://schema.example.org/se/data#> .
+@prefix ns2: <https://schema.example.org/se/contract#> .
+@prefix ns3: <https://schema.example.org/se/requirement#> .
+@prefix ns4: <https://schema.example.org/se/auth#> .
+@prefix ns5: <https://schema.example.org/se/composition#> .
+@prefix ns6: <https://schema.example.org/se/core#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix security: <https://schema.example.org/se/security#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:ex10_ControlFamily a security:ControlFamily ;
+    rdfs:label "Example Control Family"@en ;
+    rdfs:comment "Example instance of security:ControlFamily."@en .
+
+ex:ex11_CryptographicKey a security:CryptographicKey ;
+    rdfs:label "Example Cryptographic Key"@en ;
+    rdfs:comment "Example instance of security:CryptographicKey."@en ;
+    security:hasRotationPolicy ex:ex16_KeyRotationPolicy ;
+    security:keyProtects ex:ex52_KnowledgeObject ;
+    security:managedByKMS ex:ex15_KeyManagementSystem .
+
+ex:ex12_DependencyRisk a security:DependencyRisk ;
+    rdfs:label "Example Dependency Risk"@en ;
+    rdfs:comment "Example instance of security:DependencyRisk."@en .
+
+ex:ex13_DependencyUpdate a security:DependencyUpdate ;
+    rdfs:label "Example Dependency Update"@en ;
+    rdfs:comment "Example instance of security:DependencyUpdate."@en .
+
+ex:ex14_Incident a security:Incident ;
+    rdfs:label "Example Incident"@en ;
+    rdfs:comment "Example instance of security:Incident."@en .
+
+ex:ex18_LicenseObligation a security:LicenseObligation ;
+    rdfs:label "Example License Obligation"@en ;
+    rdfs:comment "Example instance of security:LicenseObligation."@en .
+
+ex:ex19_Mitigation a security:Mitigation ;
+    rdfs:label "Example Mitigation"@en ;
+    rdfs:comment "Example instance of security:Mitigation."@en .
+
+ex:ex1_ArtifactAttestation a security:ArtifactAttestation ;
+    rdfs:label "Example Artifact Attestation"@en ;
+    rdfs:comment "Example instance of security:ArtifactAttestation."@en ;
+    security:attests ex:ex49_ReleaseArtifact .
+
+ex:ex20_OpenSourceLicense a security:OpenSourceLicense ;
+    rdfs:label "Example Open Source License"@en ;
+    rdfs:comment "Example instance of security:OpenSourceLicense."@en .
+
+ex:ex21_Patch a security:Patch ;
+    rdfs:label "Example Patch"@en ;
+    rdfs:comment "Example instance of security:Patch."@en .
+
+ex:ex24_ReleaseArtifact a security:ReleaseArtifact ;
+    rdfs:label "Example Release Artifact"@en ;
+    rdfs:comment "Example instance of security:ReleaseArtifact."@en .
+
+ex:ex28_SecurityAdvisory a security:SecurityAdvisory ;
+    rdfs:label "Example Security Advisory"@en ;
+    rdfs:comment "Example instance of security:SecurityAdvisory."@en .
+
+ex:ex29_SecurityAssumption a security:SecurityAssumption ;
+    rdfs:label "Example Security Assumption"@en ;
+    rdfs:comment "Example instance of security:SecurityAssumption."@en .
+
+ex:ex2_AttackSurface a security:AttackSurface ;
+    rdfs:label "Example Attack Surface"@en ;
+    rdfs:comment "Example instance of security:AttackSurface."@en .
+
+ex:ex33_SecurityPolicy a security:SecurityPolicy ;
+    rdfs:label "Example Security Policy"@en ;
+    rdfs:comment "Example instance of security:SecurityPolicy."@en ;
+    ns4:appliesTo ex:ex60_Resource ;
+    ns4:requiresCondition ex:ex62_Condition ;
+    ns4:requiresPermission ex:ex61_Permission .
+
+ex:ex34_SecurityRequirement a security:SecurityRequirement ;
+    rdfs:label "Example Security Requirement"@en ;
+    rdfs:comment "Example instance of security:SecurityRequirement."@en ;
+    ns3:acceptanceMethod "example"^^xsd:string ;
+    ns3:hasAcceptanceCriterion ex:ex64_AcceptanceCriterion ;
+    ns3:verificationMethod ex:ex63_VerificationMethod .
+
+ex:ex35_SecurityReview a security:SecurityReview ;
+    rdfs:label "Example Security Review"@en ;
+    rdfs:comment "Example instance of security:SecurityReview."@en ;
+    security:hasFinding ex:ex32_SecurityFinding .
+
+ex:ex36_SecurityTest a security:SecurityTest ;
+    rdfs:label "Example Security Test"@en ;
+    rdfs:comment "Example instance of security:SecurityTest."@en .
+
+ex:ex41_Threat a security:Threat ;
+    rdfs:label "Example Threat"@en ;
+    rdfs:comment "Example instance of security:Threat."@en ;
+    security:threatens ex:ex52_KnowledgeObject ;
+    security:usesStrideCategory ex:ex39_StrideCategory .
+
+ex:ex42_ThreatActor a security:ThreatActor ;
+    rdfs:label "Example Threat Actor"@en ;
+    rdfs:comment "Example instance of security:ThreatActor."@en ;
+    security:exploits ex:ex47_Vulnerability .
+
+ex:ex53_Certificate a <https://schema.example.org/se/deploy#Certificate> ;
+    rdfs:label "Example Certificate"@en ;
+    rdfs:comment "Example instance of deploy:Certificate."@en ;
+    security:issuedByCA ex:ex7_CertificateAuthority .
+
+ex:ex54_Connection a ns5:Connection ;
+    rdfs:label "Example Connection"@en ;
+    rdfs:comment "Example instance of composition:Connection."@en ;
+    ns5:dataContract ex:ex66_DataContract ;
+    ns5:sourceComponent ex:ex50_Artifact ;
+    ns5:sourcePort ex:ex65_Port ;
+    ns5:targetComponent ex:ex50_Artifact ;
+    ns5:targetPort ex:ex65_Port ;
+    security:usesSecurityContext ex:ex30_SecurityContext .
+
+ex:ex56_Entity a ns1:Entity ;
+    rdfs:label "Example Entity"@en ;
+    rdfs:comment "Example instance of data:Entity."@en ;
+    ns6:name "example"^^xsd:string ;
+    ns1:hasAttribute ex:ex59_Attribute ;
+    security:dataClassification ex:ex57_Concept .
+
+ex:ex58_DataStore a ns1:DataStore ;
+    rdfs:label "Example Data Store"@en ;
+    rdfs:comment "Example instance of data:DataStore."@en ;
+    security:encryptionAtRest true .
+
+ex:ex5_BuildEnvironment a security:BuildEnvironment ;
+    rdfs:label "Example Build Environment"@en ;
+    rdfs:comment "Example instance of security:BuildEnvironment."@en .
+
+ex:ex6_BuildProvenance a security:BuildProvenance ;
+    rdfs:label "Example Build Provenance"@en ;
+    rdfs:comment "Example instance of security:BuildProvenance."@en .
+
+ex:ex15_KeyManagementSystem a security:KeyManagementSystem ;
+    rdfs:label "Example Key Management System"@en ;
+    rdfs:comment "Example instance of security:KeyManagementSystem."@en .
+
+ex:ex16_KeyRotationPolicy a security:KeyRotationPolicy ;
+    rdfs:label "Example Key Rotation Policy"@en ;
+    rdfs:comment "Example instance of security:KeyRotationPolicy."@en ;
+    security:rotationInterval "PT1H"^^xsd:duration .
+
+ex:ex17_KnownVulnerability a security:KnownVulnerability ;
+    rdfs:label "Example Known Vulnerability"@en ;
+    rdfs:comment "Example instance of security:KnownVulnerability."@en ;
+    security:cvssScore 0.5 ;
+    security:hasVEXStatement ex:ex46_VEXStatement .
+
+ex:ex22_RedTeamFinding a security:RedTeamFinding ;
+    rdfs:label "Example Red Team Finding"@en ;
+    rdfs:comment "Example instance of security:RedTeamFinding."@en .
+
+ex:ex23_RedTeamTest a security:RedTeamTest ;
+    rdfs:label "Example Red Team Test"@en ;
+    rdfs:comment "Example instance of security:RedTeamTest."@en ;
+    security:producesRedTeamFinding ex:ex22_RedTeamFinding ;
+    security:redTeamTargets ex:ex51_System .
+
+ex:ex25_Remediation a security:Remediation ;
+    rdfs:label "Example Remediation"@en ;
+    rdfs:comment "Example instance of security:Remediation."@en .
+
+ex:ex27_SLSACompliance a security:SLSACompliance ;
+    rdfs:label "Example SLSACompliance"@en ;
+    rdfs:comment "Example instance of security:SLSACompliance."@en ;
+    security:slsaLevel 1 .
+
+ex:ex30_SecurityContext a security:SecurityContext ;
+    rdfs:label "Example Security Context"@en ;
+    rdfs:comment "Example instance of security:SecurityContext."@en .
+
+ex:ex31_SecurityControl a security:SecurityControl ;
+    rdfs:label "Example Security Control"@en ;
+    rdfs:comment "Example instance of security:SecurityControl."@en ;
+    security:mapsToStandard ex:ex9_ComplianceMapping ;
+    security:mitigates ex:ex26_Risk ;
+    security:protects ex:ex50_Artifact .
+
+ex:ex32_SecurityFinding a security:SecurityFinding ;
+    rdfs:label "Example Security Finding"@en ;
+    rdfs:comment "Example instance of security:SecurityFinding."@en ;
+    security:remediatedBy ex:ex25_Remediation .
+
+ex:ex37_SigningIdentity a security:SigningIdentity ;
+    rdfs:label "Example Signing Identity"@en ;
+    rdfs:comment "Example instance of security:SigningIdentity."@en .
+
+ex:ex38_SoftwareBillOfMaterials a security:SoftwareBillOfMaterials ;
+    rdfs:label "Example Software Bill Of Materials"@en ;
+    rdfs:comment "Example instance of security:SoftwareBillOfMaterials."@en ;
+    security:includesComponent ex:ex40_ThirdPartyComponent .
+
+ex:ex39_StrideCategory a security:StrideCategory ;
+    rdfs:label "Example Stride Category"@en ;
+    rdfs:comment "Example instance of security:StrideCategory."@en .
+
+ex:ex3_AttackTree a security:AttackTree ;
+    rdfs:label "Example Attack Tree"@en ;
+    rdfs:comment "Example instance of security:AttackTree."@en ;
+    security:rootAttackGoal ex:ex4_AttackTreeNode .
+
+ex:ex43_ThreatModel a security:ThreatModel ;
+    rdfs:label "Example Threat Model"@en ;
+    rdfs:comment "Example instance of security:ThreatModel."@en ;
+    security:hasAttackTree ex:ex3_AttackTree ;
+    security:hasRedTeamTest ex:ex23_RedTeamTest .
+
+ex:ex44_TransparencyLogEntry a security:TransparencyLogEntry ;
+    rdfs:label "Example Transparency Log Entry"@en ;
+    rdfs:comment "Example instance of security:TransparencyLogEntry."@en .
+
+ex:ex45_TrustBoundary a security:TrustBoundary ;
+    rdfs:label "Example Trust Boundary"@en ;
+    rdfs:comment "Example instance of security:TrustBoundary."@en ;
+    security:trustLevel "example"^^xsd:string .
+
+ex:ex46_VEXStatement a security:VEXStatement ;
+    rdfs:label "Example VEXStatement"@en ;
+    rdfs:comment "Example instance of security:VEXStatement."@en ;
+    security:vexStatus "example"^^xsd:string .
+
+ex:ex47_Vulnerability a security:Vulnerability ;
+    rdfs:label "Example Vulnerability"@en ;
+    rdfs:comment "Example instance of security:Vulnerability."@en ;
+    security:hasAssessment ex:ex48_VulnerabilityAssessment .
+
+ex:ex48_VulnerabilityAssessment a security:VulnerabilityAssessment ;
+    rdfs:label "Example Vulnerability Assessment"@en ;
+    rdfs:comment "Example instance of security:VulnerabilityAssessment."@en ;
+    security:vulnerabilityStatus "example"^^xsd:string .
+
+ex:ex49_ReleaseArtifact a <https://schema.example.org/se/deploy#ReleaseArtifact> ;
+    rdfs:label "Example Release Artifact"@en ;
+    rdfs:comment "Example instance of deploy:ReleaseArtifact."@en ;
+    security:hasSBOM ex:ex38_SoftwareBillOfMaterials ;
+    security:hasSLSACompliance ex:ex27_SLSACompliance ;
+    security:hasTransparencyLogEntry ex:ex44_TransparencyLogEntry ;
+    security:signedBy ex:ex37_SigningIdentity .
+
+ex:ex51_System a <https://schema.example.org/se/architecture#System> ;
+    rdfs:label "Example System"@en ;
+    rdfs:comment "Example instance of architecture:System."@en ;
+    security:hasControl ex:ex31_SecurityControl ;
+    security:hasThreatModel ex:ex43_ThreatModel ;
+    security:protectedByBoundary ex:ex45_TrustBoundary .
+
+ex:ex55_AuthenticationScheme a <https://schema.example.org/se/api#AuthenticationScheme> ;
+    rdfs:label "Example Authentication Scheme"@en ;
+    rdfs:comment "Example instance of api:AuthenticationScheme."@en .
+
+ex:ex57_Concept a skos:Concept ;
+    rdfs:label "Example Concept"@en ;
+    rdfs:comment "Example instance of skos:Concept."@en .
+
+ex:ex59_Attribute a ns1:Attribute ;
+    rdfs:label "Example Attribute"@en ;
+    rdfs:comment "Example instance of data:Attribute."@en ;
+    security:sensitivity "example"^^xsd:string .
+
+ex:ex60_Resource a ns4:Resource ;
+    rdfs:label "Example Resource"@en ;
+    rdfs:comment "Example instance of auth:Resource."@en .
+
+ex:ex61_Permission a ns4:Permission ;
+    rdfs:label "Example Permission"@en ;
+    rdfs:comment "Example instance of auth:Permission."@en .
+
+ex:ex62_Condition a ns4:Condition ;
+    rdfs:label "Example Condition"@en ;
+    rdfs:comment "Example instance of auth:Condition."@en .
+
+ex:ex63_VerificationMethod a <https://schema.example.org/se/test#VerificationMethod> ;
+    rdfs:label "Example Verification Method"@en ;
+    rdfs:comment "Example instance of test:VerificationMethod."@en .
+
+ex:ex64_AcceptanceCriterion a ns3:AcceptanceCriterion ;
+    rdfs:label "Example Acceptance Criterion"@en ;
+    rdfs:comment "Example instance of requirement:AcceptanceCriterion."@en .
+
+ex:ex66_DataContract a ns2:DataContract ;
+    rdfs:label "Example Data Contract"@en ;
+    rdfs:comment "Example instance of contract:DataContract."@en ;
+    ns2:contractVersion ex:ex69_Version ;
+    ns2:inputPort ex:ex67_InputPort ;
+    ns2:outputPort ex:ex68_OutputPort .
+
+ex:ex67_InputPort a ns2:InputPort ;
+    rdfs:label "Example Input Port"@en ;
+    rdfs:comment "Example instance of contract:InputPort."@en .
+
+ex:ex68_OutputPort a ns2:OutputPort ;
+    rdfs:label "Example Output Port"@en ;
+    rdfs:comment "Example instance of contract:OutputPort."@en .
+
+ex:ex69_Version a ns6:Version ;
+    rdfs:label "Example Version"@en ;
+    rdfs:comment "Example instance of core:Version."@en .
+
+ex:ex7_CertificateAuthority a security:CertificateAuthority ;
+    rdfs:label "Example Certificate Authority"@en ;
+    rdfs:comment "Example instance of security:CertificateAuthority."@en .
+
+ex:ex8_CipherSuite a security:CipherSuite ;
+    rdfs:label "Example Cipher Suite"@en ;
+    rdfs:comment "Example instance of security:CipherSuite."@en .
+
+ex:ex9_ComplianceMapping a security:ComplianceMapping ;
+    rdfs:label "Example Compliance Mapping"@en ;
+    rdfs:comment "Example instance of security:ComplianceMapping."@en .
+
+ex:ex26_Risk a security:Risk ;
+    rdfs:label "Example Risk"@en ;
+    rdfs:comment "Example instance of security:Risk."@en ;
+    security:impact "example"^^xsd:string ;
+    security:mitigationStatus "example"^^xsd:string ;
+    security:riskScore 0.5 ;
+    security:threatLikelihood 0.5 .
+
+ex:ex40_ThirdPartyComponent a security:ThirdPartyComponent ;
+    rdfs:label "Example Third Party Component"@en ;
+    rdfs:comment "Example instance of security:ThirdPartyComponent."@en ;
+    security:hasVulnerability ex:ex17_KnownVulnerability .
+
+ex:ex4_AttackTreeNode a security:AttackTreeNode ;
+    rdfs:label "Example Attack Tree Node"@en ;
+    rdfs:comment "Example instance of security:AttackTreeNode."@en ;
+    security:hasAttackStep ex:ex4_AttackTreeNode .
+
+ex:ex52_KnowledgeObject a ns6:KnowledgeObject ;
+    rdfs:label "Example Knowledge Object"@en ;
+    rdfs:comment "Example instance of core:KnowledgeObject."@en ;
+    security:availabilityLevel "example"^^xsd:string ;
+    security:confidentialityLevel "example"^^xsd:string ;
+    security:hasRisk ex:ex26_Risk ;
+    security:integrityLevel "example"^^xsd:string .
+
+ex:ex65_Port a ns6:Port ;
+    rdfs:label "Example Port"@en ;
+    rdfs:comment "Example instance of core:Port."@en .
+
+ex:ex50_Artifact a ns6:Artifact ;
+    rdfs:label "Example Artifact"@en ;
+    rdfs:comment "Example instance of core:Artifact."@en ;
+    security:authenticationMethod ex:ex55_AuthenticationScheme ;
+    security:authorizationMechanism "example"^^xsd:string ;
+    security:dependsOnComponent ex:ex40_ThirdPartyComponent ;
+    security:encryptionInTransit true ;
+    security:usesCipherSuite ex:ex8_CipherSuite .
+

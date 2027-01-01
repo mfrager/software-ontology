@@ -1,0 +1,236 @@
+@prefix design: <https://schema.example.org/se/design#> .
+@prefix ex: <https://schema.example.org/examples/design#> .
+@prefix ns1: <https://schema.example.org/se/requirement#> .
+@prefix ns2: <https://schema.example.org/se/accessibility#> .
+@prefix ns3: <https://schema.example.org/se/ui#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:ex11_DesignLanguage a design:DesignLanguage ;
+    rdfs:label "Example Design Language"@en ;
+    rdfs:comment "Example instance of design:DesignLanguage."@en .
+
+ex:ex12_DesignSystem a design:DesignSystem ;
+    rdfs:label "Example Design System"@en ;
+    rdfs:comment "Example instance of design:DesignSystem."@en ;
+    design:tokenFormatFile "https://example.org/resource"^^xsd:anyURI .
+
+ex:ex14_Easing a design:Easing ;
+    rdfs:label "Example Easing"@en ;
+    rdfs:comment "Example instance of design:Easing."@en .
+
+ex:ex15_Elevation a design:Elevation ;
+    rdfs:label "Example Elevation"@en ;
+    rdfs:comment "Example instance of design:Elevation."@en .
+
+ex:ex16_ElevationScale a design:ElevationScale ;
+    rdfs:label "Example Elevation Scale"@en ;
+    rdfs:comment "Example instance of design:ElevationScale."@en .
+
+ex:ex17_FontFamily a design:FontFamily ;
+    rdfs:label "Example Font Family"@en ;
+    rdfs:comment "Example instance of design:FontFamily."@en .
+
+ex:ex18_FontSize a design:FontSize ;
+    rdfs:label "Example Font Size"@en ;
+    rdfs:comment "Example instance of design:FontSize."@en .
+
+ex:ex19_FontWeight a design:FontWeight ;
+    rdfs:label "Example Font Weight"@en ;
+    rdfs:comment "Example instance of design:FontWeight."@en .
+
+ex:ex1_Border a design:Border ;
+    rdfs:label "Example Border"@en ;
+    rdfs:comment "Example instance of design:Border."@en .
+
+ex:ex20_IconSet a design:IconSet ;
+    rdfs:label "Example Icon Set"@en ;
+    rdfs:comment "Example instance of design:IconSet."@en .
+
+ex:ex21_Iconography a design:Iconography ;
+    rdfs:label "Example Iconography"@en ;
+    rdfs:comment "Example instance of design:Iconography."@en .
+
+ex:ex22_IllustrationStyle a design:IllustrationStyle ;
+    rdfs:label "Example Illustration Style"@en ;
+    rdfs:comment "Example instance of design:IllustrationStyle."@en .
+
+ex:ex23_LetterSpacing a design:LetterSpacing ;
+    rdfs:label "Example Letter Spacing"@en ;
+    rdfs:comment "Example instance of design:LetterSpacing."@en .
+
+ex:ex24_LineHeight a design:LineHeight ;
+    rdfs:label "Example Line Height"@en ;
+    rdfs:comment "Example instance of design:LineHeight."@en .
+
+ex:ex25_MotionDuration a design:MotionDuration ;
+    rdfs:label "Example Motion Duration"@en ;
+    rdfs:comment "Example instance of design:MotionDuration."@en .
+
+ex:ex26_MotionScale a design:MotionScale ;
+    rdfs:label "Example Motion Scale"@en ;
+    rdfs:comment "Example instance of design:MotionScale."@en .
+
+ex:ex27_Opacity a design:Opacity ;
+    rdfs:label "Example Opacity"@en ;
+    rdfs:comment "Example instance of design:Opacity."@en .
+
+ex:ex28_PrimitiveToken a design:PrimitiveToken ;
+    rdfs:label "Example Primitive Token"@en ;
+    rdfs:comment "Example instance of design:PrimitiveToken."@en ;
+    design:tokenType "example"^^xsd:string ;
+    design:tokenValue "example"^^xsd:string .
+
+ex:ex29_Radius a design:Radius ;
+    rdfs:label "Example Radius"@en ;
+    rdfs:comment "Example instance of design:Radius."@en .
+
+ex:ex2_Breakpoint a design:Breakpoint ;
+    rdfs:label "Example Breakpoint"@en ;
+    rdfs:comment "Example instance of design:Breakpoint."@en .
+
+ex:ex30_ResponsiveRule a design:ResponsiveRule ;
+    rdfs:label "Example Responsive Rule"@en ;
+    rdfs:comment "Example instance of design:ResponsiveRule."@en .
+
+ex:ex31_SemanticToken a design:SemanticToken ;
+    rdfs:label "Example Semantic Token"@en ;
+    rdfs:comment "Example instance of design:SemanticToken."@en ;
+    design:tokenType "example"^^xsd:string ;
+    design:tokenValue "example"^^xsd:string .
+
+ex:ex32_Shadow a design:Shadow ;
+    rdfs:label "Example Shadow"@en ;
+    rdfs:comment "Example instance of design:Shadow."@en .
+
+ex:ex33_Sizing a design:Sizing ;
+    rdfs:label "Example Sizing"@en ;
+    rdfs:comment "Example instance of design:Sizing."@en .
+
+ex:ex34_Spacing a design:Spacing ;
+    rdfs:label "Example Spacing"@en ;
+    rdfs:comment "Example instance of design:Spacing."@en .
+
+ex:ex35_SpacingScale a design:SpacingScale ;
+    rdfs:label "Example Spacing Scale"@en ;
+    rdfs:comment "Example instance of design:SpacingScale."@en .
+
+ex:ex38_TokenAlias a design:TokenAlias ;
+    rdfs:label "Example Token Alias"@en ;
+    rdfs:comment "Example instance of design:TokenAlias."@en .
+
+ex:ex3_Color a design:Color ;
+    rdfs:label "Example Color"@en ;
+    rdfs:comment "Example instance of design:Color."@en .
+
+ex:ex40_TypographyRole a design:TypographyRole ;
+    rdfs:label "Example Typography Role"@en ;
+    rdfs:comment "Example instance of design:TypographyRole."@en .
+
+ex:ex41_TypographyScale a design:TypographyScale ;
+    rdfs:label "Example Typography Scale"@en ;
+    rdfs:comment "Example instance of design:TypographyScale."@en .
+
+ex:ex43_ZIndex a design:ZIndex ;
+    rdfs:label "Example ZIndex"@en ;
+    rdfs:comment "Example instance of design:ZIndex."@en .
+
+ex:ex44_Component a ns3:Component ;
+    rdfs:label "Example Component"@en ;
+    rdfs:comment "Example instance of ui:Component."@en ;
+    ns2:implementsSemanticRole ex:ex49_SemanticRole ;
+    design:conformsToDesignRule ex:ex10_DesignConstraint ;
+    ns3:hasAccessibilityContract ex:ex48_AccessibilityRequirement .
+
+ex:ex47_Animation a <https://schema.example.org/se/interaction#Animation> ;
+    rdfs:label "Example Animation"@en ;
+    rdfs:comment "Example instance of interaction:Animation."@en ;
+    design:easing "example"^^xsd:string ;
+    design:motionDuration "PT1H"^^xsd:duration .
+
+ex:ex4_ColorPalette a design:ColorPalette ;
+    rdfs:label "Example Color Palette"@en ;
+    rdfs:comment "Example instance of design:ColorPalette."@en .
+
+ex:ex5_ColorRole a design:ColorRole ;
+    rdfs:label "Example Color Role"@en ;
+    rdfs:comment "Example instance of design:ColorRole."@en .
+
+ex:ex6_ColorToken a design:ColorToken ;
+    rdfs:label "Example Color Token"@en ;
+    rdfs:comment "Example instance of design:ColorToken."@en ;
+    design:tokenType "example"^^xsd:string ;
+    design:tokenValue "example"^^xsd:string .
+
+ex:ex7_ComponentStyle a design:ComponentStyle ;
+    rdfs:label "Example Component Style"@en ;
+    rdfs:comment "Example instance of design:ComponentStyle."@en ;
+    design:hasVisualState ex:ex42_VisualState .
+
+ex:ex8_ComponentVariant a design:ComponentVariant ;
+    rdfs:label "Example Component Variant"@en ;
+    rdfs:comment "Example instance of design:ComponentVariant."@en .
+
+ex:ex9_DensityMode a design:DensityMode ;
+    rdfs:label "Example Density Mode"@en ;
+    rdfs:comment "Example instance of design:DensityMode."@en .
+
+ex:ex10_DesignConstraint a design:DesignConstraint ;
+    rdfs:label "Example Design Constraint"@en ;
+    rdfs:comment "Example instance of design:DesignConstraint."@en ;
+    design:prefersReducedMotion ex:ex45_MotionPreference .
+
+ex:ex13_DesignToken a design:DesignToken ;
+    rdfs:label "Example Design Token"@en ;
+    rdfs:comment "Example instance of design:DesignToken."@en ;
+    design:aliasOf ex:ex13_DesignToken ;
+    design:belongsToGroup ex:ex39_TokenGroup ;
+    design:belongsToTheme ex:ex36_Theme ;
+    design:semanticRole ex:ex46_Concept ;
+    design:tokenType "example"^^xsd:string ;
+    design:tokenValue "example"^^xsd:string .
+
+ex:ex36_Theme a design:Theme ;
+    rdfs:label "Example Theme"@en ;
+    rdfs:comment "Example instance of design:Theme."@en ;
+    design:hasVariant ex:ex37_ThemeVariant .
+
+ex:ex37_ThemeVariant a design:ThemeVariant ;
+    rdfs:label "Example Theme Variant"@en ;
+    rdfs:comment "Example instance of design:ThemeVariant."@en .
+
+ex:ex39_TokenGroup a design:TokenGroup ;
+    rdfs:label "Example Token Group"@en ;
+    rdfs:comment "Example instance of design:TokenGroup."@en .
+
+ex:ex42_VisualState a design:VisualState ;
+    rdfs:label "Example Visual State"@en ;
+    rdfs:comment "Example instance of design:VisualState."@en .
+
+ex:ex45_MotionPreference a ns2:MotionPreference ;
+    rdfs:label "Example Motion Preference"@en ;
+    rdfs:comment "Example instance of accessibility:MotionPreference."@en .
+
+ex:ex46_Concept a skos:Concept ;
+    rdfs:label "Example Concept"@en ;
+    rdfs:comment "Example instance of skos:Concept."@en .
+
+ex:ex48_AccessibilityRequirement a ns2:AccessibilityRequirement ;
+    rdfs:label "Example Accessibility Requirement"@en ;
+    rdfs:comment "Example instance of accessibility:AccessibilityRequirement."@en ;
+    ns1:hasAcceptanceCriterion ex:ex50_AcceptanceCriterion ;
+    ns1:verificationMethod ex:ex51_VerificationMethod .
+
+ex:ex49_SemanticRole a ns2:SemanticRole ;
+    rdfs:label "Example Semantic Role"@en ;
+    rdfs:comment "Example instance of accessibility:SemanticRole."@en .
+
+ex:ex50_AcceptanceCriterion a ns1:AcceptanceCriterion ;
+    rdfs:label "Example Acceptance Criterion"@en ;
+    rdfs:comment "Example instance of requirement:AcceptanceCriterion."@en .
+
+ex:ex51_VerificationMethod a <https://schema.example.org/se/test#VerificationMethod> ;
+    rdfs:label "Example Verification Method"@en ;
+    rdfs:comment "Example instance of test:VerificationMethod."@en .
+

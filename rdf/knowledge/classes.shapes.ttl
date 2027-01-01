@@ -1,0 +1,305 @@
+@prefix knowledge: <https://schema.example.org/se/knowledge#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/knowledge#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:AntiPatternShape a sh:NodeShape ;
+    rdfs:label "Anti Pattern class shape"@en ;
+    rdfs:comment "Checks label and description on knowledge:AntiPattern instances."@en ;
+    sh:property [ sh:message "Every knowledge:AntiPattern instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every knowledge:AntiPattern instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass knowledge:AntiPattern .
+
+shape:ArchitecturePatternShape a sh:NodeShape ;
+    rdfs:label "Architecture Pattern class shape"@en ;
+    rdfs:comment "Checks label and description on knowledge:ArchitecturePattern instances."@en ;
+    sh:property [ sh:message "Every knowledge:ArchitecturePattern instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every knowledge:ArchitecturePattern instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass knowledge:ArchitecturePattern .
+
+shape:AssumptionShape a sh:NodeShape ;
+    rdfs:label "Assumption class shape"@en ;
+    rdfs:comment "Checks label and description on knowledge:Assumption instances."@en ;
+    sh:property [ sh:message "Every knowledge:Assumption instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every knowledge:Assumption instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass knowledge:Assumption .
+
+shape:ClaimShape a sh:NodeShape ;
+    rdfs:label "Claim class shape"@en ;
+    rdfs:comment "Checks label and description on knowledge:Claim instances."@en ;
+    sh:property [ sh:message "Every knowledge:Claim instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every knowledge:Claim instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass knowledge:Claim .
+
+shape:ConceptShape a sh:NodeShape ;
+    rdfs:label "Concept class shape"@en ;
+    rdfs:comment "Checks label and description on knowledge:Concept instances."@en ;
+    sh:property [ sh:message "Every knowledge:Concept instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every knowledge:Concept instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass knowledge:Concept .
+
+shape:CounterExampleShape a sh:NodeShape ;
+    rdfs:label "Counter Example class shape"@en ;
+    rdfs:comment "Checks label and description on knowledge:CounterExample instances."@en ;
+    sh:property [ sh:message "Every knowledge:CounterExample instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every knowledge:CounterExample instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass knowledge:CounterExample .
+
+shape:DecisionShape a sh:NodeShape ;
+    rdfs:label "Decision class shape"@en ;
+    rdfs:comment "Checks label and description on knowledge:Decision instances."@en ;
+    sh:property [ sh:message "Every knowledge:Decision instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every knowledge:Decision instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass knowledge:Decision .
+
+shape:DefinitionShape a sh:NodeShape ;
+    rdfs:label "Definition class shape"@en ;
+    rdfs:comment "Checks label and description on knowledge:Definition instances."@en ;
+    sh:property [ sh:message "Every knowledge:Definition instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every knowledge:Definition instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass knowledge:Definition .
+
+shape:DocumentationShape a sh:NodeShape ;
+    rdfs:label "Documentation class shape"@en ;
+    rdfs:comment "Checks label and description on knowledge:Documentation instances."@en ;
+    sh:property [ sh:message "Every knowledge:Documentation instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every knowledge:Documentation instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass knowledge:Documentation .
+
+shape:ExampleShape a sh:NodeShape ;
+    rdfs:label "Example class shape"@en ;
+    rdfs:comment "Checks label and description on knowledge:Example instances."@en ;
+    sh:property [ sh:message "Every knowledge:Example instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every knowledge:Example instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass knowledge:Example .
+
+shape:ExplanationShape a sh:NodeShape ;
+    rdfs:label "Explanation class shape"@en ;
+    rdfs:comment "Checks label and description on knowledge:Explanation instances."@en ;
+    sh:property [ sh:message "Every knowledge:Explanation instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every knowledge:Explanation instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass knowledge:Explanation .
+
+shape:FactShape a sh:NodeShape ;
+    rdfs:label "Fact class shape"@en ;
+    rdfs:comment "Checks label and description on knowledge:Fact instances."@en ;
+    sh:property [ sh:message "Every knowledge:Fact instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every knowledge:Fact instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass knowledge:Fact .
+
+shape:GuidelineShape a sh:NodeShape ;
+    rdfs:label "Guideline class shape"@en ;
+    rdfs:comment "Checks label and description on knowledge:Guideline instances."@en ;
+    sh:property [ sh:message "Every knowledge:Guideline instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every knowledge:Guideline instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass knowledge:Guideline .
+
+shape:HeuristicShape a sh:NodeShape ;
+    rdfs:label "Heuristic class shape"@en ;
+    rdfs:comment "Checks label and description on knowledge:Heuristic instances."@en ;
+    sh:property [ sh:message "Every knowledge:Heuristic instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every knowledge:Heuristic instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass knowledge:Heuristic .
+
+shape:LimitationShape a sh:NodeShape ;
+    rdfs:label "Limitation class shape"@en ;
+    rdfs:comment "Checks label and description on knowledge:Limitation instances."@en ;
+    sh:property [ sh:message "Every knowledge:Limitation instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every knowledge:Limitation instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass knowledge:Limitation .
+
+shape:OpenQuestionShape a sh:NodeShape ;
+    rdfs:label "Open Question class shape"@en ;
+    rdfs:comment "Checks label and description on knowledge:OpenQuestion instances."@en ;
+    sh:property [ sh:message "Every knowledge:OpenQuestion instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every knowledge:OpenQuestion instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass knowledge:OpenQuestion .
+
+shape:PatternShape a sh:NodeShape ;
+    rdfs:label "Pattern class shape"@en ;
+    rdfs:comment "Checks label and description on knowledge:Pattern instances."@en ;
+    sh:property [ sh:message "Every knowledge:Pattern instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every knowledge:Pattern instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass knowledge:Pattern .
+
+shape:PrincipleShape a sh:NodeShape ;
+    rdfs:label "Principle class shape"@en ;
+    rdfs:comment "Checks label and description on knowledge:Principle instances."@en ;
+    sh:property [ sh:message "Every knowledge:Principle instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every knowledge:Principle instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass knowledge:Principle .
+
+shape:RecommendationShape a sh:NodeShape ;
+    rdfs:label "Recommendation class shape"@en ;
+    rdfs:comment "Checks label and description on knowledge:Recommendation instances."@en ;
+    sh:property [ sh:message "Every knowledge:Recommendation instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every knowledge:Recommendation instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass knowledge:Recommendation .
+
+shape:ResearchFindingShape a sh:NodeShape ;
+    rdfs:label "Research Finding class shape"@en ;
+    rdfs:comment "Checks label and description on knowledge:ResearchFinding instances."@en ;
+    sh:property [ sh:message "Every knowledge:ResearchFinding instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every knowledge:ResearchFinding instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass knowledge:ResearchFinding .
+
+shape:RuleShape a sh:NodeShape ;
+    rdfs:label "Rule class shape"@en ;
+    rdfs:comment "Checks label and description on knowledge:Rule instances."@en ;
+    sh:property [ sh:message "Every knowledge:Rule instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every knowledge:Rule instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass knowledge:Rule .
+
+shape:TermShape a sh:NodeShape ;
+    rdfs:label "Term class shape"@en ;
+    rdfs:comment "Checks label and description on knowledge:Term instances."@en ;
+    sh:property [ sh:message "Every knowledge:Term instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every knowledge:Term instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass knowledge:Term .
+
+shape:TradeoffShape a sh:NodeShape ;
+    rdfs:label "Tradeoff class shape"@en ;
+    rdfs:comment "Checks label and description on knowledge:Tradeoff instances."@en ;
+    sh:property [ sh:message "Every knowledge:Tradeoff instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every knowledge:Tradeoff instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass knowledge:Tradeoff .
+

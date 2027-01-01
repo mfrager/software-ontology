@@ -1,0 +1,26 @@
+@prefix contract: <https://schema.example.org/se/contract#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+contract:cardinality a owl:DatatypeProperty ;
+    rdfs:label "Cardinality"@en ;
+    rdfs:comment "Property cardinality."@en ;
+    rdfs:domain contract:SchemaProperty ;
+    rdfs:isDefinedBy <https://schema.example.org/se/contract> ;
+    rdfs:range xsd:string .
+
+contract:protocolName a owl:DatatypeProperty ;
+    rdfs:label "Protocol Name"@en ;
+    rdfs:comment "Protocol identifier."@en ;
+    rdfs:domain contract:Protocol ;
+    rdfs:isDefinedBy <https://schema.example.org/se/contract> ;
+    rdfs:range xsd:string .
+
+contract:required a owl:DatatypeProperty ;
+    rdfs:label "Required"@en ;
+    rdfs:comment "Required property."@en ;
+    rdfs:domain contract:SchemaProperty ;
+    rdfs:isDefinedBy <https://schema.example.org/se/contract> ;
+    rdfs:range xsd:boolean .
+

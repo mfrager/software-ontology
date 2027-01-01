@@ -1,0 +1,20 @@
+@prefix formal: <https://schema.example.org/se/formal#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/formal#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:isLivenessPropertyPropertyShape a sh:NodeShape ;
+    rdfs:label "Is Liveness Property property shape"@en ;
+    rdfs:comment "Checks values of formal:isLivenessProperty. Liveness flag."@en ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:path formal:isLivenessProperty ] ;
+    sh:targetSubjectsOf formal:isLivenessProperty .
+
+shape:isSafetyPropertyPropertyShape a sh:NodeShape ;
+    rdfs:label "Is Safety Property property shape"@en ;
+    rdfs:comment "Checks values of formal:isSafetyProperty. Safety flag."@en ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:path formal:isSafetyProperty ] ;
+    sh:targetSubjectsOf formal:isSafetyProperty .
+

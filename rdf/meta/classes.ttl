@@ -1,0 +1,83 @@
+@prefix meta: <https://schema.example.org/se/meta#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+meta:AlignmentAssertion a owl:Class ;
+    rdfs:label "Alignment Assertion"@en ;
+    rdfs:comment "Claim that two terms are equivalent, broader, narrower, or related."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/meta> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+meta:DeprecatedTerm a owl:Class ;
+    rdfs:label "Deprecated Term"@en ;
+    rdfs:comment "Term marked for deprecation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/meta> ;
+    rdfs:subClassOf meta:TermDefinition .
+
+meta:EditorialNote a owl:Class ;
+    rdfs:label "Editorial Note"@en ;
+    rdfs:comment "Note for ontology editors."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/meta> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+meta:ExternalVocabulary a owl:Class ;
+    rdfs:label "External Vocabulary"@en ;
+    rdfs:comment "External ontology or vocabulary."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/meta> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+meta:ImportDeclaration a owl:Class ;
+    rdfs:label "Import Declaration"@en ;
+    rdfs:comment "Declared import of another module."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/meta> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+meta:MappingRule a owl:Class ;
+    rdfs:label "Mapping Rule"@en ;
+    rdfs:comment "Rule that maps a term to another vocabulary or schema."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/meta> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Specification> .
+
+meta:OntologyModule a owl:Class ;
+    rdfs:label "Ontology Module"@en ;
+    rdfs:comment "One ontology module."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/meta> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+meta:SchemaRelease a owl:Class ;
+    rdfs:label "Schema Release"@en ;
+    rdfs:comment "Release of ontology modules."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/meta> ;
+    rdfs:subClassOf <https://schema.example.org/se/governance#LibraryRelease> .
+
+meta:SemanticMapping a owl:Class ;
+    rdfs:label "Semantic Mapping"@en ;
+    rdfs:comment "Mapping between source and target terms."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/meta> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+meta:TermProposal a owl:Class ;
+    rdfs:label "Term Proposal"@en ;
+    rdfs:comment "Proposed new term or change."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/meta> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+meta:TermStatus a owl:Class ;
+    rdfs:label "Term Status"@en ;
+    rdfs:comment "Proposed, active, deprecated, or retired."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/meta> ;
+    rdfs:subClassOf skos:Concept .
+
+meta:ValidationShape a owl:Class ;
+    rdfs:label "Validation Shape"@en ;
+    rdfs:comment "SHACL shape described as data."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/meta> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+meta:TermDefinition a owl:Class ;
+    rdfs:label "Term Definition"@en ;
+    rdfs:comment "Definition record for a class, property, or individual."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/meta> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+

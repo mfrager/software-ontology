@@ -1,0 +1,175 @@
+@prefix meta: <https://schema.example.org/se/meta#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/meta#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:AlignmentAssertionShape a sh:NodeShape ;
+    rdfs:label "Alignment Assertion class shape"@en ;
+    rdfs:comment "Checks label and description on meta:AlignmentAssertion instances."@en ;
+    sh:property [ sh:message "Every meta:AlignmentAssertion instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every meta:AlignmentAssertion instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass meta:AlignmentAssertion .
+
+shape:DeprecatedTermShape a sh:NodeShape ;
+    rdfs:label "Deprecated Term class shape"@en ;
+    rdfs:comment "Checks label and description on meta:DeprecatedTerm instances."@en ;
+    sh:property [ sh:message "Every meta:DeprecatedTerm instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every meta:DeprecatedTerm instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass meta:DeprecatedTerm .
+
+shape:EditorialNoteShape a sh:NodeShape ;
+    rdfs:label "Editorial Note class shape"@en ;
+    rdfs:comment "Checks label and description on meta:EditorialNote instances."@en ;
+    sh:property [ sh:message "Every meta:EditorialNote instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every meta:EditorialNote instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass meta:EditorialNote .
+
+shape:ExternalVocabularyShape a sh:NodeShape ;
+    rdfs:label "External Vocabulary class shape"@en ;
+    rdfs:comment "Checks label and description on meta:ExternalVocabulary instances."@en ;
+    sh:property [ sh:message "Every meta:ExternalVocabulary instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every meta:ExternalVocabulary instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass meta:ExternalVocabulary .
+
+shape:ImportDeclarationShape a sh:NodeShape ;
+    rdfs:label "Import Declaration class shape"@en ;
+    rdfs:comment "Checks label and description on meta:ImportDeclaration instances."@en ;
+    sh:property [ sh:message "Every meta:ImportDeclaration instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every meta:ImportDeclaration instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass meta:ImportDeclaration .
+
+shape:MappingRuleShape a sh:NodeShape ;
+    rdfs:label "Mapping Rule class shape"@en ;
+    rdfs:comment "Checks label and description on meta:MappingRule instances."@en ;
+    sh:property [ sh:message "Every meta:MappingRule instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every meta:MappingRule instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass meta:MappingRule .
+
+shape:OntologyModuleShape a sh:NodeShape ;
+    rdfs:label "Ontology Module class shape"@en ;
+    rdfs:comment "Checks label and description on meta:OntologyModule instances."@en ;
+    sh:property [ sh:message "Every meta:OntologyModule instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every meta:OntologyModule instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass meta:OntologyModule .
+
+shape:SchemaReleaseShape a sh:NodeShape ;
+    rdfs:label "Schema Release class shape"@en ;
+    rdfs:comment "Checks label and description on meta:SchemaRelease instances."@en ;
+    sh:property [ sh:message "Every meta:SchemaRelease instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every meta:SchemaRelease instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass meta:SchemaRelease .
+
+shape:SemanticMappingShape a sh:NodeShape ;
+    rdfs:label "Semantic Mapping class shape"@en ;
+    rdfs:comment "Checks label and description on meta:SemanticMapping instances."@en ;
+    sh:property [ sh:message "Every meta:SemanticMapping instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every meta:SemanticMapping instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass meta:SemanticMapping .
+
+shape:TermDefinitionShape a sh:NodeShape ;
+    rdfs:label "Term Definition class shape"@en ;
+    rdfs:comment "Checks label and description on meta:TermDefinition instances."@en ;
+    sh:property [ sh:message "Every meta:TermDefinition instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every meta:TermDefinition instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass meta:TermDefinition .
+
+shape:TermProposalShape a sh:NodeShape ;
+    rdfs:label "Term Proposal class shape"@en ;
+    rdfs:comment "Checks label and description on meta:TermProposal instances."@en ;
+    sh:property [ sh:message "Every meta:TermProposal instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every meta:TermProposal instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass meta:TermProposal .
+
+shape:TermStatusShape a sh:NodeShape ;
+    rdfs:label "Term Status class shape"@en ;
+    rdfs:comment "Checks label and description on meta:TermStatus instances."@en ;
+    sh:property [ sh:message "Every meta:TermStatus instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every meta:TermStatus instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass meta:TermStatus .
+
+shape:ValidationShapeShape a sh:NodeShape ;
+    rdfs:label "Validation Shape class shape"@en ;
+    rdfs:comment "Checks label and description on meta:ValidationShape instances."@en ;
+    sh:property [ sh:message "Every meta:ValidationShape instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every meta:ValidationShape instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass meta:ValidationShape .
+

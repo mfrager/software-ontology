@@ -1,0 +1,78 @@
+@prefix ex: <https://schema.example.org/examples/license#> .
+@prefix license: <https://schema.example.org/se/license#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+ex:ex13_ThirdPartyArtifact a license:ThirdPartyArtifact ;
+    rdfs:label "Example Third Party Artifact"@en ;
+    rdfs:comment "Example instance of license:ThirdPartyArtifact."@en .
+
+ex:ex2_ContentAsset a license:ContentAsset ;
+    rdfs:label "Example Content Asset"@en ;
+    rdfs:comment "Example instance of license:ContentAsset."@en .
+
+ex:ex4_DerivedArtifact a license:DerivedArtifact ;
+    rdfs:label "Example Derived Artifact"@en ;
+    rdfs:comment "Example instance of license:DerivedArtifact."@en ;
+    license:derivedFrom ex:ex15_KnowledgeObject .
+
+ex:ex10_LicenseRestriction a license:LicenseRestriction ;
+    rdfs:label "Example License Restriction"@en ;
+    rdfs:comment "Example instance of license:LicenseRestriction."@en .
+
+ex:ex11_LicenseVersion a license:LicenseVersion ;
+    rdfs:label "Example License Version"@en ;
+    rdfs:comment "Example instance of license:LicenseVersion."@en .
+
+ex:ex12_PatentNotice a license:PatentNotice ;
+    rdfs:label "Example Patent Notice"@en ;
+    rdfs:comment "Example instance of license:PatentNotice."@en .
+
+ex:ex14_Trademark a license:Trademark ;
+    rdfs:label "Example Trademark"@en ;
+    rdfs:comment "Example instance of license:Trademark."@en .
+
+ex:ex15_KnowledgeObject a <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:label "Example Knowledge Object"@en ;
+    rdfs:comment "Example instance of core:KnowledgeObject."@en ;
+    license:licensedUnder ex:ex5_License .
+
+ex:ex1_AttributionRequirement a license:AttributionRequirement ;
+    rdfs:label "Example Attribution Requirement"@en ;
+    rdfs:comment "Example instance of license:AttributionRequirement."@en .
+
+ex:ex3_CopyrightHolder a license:CopyrightHolder ;
+    rdfs:label "Example Copyright Holder"@en ;
+    rdfs:comment "Example instance of license:CopyrightHolder."@en .
+
+ex:ex6_LicenseCompatibility a license:LicenseCompatibility ;
+    rdfs:label "Example License Compatibility"@en ;
+    rdfs:comment "Example instance of license:LicenseCompatibility."@en ;
+    license:hasConflict ex:ex7_LicenseConflict .
+
+ex:ex7_LicenseConflict a license:LicenseConflict ;
+    rdfs:label "Example License Conflict"@en ;
+    rdfs:comment "Example instance of license:LicenseConflict."@en .
+
+ex:ex8_LicenseObligation a license:LicenseObligation ;
+    rdfs:label "Example License Obligation"@en ;
+    rdfs:comment "Example instance of license:LicenseObligation."@en .
+
+ex:ex9_LicensePermission a license:LicensePermission ;
+    rdfs:label "Example License Permission"@en ;
+    rdfs:comment "Example instance of license:LicensePermission."@en .
+
+ex:ex5_License a license:License ;
+    rdfs:label "Example License"@en ;
+    rdfs:comment "Example instance of license:License."@en ;
+    license:compatibleWithLicense ex:ex5_License ;
+    license:copyrightHolder ex:ex3_CopyrightHolder ;
+    license:grantsPermission ex:ex9_LicensePermission ;
+    license:hasCompatibility ex:ex6_LicenseCompatibility ;
+    license:hasPatentNotice ex:ex12_PatentNotice ;
+    license:hasTrademark ex:ex14_Trademark ;
+    license:incompatibleWithLicense ex:ex5_License ;
+    license:licenseVersion ex:ex11_LicenseVersion ;
+    license:prohibitsUse ex:ex10_LicenseRestriction ;
+    license:requiresAttribution ex:ex1_AttributionRequirement ;
+    license:requiresDisclosure ex:ex8_LicenseObligation .
+

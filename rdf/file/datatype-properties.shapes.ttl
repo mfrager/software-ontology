@@ -1,0 +1,41 @@
+@prefix file: <https://schema.example.org/se/file#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/file#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:contentHashPropertyShape a sh:NodeShape ;
+    rdfs:label "Content Hash property shape"@en ;
+    rdfs:comment "Checks values of file:contentHash. Content hash."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path file:contentHash ] ;
+    sh:targetSubjectsOf file:contentHash .
+
+shape:fileNamePropertyShape a sh:NodeShape ;
+    rdfs:label "File Name property shape"@en ;
+    rdfs:comment "Checks values of file:fileName. Original file name."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path file:fileName ] ;
+    sh:targetSubjectsOf file:fileName .
+
+shape:fileSizePropertyShape a sh:NodeShape ;
+    rdfs:label "File Size property shape"@en ;
+    rdfs:comment "Checks values of file:fileSize. Size in bytes."@en ;
+    sh:property [ sh:datatype xsd:integer ;
+            sh:path file:fileSize ] ;
+    sh:targetSubjectsOf file:fileSize .
+
+shape:mimeTypePropertyShape a sh:NodeShape ;
+    rdfs:label "Mime Type property shape"@en ;
+    rdfs:comment "Checks values of file:mimeType. MIME type."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path file:mimeType ] ;
+    sh:targetSubjectsOf file:mimeType .
+
+shape:scanResultPropertyShape a sh:NodeShape ;
+    rdfs:label "Scan Result property shape"@en ;
+    rdfs:comment "Checks values of file:scanResult. Clean, infected, or unknown."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path file:scanResult ] ;
+    sh:targetSubjectsOf file:scanResult .
+

@@ -1,0 +1,343 @@
+@prefix event: <https://schema.example.org/se/event#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/event#> .
+
+shape:aboutPropertyShape a sh:NodeShape ;
+    rdfs:label "About property shape"@en ;
+    rdfs:comment "Checks values of event:about. Subject entity."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#KnowledgeObject> ;
+            sh:path event:about ] ;
+    sh:targetSubjectsOf event:about .
+
+shape:assignedByRulePropertyShape a sh:NodeShape ;
+    rdfs:label "Assigned By Rule property shape"@en ;
+    rdfs:comment "Checks values of event:assignedByRule. Assignment rule."@en ;
+    sh:property [ sh:class event:AssigneeRule ;
+            sh:path event:assignedByRule ] ;
+    sh:targetSubjectsOf event:assignedByRule .
+
+shape:assignedToPropertyShape a sh:NodeShape ;
+    rdfs:label "Assigned To property shape"@en ;
+    rdfs:comment "Checks values of event:assignedTo. Task assignee."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/auth#Principal> ] [ sh:class <https://schema.example.org/se/auth#Role> ] [ sh:class <https://schema.example.org/se/agent#Role> ] ) ;
+            sh:path event:assignedTo ] ;
+    sh:targetSubjectsOf event:assignedTo .
+
+shape:branchesToPropertyShape a sh:NodeShape ;
+    rdfs:label "Branches To property shape"@en ;
+    rdfs:comment "Checks values of event:branchesTo. Branch target."@en ;
+    sh:property [ sh:or ( [ sh:class event:WorkflowBranch ] [ sh:class event:WorkflowStep ] ) ;
+            sh:path event:branchesTo ] ;
+    sh:targetSubjectsOf event:branchesTo .
+
+shape:catalogOwnerPropertyShape a sh:NodeShape ;
+    rdfs:label "Catalog Owner property shape"@en ;
+    rdfs:comment "Checks values of event:catalogOwner. Catalog owner."@en ;
+    sh:property [ sh:class prov:Agent ;
+            sh:path event:catalogOwner ] ;
+    sh:targetSubjectsOf event:catalogOwner .
+
+shape:compensatesForPropertyShape a sh:NodeShape ;
+    rdfs:label "Compensates For property shape"@en ;
+    rdfs:comment "Checks values of event:compensatesFor. Compensated action."@en ;
+    sh:property [ sh:or ( [ sh:class event:WorkflowStep ] [ sh:class event:EventType ] ) ;
+            sh:path event:compensatesFor ] ;
+    sh:targetSubjectsOf event:compensatesFor .
+
+shape:consumedByPropertyShape a sh:NodeShape ;
+    rdfs:label "Consumed By property shape"@en ;
+    rdfs:comment "Checks values of event:consumedBy. Consumer."@en ;
+    sh:property [ sh:class event:EventConsumer ;
+            sh:path event:consumedBy ] ;
+    sh:targetSubjectsOf event:consumedBy .
+
+shape:consumesEventPropertyShape a sh:NodeShape ;
+    rdfs:label "Consumes Event property shape"@en ;
+    rdfs:comment "Checks values of event:consumesEvent. Consumed event."@en ;
+    sh:property [ sh:class event:EventType ;
+            sh:path event:consumesEvent ] ;
+    sh:targetSubjectsOf event:consumesEvent .
+
+shape:deliversViaPropertyShape a sh:NodeShape ;
+    rdfs:label "Delivers Via property shape"@en ;
+    rdfs:comment "Checks values of event:deliversVia. Channel."@en ;
+    sh:property [ sh:class event:DeliveryChannel ;
+            sh:path event:deliversVia ] ;
+    sh:targetSubjectsOf event:deliversVia .
+
+shape:deliverySemanticsPropertyShape a sh:NodeShape ;
+    rdfs:label "Delivery Semantics property shape"@en ;
+    rdfs:comment "Checks values of event:deliverySemantics. Delivery guarantee."@en ;
+    sh:property [ sh:class event:DeliverySemantics ;
+            sh:path event:deliverySemantics ] ;
+    sh:targetSubjectsOf event:deliverySemantics .
+
+shape:eventVersionPropertyShape a sh:NodeShape ;
+    rdfs:label "Event Version property shape"@en ;
+    rdfs:comment "Checks values of event:eventVersion. Schema version."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#Version> ;
+            sh:path event:eventVersion ] ;
+    sh:targetSubjectsOf event:eventVersion .
+
+shape:executesPropertyShape a sh:NodeShape ;
+    rdfs:label "Executes property shape"@en ;
+    rdfs:comment "Checks values of event:executes. Executed action."@en ;
+    sh:property [ sh:class event:WorkflowAction ;
+            sh:path event:executes ] ;
+    sh:targetSubjectsOf event:executes .
+
+shape:handledByPropertyShape a sh:NodeShape ;
+    rdfs:label "Handled By property shape"@en ;
+    rdfs:comment "Checks values of event:handledBy. Handler."@en ;
+    sh:property [ sh:class event:EventHandler ;
+            sh:path event:handledBy ] ;
+    sh:targetSubjectsOf event:handledBy .
+
+shape:hasActivityTypePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Activity Type property shape"@en ;
+    rdfs:comment "Checks values of event:hasActivityType. Activity category."@en ;
+    sh:property [ sh:class event:ActivityType ;
+            sh:path event:hasActivityType ] ;
+    sh:targetSubjectsOf event:hasActivityType .
+
+shape:hasCatalogEntryPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Catalog Entry property shape"@en ;
+    rdfs:comment "Checks values of event:hasCatalogEntry. Catalog entry."@en ;
+    sh:property [ sh:class event:EventCatalogEntry ;
+            sh:path event:hasCatalogEntry ] ;
+    sh:targetSubjectsOf event:hasCatalogEntry .
+
+shape:hasCompensationPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Compensation property shape"@en ;
+    rdfs:comment "Checks values of event:hasCompensation. Compensation action."@en ;
+    sh:property [ sh:class event:CompensationAction ;
+            sh:path event:hasCompensation ] ;
+    sh:targetSubjectsOf event:hasCompensation .
+
+shape:hasConditionPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Condition property shape"@en ;
+    rdfs:comment "Checks values of event:hasCondition. Condition."@en ;
+    sh:property [ sh:class event:WorkflowCondition ;
+            sh:path event:hasCondition ] ;
+    sh:targetSubjectsOf event:hasCondition .
+
+shape:hasDeadLetterQueuePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Dead Letter Queue property shape"@en ;
+    rdfs:comment "Checks values of event:hasDeadLetterQueue. Dead-letter target."@en ;
+    sh:property [ sh:class event:DeadLetterQueue ;
+            sh:path event:hasDeadLetterQueue ] ;
+    sh:targetSubjectsOf event:hasDeadLetterQueue .
+
+shape:hasEscalationPolicyPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Escalation Policy property shape"@en ;
+    rdfs:comment "Checks values of event:hasEscalationPolicy. Escalation policy."@en ;
+    sh:property [ sh:or ( [ sh:class event:EscalationPolicy ] [ sh:class <https://schema.example.org/se/runtime#EscalationPolicy> ] ) ;
+            sh:path event:hasEscalationPolicy ] ;
+    sh:targetSubjectsOf event:hasEscalationPolicy .
+
+shape:hasFailurePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Failure property shape"@en ;
+    rdfs:comment "Checks values of event:hasFailure. Failure."@en ;
+    sh:property [ sh:class event:WorkflowFailure ;
+            sh:path event:hasFailure ] ;
+    sh:targetSubjectsOf event:hasFailure .
+
+shape:hasIdempotencyRulePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Idempotency Rule property shape"@en ;
+    rdfs:comment "Checks values of event:hasIdempotencyRule. Idempotency rule."@en ;
+    sh:property [ sh:class event:IdempotencyRule ;
+            sh:path event:hasIdempotencyRule ] ;
+    sh:targetSubjectsOf event:hasIdempotencyRule .
+
+shape:hasOrderingRulePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Ordering Rule property shape"@en ;
+    rdfs:comment "Checks values of event:hasOrderingRule. Ordering rule."@en ;
+    sh:property [ sh:class event:OrderingRule ;
+            sh:path event:hasOrderingRule ] ;
+    sh:targetSubjectsOf event:hasOrderingRule .
+
+shape:hasProcessManagerPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Process Manager property shape"@en ;
+    rdfs:comment "Checks values of event:hasProcessManager. Process manager."@en ;
+    sh:property [ sh:class event:ProcessManager ;
+            sh:path event:hasProcessManager ] ;
+    sh:targetSubjectsOf event:hasProcessManager .
+
+shape:hasProjectionPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Projection property shape"@en ;
+    rdfs:comment "Checks values of event:hasProjection. Derived projection."@en ;
+    sh:property [ sh:class event:Projection ;
+            sh:path event:hasProjection ] ;
+    sh:targetSubjectsOf event:hasProjection .
+
+shape:hasResultPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Result property shape"@en ;
+    rdfs:comment "Checks values of event:hasResult. Result."@en ;
+    sh:property [ sh:class event:WorkflowResult ;
+            sh:path event:hasResult ] ;
+    sh:targetSubjectsOf event:hasResult .
+
+shape:hasRetryPolicyPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Retry Policy property shape"@en ;
+    rdfs:comment "Checks values of event:hasRetryPolicy. Retry policy."@en ;
+    sh:property [ sh:class event:RetryPolicy ;
+            sh:path event:hasRetryPolicy ] ;
+    sh:targetSubjectsOf event:hasRetryPolicy .
+
+shape:hasSchemaPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Schema property shape"@en ;
+    rdfs:comment "Checks values of event:hasSchema. Event payload schema."@en ;
+    sh:property [ sh:class event:EventSchema ;
+            sh:path event:hasSchema ] ;
+    sh:targetSubjectsOf event:hasSchema .
+
+shape:hasSnapshotPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Snapshot property shape"@en ;
+    rdfs:comment "Checks values of event:hasSnapshot. Snapshot."@en ;
+    sh:property [ sh:class event:EventSnapshot ;
+            sh:path event:hasSnapshot ] ;
+    sh:targetSubjectsOf event:hasSnapshot .
+
+shape:hasStepPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Step property shape"@en ;
+    rdfs:comment "Checks values of event:hasStep. Step membership."@en ;
+    sh:property [ sh:class event:WorkflowStep ;
+            sh:path event:hasStep ] ;
+    sh:targetSubjectsOf event:hasStep .
+
+shape:hasUpcastRulePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Upcast Rule property shape"@en ;
+    rdfs:comment "Checks values of event:hasUpcastRule. Upcast rule."@en ;
+    sh:property [ sh:class event:SchemaUpcastRule ;
+            sh:path event:hasUpcastRule ] ;
+    sh:targetSubjectsOf event:hasUpcastRule .
+
+shape:joinsWithPropertyShape a sh:NodeShape ;
+    rdfs:label "Joins With property shape"@en ;
+    rdfs:comment "Checks values of event:joinsWith. Join target."@en ;
+    sh:property [ sh:class event:WorkflowStep ;
+            sh:path event:joinsWith ] ;
+    sh:targetSubjectsOf event:joinsWith .
+
+shape:notificationTemplatePropertyShape a sh:NodeShape ;
+    rdfs:label "Notification Template property shape"@en ;
+    rdfs:comment "Checks values of event:notificationTemplate. Notification content."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/ui#ViewTemplate> ] [ sh:class <https://schema.example.org/se/documentation#DocumentationPage> ] ) ;
+            sh:path event:notificationTemplate ] ;
+    sh:targetSubjectsOf event:notificationTemplate .
+
+shape:notifiesPropertyShape a sh:NodeShape ;
+    rdfs:label "Notifies property shape"@en ;
+    rdfs:comment "Checks values of event:notifies. Recipient."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/auth#Principal> ] [ sh:class <https://schema.example.org/se/domain#BusinessRole> ] ) ;
+            sh:path event:notifies ] ;
+    sh:targetSubjectsOf event:notifies .
+
+shape:performedByPropertyShape a sh:NodeShape ;
+    rdfs:label "Performed By property shape"@en ;
+    rdfs:comment "Checks values of event:performedBy. Actor."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/auth#Principal> ] [ sh:class prov:Agent ] ) ;
+            sh:path event:performedBy ] ;
+    sh:targetSubjectsOf event:performedBy .
+
+shape:producedByPropertyShape a sh:NodeShape ;
+    rdfs:label "Produced By property shape"@en ;
+    rdfs:comment "Checks values of event:producedBy. Producer."@en ;
+    sh:property [ sh:class event:EventProducer ;
+            sh:path event:producedBy ] ;
+    sh:targetSubjectsOf event:producedBy .
+
+shape:producesEventPropertyShape a sh:NodeShape ;
+    rdfs:label "Produces Event property shape"@en ;
+    rdfs:comment "Checks values of event:producesEvent. Produced event."@en ;
+    sh:property [ sh:class event:EventType ;
+            sh:path event:producesEvent ] ;
+    sh:targetSubjectsOf event:producesEvent .
+
+shape:projectsToPropertyShape a sh:NodeShape ;
+    rdfs:label "Projects To property shape"@en ;
+    rdfs:comment "Checks values of event:projectsTo. Projection target."@en ;
+    sh:property [ sh:or ( [ sh:class event:Projection ] [ sh:class <https://schema.example.org/se/ui#View> ] [ sh:class <https://schema.example.org/se/data#ReadModel> ] ) ;
+            sh:path event:projectsTo ] ;
+    sh:targetSubjectsOf event:projectsTo .
+
+shape:requiredPermissionPropertyShape a sh:NodeShape ;
+    rdfs:label "Required Permission property shape"@en ;
+    rdfs:comment "Checks values of event:requiredPermission. Authorization requirement."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/auth#Permission> ;
+            sh:path event:requiredPermission ] ;
+    sh:targetSubjectsOf event:requiredPermission .
+
+shape:runsInParallelWithPropertyShape a sh:NodeShape ;
+    rdfs:label "Runs In Parallel With property shape"@en ;
+    rdfs:comment "Checks values of event:runsInParallelWith. Parallel relation."@en ;
+    sh:property [ sh:class event:WorkflowStep ;
+            sh:path event:runsInParallelWith ] ;
+    sh:targetSubjectsOf event:runsInParallelWith .
+
+shape:snapshotOfPropertyShape a sh:NodeShape ;
+    rdfs:label "Snapshot Of property shape"@en ;
+    rdfs:comment "Checks values of event:snapshotOf. Snapshot source."@en ;
+    sh:property [ sh:or ( [ sh:class event:EventStore ] [ sh:class <https://schema.example.org/se/bi#QueryDefinition> ] ) ;
+            sh:path event:snapshotOf ] ;
+    sh:targetSubjectsOf event:snapshotOf .
+
+shape:subscribesToPropertyShape a sh:NodeShape ;
+    rdfs:label "Subscribes To property shape"@en ;
+    rdfs:comment "Checks values of event:subscribesTo. Subscribed event types."@en ;
+    sh:property [ sh:class event:EventType ;
+            sh:path event:subscribesTo ] ;
+    sh:targetSubjectsOf event:subscribesTo .
+
+shape:triggerEventPropertyShape a sh:NodeShape ;
+    rdfs:label "Trigger Event property shape"@en ;
+    rdfs:comment "Checks values of event:triggerEvent. Event trigger."@en ;
+    sh:property [ sh:class event:EventType ;
+            sh:path event:triggerEvent ] ;
+    sh:targetSubjectsOf event:triggerEvent .
+
+shape:triggeredByEventPropertyShape a sh:NodeShape ;
+    rdfs:label "Triggered By Event property shape"@en ;
+    rdfs:comment "Checks values of event:triggeredByEvent. Triggering event."@en ;
+    sh:property [ sh:class event:EventType ;
+            sh:path event:triggeredByEvent ] ;
+    sh:targetSubjectsOf event:triggeredByEvent .
+
+shape:triggeredByPropertyShape a sh:NodeShape ;
+    rdfs:label "Triggered By property shape"@en ;
+    rdfs:comment "Checks values of event:triggeredBy. Trigger."@en ;
+    sh:property [ sh:class event:WorkflowTrigger ;
+            sh:path event:triggeredBy ] ;
+    sh:targetSubjectsOf event:triggeredBy .
+
+shape:upcastFromVersionPropertyShape a sh:NodeShape ;
+    rdfs:label "Upcast From Version property shape"@en ;
+    rdfs:comment "Checks values of event:upcastFromVersion. Source version."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/core#Version> ] [ sh:class event:EventSchema ] ) ;
+            sh:path event:upcastFromVersion ] ;
+    sh:targetSubjectsOf event:upcastFromVersion .
+
+shape:upcastToVersionPropertyShape a sh:NodeShape ;
+    rdfs:label "Upcast To Version property shape"@en ;
+    rdfs:comment "Checks values of event:upcastToVersion. Target version."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/core#Version> ] [ sh:class event:EventSchema ] ) ;
+            sh:path event:upcastToVersion ] ;
+    sh:targetSubjectsOf event:upcastToVersion .
+
+shape:usesVariablePropertyShape a sh:NodeShape ;
+    rdfs:label "Uses Variable property shape"@en ;
+    rdfs:comment "Checks values of event:usesVariable. Variable."@en ;
+    sh:property [ sh:class event:WorkflowVariable ;
+            sh:path event:usesVariable ] ;
+    sh:targetSubjectsOf event:usesVariable .
+
+shape:waitsForPropertyShape a sh:NodeShape ;
+    rdfs:label "Waits For property shape"@en ;
+    rdfs:comment "Checks values of event:waitsFor. Wait condition."@en ;
+    sh:property [ sh:or ( [ sh:class event:EventType ] [ sh:class event:WorkflowStep ] ) ;
+            sh:path event:waitsFor ] ;
+    sh:targetSubjectsOf event:waitsFor .
+

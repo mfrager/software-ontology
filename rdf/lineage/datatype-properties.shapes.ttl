@@ -1,0 +1,28 @@
+@prefix lineage: <https://schema.example.org/se/lineage#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/lineage#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:freshnessPropertyShape a sh:NodeShape ;
+    rdfs:label "Freshness property shape"@en ;
+    rdfs:comment "Checks values of lineage:freshness. Freshness."@en ;
+    sh:property [ sh:or ( [ sh:datatype xsd:duration ] [ sh:datatype xsd:dateTime ] ) ;
+            sh:path lineage:freshness ] ;
+    sh:targetSubjectsOf lineage:freshness .
+
+shape:measuredValuePropertyShape a sh:NodeShape ;
+    rdfs:label "Measured Value property shape"@en ;
+    rdfs:comment "Checks values of lineage:measuredValue. Value."@en ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:path lineage:measuredValue ] ;
+    sh:targetSubjectsOf lineage:measuredValue .
+
+shape:qualityThresholdPropertyShape a sh:NodeShape ;
+    rdfs:label "Quality Threshold property shape"@en ;
+    rdfs:comment "Checks values of lineage:qualityThreshold. Threshold."@en ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:path lineage:qualityThreshold ] ;
+    sh:targetSubjectsOf lineage:qualityThreshold .
+

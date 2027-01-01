@@ -1,0 +1,379 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix ui: <https://schema.example.org/se/ui#> .
+
+ui:acceptsProperty a owl:ObjectProperty ;
+    rdfs:label "Accepts Property"@en ;
+    rdfs:comment "Accepted input property."@en ;
+    rdfs:domain ui:Component ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/contract#SchemaProperty> ;
+            rdf:rest ( <https://schema.example.org/se/core#Parameter> ) ] .
+
+ui:alignment a owl:ObjectProperty ;
+    rdfs:label "Alignment"@en ;
+    rdfs:comment "Alignment."@en ;
+    rdfs:domain ui:Layout ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:range ui:Alignment .
+
+ui:alternativePresentation a owl:ObjectProperty ;
+    rdfs:label "Alternative Presentation"@en ;
+    rdfs:comment "Alternative representation."@en ;
+    rdfs:domain ui:View ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first ui:ViewTemplate ;
+            rdf:rest ( ui:Component ) ] .
+
+ui:bindingSource a owl:ObjectProperty ;
+    rdfs:label "Binding Source"@en ;
+    rdfs:comment "Source."@en ;
+    rdfs:domain ui:DataBinding ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/bi#QueryDefinition> ;
+            rdf:rest ( <https://schema.example.org/se/data#Entity> <https://schema.example.org/se/api#Operation> <https://schema.example.org/se/event#EventType> ) ] .
+
+ui:bindingTarget a owl:ObjectProperty ;
+    rdfs:label "Binding Target"@en ;
+    rdfs:comment "Target property or slot."@en ;
+    rdfs:domain ui:DataBinding ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/contract#SchemaProperty> ;
+            rdf:rest ( ui:Slot ) ] .
+
+ui:breakpoint a owl:ObjectProperty ;
+    rdfs:label "Breakpoint"@en ;
+    rdfs:comment "Target breakpoint."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first ui:ResponsiveRule ;
+            rdf:rest ( ui:ResponsiveLayout ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:range ui:Breakpoint .
+
+ui:columnFor a owl:ObjectProperty ;
+    rdfs:label "Column For"@en ;
+    rdfs:comment "Data field shown."@en ;
+    rdfs:domain ui:ColumnModel ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/data#Attribute> ;
+            rdf:rest ( <https://schema.example.org/se/bi#Dimension> <https://schema.example.org/se/bi#Metric> ) ] .
+
+ui:composedOf a owl:ObjectProperty ;
+    rdfs:label "Composed Of"@en ;
+    rdfs:comment "Composition; subproperty of `core:composedOf`."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first ui:View ;
+            rdf:rest ( ui:Workspace ui:Component ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first ui:View ;
+            rdf:rest ( ui:Component ui:Layout ) ] ;
+    rdfs:subPropertyOf <https://schema.example.org/se/core#composedOf> .
+
+ui:conformsTo a owl:ObjectProperty ;
+    rdfs:label "Conforms To"@en ;
+    rdfs:comment "Conformance target."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first ui:Component ;
+            rdf:rest ( ui:View ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/design#DesignConstraint> ;
+            rdf:rest ( <https://schema.example.org/se/accessibility#AccessibilityCriterion> <https://schema.example.org/se/contract#Contract> ) ] .
+
+ui:consumesEvent a owl:ObjectProperty ;
+    rdfs:label "Consumes Event"@en ;
+    rdfs:comment "Consumed event."@en ;
+    rdfs:domain ui:Component ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:range <https://schema.example.org/se/event#EventType> .
+
+ui:emitsEvent a owl:ObjectProperty ;
+    rdfs:label "Emits Event"@en ;
+    rdfs:comment "Emitted component event."@en ;
+    rdfs:domain ui:Component ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/event#EventType> ;
+            rdf:rest ( ui:ComponentEvent ) ] .
+
+ui:hasAccessibilityContract a owl:ObjectProperty ;
+    rdfs:label "Has Accessibility Contract"@en ;
+    rdfs:comment "Accessibility contract."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first ui:Component ;
+            rdf:rest ( ui:View ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:range <https://schema.example.org/se/accessibility#AccessibilityRequirement> .
+
+ui:hasBreakpoint a owl:ObjectProperty ;
+    rdfs:label "Has Breakpoint"@en ;
+    rdfs:comment "Breakpoint."@en ;
+    rdfs:domain ui:ResponsiveLayout ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:range ui:Breakpoint .
+
+ui:hasChild a owl:ObjectProperty ;
+    rdfs:label "Has Child"@en ;
+    rdfs:comment "Child component."@en ;
+    rdfs:domain ui:Component ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:range ui:Component .
+
+ui:hasColumnModel a owl:ObjectProperty ;
+    rdfs:label "Has Column Model"@en ;
+    rdfs:comment "Column definition."@en ;
+    rdfs:domain ui:TableModel ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:range ui:ColumnModel .
+
+ui:hasComponent a owl:ObjectProperty ;
+    rdfs:label "Has Component"@en ;
+    rdfs:comment "Component usage."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first ui:View ;
+            rdf:rest ( ui:Page ui:Layout ui:Workspace ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:range ui:Component .
+
+ui:hasDataBinding a owl:ObjectProperty ;
+    rdfs:label "Has Data Binding"@en ;
+    rdfs:comment "Data binding."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first ui:View ;
+            rdf:rest ( ui:Component ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:range ui:DataBinding .
+
+ui:hasEmptyState a owl:ObjectProperty ;
+    rdfs:label "Has Empty State"@en ;
+    rdfs:comment "Empty-state contract."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first ui:View ;
+            rdf:rest ( ui:CollectionView ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:range ui:EmptyStateContract .
+
+ui:hasErrorState a owl:ObjectProperty ;
+    rdfs:label "Has Error State"@en ;
+    rdfs:comment "Error-state contract."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first ui:View ;
+            rdf:rest ( ui:CollectionView ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:range ui:ErrorStateContract .
+
+ui:hasInteraction a owl:ObjectProperty ;
+    rdfs:label "Has Interaction"@en ;
+    rdfs:comment "Interaction behavior."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first ui:View ;
+            rdf:rest ( ui:Component ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/interaction#InteractionPattern> ;
+            rdf:rest ( <https://schema.example.org/se/interaction#Interaction> ) ] .
+
+ui:hasLoadingState a owl:ObjectProperty ;
+    rdfs:label "Has Loading State"@en ;
+    rdfs:comment "Loading-state contract."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first ui:View ;
+            rdf:rest ( ui:CollectionView ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:range ui:LoadingStateContract .
+
+ui:hasRegion a owl:ObjectProperty ;
+    rdfs:label "Has Region"@en ;
+    rdfs:comment "Layout region."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first ui:Layout ;
+            rdf:rest ( ui:LayoutTemplate ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first ui:Region ;
+            rdf:rest ( ui:Panel ) ] .
+
+ui:hasSection a owl:ObjectProperty ;
+    rdfs:label "Has Section"@en ;
+    rdfs:comment "Section membership."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first ui:DetailView ;
+            rdf:rest ( ui:View ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first ui:Section ;
+            rdf:rest ( ui:Panel ) ] .
+
+ui:hasSlot a owl:ObjectProperty ;
+    rdfs:label "Has Slot"@en ;
+    rdfs:comment "Named slot."@en ;
+    rdfs:domain ui:Component ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:range ui:Slot .
+
+ui:hasSpacingRule a owl:ObjectProperty ;
+    rdfs:label "Has Spacing Rule"@en ;
+    rdfs:comment "Spacing rule."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first ui:Layout ;
+            rdf:rest ( ui:LayoutTemplate ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:range ui:SpacingRule .
+
+ui:hasTableModel a owl:ObjectProperty ;
+    rdfs:label "Has Table Model"@en ;
+    rdfs:comment "Table model."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first ui:CollectionView ;
+            rdf:rest ( ui:View ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:range ui:TableModel .
+
+ui:hasVariant a owl:ObjectProperty ;
+    rdfs:label "Has Variant"@en ;
+    rdfs:comment "Component variant."@en ;
+    rdfs:domain ui:Component ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/design#ComponentVariant> ;
+            rdf:rest ( ui:Component ) ] .
+
+ui:hasViewTemplate a owl:ObjectProperty ;
+    rdfs:label "Has View Template"@en ;
+    rdfs:comment "Presentation template."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first ui:View ;
+            rdf:rest ( ui:ViewFamily ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:range ui:ViewTemplate .
+
+ui:layoutForBreakpoint a owl:ObjectProperty ;
+    rdfs:label "Layout For Breakpoint"@en ;
+    rdfs:comment "Breakpoint-specific layout."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first ui:BreakpointLayout ;
+            rdf:rest ( ui:View ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first ui:Breakpoint ;
+            rdf:rest ( ui:Layout ) ] .
+
+ui:navigatesTo a owl:ObjectProperty ;
+    rdfs:label "Navigates To"@en ;
+    rdfs:comment "Destination."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first ui:View ;
+            rdf:rest ( ui:Component ui:NavigationItem ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first ui:View ;
+            rdf:rest ( ui:Route ui:Page ) ] .
+
+ui:representsEntity a owl:ObjectProperty ;
+    rdfs:label "Represents Entity"@en ;
+    rdfs:comment "Business data shown."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first ui:View ;
+            rdf:rest ( ui:ViewTemplate ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/data#Entity> ;
+            rdf:rest ( <https://schema.example.org/se/domain#BusinessEntity> ) ] .
+
+ui:requiresCapability a owl:ObjectProperty ;
+    rdfs:label "Requires Capability"@en ;
+    rdfs:comment "Needed capability."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first ui:Component ;
+            rdf:rest ( ui:View ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:range <https://schema.example.org/se/core#Capability> .
+
+ui:requiresState a owl:ObjectProperty ;
+    rdfs:label "Requires State"@en ;
+    rdfs:comment "State requirement."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first ui:Component ;
+            rdf:rest ( ui:View ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/interaction#State> ;
+            rdf:rest ( ui:ViewState ) ] .
+
+ui:savedQueryState a owl:ObjectProperty ;
+    rdfs:label "Saved Query State"@en ;
+    rdfs:comment "Stored filters and sort."@en ;
+    rdfs:domain ui:SavedViewDefinition ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:range ui:QueryState .
+
+ui:savedSelectionModel a owl:ObjectProperty ;
+    rdfs:label "Saved Selection Model"@en ;
+    rdfs:comment "Stored selection rules."@en ;
+    rdfs:domain ui:SavedViewDefinition ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:range ui:SelectionModel .
+
+ui:savedViewOf a owl:ObjectProperty ;
+    rdfs:label "Saved View Of"@en ;
+    rdfs:comment "View that owns the saved configuration."@en ;
+    rdfs:domain ui:SavedViewDefinition ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first ui:View ;
+            rdf:rest ( ui:CollectionView ) ] .
+
+ui:subscribesTo a owl:ObjectProperty ;
+    rdfs:label "Subscribes To"@en ;
+    rdfs:comment "Live event source."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first ui:ActivityView ;
+            rdf:rest ( ui:RealTimeComponent ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:range <https://schema.example.org/se/event#EventType> .
+
+ui:usesDensity a owl:ObjectProperty ;
+    rdfs:label "Uses Density"@en ;
+    rdfs:comment "Density mode."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first ui:View ;
+            rdf:rest ( ui:TableModel ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:range <https://schema.example.org/se/design#DensityMode> .
+
+ui:usesDesignToken a owl:ObjectProperty ;
+    rdfs:label "Uses Design Token"@en ;
+    rdfs:comment "Token dependency."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first ui:Component ;
+            rdf:rest ( ui:View ui:ViewTemplate ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:range <https://schema.example.org/se/design#DesignToken> .
+
+ui:usesLayout a owl:ObjectProperty ;
+    rdfs:label "Uses Layout"@en ;
+    rdfs:comment "Layout."@en ;
+    rdfs:domain ui:View ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first ui:Layout ;
+            rdf:rest ( ui:LayoutTemplate ) ] .
+
+ui:usesQuery a owl:ObjectProperty ;
+    rdfs:label "Uses Query"@en ;
+    rdfs:comment "Backing query."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first ui:View ;
+            rdf:rest ( ui:CollectionView ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/bi#QueryDefinition> ;
+            rdf:rest ( <https://schema.example.org/se/data#Query> <https://schema.example.org/se/api#Operation> ) ] .
+

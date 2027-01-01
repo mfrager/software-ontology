@@ -1,0 +1,209 @@
+@prefix network: <https://schema.example.org/se/network#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+network:ACLRule a owl:Class ;
+    rdfs:label "ACLRule"@en ;
+    rdfs:comment "Access control list entry."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:subClassOf network:FirewallRule .
+
+network:Bandwidth a owl:Class ;
+    rdfs:label "Bandwidth"@en ;
+    rdfs:comment "Link or interface bandwidth."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:subClassOf <https://schema.example.org/se/measure#Quantity> .
+
+network:CIDRBlock a owl:Class ;
+    rdfs:label "CIDRBlock"@en ;
+    rdfs:comment "IP address range in CIDR notation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+network:DNSRecord a owl:Class ;
+    rdfs:label "DNSRecord"@en ;
+    rdfs:comment "A, AAAA, CNAME, MX, TXT, or other record."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+network:DNSResolver a owl:Class ;
+    rdfs:label "DNSResolver"@en ;
+    rdfs:comment "DNS resolver service."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+network:DNSZone a owl:Class ;
+    rdfs:label "DNSZone"@en ;
+    rdfs:comment "DNS zone."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+network:Egress a owl:Class ;
+    rdfs:label "Egress"@en ;
+    rdfs:comment "Outbound traffic configuration."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+network:Endpoint a owl:Class ;
+    rdfs:label "Endpoint"@en ;
+    rdfs:comment "Addressable network endpoint."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+network:IPAddress a owl:Class ;
+    rdfs:label "IPAddress"@en ;
+    rdfs:comment "Individual IPv4 or IPv6 address."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+network:IPRange a owl:Class ;
+    rdfs:label "IPRange"@en ;
+    rdfs:comment "Range of IP addresses."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+network:Ingress a owl:Class ;
+    rdfs:label "Ingress"@en ;
+    rdfs:comment "Inbound traffic configuration."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+network:LatencySpecification a owl:Class ;
+    rdfs:label "Latency Specification"@en ;
+    rdfs:comment "Latency requirement for a path."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+network:LoadBalancer a owl:Class ;
+    rdfs:label "Load Balancer"@en ;
+    rdfs:comment "Traffic load balancer."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:subClassOf <https://schema.example.org/se/deploy#InfrastructureResource> .
+
+network:MACAddress a owl:Class ;
+    rdfs:label "MACAddress"@en ;
+    rdfs:comment "Layer-two address."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+network:NATRule a owl:Class ;
+    rdfs:label "NATRule"@en ;
+    rdfs:comment "Network address translation rule."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+network:Network a owl:Class ;
+    rdfs:label "Network"@en ;
+    rdfs:comment "A logical or physical network."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+network:NetworkInterface a owl:Class ;
+    rdfs:label "Network Interface"@en ;
+    rdfs:comment "Logical or physical network interface."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+network:NetworkPolicy a owl:Class ;
+    rdfs:label "Network Policy"@en ;
+    rdfs:comment "Network-level policy."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+network:NetworkProtocolSpec a owl:Class ;
+    rdfs:label "Network Protocol Spec"@en ;
+    rdfs:comment "Protocol definition and version."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:subClassOf <https://schema.example.org/se/technology#Standard> .
+
+network:NetworkSegment a owl:Class ;
+    rdfs:label "Network Segment"@en ;
+    rdfs:comment "Isolated network segment."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+network:NetworkSpecification a owl:Class ;
+    rdfs:label "Network Specification"@en ;
+    rdfs:comment "Required network design or configuration."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Specification> .
+
+network:NetworkZone a owl:Class ;
+    rdfs:label "Network Zone"@en ;
+    rdfs:comment "Public, private, DMZ, management, or data zone."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:subClassOf skos:Concept .
+
+network:Port a owl:Class ;
+    rdfs:label "Port"@en ;
+    rdfs:comment "Transport port definition."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+network:QoSClass a owl:Class ;
+    rdfs:label "Qo SClass"@en ;
+    rdfs:comment "Traffic priority class."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:subClassOf skos:Concept .
+
+network:ReverseProxy a owl:Class ;
+    rdfs:label "Reverse Proxy"@en ;
+    rdfs:comment "Reverse proxy."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:subClassOf <https://schema.example.org/se/deploy#InfrastructureResource> .
+
+network:Route a owl:Class ;
+    rdfs:label "Route"@en ;
+    rdfs:comment "Route to a destination network."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+network:RoutingTable a owl:Class ;
+    rdfs:label "Routing Table"@en ;
+    rdfs:comment "Collection of routes."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+network:ServiceMesh a owl:Class ;
+    rdfs:label "Service Mesh"@en ;
+    rdfs:comment "Service-to-service network layer."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+network:Subnet a owl:Class ;
+    rdfs:label "Subnet"@en ;
+    rdfs:comment "IP subnet."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+network:TopologyLink a owl:Class ;
+    rdfs:label "Topology Link"@en ;
+    rdfs:comment "Physical or logical link between network nodes."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+network:Tunnel a owl:Class ;
+    rdfs:label "Tunnel"@en ;
+    rdfs:comment "Encrypted or logical tunnel."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+network:VLAN a owl:Class ;
+    rdfs:label "VLAN"@en ;
+    rdfs:comment "Virtual LAN."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+network:VPN a owl:Class ;
+    rdfs:label "VPN"@en ;
+    rdfs:comment "Virtual private network."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+network:FirewallRule a owl:Class ;
+    rdfs:label "Firewall Rule"@en ;
+    rdfs:comment "Rule that allows or denies traffic."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:subClassOf <https://schema.example.org/se/security#SecurityControl> .
+

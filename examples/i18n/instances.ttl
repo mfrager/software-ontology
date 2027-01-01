@@ -1,0 +1,121 @@
+@prefix ex: <https://schema.example.org/examples/i18n#> .
+@prefix i18n: <https://schema.example.org/se/i18n#> .
+@prefix ns1: <https://schema.example.org/se/ui#> .
+@prefix ns2: <https://schema.example.org/se/requirement#> .
+@prefix ns3: <https://schema.example.org/se/accessibility#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:ex12_RegionalFormat a i18n:RegionalFormat ;
+    rdfs:label "Example Regional Format"@en ;
+    rdfs:comment "Example instance of i18n:RegionalFormat."@en .
+
+ex:ex18_KnowledgeObject a <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:label "Example Knowledge Object"@en ;
+    rdfs:comment "Example instance of core:KnowledgeObject."@en ;
+    i18n:hasFallbackLocale ex:ex6_Locale .
+
+ex:ex19_Component a ns1:Component ;
+    rdfs:label "Example Component"@en ;
+    rdfs:comment "Example instance of ui:Component."@en ;
+    ns3:implementsSemanticRole ex:ex21_SemanticRole ;
+    i18n:hasTranslation ex:ex15_Translation ;
+    i18n:supportsLocale ex:ex6_Locale ;
+    i18n:usesCurrencyFormat ex:ex2_CurrencyFormat ;
+    i18n:usesDateFormat ex:ex3_DateFormat ;
+    i18n:usesNumberFormat ex:ex10_NumberFormat ;
+    i18n:usesTextDirection ex:ex13_TextDirection ;
+    ns1:hasAccessibilityContract ex:ex20_AccessibilityRequirement .
+
+ex:ex7_LocalizationRule a i18n:LocalizationRule ;
+    rdfs:label "Example Localization Rule"@en ;
+    rdfs:comment "Example instance of i18n:LocalizationRule."@en .
+
+ex:ex8_LocalizedString a i18n:LocalizedString ;
+    rdfs:label "Example Localized String"@en ;
+    rdfs:comment "Example instance of i18n:LocalizedString."@en .
+
+ex:ex10_NumberFormat a i18n:NumberFormat ;
+    rdfs:label "Example Number Format"@en ;
+    rdfs:comment "Example instance of i18n:NumberFormat."@en .
+
+ex:ex11_RegionalConstraint a i18n:RegionalConstraint ;
+    rdfs:label "Example Regional Constraint"@en ;
+    rdfs:comment "Example instance of i18n:RegionalConstraint."@en .
+
+ex:ex13_TextDirection a i18n:TextDirection ;
+    rdfs:label "Example Text Direction"@en ;
+    rdfs:comment "Example instance of i18n:TextDirection."@en .
+
+ex:ex14_TimeZone a i18n:TimeZone ;
+    rdfs:label "Example Time Zone"@en ;
+    rdfs:comment "Example instance of i18n:TimeZone."@en .
+
+ex:ex15_Translation a i18n:Translation ;
+    rdfs:label "Example Translation"@en ;
+    rdfs:comment "Example instance of i18n:Translation."@en ;
+    i18n:inCatalog ex:ex16_TranslationCatalog ;
+    i18n:translationKey ex:ex17_TranslationKey ;
+    i18n:translationValue "example"^^xsd:string .
+
+ex:ex16_TranslationCatalog a i18n:TranslationCatalog ;
+    rdfs:label "Example Translation Catalog"@en ;
+    rdfs:comment "Example instance of i18n:TranslationCatalog."@en ;
+    i18n:supportsPluralization true .
+
+ex:ex17_TranslationKey a i18n:TranslationKey ;
+    rdfs:label "Example Translation Key"@en ;
+    rdfs:comment "Example instance of i18n:TranslationKey."@en .
+
+ex:ex1_CalendarSystem a i18n:CalendarSystem ;
+    rdfs:label "Example Calendar System"@en ;
+    rdfs:comment "Example instance of i18n:CalendarSystem."@en .
+
+ex:ex20_AccessibilityRequirement a ns3:AccessibilityRequirement ;
+    rdfs:label "Example Accessibility Requirement"@en ;
+    rdfs:comment "Example instance of accessibility:AccessibilityRequirement."@en ;
+    ns2:hasAcceptanceCriterion ex:ex22_AcceptanceCriterion ;
+    ns2:verificationMethod ex:ex23_VerificationMethod .
+
+ex:ex21_SemanticRole a ns3:SemanticRole ;
+    rdfs:label "Example Semantic Role"@en ;
+    rdfs:comment "Example instance of accessibility:SemanticRole."@en .
+
+ex:ex22_AcceptanceCriterion a ns2:AcceptanceCriterion ;
+    rdfs:label "Example Acceptance Criterion"@en ;
+    rdfs:comment "Example instance of requirement:AcceptanceCriterion."@en .
+
+ex:ex23_VerificationMethod a <https://schema.example.org/se/test#VerificationMethod> ;
+    rdfs:label "Example Verification Method"@en ;
+    rdfs:comment "Example instance of test:VerificationMethod."@en .
+
+ex:ex2_CurrencyFormat a i18n:CurrencyFormat ;
+    rdfs:label "Example Currency Format"@en ;
+    rdfs:comment "Example instance of i18n:CurrencyFormat."@en .
+
+ex:ex3_DateFormat a i18n:DateFormat ;
+    rdfs:label "Example Date Format"@en ;
+    rdfs:comment "Example instance of i18n:DateFormat."@en .
+
+ex:ex4_Language a i18n:Language ;
+    rdfs:label "Example Language"@en ;
+    rdfs:comment "Example instance of i18n:Language."@en ;
+    i18n:hasVariant ex:ex5_LanguageVariant .
+
+ex:ex5_LanguageVariant a i18n:LanguageVariant ;
+    rdfs:label "Example Language Variant"@en ;
+    rdfs:comment "Example instance of i18n:LanguageVariant."@en .
+
+ex:ex9_MeasurementSystem a i18n:MeasurementSystem ;
+    rdfs:label "Example Measurement System"@en ;
+    rdfs:comment "Example instance of i18n:MeasurementSystem."@en .
+
+ex:ex6_Locale a i18n:Locale ;
+    rdfs:label "Example Locale"@en ;
+    rdfs:comment "Example instance of i18n:Locale."@en ;
+    i18n:hasCalendarSystem ex:ex1_CalendarSystem ;
+    i18n:hasMeasurementSystem ex:ex9_MeasurementSystem ;
+    i18n:hasRegionalConstraint ex:ex11_RegionalConstraint ;
+    i18n:hasTimeZone ex:ex14_TimeZone ;
+    i18n:inLanguage ex:ex4_Language .
+

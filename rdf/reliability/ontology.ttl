@@ -1,0 +1,18 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://schema.example.org/se/reliability> a owl:Ontology ;
+    rdfs:label "Reliability"@en ;
+    dct:description "Model failure modes, resilience patterns, fault tolerance, and resilience tests."@en ;
+    dct:title "Reliability"@en ;
+    rdfs:comment "Model failure modes, resilience patterns, fault tolerance, and resilience tests."@en ;
+    owl:imports <https://schema.example.org/se/api>,
+        <https://schema.example.org/se/architecture>,
+        <https://schema.example.org/se/core>,
+        <https://schema.example.org/se/runtime>,
+        <https://schema.example.org/se/security>,
+        <https://schema.example.org/se/test> ;
+    owl:versionIRI <https://schema.example.org/se/reliability/1.0.0> ;
+    owl:versionInfo "1.0.0" .
+

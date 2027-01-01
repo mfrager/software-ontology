@@ -1,0 +1,70 @@
+@prefix extensibility: <https://schema.example.org/se/extensibility#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+extensibility:CustomField a owl:Class ;
+    rdfs:label "Custom Field"@en ;
+    rdfs:comment "Customer-defined field on an entity."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/extensibility> ;
+    rdfs:subClassOf <https://schema.example.org/se/data#Attribute> .
+
+extensibility:CustomObject a owl:Class ;
+    rdfs:label "Custom Object"@en ;
+    rdfs:comment "Customer-defined object."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/extensibility> ;
+    rdfs:subClassOf <https://schema.example.org/se/data#Entity> .
+
+extensibility:ExtensionPermission a owl:Class ;
+    rdfs:label "Extension Permission"@en ;
+    rdfs:comment "Permission required by an extension."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/extensibility> ;
+    rdfs:subClassOf <https://schema.example.org/se/auth#Permission> .
+
+extensibility:ExtensionPoint a owl:Class ;
+    rdfs:label "Extension Point"@en ;
+    rdfs:comment "Defined place where the system can be extended."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/extensibility> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+extensibility:ExtensionScript a owl:Class ;
+    rdfs:label "Extension Script"@en ;
+    rdfs:comment "Script run by an extension."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/extensibility> ;
+    rdfs:subClassOf <https://schema.example.org/se/artifact#ScriptArtifact> .
+
+extensibility:Hook a owl:Class ;
+    rdfs:label "Hook"@en ;
+    rdfs:comment "Callback attached to an extension point."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/extensibility> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+extensibility:MarketplaceListing a owl:Class ;
+    rdfs:label "Marketplace Listing"@en ;
+    rdfs:comment "Published listing for a plugin or template."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/extensibility> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+extensibility:PackageSignature a owl:Class ;
+    rdfs:label "Package Signature"@en ;
+    rdfs:comment "Signature that verifies a package or plugin."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/extensibility> ;
+    rdfs:subClassOf <https://schema.example.org/se/security#ArtifactAttestation> .
+
+extensibility:Plugin a owl:Class ;
+    rdfs:label "Plugin"@en ;
+    rdfs:comment "Installable extension."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/extensibility> ;
+    rdfs:subClassOf <https://schema.example.org/se/artifact#PluginArtifact> .
+
+extensibility:PluginManifest a owl:Class ;
+    rdfs:label "Plugin Manifest"@en ;
+    rdfs:comment "Declaration of plugin identity, permissions, and hooks."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/extensibility> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Specification> .
+
+extensibility:SandboxPolicy a owl:Class ;
+    rdfs:label "Sandbox Policy"@en ;
+    rdfs:comment "Runtime limits for extension code."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/extensibility> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+

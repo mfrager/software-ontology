@@ -1,0 +1,17 @@
+@prefix package: <https://schema.example.org/se/package#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/package#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:PackageCategoryIndividualShape a sh:NodeShape ;
+    rdfs:label "Package Category individual shape"@en ;
+    rdfs:comment "Checks label and description on package:PackageCategory individuals."@en ;
+    sh:property [ sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass package:PackageCategory .
+

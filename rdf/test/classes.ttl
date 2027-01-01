@@ -1,0 +1,311 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix test: <https://schema.example.org/se/test#> .
+
+test:AccessibilityTest a owl:Class ;
+    rdfs:label "Accessibility Test"@en ;
+    rdfs:comment "Accessibility test."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/test> ;
+    rdfs:subClassOf test:TestCase .
+
+test:Assertion a owl:Class ;
+    rdfs:label "Assertion"@en ;
+    rdfs:comment "A property being checked."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/test> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+test:ColorViolation a owl:Class ;
+    rdfs:label "Color Violation"@en ;
+    rdfs:comment "Color rule failure."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/test> ;
+    rdfs:subClassOf <https://schema.example.org/se/quality#QualityViolation> .
+
+test:ConcurrencyTest a owl:Class ;
+    rdfs:label "Concurrency Test"@en ;
+    rdfs:comment "Concurrency test."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/test> ;
+    rdfs:subClassOf test:TestCase .
+
+test:ContractTest a owl:Class ;
+    rdfs:label "Contract Test"@en ;
+    rdfs:comment "Contract test."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/test> ;
+    rdfs:subClassOf test:TestCase .
+
+test:CoverageKind a owl:Class ;
+    rdfs:label "Coverage Kind"@en ;
+    rdfs:comment "Line, branch, mutation, MC/DC, or path coverage."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/test> ;
+    rdfs:subClassOf skos:Concept .
+
+test:EndToEndTest a owl:Class ;
+    rdfs:label "End To End Test"@en ;
+    rdfs:comment "End-to-end test."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/test> ;
+    rdfs:subClassOf test:TestCase .
+
+test:EvidenceRecord a owl:Class ;
+    rdfs:label "Evidence Record"@en ;
+    rdfs:comment "Legacy name; use `VerificationEvidence`."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/test> ;
+    rdfs:subClassOf test:VerificationEvidence .
+
+test:Fake a owl:Class ;
+    rdfs:label "Fake"@en ;
+    rdfs:comment "Lightweight working implementation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/test> ;
+    rdfs:subClassOf test:TestDouble .
+
+test:FlakyTestRecord a owl:Class ;
+    rdfs:label "Flaky Test Record"@en ;
+    rdfs:comment "Record of a test with inconsistent results."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/test> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+test:FuzzTest a owl:Class ;
+    rdfs:label "Fuzz Test"@en ;
+    rdfs:comment "Fuzz test."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/test> ;
+    rdfs:subClassOf test:TestCase .
+
+test:IntegrationTest a owl:Class ;
+    rdfs:label "Integration Test"@en ;
+    rdfs:comment "Integration test."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/test> ;
+    rdfs:subClassOf test:TestCase .
+
+test:InteractionReplay a owl:Class ;
+    rdfs:label "Interaction Replay"@en ;
+    rdfs:comment "Recorded and replayed interaction."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/test> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+test:LayoutViolation a owl:Class ;
+    rdfs:label "Layout Violation"@en ;
+    rdfs:comment "Layout rule failure."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/test> ;
+    rdfs:subClassOf <https://schema.example.org/se/quality#QualityViolation> .
+
+test:MigrationTest a owl:Class ;
+    rdfs:label "Migration Test"@en ;
+    rdfs:comment "Migration test."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/test> ;
+    rdfs:subClassOf test:TestCase .
+
+test:Mock a owl:Class ;
+    rdfs:label "Mock"@en ;
+    rdfs:comment "Double that verifies interactions."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/test> ;
+    rdfs:subClassOf test:TestDouble .
+
+test:MutationTest a owl:Class ;
+    rdfs:label "Mutation Test"@en ;
+    rdfs:comment "Mutation test."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/test> ;
+    rdfs:subClassOf test:TestCase .
+
+test:PerformanceTest a owl:Class ;
+    rdfs:label "Performance Test"@en ;
+    rdfs:comment "Performance test."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/test> ;
+    rdfs:subClassOf test:TestCase .
+
+test:PropertyBasedTest a owl:Class ;
+    rdfs:label "Property Based Test"@en ;
+    rdfs:comment "Property-based test."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/test> ;
+    rdfs:subClassOf test:TestCase .
+
+test:PropertyGenerator a owl:Class ;
+    rdfs:label "Property Generator"@en ;
+    rdfs:comment "Generator of inputs for property-based tests."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/test> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+test:QuarantineRule a owl:Class ;
+    rdfs:label "Quarantine Rule"@en ;
+    rdfs:comment "Rule isolating a flaky test."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/test> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+test:RecoveryTest a owl:Class ;
+    rdfs:label "Recovery Test"@en ;
+    rdfs:comment "Recovery test."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/test> ;
+    rdfs:subClassOf test:TestCase .
+
+test:ReferenceImage a owl:Class ;
+    rdfs:label "Reference Image"@en ;
+    rdfs:comment "Approved reference image."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/test> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+test:RenderedPage a owl:Class ;
+    rdfs:label "Rendered Page"@en ;
+    rdfs:comment "Rendered output."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/test> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+test:ResponsiveTest a owl:Class ;
+    rdfs:label "Responsive Test"@en ;
+    rdfs:comment "Responsive behavior test."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/test> ;
+    rdfs:subClassOf test:TestCase .
+
+test:ResultStatus a owl:Class ;
+    rdfs:label "Result Status"@en ;
+    rdfs:comment "Passed, failed, skipped, error, flaky."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/test> ;
+    rdfs:subClassOf skos:Concept .
+
+test:SecurityTest a owl:Class ;
+    rdfs:label "Security Test"@en ;
+    rdfs:comment "Security test."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/test> ;
+    rdfs:subClassOf test:TestCase .
+
+test:SimulationRun a owl:Class ;
+    rdfs:label "Simulation Run"@en ;
+    rdfs:comment "Execution in a simulator or model environment."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/test> ;
+    rdfs:subClassOf test:TestRun .
+
+test:Spy a owl:Class ;
+    rdfs:label "Spy"@en ;
+    rdfs:comment "Double that records calls."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/test> ;
+    rdfs:subClassOf test:TestDouble .
+
+test:Stub a owl:Class ;
+    rdfs:label "Stub"@en ;
+    rdfs:comment "Double that returns fixed responses."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/test> ;
+    rdfs:subClassOf test:TestDouble .
+
+test:TestCoverage a owl:Class ;
+    rdfs:label "Test Coverage"@en ;
+    rdfs:comment "What was exercised."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/test> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+test:TestData a owl:Class ;
+    rdfs:label "Test Data"@en ;
+    rdfs:comment "Data used by a test."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/test> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+test:TestEnvironment a owl:Class ;
+    rdfs:label "Test Environment"@en ;
+    rdfs:comment "Environment of execution."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/test> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+test:TestFixture a owl:Class ;
+    rdfs:label "Test Fixture"@en ;
+    rdfs:comment "Setup or fixture."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/test> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+test:TestImpactAnalysis a owl:Class ;
+    rdfs:label "Test Impact Analysis"@en ;
+    rdfs:comment "Analysis of which tests are affected by a change."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/test> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+test:TestOracle a owl:Class ;
+    rdfs:label "Test Oracle"@en ;
+    rdfs:comment "Mechanism that decides expected result."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/test> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+test:TestResult a owl:Class ;
+    rdfs:label "Test Result"@en ;
+    rdfs:comment "Result of one execution."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/test> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+test:TestSelectionRule a owl:Class ;
+    rdfs:label "Test Selection Rule"@en ;
+    rdfs:comment "Rule for choosing which tests to run."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/test> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Specification> .
+
+test:TestSpecification a owl:Class ;
+    rdfs:label "Test Specification"@en ;
+    rdfs:comment "Definition of a test."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/test> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Specification> .
+
+test:TestSuite a owl:Class ;
+    rdfs:label "Test Suite"@en ;
+    rdfs:comment "Collection of tests."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/test> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+test:TestedConfiguration a owl:Class ;
+    rdfs:label "Tested Configuration"@en ;
+    rdfs:comment "Artifact version and configuration under test."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/test> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+test:TypographyViolation a owl:Class ;
+    rdfs:label "Typography Violation"@en ;
+    rdfs:comment "Typography rule failure."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/test> ;
+    rdfs:subClassOf <https://schema.example.org/se/quality#QualityViolation> .
+
+test:VerificationMethod a owl:Class ;
+    rdfs:label "Verification Method"@en ;
+    rdfs:comment "Testing or proof technique."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/test> ;
+    rdfs:subClassOf skos:Concept .
+
+test:VisualDifference a owl:Class ;
+    rdfs:label "Visual Difference"@en ;
+    rdfs:comment "Difference between snapshot and reference."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/test> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+test:VisualRegressionTest a owl:Class ;
+    rdfs:label "Visual Regression Test"@en ;
+    rdfs:comment "Visual regression test."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/test> ;
+    rdfs:subClassOf test:TestCase .
+
+test:VisualSnapshot a owl:Class ;
+    rdfs:label "Visual Snapshot"@en ;
+    rdfs:comment "Captured rendering."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/test> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+test:Test a owl:Class ;
+    rdfs:label "Test"@en ;
+    rdfs:comment "Any test artifact or definition."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/test> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+test:TestRun a owl:Class ;
+    rdfs:label "Test Run"@en ;
+    rdfs:comment "Execution of a test suite or case."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/test> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+test:VerificationEvidence a owl:Class ;
+    rdfs:label "Verification Evidence"@en ;
+    rdfs:comment "Evidence supporting a claim; canonical location of `se:Evidence`."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/test> ;
+    rdfs:subClassOf <https://schema.example.org/se/provenance#Evidence> .
+
+test:TestDouble a owl:Class ;
+    rdfs:label "Test Double"@en ;
+    rdfs:comment "Stand-in for a real dependency in a test."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/test> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+test:TestCase a owl:Class ;
+    rdfs:label "Test Case"@en ;
+    rdfs:comment "Individual test."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/test> ;
+    rdfs:subClassOf test:Test .
+

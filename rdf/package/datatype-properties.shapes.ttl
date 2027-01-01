@@ -1,0 +1,34 @@
+@prefix package: <https://schema.example.org/se/package#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/package#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:checksumValuePropertyShape a sh:NodeShape ;
+    rdfs:label "Checksum Value property shape"@en ;
+    rdfs:comment "Checks values of package:checksumValue. Checksum value."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path package:checksumValue ] ;
+    sh:targetSubjectsOf package:checksumValue .
+
+shape:packageEpochPropertyShape a sh:NodeShape ;
+    rdfs:label "Package Epoch property shape"@en ;
+    rdfs:comment "Checks values of package:packageEpoch. Epoch."@en ;
+    sh:property [ sh:datatype xsd:integer ;
+            sh:path package:packageEpoch ] ;
+    sh:targetSubjectsOf package:packageEpoch .
+
+shape:packageNamePropertyShape a sh:NodeShape ;
+    rdfs:label "Package Name property shape"@en ;
+    rdfs:comment "Checks values of package:packageName. Package name."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path package:packageName ] ;
+    sh:targetSubjectsOf package:packageName .
+
+shape:packageReleasePropertyShape a sh:NodeShape ;
+    rdfs:label "Package Release property shape"@en ;
+    rdfs:comment "Checks values of package:packageRelease. Release or revision."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path package:packageRelease ] ;
+    sh:targetSubjectsOf package:packageRelease .
+

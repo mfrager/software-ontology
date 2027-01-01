@@ -1,0 +1,259 @@
+@prefix ex: <https://schema.example.org/examples/requirement#> .
+@prefix ns1: <https://schema.example.org/se/test#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix requirement: <https://schema.example.org/se/requirement#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:ex10_GherkinScenario a requirement:GherkinScenario ;
+    rdfs:label "Example Gherkin Scenario"@en ;
+    rdfs:comment "Example instance of requirement:GherkinScenario."@en ;
+    requirement:hasStep ex:ex11_GivenWhenThenStep .
+
+ex:ex14_IntegrationRequirement a requirement:IntegrationRequirement ;
+    rdfs:label "Example Integration Requirement"@en ;
+    rdfs:comment "Example instance of requirement:IntegrationRequirement."@en ;
+    requirement:hasAcceptanceCriterion ex:ex1_AcceptanceCriterion ;
+    requirement:verificationMethod ex:ex42_VerificationMethod .
+
+ex:ex15_InterfaceRequirement a requirement:InterfaceRequirement ;
+    rdfs:label "Example Interface Requirement"@en ;
+    rdfs:comment "Example instance of requirement:InterfaceRequirement."@en ;
+    requirement:hasAcceptanceCriterion ex:ex1_AcceptanceCriterion ;
+    requirement:verificationMethod ex:ex42_VerificationMethod .
+
+ex:ex16_NonFunctionalRequirement a requirement:NonFunctionalRequirement ;
+    rdfs:label "Example Non Functional Requirement"@en ;
+    rdfs:comment "Example instance of requirement:NonFunctionalRequirement."@en ;
+    requirement:hasAcceptanceCriterion ex:ex1_AcceptanceCriterion ;
+    requirement:verificationMethod ex:ex42_VerificationMethod .
+
+ex:ex17_PerformanceRequirement a requirement:PerformanceRequirement ;
+    rdfs:label "Example Performance Requirement"@en ;
+    rdfs:comment "Example instance of requirement:PerformanceRequirement."@en ;
+    requirement:hasAcceptanceCriterion ex:ex1_AcceptanceCriterion ;
+    requirement:verificationMethod ex:ex42_VerificationMethod .
+
+ex:ex18_Postcondition a requirement:Postcondition ;
+    rdfs:label "Example Postcondition"@en ;
+    rdfs:comment "Example instance of requirement:Postcondition."@en .
+
+ex:ex19_Precondition a requirement:Precondition ;
+    rdfs:label "Example Precondition"@en ;
+    rdfs:comment "Example instance of requirement:Precondition."@en .
+
+ex:ex23_RequirementChange a requirement:RequirementChange ;
+    rdfs:label "Example Requirement Change"@en ;
+    rdfs:comment "Example instance of requirement:RequirementChange."@en .
+
+ex:ex24_RequirementConflict a requirement:RequirementConflict ;
+    rdfs:label "Example Requirement Conflict"@en ;
+    rdfs:comment "Example instance of requirement:RequirementConflict."@en .
+
+ex:ex25_RequirementGap a requirement:RequirementGap ;
+    rdfs:label "Example Requirement Gap"@en ;
+    rdfs:comment "Example instance of requirement:RequirementGap."@en .
+
+ex:ex26_RequirementSet a requirement:RequirementSet ;
+    rdfs:label "Example Requirement Set"@en ;
+    rdfs:comment "Example instance of requirement:RequirementSet."@en ;
+    requirement:hasBaseline ex:ex22_RequirementBaseline .
+
+ex:ex28_Scenario a requirement:Scenario ;
+    rdfs:label "Example Scenario"@en ;
+    rdfs:comment "Example instance of requirement:Scenario."@en .
+
+ex:ex29_SecurityRequirement a requirement:SecurityRequirement ;
+    rdfs:label "Example Security Requirement"@en ;
+    rdfs:comment "Example instance of requirement:SecurityRequirement."@en ;
+    requirement:hasAcceptanceCriterion ex:ex1_AcceptanceCriterion ;
+    requirement:verificationMethod ex:ex42_VerificationMethod .
+
+ex:ex2_AccessibilityRequirement a requirement:AccessibilityRequirement ;
+    rdfs:label "Example Accessibility Requirement"@en ;
+    rdfs:comment "Example instance of requirement:AccessibilityRequirement."@en ;
+    requirement:hasAcceptanceCriterion ex:ex1_AcceptanceCriterion ;
+    requirement:verificationMethod ex:ex42_VerificationMethod .
+
+ex:ex30_TechnicalRequirement a requirement:TechnicalRequirement ;
+    rdfs:label "Example Technical Requirement"@en ;
+    rdfs:comment "Example instance of requirement:TechnicalRequirement."@en ;
+    requirement:hasAcceptanceCriterion ex:ex1_AcceptanceCriterion ;
+    requirement:verificationMethod ex:ex42_VerificationMethod .
+
+ex:ex32_UseCase a requirement:UseCase ;
+    rdfs:label "Example Use Case"@en ;
+    rdfs:comment "Example instance of requirement:UseCase."@en .
+
+ex:ex33_UserRequirement a requirement:UserRequirement ;
+    rdfs:label "Example User Requirement"@en ;
+    rdfs:comment "Example instance of requirement:UserRequirement."@en ;
+    requirement:hasAcceptanceCriterion ex:ex1_AcceptanceCriterion ;
+    requirement:verificationMethod ex:ex42_VerificationMethod .
+
+ex:ex34_UserStory a requirement:UserStory ;
+    rdfs:label "Example User Story"@en ;
+    rdfs:comment "Example instance of requirement:UserStory."@en ;
+    requirement:hasAcceptanceCriterion ex:ex1_AcceptanceCriterion ;
+    requirement:verificationMethod ex:ex42_VerificationMethod .
+
+ex:ex3_AvailabilityRequirement a requirement:AvailabilityRequirement ;
+    rdfs:label "Example Availability Requirement"@en ;
+    rdfs:comment "Example instance of requirement:AvailabilityRequirement."@en ;
+    requirement:hasAcceptanceCriterion ex:ex1_AcceptanceCriterion ;
+    requirement:verificationMethod ex:ex42_VerificationMethod .
+
+ex:ex41_TestCase a ns1:TestCase ;
+    rdfs:label "Example Test Case"@en ;
+    rdfs:comment "Example instance of test:TestCase."@en ;
+    requirement:verifies ex:ex21_Requirement .
+
+ex:ex4_BusinessRequirement a requirement:BusinessRequirement ;
+    rdfs:label "Example Business Requirement"@en ;
+    rdfs:comment "Example instance of requirement:BusinessRequirement."@en ;
+    requirement:hasAcceptanceCriterion ex:ex1_AcceptanceCriterion ;
+    requirement:verificationMethod ex:ex42_VerificationMethod .
+
+ex:ex5_ComplianceRequirement a requirement:ComplianceRequirement ;
+    rdfs:label "Example Compliance Requirement"@en ;
+    rdfs:comment "Example instance of requirement:ComplianceRequirement."@en ;
+    requirement:hasAcceptanceCriterion ex:ex1_AcceptanceCriterion ;
+    requirement:verificationMethod ex:ex42_VerificationMethod .
+
+ex:ex6_ConstraintRequirement a requirement:ConstraintRequirement ;
+    rdfs:label "Example Constraint Requirement"@en ;
+    rdfs:comment "Example instance of requirement:ConstraintRequirement."@en ;
+    requirement:hasAcceptanceCriterion ex:ex1_AcceptanceCriterion ;
+    requirement:verificationMethod ex:ex42_VerificationMethod .
+
+ex:ex7_DataRequirement a requirement:DataRequirement ;
+    rdfs:label "Example Data Requirement"@en ;
+    rdfs:comment "Example instance of requirement:DataRequirement."@en ;
+    requirement:hasAcceptanceCriterion ex:ex1_AcceptanceCriterion ;
+    requirement:verificationMethod ex:ex42_VerificationMethod .
+
+ex:ex8_DerivedRequirement a requirement:DerivedRequirement ;
+    rdfs:label "Example Derived Requirement"@en ;
+    rdfs:comment "Example instance of requirement:DerivedRequirement."@en ;
+    requirement:hasAcceptanceCriterion ex:ex1_AcceptanceCriterion ;
+    requirement:verificationMethod ex:ex42_VerificationMethod .
+
+ex:ex9_FunctionalRequirement a requirement:FunctionalRequirement ;
+    rdfs:label "Example Functional Requirement"@en ;
+    rdfs:comment "Example instance of requirement:FunctionalRequirement."@en ;
+    requirement:hasAcceptanceCriterion ex:ex1_AcceptanceCriterion ;
+    requirement:verificationMethod ex:ex42_VerificationMethod .
+
+ex:ex11_GivenWhenThenStep a requirement:GivenWhenThenStep ;
+    rdfs:label "Example Given When Then Step"@en ;
+    rdfs:comment "Example instance of requirement:GivenWhenThenStep."@en ;
+    requirement:given "example"^^xsd:string ;
+    requirement:then "example"^^xsd:string ;
+    requirement:when "example"^^xsd:string .
+
+ex:ex13_GoalModel a requirement:GoalModel ;
+    rdfs:label "Example Goal Model"@en ;
+    rdfs:comment "Example instance of requirement:GoalModel."@en .
+
+ex:ex20_PriorityLevel a requirement:PriorityLevel ;
+    rdfs:label "Example Priority Level"@en ;
+    rdfs:comment "Example instance of requirement:PriorityLevel."@en .
+
+ex:ex22_RequirementBaseline a requirement:RequirementBaseline ;
+    rdfs:label "Example Requirement Baseline"@en ;
+    rdfs:comment "Example instance of requirement:RequirementBaseline."@en ;
+    requirement:baselineContains ex:ex21_Requirement .
+
+ex:ex27_RequirementState a requirement:RequirementState ;
+    rdfs:label "Example Requirement State"@en ;
+    rdfs:comment "Example instance of requirement:RequirementState."@en .
+
+ex:ex31_TraceLink a requirement:TraceLink ;
+    rdfs:label "Example Trace Link"@en ;
+    rdfs:comment "Example instance of requirement:TraceLink."@en ;
+    requirement:tracesFrom ex:ex37_KnowledgeObject ;
+    requirement:tracesTo ex:ex37_KnowledgeObject .
+
+ex:ex35_VerificationObligation a requirement:VerificationObligation ;
+    rdfs:label "Example Verification Obligation"@en ;
+    rdfs:comment "Example instance of requirement:VerificationObligation."@en ;
+    requirement:obligationSatisfiedBy ex:ex40_VerificationEvidence .
+
+ex:ex36_Artifact a <https://schema.example.org/se/core#Artifact> ;
+    rdfs:label "Example Artifact"@en ;
+    rdfs:comment "Example instance of core:Artifact."@en ;
+    requirement:hasGoalModel ex:ex13_GoalModel ;
+    requirement:implements ex:ex21_Requirement ;
+    requirement:satisfies ex:ex21_Requirement .
+
+ex:ex38_Risk a <https://schema.example.org/se/security#Risk> ;
+    rdfs:label "Example Risk"@en ;
+    rdfs:comment "Example instance of security:Risk."@en .
+
+ex:ex39_Stakeholder a <https://schema.example.org/se/domain#Stakeholder> ;
+    rdfs:label "Example Stakeholder"@en ;
+    rdfs:comment "Example instance of domain:Stakeholder."@en .
+
+ex:ex40_VerificationEvidence a ns1:VerificationEvidence ;
+    rdfs:label "Example Verification Evidence"@en ;
+    rdfs:comment "Example instance of test:VerificationEvidence."@en ;
+    ns1:actualOutcome "Example text"@en ;
+    ns1:artifactVersion ex:ex43_Version ;
+    ns1:testedConfiguration ex:ex44_TestedConfiguration ;
+    ns1:timestamp "2026-01-01T00:00:00+00:00"^^xsd:dateTime .
+
+ex:ex43_Version a <https://schema.example.org/se/core#Version> ;
+    rdfs:label "Example Version"@en ;
+    rdfs:comment "Example instance of core:Version."@en .
+
+ex:ex44_TestedConfiguration a ns1:TestedConfiguration ;
+    rdfs:label "Example Tested Configuration"@en ;
+    rdfs:comment "Example instance of test:TestedConfiguration."@en .
+
+ex:ex12_Goal a requirement:Goal ;
+    rdfs:label "Example Goal"@en ;
+    rdfs:comment "Example instance of requirement:Goal."@en ;
+    requirement:hasSubgoal ex:ex12_Goal .
+
+ex:ex37_KnowledgeObject a <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:label "Example Knowledge Object"@en ;
+    rdfs:comment "Example instance of core:KnowledgeObject."@en .
+
+ex:ex21_Requirement a requirement:Requirement ;
+    rdfs:label "Example Requirement"@en ;
+    rdfs:comment "Example instance of requirement:Requirement."@en ;
+    requirement:acceptanceMethod "example"^^xsd:string ;
+    requirement:allocatedTo ex:ex36_Artifact ;
+    requirement:appliesTo ex:ex37_KnowledgeObject ;
+    requirement:changeFrequency "example"^^xsd:string ;
+    requirement:conflictsWith ex:ex21_Requirement ;
+    requirement:constrains ex:ex37_KnowledgeObject ;
+    requirement:criticality "example"^^xsd:string ;
+    requirement:decomposesInto ex:ex21_Requirement ;
+    requirement:dependsOn ex:ex21_Requirement ;
+    requirement:derivedFrom ex:ex21_Requirement ;
+    requirement:hasAcceptanceCriterion ex:ex1_AcceptanceCriterion ;
+    requirement:hasGoal ex:ex12_Goal ;
+    requirement:hasRisk ex:ex38_Risk ;
+    requirement:hasStakeholder ex:ex39_Stakeholder ;
+    requirement:hasState ex:ex27_RequirementState ;
+    requirement:hasTraceLink ex:ex31_TraceLink ;
+    requirement:hasVerificationObligation ex:ex35_VerificationObligation ;
+    requirement:mandatory true ;
+    requirement:priority "example"^^xsd:string ;
+    requirement:priorityLevel ex:ex20_PriorityLevel ;
+    requirement:rationale "Example text"@en ;
+    requirement:refines ex:ex21_Requirement ;
+    requirement:riskIfUnmet "Example text"@en ;
+    requirement:scope "Example text"@en ;
+    requirement:supersedes ex:ex21_Requirement ;
+    requirement:verificationMethod ex:ex42_VerificationMethod ;
+    requirement:volatility 0.5 .
+
+ex:ex1_AcceptanceCriterion a requirement:AcceptanceCriterion ;
+    rdfs:label "Example Acceptance Criterion"@en ;
+    rdfs:comment "Example instance of requirement:AcceptanceCriterion."@en .
+
+ex:ex42_VerificationMethod a ns1:VerificationMethod ;
+    rdfs:label "Example Verification Method"@en ;
+    rdfs:comment "Example instance of test:VerificationMethod."@en .
+

@@ -1,0 +1,62 @@
+@prefix network: <https://schema.example.org/se/network#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/network#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:cidrNotationPropertyShape a sh:NodeShape ;
+    rdfs:label "Cidr Notation property shape"@en ;
+    rdfs:comment "Checks values of network:cidrNotation. CIDR notation."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path network:cidrNotation ] ;
+    sh:targetSubjectsOf network:cidrNotation .
+
+shape:dnsNamePropertyShape a sh:NodeShape ;
+    rdfs:label "Dns Name property shape"@en ;
+    rdfs:comment "Checks values of network:dnsName. Record name."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path network:dnsName ] ;
+    sh:targetSubjectsOf network:dnsName .
+
+shape:dnsRecordTypePropertyShape a sh:NodeShape ;
+    rdfs:label "Dns Record Type property shape"@en ;
+    rdfs:comment "Checks values of network:dnsRecordType. Record type."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path network:dnsRecordType ] ;
+    sh:targetSubjectsOf network:dnsRecordType .
+
+shape:dnsValuePropertyShape a sh:NodeShape ;
+    rdfs:label "Dns Value property shape"@en ;
+    rdfs:comment "Checks values of network:dnsValue. Record value."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path network:dnsValue ] ;
+    sh:targetSubjectsOf network:dnsValue .
+
+shape:firewallActionPropertyShape a sh:NodeShape ;
+    rdfs:label "Firewall Action property shape"@en ;
+    rdfs:comment "Checks values of network:firewallAction. Allow or deny."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path network:firewallAction ] ;
+    sh:targetSubjectsOf network:firewallAction .
+
+shape:ipAddressValuePropertyShape a sh:NodeShape ;
+    rdfs:label "Ip Address Value property shape"@en ;
+    rdfs:comment "Checks values of network:ipAddressValue. Address literal."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path network:ipAddressValue ] ;
+    sh:targetSubjectsOf network:ipAddressValue .
+
+shape:latencyValuePropertyShape a sh:NodeShape ;
+    rdfs:label "Latency Value property shape"@en ;
+    rdfs:comment "Checks values of network:latencyValue. Latency value."@en ;
+    sh:property [ sh:datatype xsd:duration ;
+            sh:path network:latencyValue ] ;
+    sh:targetSubjectsOf network:latencyValue .
+
+shape:portNumberPropertyShape a sh:NodeShape ;
+    rdfs:label "Port Number property shape"@en ;
+    rdfs:comment "Checks values of network:portNumber. Port number."@en ;
+    sh:property [ sh:datatype xsd:integer ;
+            sh:path network:portNumber ] ;
+    sh:targetSubjectsOf network:portNumber .
+

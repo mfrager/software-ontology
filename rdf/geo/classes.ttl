@@ -1,0 +1,52 @@
+@prefix geo1: <https://schema.example.org/se/geo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+geo1:Address a owl:Class ;
+    rdfs:label "Address"@en ;
+    rdfs:comment "Postal address."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/geo> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+geo1:Country a owl:Class ;
+    rdfs:label "Country"@en ;
+    rdfs:comment "Country."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/geo> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+geo1:GeoBoundary a owl:Class ;
+    rdfs:label "Geo Boundary"@en ;
+    rdfs:comment "Polygon or boundary."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/geo> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+geo1:GeoCollection a owl:Class ;
+    rdfs:label "Geo Collection"@en ;
+    rdfs:comment "Collection of places or features."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/geo> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+geo1:GeoPoint a owl:Class ;
+    rdfs:label "Geo Point"@en ;
+    rdfs:comment "Latitude and longitude point."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/geo> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+geo1:Jurisdiction a owl:Class ;
+    rdfs:label "Jurisdiction"@en ;
+    rdfs:comment "Legal or regulatory jurisdiction."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/geo> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+geo1:ResidencyZone a owl:Class ;
+    rdfs:label "Residency Zone"@en ;
+    rdfs:comment "Zone that defines where data may reside."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/geo> ;
+    rdfs:subClassOf geo1:Region .
+
+geo1:Region a owl:Class ;
+    rdfs:label "Region"@en ;
+    rdfs:comment "Subnational region."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/geo> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+

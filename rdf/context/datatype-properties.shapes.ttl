@@ -1,0 +1,147 @@
+@prefix context: <https://schema.example.org/se/context#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/context#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:budgetAllocationPropertyShape a sh:NodeShape ;
+    rdfs:label "Budget Allocation property shape"@en ;
+    rdfs:comment "Checks values of context:budgetAllocation. Allocated budget."@en ;
+    sh:property [ sh:datatype xsd:integer ;
+            sh:path context:budgetAllocation ] ;
+    sh:targetSubjectsOf context:budgetAllocation .
+
+shape:conflictCountPropertyShape a sh:NodeShape ;
+    rdfs:label "Conflict Count property shape"@en ;
+    rdfs:comment "Checks values of context:conflictCount. Detected conflicts."@en ;
+    sh:property [ sh:datatype xsd:integer ;
+            sh:path context:conflictCount ] ;
+    sh:targetSubjectsOf context:conflictCount .
+
+shape:contextCostPropertyShape a sh:NodeShape ;
+    rdfs:label "Context Cost property shape"@en ;
+    rdfs:comment "Checks values of context:contextCost. Cost value."@en ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:path context:contextCost ] ;
+    sh:targetSubjectsOf context:contextCost .
+
+shape:createdAtPropertyShape a sh:NodeShape ;
+    rdfs:label "Created At property shape"@en ;
+    rdfs:comment "Checks values of context:createdAt. Creation time."@en ;
+    sh:property [ sh:datatype xsd:dateTime ;
+            sh:path context:createdAt ] ;
+    sh:targetSubjectsOf context:createdAt .
+
+shape:evidenceCoveragePropertyShape a sh:NodeShape ;
+    rdfs:label "Evidence Coverage property shape"@en ;
+    rdfs:comment "Checks values of context:evidenceCoverage. Evidence coverage."@en ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:path context:evidenceCoverage ] ;
+    sh:targetSubjectsOf context:evidenceCoverage .
+
+shape:expiresAtPropertyShape a sh:NodeShape ;
+    rdfs:label "Expires At property shape"@en ;
+    rdfs:comment "Checks values of context:expiresAt. Expiry time."@en ;
+    sh:property [ sh:datatype xsd:dateTime ;
+            sh:path context:expiresAt ] ;
+    sh:targetSubjectsOf context:expiresAt .
+
+shape:inputTokenCountPropertyShape a sh:NodeShape ;
+    rdfs:label "Input Token Count property shape"@en ;
+    rdfs:comment "Checks values of context:inputTokenCount. Input tokens."@en ;
+    sh:property [ sh:datatype xsd:integer ;
+            sh:path context:inputTokenCount ] ;
+    sh:targetSubjectsOf context:inputTokenCount .
+
+shape:mandatoryCoveragePropertyShape a sh:NodeShape ;
+    rdfs:label "Mandatory Coverage property shape"@en ;
+    rdfs:comment "Checks values of context:mandatoryCoverage. Required coverage."@en ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:path context:mandatoryCoverage ] ;
+    sh:targetSubjectsOf context:mandatoryCoverage .
+
+shape:mergeOperationPropertyShape a sh:NodeShape ;
+    rdfs:label "Merge Operation property shape"@en ;
+    rdfs:comment "Checks values of context:mergeOperation. How child results merge."@en ;
+    sh:property [ sh:datatype rdf:langString ;
+            sh:path context:mergeOperation ] ;
+    sh:targetSubjectsOf context:mergeOperation .
+
+shape:outputTokenCountPropertyShape a sh:NodeShape ;
+    rdfs:label "Output Token Count property shape"@en ;
+    rdfs:comment "Checks values of context:outputTokenCount. Output tokens."@en ;
+    sh:property [ sh:datatype xsd:integer ;
+            sh:path context:outputTokenCount ] ;
+    sh:targetSubjectsOf context:outputTokenCount .
+
+shape:recursionDepthPropertyShape a sh:NodeShape ;
+    rdfs:label "Recursion Depth property shape"@en ;
+    rdfs:comment "Checks values of context:recursionDepth. Current depth."@en ;
+    sh:property [ sh:datatype xsd:integer ;
+            sh:path context:recursionDepth ] ;
+    sh:targetSubjectsOf context:recursionDepth .
+
+shape:retrievalQueryPropertyShape a sh:NodeShape ;
+    rdfs:label "Retrieval Query property shape"@en ;
+    rdfs:comment "Checks values of context:retrievalQuery. Query text or query resource."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path context:retrievalQuery ] ;
+    sh:targetSubjectsOf context:retrievalQuery .
+
+shape:retrievalScorePropertyShape a sh:NodeShape ;
+    rdfs:label "Retrieval Score property shape"@en ;
+    rdfs:comment "Checks values of context:retrievalScore. Relevance score."@en ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:path context:retrievalScore ] ;
+    sh:targetSubjectsOf context:retrievalScore .
+
+shape:selectedPropertyShape a sh:NodeShape ;
+    rdfs:label "Selected property shape"@en ;
+    rdfs:comment "Checks values of context:selected. Selection result."@en ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:path context:selected ] ;
+    sh:targetSubjectsOf context:selected .
+
+shape:stalenessPropertyShape a sh:NodeShape ;
+    rdfs:label "Staleness property shape"@en ;
+    rdfs:comment "Checks values of context:staleness. Staleness."@en ;
+    sh:property [ sh:or ( [ sh:datatype xsd:duration ] [ sh:datatype xsd:decimal ] ) ;
+            sh:path context:staleness ] ;
+    sh:targetSubjectsOf context:staleness .
+
+shape:sufficiencyScorePropertyShape a sh:NodeShape ;
+    rdfs:label "Sufficiency Score property shape"@en ;
+    rdfs:comment "Checks values of context:sufficiencyScore. Sufficiency score."@en ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:path context:sufficiencyScore ] ;
+    sh:targetSubjectsOf context:sufficiencyScore .
+
+shape:taskIdPropertyShape a sh:NodeShape ;
+    rdfs:label "Task Id property shape"@en ;
+    rdfs:comment "Checks values of context:taskId. Task identifier."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path context:taskId ] ;
+    sh:targetSubjectsOf context:taskId .
+
+shape:terminationConditionPropertyShape a sh:NodeShape ;
+    rdfs:label "Termination Condition property shape"@en ;
+    rdfs:comment "Checks values of context:terminationCondition. Stop condition."@en ;
+    sh:property [ sh:datatype rdf:langString ;
+            sh:path context:terminationCondition ] ;
+    sh:targetSubjectsOf context:terminationCondition .
+
+shape:tokenBudgetPropertyShape a sh:NodeShape ;
+    rdfs:label "Token Budget property shape"@en ;
+    rdfs:comment "Checks values of context:tokenBudget. Token budget."@en ;
+    sh:property [ sh:datatype xsd:integer ;
+            sh:path context:tokenBudget ] ;
+    sh:targetSubjectsOf context:tokenBudget .
+
+shape:tokenCountPropertyShape a sh:NodeShape ;
+    rdfs:label "Token Count property shape"@en ;
+    rdfs:comment "Checks values of context:tokenCount. Total tokens."@en ;
+    sh:property [ sh:datatype xsd:integer ;
+            sh:path context:tokenCount ] ;
+    sh:targetSubjectsOf context:tokenCount .
+

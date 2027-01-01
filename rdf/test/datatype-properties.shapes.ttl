@@ -1,0 +1,98 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/test#> .
+@prefix test: <https://schema.example.org/se/test#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:actualOutcomePropertyShape a sh:NodeShape ;
+    rdfs:label "Actual Outcome property shape"@en ;
+    rdfs:comment "Checks values of test:actualOutcome. Actual outcome."@en ;
+    sh:property [ sh:datatype rdf:langString ;
+            sh:path test:actualOutcome ] ;
+    sh:targetSubjectsOf test:actualOutcome .
+
+shape:coverageValuePropertyShape a sh:NodeShape ;
+    rdfs:label "Coverage Value property shape"@en ;
+    rdfs:comment "Checks values of test:coverageValue. Coverage value."@en ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:path test:coverageValue ] ;
+    sh:targetSubjectsOf test:coverageValue .
+
+shape:executionDurationPropertyShape a sh:NodeShape ;
+    rdfs:label "Execution Duration property shape"@en ;
+    rdfs:comment "Checks values of test:executionDuration. Duration."@en ;
+    sh:property [ sh:datatype xsd:duration ;
+            sh:path test:executionDuration ] ;
+    sh:targetSubjectsOf test:executionDuration .
+
+shape:expectedBehaviorPropertyShape a sh:NodeShape ;
+    rdfs:label "Expected Behavior property shape"@en ;
+    rdfs:comment "Checks values of test:expectedBehavior. Expected behavior."@en ;
+    sh:property [ sh:datatype rdf:langString ;
+            sh:path test:expectedBehavior ] ;
+    sh:targetSubjectsOf test:expectedBehavior .
+
+shape:failedPropertyShape a sh:NodeShape ;
+    rdfs:label "Failed property shape"@en ;
+    rdfs:comment "Checks values of test:failed. Failed flag."@en ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:path test:failed ] ;
+    sh:targetSubjectsOf test:failed .
+
+shape:flakyRatePropertyShape a sh:NodeShape ;
+    rdfs:label "Flaky Rate property shape"@en ;
+    rdfs:comment "Checks values of test:flakyRate. Observed flaky rate."@en ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:path test:flakyRate ] ;
+    sh:targetSubjectsOf test:flakyRate .
+
+shape:hasActualResultPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Actual Result property shape"@en ;
+    rdfs:comment "Checks values of test:hasActualResult. Actual outcome."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path test:hasActualResult ] ;
+    sh:targetSubjectsOf test:hasActualResult .
+
+shape:hasExpectedResultPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Expected Result property shape"@en ;
+    rdfs:comment "Checks values of test:hasExpectedResult. Expected outcome."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path test:hasExpectedResult ] ;
+    sh:targetSubjectsOf test:hasExpectedResult .
+
+shape:inputConditionPropertyShape a sh:NodeShape ;
+    rdfs:label "Input Condition property shape"@en ;
+    rdfs:comment "Checks values of test:inputCondition. Input conditions."@en ;
+    sh:property [ sh:datatype rdf:langString ;
+            sh:path test:inputCondition ] ;
+    sh:targetSubjectsOf test:inputCondition .
+
+shape:knownLimitationPropertyShape a sh:NodeShape ;
+    rdfs:label "Known Limitation property shape"@en ;
+    rdfs:comment "Checks values of test:knownLimitation. Known limits of the evidence."@en ;
+    sh:property [ sh:datatype rdf:langString ;
+            sh:path test:knownLimitation ] ;
+    sh:targetSubjectsOf test:knownLimitation .
+
+shape:passedPropertyShape a sh:NodeShape ;
+    rdfs:label "Passed property shape"@en ;
+    rdfs:comment "Checks values of test:passed. Passed flag."@en ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:path test:passed ] ;
+    sh:targetSubjectsOf test:passed .
+
+shape:skippedPropertyShape a sh:NodeShape ;
+    rdfs:label "Skipped property shape"@en ;
+    rdfs:comment "Checks values of test:skipped. Skipped flag."@en ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:path test:skipped ] ;
+    sh:targetSubjectsOf test:skipped .
+
+shape:timestampPropertyShape a sh:NodeShape ;
+    rdfs:label "Timestamp property shape"@en ;
+    rdfs:comment "Checks values of test:timestamp. Execution time."@en ;
+    sh:property [ sh:datatype xsd:dateTime ;
+            sh:path test:timestamp ] ;
+    sh:targetSubjectsOf test:timestamp .
+

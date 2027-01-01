@@ -1,0 +1,243 @@
+@prefix artifact: <https://schema.example.org/se/artifact#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+artifact:componentFamily a owl:ObjectProperty ;
+    rdfs:label "Component Family"@en ;
+    rdfs:comment "Component family."@en ;
+    rdfs:domain artifact:ComponentArtifact ;
+    rdfs:isDefinedBy <https://schema.example.org/se/artifact> ;
+    rdfs:range skos:Concept .
+
+artifact:componentKind a owl:ObjectProperty ;
+    rdfs:label "Component Kind"@en ;
+    rdfs:comment "Component kind."@en ;
+    rdfs:domain artifact:ComponentArtifact ;
+    rdfs:isDefinedBy <https://schema.example.org/se/artifact> ;
+    rdfs:range skos:Concept .
+
+artifact:consumesInterface a owl:ObjectProperty ;
+    rdfs:label "Consumes Interface"@en ;
+    rdfs:comment "Consumed interface."@en ;
+    rdfs:domain <https://schema.example.org/se/core#Artifact> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/artifact> ;
+    rdfs:range <https://schema.example.org/se/core#Interface> .
+
+artifact:excludesCapability a owl:ObjectProperty ;
+    rdfs:label "Excludes Capability"@en ;
+    rdfs:comment "Capability explicitly not provided."@en ;
+    rdfs:domain <https://schema.example.org/se/core#Artifact> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/artifact> ;
+    rdfs:range <https://schema.example.org/se/core#Capability> .
+
+artifact:exposesInterface a owl:ObjectProperty ;
+    rdfs:label "Exposes Interface"@en ;
+    rdfs:comment "Exposed interface."@en ;
+    rdfs:domain <https://schema.example.org/se/core#Artifact> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/artifact> ;
+    rdfs:range <https://schema.example.org/se/core#Interface> .
+
+artifact:hasBuildArtifact a owl:ObjectProperty ;
+    rdfs:label "Has Build Artifact"@en ;
+    rdfs:comment "Built result."@en ;
+    rdfs:domain <https://schema.example.org/se/core#Artifact> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/artifact> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first artifact:BinaryArtifact ;
+            rdf:rest ( <https://schema.example.org/se/deploy#ReleaseArtifact> ) ] .
+
+artifact:hasBuildDefinition a owl:ObjectProperty ;
+    rdfs:label "Has Build Definition"@en ;
+    rdfs:comment "Build instructions."@en ;
+    rdfs:domain <https://schema.example.org/se/core#Artifact> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/artifact> ;
+    rdfs:range <https://schema.example.org/se/deploy#BuildDefinition> .
+
+artifact:hasConfiguration a owl:ObjectProperty ;
+    rdfs:label "Has Configuration"@en ;
+    rdfs:comment "Configuration."@en ;
+    rdfs:domain <https://schema.example.org/se/core#Artifact> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/artifact> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/core#Parameter> ;
+            rdf:rest ( artifact:ConfigurationArtifact ) ] .
+
+artifact:hasDependency a owl:ObjectProperty ;
+    rdfs:label "Has Dependency"@en ;
+    rdfs:comment "Dependencies."@en ;
+    rdfs:domain <https://schema.example.org/se/core#Artifact> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/artifact> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/core#Dependency> ;
+            rdf:rest ( <https://schema.example.org/se/technology#PackageVersion> ) ] .
+
+artifact:hasDocumentation a owl:ObjectProperty ;
+    rdfs:label "Has Documentation"@en ;
+    rdfs:comment "Documentation."@en ;
+    rdfs:domain <https://schema.example.org/se/core#Artifact> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/artifact> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/documentation#DocumentationPage> ;
+            rdf:rest ( <https://schema.example.org/se/knowledge#Documentation> ) ] .
+
+artifact:hasEntryPoint a owl:ObjectProperty ;
+    rdfs:label "Has Entry Point"@en ;
+    rdfs:comment "Entry point."@en ;
+    rdfs:domain <https://schema.example.org/se/core#Artifact> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/artifact> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/code#Function> ;
+            rdf:rest ( <https://schema.example.org/se/code#Export> ) ] .
+
+artifact:hasExport a owl:ObjectProperty ;
+    rdfs:label "Has Export"@en ;
+    rdfs:comment "Public export."@en ;
+    rdfs:domain <https://schema.example.org/se/core#Artifact> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/artifact> ;
+    rdfs:range <https://schema.example.org/se/code#Export> .
+
+artifact:hasGeneratedArtifact a owl:ObjectProperty ;
+    rdfs:label "Has Generated Artifact"@en ;
+    rdfs:comment "Generated output."@en ;
+    rdfs:domain <https://schema.example.org/se/core#Artifact> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/artifact> ;
+    rdfs:range <https://schema.example.org/se/core#Artifact> .
+
+artifact:hasImplementation a owl:ObjectProperty ;
+    rdfs:label "Has Implementation"@en ;
+    rdfs:comment "Reference implementation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/artifact> ;
+    rdfs:range <https://schema.example.org/se/core#Implementation> .
+
+artifact:hasImplementationLanguage a owl:ObjectProperty ;
+    rdfs:label "Has Implementation Language"@en ;
+    rdfs:comment "Language."@en ;
+    rdfs:domain <https://schema.example.org/se/core#Artifact> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/artifact> ;
+    rdfs:range <https://schema.example.org/se/technology#ProgrammingLanguage> .
+
+artifact:hasImplementationReference a owl:ObjectProperty ;
+    rdfs:label "Has Implementation Reference"@en ;
+    rdfs:comment "Code location."@en ;
+    rdfs:domain <https://schema.example.org/se/core#Artifact> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/artifact> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/code#SourceFile> ;
+            rdf:rest ( <https://schema.example.org/se/source#Repository> ) ] .
+
+artifact:hasInput a owl:ObjectProperty ;
+    rdfs:label "Has Input"@en ;
+    rdfs:comment "Input."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/core#Interface> ;
+            rdf:rest ( <https://schema.example.org/se/core#Artifact> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/artifact> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/contract#DataContract> ;
+            rdf:rest ( <https://schema.example.org/se/core#Parameter> ) ] .
+
+artifact:hasLifecycle a owl:ObjectProperty ;
+    rdfs:label "Has Lifecycle"@en ;
+    rdfs:comment "Lifecycle behavior."@en ;
+    rdfs:domain <https://schema.example.org/se/core#Artifact> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/artifact> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/data#Lifecycle> ;
+            rdf:rest ( <https://schema.example.org/se/governance#LifecycleState> ) ] .
+
+artifact:hasObservabilityBehavior a owl:ObjectProperty ;
+    rdfs:label "Has Observability Behavior"@en ;
+    rdfs:comment "Logs, metrics, traces."@en ;
+    rdfs:domain <https://schema.example.org/se/core#Artifact> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/artifact> ;
+    rdfs:range <https://schema.example.org/se/observe#ObservabilityContract> .
+
+artifact:hasOutput a owl:ObjectProperty ;
+    rdfs:label "Has Output"@en ;
+    rdfs:comment "Output."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/core#Interface> ;
+            rdf:rest ( <https://schema.example.org/se/core#Artifact> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/artifact> ;
+    rdfs:range <https://schema.example.org/se/contract#DataContract> .
+
+artifact:hasPackage a owl:ObjectProperty ;
+    rdfs:label "Has Package"@en ;
+    rdfs:comment "Distribution package."@en ;
+    rdfs:domain <https://schema.example.org/se/core#Artifact> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/artifact> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/code#Package> ;
+            rdf:rest ( <https://schema.example.org/se/technology#Package> ) ] .
+
+artifact:hasPublicInterface a owl:ObjectProperty ;
+    rdfs:label "Has Public Interface"@en ;
+    rdfs:comment "Public boundary."@en ;
+    rdfs:domain <https://schema.example.org/se/core#Artifact> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/artifact> ;
+    rdfs:range <https://schema.example.org/se/core#Interface> .
+
+artifact:hasResourceRequirement a owl:ObjectProperty ;
+    rdfs:label "Has Resource Requirement"@en ;
+    rdfs:comment "CPU, memory, storage, and other needs."@en ;
+    rdfs:domain <https://schema.example.org/se/core#Artifact> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/artifact> ;
+    rdfs:range <https://schema.example.org/se/runtime#ResourceRequirement> .
+
+artifact:hasRuntimeDefinition a owl:ObjectProperty ;
+    rdfs:label "Has Runtime Definition"@en ;
+    rdfs:comment "Runtime description."@en ;
+    rdfs:domain <https://schema.example.org/se/core#Artifact> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/artifact> ;
+    rdfs:range <https://schema.example.org/se/runtime#RuntimeDefinition> .
+
+artifact:hasRuntimeVersion a owl:ObjectProperty ;
+    rdfs:label "Has Runtime Version"@en ;
+    rdfs:comment "Target runtime version."@en ;
+    rdfs:domain <https://schema.example.org/se/core#Artifact> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/artifact> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/technology#RuntimeVersion> ;
+            rdf:rest ( <https://schema.example.org/se/core#Version> ) ] .
+
+artifact:hasSecurityAssumption a owl:ObjectProperty ;
+    rdfs:label "Has Security Assumption"@en ;
+    rdfs:comment "Trust or security assumption."@en ;
+    rdfs:domain <https://schema.example.org/se/core#Artifact> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/artifact> ;
+    rdfs:range <https://schema.example.org/se/security#SecurityAssumption> .
+
+artifact:hasSlot a owl:ObjectProperty ;
+    rdfs:label "Has Slot"@en ;
+    rdfs:comment "Named replaceable region."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/core#Template> ;
+            rdf:rest ( <https://schema.example.org/se/ui#Component> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/artifact> ;
+    rdfs:range <https://schema.example.org/se/ui#Slot> .
+
+artifact:hasSourceCode a owl:ObjectProperty ;
+    rdfs:label "Has Source Code"@en ;
+    rdfs:comment "Implementation source."@en ;
+    rdfs:domain <https://schema.example.org/se/core#Artifact> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/artifact> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/code#SourceFile> ;
+            rdf:rest ( <https://schema.example.org/se/code#CodeFragment> ) ] .
+
+artifact:hasTargetPlatform a owl:ObjectProperty ;
+    rdfs:label "Has Target Platform"@en ;
+    rdfs:comment "Target platform."@en ;
+    rdfs:domain <https://schema.example.org/se/core#Artifact> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/artifact> ;
+    rdfs:range <https://schema.example.org/se/technology#Platform> .
+
+artifact:hasTestedConfiguration a owl:ObjectProperty ;
+    rdfs:label "Has Tested Configuration"@en ;
+    rdfs:comment "Configuration covered by tests."@en ;
+    rdfs:domain <https://schema.example.org/se/core#Artifact> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/artifact> ;
+    rdfs:range <https://schema.example.org/se/test#TestedConfiguration> .
+

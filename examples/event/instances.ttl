@@ -1,0 +1,337 @@
+@prefix event: <https://schema.example.org/se/event#> .
+@prefix ex: <https://schema.example.org/examples/event#> .
+@prefix ns1: <https://schema.example.org/se/test#> .
+@prefix ns2: <https://schema.example.org/se/data#> .
+@prefix ns3: <https://schema.example.org/se/core#> .
+@prefix ns4: <https://schema.example.org/se/ui#> .
+@prefix ns5: <https://schema.example.org/se/contract#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:ex10_EventBroker a event:EventBroker ;
+    rdfs:label "Example Event Broker"@en ;
+    rdfs:comment "Example instance of event:EventBroker."@en .
+
+ex:ex12_EventChannel a event:EventChannel ;
+    rdfs:label "Example Event Channel"@en ;
+    rdfs:comment "Example instance of event:EventChannel."@en .
+
+ex:ex14_EventEnvelope a event:EventEnvelope ;
+    rdfs:label "Example Event Envelope"@en ;
+    rdfs:comment "Example instance of event:EventEnvelope."@en ;
+    ns5:contractVersion ex:ex56_Version ;
+    ns5:inputPort ex:ex59_InputPort ;
+    ns5:outputPort ex:ex60_OutputPort .
+
+ex:ex17_EventProjection a event:EventProjection ;
+    rdfs:label "Example Event Projection"@en ;
+    rdfs:comment "Example instance of event:EventProjection."@en .
+
+ex:ex1_ActivityRecord a event:ActivityRecord ;
+    rdfs:label "Example Activity Record"@en ;
+    rdfs:comment "Example instance of event:ActivityRecord."@en ;
+    event:about ex:ex53_KnowledgeObject ;
+    event:hasActivityType ex:ex2_ActivityType ;
+    event:performedBy ex:ex54_Principal .
+
+ex:ex21_EventSubscription a event:EventSubscription ;
+    rdfs:label "Example Event Subscription"@en ;
+    rdfs:comment "Example instance of event:EventSubscription."@en .
+
+ex:ex23_HumanTask a event:HumanTask ;
+    rdfs:label "Example Human Task"@en ;
+    rdfs:comment "Example instance of event:HumanTask."@en ;
+    event:assignedByRule ex:ex3_AssigneeRule ;
+    event:assignedTo ex:ex54_Principal ;
+    event:dueDate "2026-01-01T00:00:00+00:00"^^xsd:dateTime ;
+    event:dueIn "PT1H"^^xsd:duration ;
+    event:hasEscalationPolicy ex:ex8_EscalationPolicy .
+
+ex:ex25_Notification a event:Notification ;
+    rdfs:label "Example Notification"@en ;
+    rdfs:comment "Example instance of event:Notification."@en .
+
+ex:ex26_NotificationRule a event:NotificationRule ;
+    rdfs:label "Example Notification Rule"@en ;
+    rdfs:comment "Example instance of event:NotificationRule."@en ;
+    event:deliversVia ex:ex6_DeliveryChannel ;
+    event:notificationTemplate ex:ex57_ViewTemplate ;
+    event:notifies ex:ex54_Principal ;
+    event:triggeredByEvent ex:ex22_EventType .
+
+ex:ex32_Subscription a event:Subscription ;
+    rdfs:label "Example Subscription"@en ;
+    rdfs:comment "Example instance of event:Subscription."@en ;
+    event:deliverySemantics ex:ex7_DeliverySemantics ;
+    event:hasDeadLetterQueue ex:ex5_DeadLetterQueue ;
+    event:hasRetryPolicy ex:ex30_RetryPolicy ;
+    event:projectsTo ex:ex29_Projection ;
+    event:requiredPermission ex:ex58_Permission ;
+    event:subscribesTo ex:ex22_EventType .
+
+ex:ex33_UIEventSubscription a event:UIEventSubscription ;
+    rdfs:label "Example UIEvent Subscription"@en ;
+    rdfs:comment "Example instance of event:UIEventSubscription."@en .
+
+ex:ex34_Workflow a event:Workflow ;
+    rdfs:label "Example Workflow"@en ;
+    rdfs:comment "Example instance of event:Workflow."@en ;
+    event:hasStep ex:ex48_WorkflowStep ;
+    event:triggeredBy ex:ex50_WorkflowTrigger .
+
+ex:ex36_WorkflowApproval a event:WorkflowApproval ;
+    rdfs:label "Example Workflow Approval"@en ;
+    rdfs:comment "Example instance of event:WorkflowApproval."@en ;
+    event:approvalDecision "example"^^xsd:string .
+
+ex:ex38_WorkflowCompensation a event:WorkflowCompensation ;
+    rdfs:label "Example Workflow Compensation"@en ;
+    rdfs:comment "Example instance of event:WorkflowCompensation."@en ;
+    event:compensatesFor ex:ex48_WorkflowStep .
+
+ex:ex40_WorkflowDefinition a event:WorkflowDefinition ;
+    rdfs:label "Example Workflow Definition"@en ;
+    rdfs:comment "Example instance of event:WorkflowDefinition."@en .
+
+ex:ex41_WorkflowEscalation a event:WorkflowEscalation ;
+    rdfs:label "Example Workflow Escalation"@en ;
+    rdfs:comment "Example instance of event:WorkflowEscalation."@en .
+
+ex:ex43_WorkflowInstance a event:WorkflowInstance ;
+    rdfs:label "Example Workflow Instance"@en ;
+    rdfs:comment "Example instance of event:WorkflowInstance."@en ;
+    ns3:verifiedBy ex:ex61_VerificationEvidence ;
+    event:hasFailure ex:ex42_WorkflowFailure ;
+    event:hasResult ex:ex47_WorkflowResult .
+
+ex:ex44_WorkflowJoin a event:WorkflowJoin ;
+    rdfs:label "Example Workflow Join"@en ;
+    rdfs:comment "Example instance of event:WorkflowJoin."@en ;
+    event:joinsWith ex:ex48_WorkflowStep .
+
+ex:ex45_WorkflowLoop a event:WorkflowLoop ;
+    rdfs:label "Example Workflow Loop"@en ;
+    rdfs:comment "Example instance of event:WorkflowLoop."@en .
+
+ex:ex46_WorkflowParallelBlock a event:WorkflowParallelBlock ;
+    rdfs:label "Example Workflow Parallel Block"@en ;
+    rdfs:comment "Example instance of event:WorkflowParallelBlock."@en .
+
+ex:ex49_WorkflowTimer a event:WorkflowTimer ;
+    rdfs:label "Example Workflow Timer"@en ;
+    rdfs:comment "Example instance of event:WorkflowTimer."@en .
+
+ex:ex52_WorkflowWait a event:WorkflowWait ;
+    rdfs:label "Example Workflow Wait"@en ;
+    rdfs:comment "Example instance of event:WorkflowWait."@en .
+
+ex:ex9_Event a event:Event ;
+    rdfs:label "Example Event"@en ;
+    rdfs:comment "Example instance of event:Event."@en ;
+    event:occurredAt "2026-01-01T00:00:00+00:00"^^xsd:dateTime .
+
+ex:ex11_EventCatalogEntry a event:EventCatalogEntry ;
+    rdfs:label "Example Event Catalog Entry"@en ;
+    rdfs:comment "Example instance of event:EventCatalogEntry."@en ;
+    event:catalogOwner ex:ex55_Agent .
+
+ex:ex13_EventConsumer a event:EventConsumer ;
+    rdfs:label "Example Event Consumer"@en ;
+    rdfs:comment "Example instance of event:EventConsumer."@en .
+
+ex:ex15_EventHandler a event:EventHandler ;
+    rdfs:label "Example Event Handler"@en ;
+    rdfs:comment "Example instance of event:EventHandler."@en .
+
+ex:ex16_EventProducer a event:EventProducer ;
+    rdfs:label "Example Event Producer"@en ;
+    rdfs:comment "Example instance of event:EventProducer."@en .
+
+ex:ex18_EventSchema a event:EventSchema ;
+    rdfs:label "Example Event Schema"@en ;
+    rdfs:comment "Example instance of event:EventSchema."@en ;
+    event:hasUpcastRule ex:ex31_SchemaUpcastRule .
+
+ex:ex19_EventSnapshot a event:EventSnapshot ;
+    rdfs:label "Example Event Snapshot"@en ;
+    rdfs:comment "Example instance of event:EventSnapshot."@en ;
+    event:snapshotOf ex:ex20_EventStore .
+
+ex:ex20_EventStore a event:EventStore ;
+    rdfs:label "Example Event Store"@en ;
+    rdfs:comment "Example instance of event:EventStore."@en ;
+    event:hasSnapshot ex:ex19_EventSnapshot .
+
+ex:ex24_IdempotencyRule a event:IdempotencyRule ;
+    rdfs:label "Example Idempotency Rule"@en ;
+    rdfs:comment "Example instance of event:IdempotencyRule."@en .
+
+ex:ex27_OrderingRule a event:OrderingRule ;
+    rdfs:label "Example Ordering Rule"@en ;
+    rdfs:comment "Example instance of event:OrderingRule."@en .
+
+ex:ex28_ProcessManager a event:ProcessManager ;
+    rdfs:label "Example Process Manager"@en ;
+    rdfs:comment "Example instance of event:ProcessManager."@en .
+
+ex:ex2_ActivityType a event:ActivityType ;
+    rdfs:label "Example Activity Type"@en ;
+    rdfs:comment "Example instance of event:ActivityType."@en .
+
+ex:ex30_RetryPolicy a event:RetryPolicy ;
+    rdfs:label "Example Retry Policy"@en ;
+    rdfs:comment "Example instance of event:RetryPolicy."@en .
+
+ex:ex31_SchemaUpcastRule a event:SchemaUpcastRule ;
+    rdfs:label "Example Schema Upcast Rule"@en ;
+    rdfs:comment "Example instance of event:SchemaUpcastRule."@en ;
+    event:upcastFromVersion ex:ex56_Version ;
+    event:upcastToVersion ex:ex56_Version .
+
+ex:ex35_WorkflowAction a event:WorkflowAction ;
+    rdfs:label "Example Workflow Action"@en ;
+    rdfs:comment "Example instance of event:WorkflowAction."@en .
+
+ex:ex37_WorkflowBranch a event:WorkflowBranch ;
+    rdfs:label "Example Workflow Branch"@en ;
+    rdfs:comment "Example instance of event:WorkflowBranch."@en .
+
+ex:ex39_WorkflowCondition a event:WorkflowCondition ;
+    rdfs:label "Example Workflow Condition"@en ;
+    rdfs:comment "Example instance of event:WorkflowCondition."@en .
+
+ex:ex3_AssigneeRule a event:AssigneeRule ;
+    rdfs:label "Example Assignee Rule"@en ;
+    rdfs:comment "Example instance of event:AssigneeRule."@en .
+
+ex:ex42_WorkflowFailure a event:WorkflowFailure ;
+    rdfs:label "Example Workflow Failure"@en ;
+    rdfs:comment "Example instance of event:WorkflowFailure."@en .
+
+ex:ex47_WorkflowResult a event:WorkflowResult ;
+    rdfs:label "Example Workflow Result"@en ;
+    rdfs:comment "Example instance of event:WorkflowResult."@en .
+
+ex:ex4_CompensationAction a event:CompensationAction ;
+    rdfs:label "Example Compensation Action"@en ;
+    rdfs:comment "Example instance of event:CompensationAction."@en .
+
+ex:ex50_WorkflowTrigger a event:WorkflowTrigger ;
+    rdfs:label "Example Workflow Trigger"@en ;
+    rdfs:comment "Example instance of event:WorkflowTrigger."@en ;
+    event:triggerEvent ex:ex22_EventType ;
+    event:triggerSchedule "example"^^xsd:string .
+
+ex:ex51_WorkflowVariable a event:WorkflowVariable ;
+    rdfs:label "Example Workflow Variable"@en ;
+    rdfs:comment "Example instance of event:WorkflowVariable."@en .
+
+ex:ex53_KnowledgeObject a ns3:KnowledgeObject ;
+    rdfs:label "Example Knowledge Object"@en ;
+    rdfs:comment "Example instance of core:KnowledgeObject."@en .
+
+ex:ex55_Agent a prov:Agent ;
+    rdfs:label "Example Agent"@en ;
+    rdfs:comment "Example instance of prov:Agent."@en .
+
+ex:ex57_ViewTemplate a ns4:ViewTemplate ;
+    rdfs:label "Example View Template"@en ;
+    rdfs:comment "Example instance of ui:ViewTemplate."@en ;
+    ns4:representsEntity ex:ex62_Entity ;
+    ns4:usesLayout ex:ex63_Layout .
+
+ex:ex58_Permission a <https://schema.example.org/se/auth#Permission> ;
+    rdfs:label "Example Permission"@en ;
+    rdfs:comment "Example instance of auth:Permission."@en .
+
+ex:ex59_InputPort a ns5:InputPort ;
+    rdfs:label "Example Input Port"@en ;
+    rdfs:comment "Example instance of contract:InputPort."@en .
+
+ex:ex5_DeadLetterQueue a event:DeadLetterQueue ;
+    rdfs:label "Example Dead Letter Queue"@en ;
+    rdfs:comment "Example instance of event:DeadLetterQueue."@en .
+
+ex:ex60_OutputPort a ns5:OutputPort ;
+    rdfs:label "Example Output Port"@en ;
+    rdfs:comment "Example instance of contract:OutputPort."@en .
+
+ex:ex61_VerificationEvidence a ns1:VerificationEvidence ;
+    rdfs:label "Example Verification Evidence"@en ;
+    rdfs:comment "Example instance of test:VerificationEvidence."@en ;
+    ns1:actualOutcome "Example text"@en ;
+    ns1:artifactVersion ex:ex56_Version ;
+    ns1:testedConfiguration ex:ex64_TestedConfiguration ;
+    ns1:timestamp "2026-01-01T00:00:00+00:00"^^xsd:dateTime .
+
+ex:ex62_Entity a ns2:Entity ;
+    rdfs:label "Example Entity"@en ;
+    rdfs:comment "Example instance of data:Entity."@en ;
+    ns3:name "example"^^xsd:string ;
+    ns2:hasAttribute ex:ex65_Attribute .
+
+ex:ex63_Layout a ns4:Layout ;
+    rdfs:label "Example Layout"@en ;
+    rdfs:comment "Example instance of ui:Layout."@en .
+
+ex:ex64_TestedConfiguration a ns1:TestedConfiguration ;
+    rdfs:label "Example Tested Configuration"@en ;
+    rdfs:comment "Example instance of test:TestedConfiguration."@en .
+
+ex:ex65_Attribute a ns2:Attribute ;
+    rdfs:label "Example Attribute"@en ;
+    rdfs:comment "Example instance of data:Attribute."@en .
+
+ex:ex6_DeliveryChannel a event:DeliveryChannel ;
+    rdfs:label "Example Delivery Channel"@en ;
+    rdfs:comment "Example instance of event:DeliveryChannel."@en .
+
+ex:ex7_DeliverySemantics a event:DeliverySemantics ;
+    rdfs:label "Example Delivery Semantics"@en ;
+    rdfs:comment "Example instance of event:DeliverySemantics."@en .
+
+ex:ex8_EscalationPolicy a event:EscalationPolicy ;
+    rdfs:label "Example Escalation Policy"@en ;
+    rdfs:comment "Example instance of event:EscalationPolicy."@en .
+
+ex:ex29_Projection a event:Projection ;
+    rdfs:label "Example Projection"@en ;
+    rdfs:comment "Example instance of event:Projection."@en .
+
+ex:ex54_Principal a <https://schema.example.org/se/auth#Principal> ;
+    rdfs:label "Example Principal"@en ;
+    rdfs:comment "Example instance of auth:Principal."@en .
+
+ex:ex48_WorkflowStep a event:WorkflowStep ;
+    rdfs:label "Example Workflow Step"@en ;
+    rdfs:comment "Example instance of event:WorkflowStep."@en ;
+    event:branchesTo ex:ex37_WorkflowBranch ;
+    event:consumesEvent ex:ex22_EventType ;
+    event:executes ex:ex35_WorkflowAction ;
+    event:hasCondition ex:ex39_WorkflowCondition ;
+    event:producesEvent ex:ex22_EventType ;
+    event:runsInParallelWith ex:ex48_WorkflowStep ;
+    event:usesVariable ex:ex51_WorkflowVariable ;
+    event:waitsFor ex:ex22_EventType .
+
+ex:ex56_Version a ns3:Version ;
+    rdfs:label "Example Version"@en ;
+    rdfs:comment "Example instance of core:Version."@en .
+
+ex:ex22_EventType a event:EventType ;
+    rdfs:label "Example Event Type"@en ;
+    rdfs:comment "Example instance of event:EventType."@en ;
+    event:consumedBy ex:ex13_EventConsumer ;
+    event:eventVersion ex:ex56_Version ;
+    event:handledBy ex:ex15_EventHandler ;
+    event:hasCatalogEntry ex:ex11_EventCatalogEntry ;
+    event:hasCompensation ex:ex4_CompensationAction ;
+    event:hasIdempotencyRule ex:ex24_IdempotencyRule ;
+    event:hasOrderingRule ex:ex27_OrderingRule ;
+    event:hasProcessManager ex:ex28_ProcessManager ;
+    event:hasProjection ex:ex29_Projection ;
+    event:hasSchema ex:ex18_EventSchema ;
+    event:producedBy ex:ex16_EventProducer ;
+    event:tenantScoped true .
+

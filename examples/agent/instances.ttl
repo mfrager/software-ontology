@@ -1,0 +1,200 @@
+@prefix agent: <https://schema.example.org/se/agent#> .
+@prefix ex: <https://schema.example.org/examples/agent#> .
+@prefix ns1: <https://schema.example.org/se/test#> .
+@prefix ns2: <https://schema.example.org/se/contract#> .
+@prefix ns3: <https://schema.example.org/se/core#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:ex13_RoleLifecycle a agent:RoleLifecycle ;
+    rdfs:label "Example Role Lifecycle"@en ;
+    rdfs:comment "Example instance of agent:RoleLifecycle."@en .
+
+ex:ex14_RoleMutation a agent:RoleMutation ;
+    rdfs:label "Example Role Mutation"@en ;
+    rdfs:comment "Example instance of agent:RoleMutation."@en .
+
+ex:ex16_RoleProposal a agent:RoleProposal ;
+    rdfs:label "Example Role Proposal"@en ;
+    rdfs:comment "Example instance of agent:RoleProposal."@en ;
+    agent:proposesRole ex:ex7_Role .
+
+ex:ex21_ToolCallLog a agent:ToolCallLog ;
+    rdfs:label "Example Tool Call Log"@en ;
+    rdfs:comment "Example instance of agent:ToolCallLog."@en ;
+    agent:callsTool ex:ex18_RoleTool ;
+    agent:toolCallIn ex:ex12_RoleInstance ;
+    agent:toolCallInput "example"^^xsd:string ;
+    agent:toolCallOutput "example"^^xsd:string .
+
+ex:ex6_PromptPerformanceRecord a agent:PromptPerformanceRecord ;
+    rdfs:label "Example Prompt Performance Record"@en ;
+    rdfs:comment "Example instance of agent:PromptPerformanceRecord."@en ;
+    agent:performanceMetric ex:ex25_FitnessMetric ;
+    agent:performanceValue 0.5 ;
+    agent:promptPerformanceFor ex:ex15_RolePrompt .
+
+ex:ex11_RoleEvaluation a agent:RoleEvaluation ;
+    rdfs:label "Example Role Evaluation"@en ;
+    rdfs:comment "Example instance of agent:RoleEvaluation."@en ;
+    agent:hasFailureCategory ex:ex3_FailureCategory ;
+    agent:hasFailureTaxonomy ex:ex4_FailureTaxonomy ;
+    agent:hasRubric ex:ex2_EvaluationRubric .
+
+ex:ex17_RoleRelationship a agent:RoleRelationship ;
+    rdfs:label "Example Role Relationship"@en ;
+    rdfs:comment "Example instance of agent:RoleRelationship."@en .
+
+ex:ex19_RoleVersion a agent:RoleVersion ;
+    rdfs:label "Example Role Version"@en ;
+    rdfs:comment "Example instance of agent:RoleVersion."@en ;
+    agent:promptVersion ex:ex26_Version ;
+    agent:toolSet ex:ex18_RoleTool .
+
+ex:ex1_Agent a agent:Agent ;
+    rdfs:label "Example Agent"@en ;
+    rdfs:comment "Example instance of agent:Agent."@en .
+
+ex:ex20_RoleWorkflow a agent:RoleWorkflow ;
+    rdfs:label "Example Role Workflow"@en ;
+    rdfs:comment "Example instance of agent:RoleWorkflow."@en .
+
+ex:ex24_Constraint a ns3:Constraint ;
+    rdfs:label "Example Constraint"@en ;
+    rdfs:comment "Example instance of core:Constraint."@en .
+
+ex:ex25_FitnessMetric a <https://schema.example.org/se/evolution#FitnessMetric> ;
+    rdfs:label "Example Fitness Metric"@en ;
+    rdfs:comment "Example instance of evolution:FitnessMetric."@en .
+
+ex:ex27_ContextRequirement a <https://schema.example.org/se/context#ContextRequirement> ;
+    rdfs:label "Example Context Requirement"@en ;
+    rdfs:comment "Example instance of context:ContextRequirement."@en .
+
+ex:ex28_LifecycleState a <https://schema.example.org/se/governance#LifecycleState> ;
+    rdfs:label "Example Lifecycle State"@en ;
+    rdfs:comment "Example instance of governance:LifecycleState."@en .
+
+ex:ex29_Capability a ns3:Capability ;
+    rdfs:label "Example Capability"@en ;
+    rdfs:comment "Example instance of core:Capability."@en .
+
+ex:ex2_EvaluationRubric a agent:EvaluationRubric ;
+    rdfs:label "Example Evaluation Rubric"@en ;
+    rdfs:comment "Example instance of agent:EvaluationRubric."@en ;
+    agent:hasCriterion ex:ex24_Constraint .
+
+ex:ex30_Concept a skos:Concept ;
+    rdfs:label "Example Concept"@en ;
+    rdfs:comment "Example instance of skos:Concept."@en .
+
+ex:ex31_InputPort a ns2:InputPort ;
+    rdfs:label "Example Input Port"@en ;
+    rdfs:comment "Example instance of contract:InputPort."@en .
+
+ex:ex32_OutputPort a ns2:OutputPort ;
+    rdfs:label "Example Output Port"@en ;
+    rdfs:comment "Example instance of contract:OutputPort."@en .
+
+ex:ex33_VerificationEvidence a ns1:VerificationEvidence ;
+    rdfs:label "Example Verification Evidence"@en ;
+    rdfs:comment "Example instance of test:VerificationEvidence."@en ;
+    ns1:actualOutcome "Example text"@en ;
+    ns1:artifactVersion ex:ex26_Version ;
+    ns1:testedConfiguration ex:ex34_TestedConfiguration ;
+    ns1:timestamp "2026-01-01T00:00:00+00:00"^^xsd:dateTime .
+
+ex:ex34_TestedConfiguration a ns1:TestedConfiguration ;
+    rdfs:label "Example Tested Configuration"@en ;
+    rdfs:comment "Example instance of test:TestedConfiguration."@en .
+
+ex:ex3_FailureCategory a agent:FailureCategory ;
+    rdfs:label "Example Failure Category"@en ;
+    rdfs:comment "Example instance of agent:FailureCategory."@en .
+
+ex:ex4_FailureTaxonomy a agent:FailureTaxonomy ;
+    rdfs:label "Example Failure Taxonomy"@en ;
+    rdfs:comment "Example instance of agent:FailureTaxonomy."@en .
+
+ex:ex5_GuardrailOutcome a agent:GuardrailOutcome ;
+    rdfs:label "Example Guardrail Outcome"@en ;
+    rdfs:comment "Example instance of agent:GuardrailOutcome."@en ;
+    agent:guardrailPassed true .
+
+ex:ex8_RoleBenchmark a agent:RoleBenchmark ;
+    rdfs:label "Example Role Benchmark"@en ;
+    rdfs:comment "Example instance of agent:RoleBenchmark."@en .
+
+ex:ex12_RoleInstance a agent:RoleInstance ;
+    rdfs:label "Example Role Instance"@en ;
+    rdfs:comment "Example instance of agent:RoleInstance."@en ;
+    agent:hasGuardrailOutcome ex:ex5_GuardrailOutcome ;
+    agent:usesAgent ex:ex1_Agent ;
+    ns3:verifiedBy ex:ex33_VerificationEvidence .
+
+ex:ex15_RolePrompt a agent:RolePrompt ;
+    rdfs:label "Example Role Prompt"@en ;
+    rdfs:comment "Example instance of agent:RolePrompt."@en .
+
+ex:ex22_Artifact a ns3:Artifact ;
+    rdfs:label "Example Artifact"@en ;
+    rdfs:comment "Example instance of core:Artifact."@en .
+
+ex:ex9_RoleCapability a agent:RoleCapability ;
+    rdfs:label "Example Role Capability"@en ;
+    rdfs:comment "Example instance of agent:RoleCapability."@en .
+
+ex:ex10_RoleContract a agent:RoleContract ;
+    rdfs:label "Example Role Contract"@en ;
+    rdfs:comment "Example instance of agent:RoleContract."@en ;
+    ns2:contractVersion ex:ex26_Version ;
+    ns2:inputPort ex:ex31_InputPort ;
+    ns2:outputPort ex:ex32_OutputPort .
+
+ex:ex18_RoleTool a agent:RoleTool ;
+    rdfs:label "Example Role Tool"@en ;
+    rdfs:comment "Example instance of agent:RoleTool."@en .
+
+ex:ex23_QualityProfile a <https://schema.example.org/se/quality#QualityProfile> ;
+    rdfs:label "Example Quality Profile"@en ;
+    rdfs:comment "Example instance of quality:QualityProfile."@en .
+
+ex:ex26_Version a ns3:Version ;
+    rdfs:label "Example Version"@en ;
+    rdfs:comment "Example instance of core:Version."@en .
+
+ex:ex7_Role a agent:Role ;
+    rdfs:label "Example Role"@en ;
+    rdfs:comment "Example instance of agent:Role."@en ;
+    agent:autonomyLevel ex:ex30_Concept ;
+    agent:capabilities ex:ex9_RoleCapability ;
+    agent:collaboratesWith ex:ex7_Role ;
+    agent:consumesArtifact ex:ex22_Artifact ;
+    agent:costProfile ex:ex23_QualityProfile ;
+    agent:delegatesTo ex:ex7_Role ;
+    agent:evaluates ex:ex7_Role ;
+    agent:hasBenchmark ex:ex8_RoleBenchmark ;
+    agent:hasCapability ex:ex9_RoleCapability ;
+    agent:hasContract ex:ex10_RoleContract ;
+    agent:hasEvaluation ex:ex11_RoleEvaluation ;
+    agent:hasPrompt ex:ex15_RolePrompt ;
+    agent:hasRoleRelationship ex:ex17_RoleRelationship ;
+    agent:hasVersion ex:ex19_RoleVersion ;
+    agent:hasWorkflow ex:ex20_RoleWorkflow ;
+    agent:inheritsCapabilityFrom ex:ex7_Role ;
+    agent:inputContract ex:ex10_RoleContract ;
+    agent:instantiatedAs ex:ex12_RoleInstance ;
+    agent:latencyProfile ex:ex23_QualityProfile ;
+    agent:outputContract ex:ex10_RoleContract ;
+    agent:producesArtifact ex:ex22_Artifact ;
+    agent:purpose "Example text"@en ;
+    agent:reliabilityProfile ex:ex23_QualityProfile ;
+    agent:requiresContext ex:ex27_ContextRequirement ;
+    agent:responsibilities "Example text"@en ;
+    agent:roleState ex:ex28_LifecycleState ;
+    agent:scope "Example text"@en ;
+    agent:specializesIn ex:ex29_Capability ;
+    agent:supervises ex:ex7_Role ;
+    agent:usesTool ex:ex18_RoleTool .
+

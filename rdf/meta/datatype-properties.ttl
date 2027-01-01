@@ -1,0 +1,26 @@
+@prefix meta: <https://schema.example.org/se/meta#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+meta:mappingExpression a owl:DatatypeProperty ;
+    rdfs:label "Mapping Expression"@en ;
+    rdfs:comment "Mapping rule expression."@en ;
+    rdfs:domain meta:MappingRule ;
+    rdfs:isDefinedBy <https://schema.example.org/se/meta> ;
+    rdfs:range xsd:string .
+
+meta:termIRI a owl:DatatypeProperty ;
+    rdfs:label "Term IRI"@en ;
+    rdfs:comment "Term IRI."@en ;
+    rdfs:domain meta:TermDefinition ;
+    rdfs:isDefinedBy <https://schema.example.org/se/meta> ;
+    rdfs:range xsd:anyURI .
+
+meta:termKind a owl:DatatypeProperty ;
+    rdfs:label "Term Kind"@en ;
+    rdfs:comment "Class, object property, datatype property, or individual."@en ;
+    rdfs:domain meta:TermDefinition ;
+    rdfs:isDefinedBy <https://schema.example.org/se/meta> ;
+    rdfs:range xsd:string .
+

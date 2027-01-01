@@ -1,0 +1,244 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix security: <https://schema.example.org/se/security#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/security#> .
+
+shape:attestsPropertyShape a sh:NodeShape ;
+    rdfs:label "Attests property shape"@en ;
+    rdfs:comment "Checks values of security:attests. Attested artifact."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/deploy#ReleaseArtifact> ;
+            sh:path security:attests ] ;
+    sh:targetSubjectsOf security:attests .
+
+shape:dependsOnComponentPropertyShape a sh:NodeShape ;
+    rdfs:label "Depends On Component property shape"@en ;
+    rdfs:comment "Checks values of security:dependsOnComponent. Supply-chain dependency."@en ;
+    sh:property [ sh:class security:ThirdPartyComponent ;
+            sh:path security:dependsOnComponent ] ;
+    sh:targetSubjectsOf security:dependsOnComponent .
+
+shape:exploitsPropertyShape a sh:NodeShape ;
+    rdfs:label "Exploits property shape"@en ;
+    rdfs:comment "Checks values of security:exploits. Exploitation."@en ;
+    sh:property [ sh:class security:Vulnerability ;
+            sh:path security:exploits ] ;
+    sh:targetSubjectsOf security:exploits .
+
+shape:hasAssessmentPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Assessment property shape"@en ;
+    rdfs:comment "Checks values of security:hasAssessment. Assessment."@en ;
+    sh:property [ sh:class security:VulnerabilityAssessment ;
+            sh:path security:hasAssessment ] ;
+    sh:targetSubjectsOf security:hasAssessment .
+
+shape:hasAttackStepPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Attack Step property shape"@en ;
+    rdfs:comment "Checks values of security:hasAttackStep. Child step."@en ;
+    sh:property [ sh:class security:AttackTreeNode ;
+            sh:path security:hasAttackStep ] ;
+    sh:targetSubjectsOf security:hasAttackStep .
+
+shape:hasAttackTreePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Attack Tree property shape"@en ;
+    rdfs:comment "Checks values of security:hasAttackTree. Attack tree."@en ;
+    sh:property [ sh:class security:AttackTree ;
+            sh:path security:hasAttackTree ] ;
+    sh:targetSubjectsOf security:hasAttackTree .
+
+shape:hasControlPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Control property shape"@en ;
+    rdfs:comment "Checks values of security:hasControl. Applied control."@en ;
+    sh:property [ sh:class security:SecurityControl ;
+            sh:path security:hasControl ] ;
+    sh:targetSubjectsOf security:hasControl .
+
+shape:hasFindingPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Finding property shape"@en ;
+    rdfs:comment "Checks values of security:hasFinding. Finding."@en ;
+    sh:property [ sh:class security:SecurityFinding ;
+            sh:path security:hasFinding ] ;
+    sh:targetSubjectsOf security:hasFinding .
+
+shape:hasRedTeamTestPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Red Team Test property shape"@en ;
+    rdfs:comment "Checks values of security:hasRedTeamTest. Red-team test."@en ;
+    sh:property [ sh:class security:RedTeamTest ;
+            sh:path security:hasRedTeamTest ] ;
+    sh:targetSubjectsOf security:hasRedTeamTest .
+
+shape:hasRiskPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Risk property shape"@en ;
+    rdfs:comment "Checks values of security:hasRisk. Associated risk."@en ;
+    sh:property [ sh:class security:Risk ;
+            sh:path security:hasRisk ] ;
+    sh:targetSubjectsOf security:hasRisk .
+
+shape:hasRotationPolicyPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Rotation Policy property shape"@en ;
+    rdfs:comment "Checks values of security:hasRotationPolicy. Rotation policy."@en ;
+    sh:property [ sh:class security:KeyRotationPolicy ;
+            sh:path security:hasRotationPolicy ] ;
+    sh:targetSubjectsOf security:hasRotationPolicy .
+
+shape:hasSBOMPropertyShape a sh:NodeShape ;
+    rdfs:label "Has SBOM property shape"@en ;
+    rdfs:comment "Checks values of security:hasSBOM. SBOM link."@en ;
+    sh:property [ sh:class security:SoftwareBillOfMaterials ;
+            sh:path security:hasSBOM ] ;
+    sh:targetSubjectsOf security:hasSBOM .
+
+shape:hasSLSACompliancePropertyShape a sh:NodeShape ;
+    rdfs:label "Has SLSACompliance property shape"@en ;
+    rdfs:comment "Checks values of security:hasSLSACompliance. Supply-chain level."@en ;
+    sh:property [ sh:class security:SLSACompliance ;
+            sh:path security:hasSLSACompliance ] ;
+    sh:targetSubjectsOf security:hasSLSACompliance .
+
+shape:hasThreatModelPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Threat Model property shape"@en ;
+    rdfs:comment "Checks values of security:hasThreatModel. Threat model."@en ;
+    sh:property [ sh:class security:ThreatModel ;
+            sh:path security:hasThreatModel ] ;
+    sh:targetSubjectsOf security:hasThreatModel .
+
+shape:hasTransparencyLogEntryPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Transparency Log Entry property shape"@en ;
+    rdfs:comment "Checks values of security:hasTransparencyLogEntry. Transparency log entry."@en ;
+    sh:property [ sh:class security:TransparencyLogEntry ;
+            sh:path security:hasTransparencyLogEntry ] ;
+    sh:targetSubjectsOf security:hasTransparencyLogEntry .
+
+shape:hasVEXStatementPropertyShape a sh:NodeShape ;
+    rdfs:label "Has VEXStatement property shape"@en ;
+    rdfs:comment "Checks values of security:hasVEXStatement. VEX statement."@en ;
+    sh:property [ sh:class security:VEXStatement ;
+            sh:path security:hasVEXStatement ] ;
+    sh:targetSubjectsOf security:hasVEXStatement .
+
+shape:hasVulnerabilityPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Vulnerability property shape"@en ;
+    rdfs:comment "Checks values of security:hasVulnerability. Known vulnerability."@en ;
+    sh:property [ sh:class security:KnownVulnerability ;
+            sh:path security:hasVulnerability ] ;
+    sh:targetSubjectsOf security:hasVulnerability .
+
+shape:includesComponentPropertyShape a sh:NodeShape ;
+    rdfs:label "Includes Component property shape"@en ;
+    rdfs:comment "Checks values of security:includesComponent. Component inventory entry."@en ;
+    sh:property [ sh:class security:ThirdPartyComponent ;
+            sh:path security:includesComponent ] ;
+    sh:targetSubjectsOf security:includesComponent .
+
+shape:issuedByCAPropertyShape a sh:NodeShape ;
+    rdfs:label "Issued By CA property shape"@en ;
+    rdfs:comment "Checks values of security:issuedByCA. Issuing authority."@en ;
+    sh:property [ sh:class security:CertificateAuthority ;
+            sh:path security:issuedByCA ] ;
+    sh:targetSubjectsOf security:issuedByCA .
+
+shape:keyProtectsPropertyShape a sh:NodeShape ;
+    rdfs:label "Key Protects property shape"@en ;
+    rdfs:comment "Checks values of security:keyProtects. Protected object."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/core#KnowledgeObject> ] [ sh:class <https://schema.example.org/se/data#Entity> ] ) ;
+            sh:path security:keyProtects ] ;
+    sh:targetSubjectsOf security:keyProtects .
+
+shape:managedByKMSPropertyShape a sh:NodeShape ;
+    rdfs:label "Managed By KMS property shape"@en ;
+    rdfs:comment "Checks values of security:managedByKMS. Key management system."@en ;
+    sh:property [ sh:class security:KeyManagementSystem ;
+            sh:path security:managedByKMS ] ;
+    sh:targetSubjectsOf security:managedByKMS .
+
+shape:mapsToStandardPropertyShape a sh:NodeShape ;
+    rdfs:label "Maps To Standard property shape"@en ;
+    rdfs:comment "Checks values of security:mapsToStandard. Mapping to ASVS/SSDF."@en ;
+    sh:property [ sh:class security:ComplianceMapping ;
+            sh:path security:mapsToStandard ] ;
+    sh:targetSubjectsOf security:mapsToStandard .
+
+shape:mitigatesPropertyShape a sh:NodeShape ;
+    rdfs:label "Mitigates property shape"@en ;
+    rdfs:comment "Checks values of security:mitigates. Mitigation."@en ;
+    sh:property [ sh:or ( [ sh:class security:Risk ] [ sh:class security:Threat ] [ sh:class security:Vulnerability ] ) ;
+            sh:path security:mitigates ] ;
+    sh:targetSubjectsOf security:mitigates .
+
+shape:producesRedTeamFindingPropertyShape a sh:NodeShape ;
+    rdfs:label "Produces Red Team Finding property shape"@en ;
+    rdfs:comment "Checks values of security:producesRedTeamFinding. Finding."@en ;
+    sh:property [ sh:class security:RedTeamFinding ;
+            sh:path security:producesRedTeamFinding ] ;
+    sh:targetSubjectsOf security:producesRedTeamFinding .
+
+shape:protectedByBoundaryPropertyShape a sh:NodeShape ;
+    rdfs:label "Protected By Boundary property shape"@en ;
+    rdfs:comment "Checks values of security:protectedByBoundary. Boundary."@en ;
+    sh:property [ sh:class security:TrustBoundary ;
+            sh:path security:protectedByBoundary ] ;
+    sh:targetSubjectsOf security:protectedByBoundary .
+
+shape:protectsPropertyShape a sh:NodeShape ;
+    rdfs:label "Protects property shape"@en ;
+    rdfs:comment "Checks values of security:protects. Protection target."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/core#Artifact> ] [ sh:class <https://schema.example.org/se/data#Entity> ] [ sh:class <https://schema.example.org/se/auth#Resource> ] ) ;
+            sh:path security:protects ] ;
+    sh:targetSubjectsOf security:protects .
+
+shape:redTeamTargetsPropertyShape a sh:NodeShape ;
+    rdfs:label "Red Team Targets property shape"@en ;
+    rdfs:comment "Checks values of security:redTeamTargets. Target."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/architecture#System> ] [ sh:class <https://schema.example.org/se/core#Artifact> ] ) ;
+            sh:path security:redTeamTargets ] ;
+    sh:targetSubjectsOf security:redTeamTargets .
+
+shape:remediatedByPropertyShape a sh:NodeShape ;
+    rdfs:label "Remediated By property shape"@en ;
+    rdfs:comment "Checks values of security:remediatedBy. Remediation."@en ;
+    sh:property [ sh:or ( [ sh:class security:Remediation ] [ sh:class security:Patch ] ) ;
+            sh:path security:remediatedBy ] ;
+    sh:targetSubjectsOf security:remediatedBy .
+
+shape:rootAttackGoalPropertyShape a sh:NodeShape ;
+    rdfs:label "Root Attack Goal property shape"@en ;
+    rdfs:comment "Checks values of security:rootAttackGoal. Root node."@en ;
+    sh:property [ sh:class security:AttackTreeNode ;
+            sh:path security:rootAttackGoal ] ;
+    sh:targetSubjectsOf security:rootAttackGoal .
+
+shape:signedByPropertyShape a sh:NodeShape ;
+    rdfs:label "Signed By property shape"@en ;
+    rdfs:comment "Checks values of security:signedBy. Signature identity."@en ;
+    sh:property [ sh:class security:SigningIdentity ;
+            sh:path security:signedBy ] ;
+    sh:targetSubjectsOf security:signedBy .
+
+shape:threatensPropertyShape a sh:NodeShape ;
+    rdfs:label "Threatens property shape"@en ;
+    rdfs:comment "Checks values of security:threatens. Target of threat."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#KnowledgeObject> ;
+            sh:path security:threatens ] ;
+    sh:targetSubjectsOf security:threatens .
+
+shape:usesCipherSuitePropertyShape a sh:NodeShape ;
+    rdfs:label "Uses Cipher Suite property shape"@en ;
+    rdfs:comment "Checks values of security:usesCipherSuite. Cipher suite."@en ;
+    sh:property [ sh:class security:CipherSuite ;
+            sh:path security:usesCipherSuite ] ;
+    sh:targetSubjectsOf security:usesCipherSuite .
+
+shape:usesSecurityContextPropertyShape a sh:NodeShape ;
+    rdfs:label "Uses Security Context property shape"@en ;
+    rdfs:comment "Checks values of security:usesSecurityContext. Context."@en ;
+    sh:property [ sh:class security:SecurityContext ;
+            sh:path security:usesSecurityContext ] ;
+    sh:targetSubjectsOf security:usesSecurityContext .
+
+shape:usesStrideCategoryPropertyShape a sh:NodeShape ;
+    rdfs:label "Uses Stride Category property shape"@en ;
+    rdfs:comment "Checks values of security:usesStrideCategory. STRIDE category."@en ;
+    sh:property [ sh:class security:StrideCategory ;
+            sh:path security:usesStrideCategory ] ;
+    sh:targetSubjectsOf security:usesStrideCategory .
+

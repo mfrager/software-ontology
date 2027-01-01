@@ -1,0 +1,27 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/support#> .
+@prefix support: <https://schema.example.org/se/support#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:scoreValuePropertyShape a sh:NodeShape ;
+    rdfs:label "Score Value property shape"@en ;
+    rdfs:comment "Checks values of support:scoreValue. Score value."@en ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:path support:scoreValue ] ;
+    sh:targetSubjectsOf support:scoreValue .
+
+shape:slaTargetPropertyShape a sh:NodeShape ;
+    rdfs:label "Sla Target property shape"@en ;
+    rdfs:comment "Checks values of support:slaTarget. Response or resolution target."@en ;
+    sh:property [ sh:datatype xsd:duration ;
+            sh:path support:slaTarget ] ;
+    sh:targetSubjectsOf support:slaTarget .
+
+shape:triageOutcomePropertyShape a sh:NodeShape ;
+    rdfs:label "Triage Outcome property shape"@en ;
+    rdfs:comment "Checks values of support:triageOutcome. Accepted, rejected, duplicate, or deferred."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path support:triageOutcome ] ;
+    sh:targetSubjectsOf support:triageOutcome .
+

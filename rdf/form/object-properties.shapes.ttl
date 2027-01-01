@@ -1,0 +1,90 @@
+@prefix form: <https://schema.example.org/se/form#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/form#> .
+
+shape:fieldForPropertyShape a sh:NodeShape ;
+    rdfs:label "Field For property shape"@en ;
+    rdfs:comment "Checks values of form:fieldFor. Bound data field."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/data#Attribute> ] [ sh:class <https://schema.example.org/se/contract#SchemaProperty> ] [ sh:class <https://schema.example.org/se/core#Parameter> ] ) ;
+            sh:path form:fieldFor ] ;
+    sh:targetSubjectsOf form:fieldFor .
+
+shape:hasAttachmentPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Attachment property shape"@en ;
+    rdfs:comment "Checks values of form:hasAttachment. Attachment."@en ;
+    sh:property [ sh:class form:Attachment ;
+            sh:path form:hasAttachment ] ;
+    sh:targetSubjectsOf form:hasAttachment .
+
+shape:hasConditionalVisibilityPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Conditional Visibility property shape"@en ;
+    rdfs:comment "Checks values of form:hasConditionalVisibility. Visibility rule."@en ;
+    sh:property [ sh:class form:ConditionalVisibility ;
+            sh:path form:hasConditionalVisibility ] ;
+    sh:targetSubjectsOf form:hasConditionalVisibility .
+
+shape:hasDraftPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Draft property shape"@en ;
+    rdfs:comment "Checks values of form:hasDraft. Draft."@en ;
+    sh:property [ sh:class form:FormDraft ;
+            sh:path form:hasDraft ] ;
+    sh:targetSubjectsOf form:hasDraft .
+
+shape:hasFieldPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Field property shape"@en ;
+    rdfs:comment "Checks values of form:hasField. Form field."@en ;
+    sh:property [ sh:class form:FormField ;
+            sh:path form:hasField ] ;
+    sh:targetSubjectsOf form:hasField .
+
+shape:hasFormVersionPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Form Version property shape"@en ;
+    rdfs:comment "Checks values of form:hasFormVersion. Version."@en ;
+    sh:property [ sh:class form:FormVersion ;
+            sh:path form:hasFormVersion ] ;
+    sh:targetSubjectsOf form:hasFormVersion .
+
+shape:hasSectionPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Section property shape"@en ;
+    rdfs:comment "Checks values of form:hasSection. Form section."@en ;
+    sh:property [ sh:class form:FormSection ;
+            sh:path form:hasSection ] ;
+    sh:targetSubjectsOf form:hasSection .
+
+shape:hasValidationPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Validation property shape"@en ;
+    rdfs:comment "Checks values of form:hasValidation. Field validation."@en ;
+    sh:property [ sh:class form:FieldValidation ;
+            sh:path form:hasValidation ] ;
+    sh:targetSubjectsOf form:hasValidation .
+
+shape:submissionDataPropertyShape a sh:NodeShape ;
+    rdfs:label "Submission Data property shape"@en ;
+    rdfs:comment "Checks values of form:submissionData. Submitted data."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/data#Entity> ] [ sh:class <https://schema.example.org/se/data#DataTransferObject> ] ) ;
+            sh:path form:submissionData ] ;
+    sh:targetSubjectsOf form:submissionData .
+
+shape:submittedByPropertyShape a sh:NodeShape ;
+    rdfs:label "Submitted By property shape"@en ;
+    rdfs:comment "Checks values of form:submittedBy. Submitter."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/auth#Principal> ;
+            sh:path form:submittedBy ] ;
+    sh:targetSubjectsOf form:submittedBy .
+
+shape:submittedFormPropertyShape a sh:NodeShape ;
+    rdfs:label "Submitted Form property shape"@en ;
+    rdfs:comment "Checks values of form:submittedForm. Submitted form."@en ;
+    sh:property [ sh:or ( [ sh:class form:FormDefinition ] [ sh:class form:FormVersion ] ) ;
+            sh:path form:submittedForm ] ;
+    sh:targetSubjectsOf form:submittedForm .
+
+shape:visibilityConditionPropertyShape a sh:NodeShape ;
+    rdfs:label "Visibility Condition property shape"@en ;
+    rdfs:comment "Checks values of form:visibilityCondition. Condition."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/core#Constraint> ] [ sh:class <https://schema.example.org/se/interaction#Guard> ] ) ;
+            sh:path form:visibilityCondition ] ;
+    sh:targetSubjectsOf form:visibilityCondition .
+

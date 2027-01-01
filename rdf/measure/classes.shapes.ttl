@@ -1,0 +1,110 @@
+@prefix measure: <https://schema.example.org/se/measure#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/measure#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:ConversionRuleShape a sh:NodeShape ;
+    rdfs:label "Conversion Rule class shape"@en ;
+    rdfs:comment "Checks label and description on measure:ConversionRule instances."@en ;
+    sh:property [ sh:message "Every measure:ConversionRule instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every measure:ConversionRule instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass measure:ConversionRule .
+
+shape:CurrencyShape a sh:NodeShape ;
+    rdfs:label "Currency class shape"@en ;
+    rdfs:comment "Checks label and description on measure:Currency instances."@en ;
+    sh:property [ sh:message "Every measure:Currency instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every measure:Currency instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass measure:Currency .
+
+shape:DimensionShape a sh:NodeShape ;
+    rdfs:label "Dimension class shape"@en ;
+    rdfs:comment "Checks label and description on measure:Dimension instances."@en ;
+    sh:property [ sh:message "Every measure:Dimension instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every measure:Dimension instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass measure:Dimension .
+
+shape:ExchangeRateShape a sh:NodeShape ;
+    rdfs:label "Exchange Rate class shape"@en ;
+    rdfs:comment "Checks label and description on measure:ExchangeRate instances."@en ;
+    sh:property [ sh:message "Every measure:ExchangeRate instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every measure:ExchangeRate instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass measure:ExchangeRate .
+
+shape:MoneyAmountShape a sh:NodeShape ;
+    rdfs:label "Money Amount class shape"@en ;
+    rdfs:comment "Checks label and description on measure:MoneyAmount instances."@en ;
+    sh:property [ sh:message "Every measure:MoneyAmount instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every measure:MoneyAmount instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass measure:MoneyAmount .
+
+shape:QuantityShape a sh:NodeShape ;
+    rdfs:label "Quantity class shape"@en ;
+    rdfs:comment "Checks label and description on measure:Quantity instances."@en ;
+    sh:property [ sh:message "Every measure:Quantity instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every measure:Quantity instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass measure:Quantity .
+
+shape:RoundingRuleShape a sh:NodeShape ;
+    rdfs:label "Rounding Rule class shape"@en ;
+    rdfs:comment "Checks label and description on measure:RoundingRule instances."@en ;
+    sh:property [ sh:message "Every measure:RoundingRule instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every measure:RoundingRule instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass measure:RoundingRule .
+
+shape:UnitShape a sh:NodeShape ;
+    rdfs:label "Unit class shape"@en ;
+    rdfs:comment "Checks label and description on measure:Unit instances."@en ;
+    sh:property [ sh:message "Every measure:Unit instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every measure:Unit instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass measure:Unit .
+

@@ -1,0 +1,174 @@
+@prefix os: <https://schema.example.org/se/os#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/os#> .
+
+shape:architecturePropertyShape a sh:NodeShape ;
+    rdfs:label "Architecture property shape"@en ;
+    rdfs:comment "Checks values of os:architecture. CPU architecture."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/hardware#CPUArchitecture> ;
+            sh:path os:architecture ] ;
+    sh:targetSubjectsOf os:architecture .
+
+shape:hasBootLoaderPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Boot Loader property shape"@en ;
+    rdfs:comment "Checks values of os:hasBootLoader. Boot loader."@en ;
+    sh:property [ sh:class os:BootLoader ;
+            sh:path os:hasBootLoader ] ;
+    sh:targetSubjectsOf os:hasBootLoader .
+
+shape:hasConfigurationPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Configuration property shape"@en ;
+    rdfs:comment "Checks values of os:hasConfiguration. Configuration."@en ;
+    sh:property [ sh:class os:OSConfiguration ;
+            sh:path os:hasConfiguration ] ;
+    sh:targetSubjectsOf os:hasConfiguration .
+
+shape:hasDistributionPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Distribution property shape"@en ;
+    rdfs:comment "Checks values of os:hasDistribution. Distribution."@en ;
+    sh:property [ sh:class os:OSDistribution ;
+            sh:path os:hasDistribution ] ;
+    sh:targetSubjectsOf os:hasDistribution .
+
+shape:hasFilesystemPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Filesystem property shape"@en ;
+    rdfs:comment "Checks values of os:hasFilesystem. Filesystem."@en ;
+    sh:property [ sh:class os:Filesystem ;
+            sh:path os:hasFilesystem ] ;
+    sh:targetSubjectsOf os:hasFilesystem .
+
+shape:hasImagePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Image property shape"@en ;
+    rdfs:comment "Checks values of os:hasImage. OS base image."@en ;
+    sh:property [ sh:class os:OSImage ;
+            sh:path os:hasImage ] ;
+    sh:targetSubjectsOf os:hasImage .
+
+shape:hasInitSystemPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Init System property shape"@en ;
+    rdfs:comment "Checks values of os:hasInitSystem. Init system."@en ;
+    sh:property [ sh:class os:InitSystem ;
+            sh:path os:hasInitSystem ] ;
+    sh:targetSubjectsOf os:hasInitSystem .
+
+shape:hasKernelModulePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Kernel Module property shape"@en ;
+    rdfs:comment "Checks values of os:hasKernelModule. Kernel module."@en ;
+    sh:property [ sh:class os:KernelModule ;
+            sh:path os:hasKernelModule ] ;
+    sh:targetSubjectsOf os:hasKernelModule .
+
+shape:hasKernelPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Kernel property shape"@en ;
+    rdfs:comment "Checks values of os:hasKernel. Kernel."@en ;
+    sh:property [ sh:or ( [ sh:class os:Kernel ] [ sh:class os:KernelVersion ] ) ;
+            sh:path os:hasKernel ] ;
+    sh:targetSubjectsOf os:hasKernel .
+
+shape:hasMountPointPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Mount Point property shape"@en ;
+    rdfs:comment "Checks values of os:hasMountPoint. Mount point."@en ;
+    sh:property [ sh:class os:MountPoint ;
+            sh:path os:hasMountPoint ] ;
+    sh:targetSubjectsOf os:hasMountPoint .
+
+shape:hasOSFamilyPropertyShape a sh:NodeShape ;
+    rdfs:label "Has OSFamily property shape"@en ;
+    rdfs:comment "Checks values of os:hasOSFamily. OS family."@en ;
+    sh:property [ sh:class os:OSFamily ;
+            sh:path os:hasOSFamily ] ;
+    sh:targetSubjectsOf os:hasOSFamily .
+
+shape:hasOSSpecificationPropertyShape a sh:NodeShape ;
+    rdfs:label "Has OSSpecification property shape"@en ;
+    rdfs:comment "Checks values of os:hasOSSpecification. OS specification."@en ;
+    sh:property [ sh:class os:OperatingSystemSpecification ;
+            sh:path os:hasOSSpecification ] ;
+    sh:targetSubjectsOf os:hasOSSpecification .
+
+shape:hasOSVersionPropertyShape a sh:NodeShape ;
+    rdfs:label "Has OSVersion property shape"@en ;
+    rdfs:comment "Checks values of os:hasOSVersion. Version."@en ;
+    sh:property [ sh:class os:OSVersion ;
+            sh:path os:hasOSVersion ] ;
+    sh:targetSubjectsOf os:hasOSVersion .
+
+shape:hasPackageManagerSpecPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Package Manager Spec property shape"@en ;
+    rdfs:comment "Checks values of os:hasPackageManagerSpec. Package manager specification."@en ;
+    sh:property [ sh:class os:PackageManagerSpec ;
+            sh:path os:hasPackageManagerSpec ] ;
+    sh:targetSubjectsOf os:hasPackageManagerSpec .
+
+shape:hasPartitionPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Partition property shape"@en ;
+    rdfs:comment "Checks values of os:hasPartition. Partition."@en ;
+    sh:property [ sh:class os:Partition ;
+            sh:path os:hasPartition ] ;
+    sh:targetSubjectsOf os:hasPartition .
+
+shape:hasPatchLevelPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Patch Level property shape"@en ;
+    rdfs:comment "Checks values of os:hasPatchLevel. Patch level."@en ;
+    sh:property [ sh:class os:PatchLevel ;
+            sh:path os:hasPatchLevel ] ;
+    sh:targetSubjectsOf os:hasPatchLevel .
+
+shape:hasProfilePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Profile property shape"@en ;
+    rdfs:comment "Checks values of os:hasProfile. OS profile."@en ;
+    sh:property [ sh:class os:OSProfile ;
+            sh:path os:hasProfile ] ;
+    sh:targetSubjectsOf os:hasProfile .
+
+shape:hasRepositoryConfigPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Repository Config property shape"@en ;
+    rdfs:comment "Checks values of os:hasRepositoryConfig. Repository configuration."@en ;
+    sh:property [ sh:class os:RepositoryConfig ;
+            sh:path os:hasRepositoryConfig ] ;
+    sh:targetSubjectsOf os:hasRepositoryConfig .
+
+shape:hasSecurityProfilePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Security Profile property shape"@en ;
+    rdfs:comment "Checks values of os:hasSecurityProfile. Security profile."@en ;
+    sh:property [ sh:class os:SecurityProfile ;
+            sh:path os:hasSecurityProfile ] ;
+    sh:targetSubjectsOf os:hasSecurityProfile .
+
+shape:hasSystemServicePropertyShape a sh:NodeShape ;
+    rdfs:label "Has System Service property shape"@en ;
+    rdfs:comment "Checks values of os:hasSystemService. System service."@en ;
+    sh:property [ sh:class os:SystemService ;
+            sh:path os:hasSystemService ] ;
+    sh:targetSubjectsOf os:hasSystemService .
+
+shape:hasSystemUserPropertyShape a sh:NodeShape ;
+    rdfs:label "Has System User property shape"@en ;
+    rdfs:comment "Checks values of os:hasSystemUser. OS user."@en ;
+    sh:property [ sh:class os:SystemUser ;
+            sh:path os:hasSystemUser ] ;
+    sh:targetSubjectsOf os:hasSystemUser .
+
+shape:inSystemGroupPropertyShape a sh:NodeShape ;
+    rdfs:label "In System Group property shape"@en ;
+    rdfs:comment "Checks values of os:inSystemGroup. Group membership."@en ;
+    sh:property [ sh:class os:SystemGroup ;
+            sh:path os:inSystemGroup ] ;
+    sh:targetSubjectsOf os:inSystemGroup .
+
+shape:osLifecyclePropertyShape a sh:NodeShape ;
+    rdfs:label "Os Lifecycle property shape"@en ;
+    rdfs:comment "Checks values of os:osLifecycle. Lifecycle state."@en ;
+    sh:property [ sh:class os:OSLifecycle ;
+            sh:path os:osLifecycle ] ;
+    sh:targetSubjectsOf os:osLifecycle .
+
+shape:supportsServicePropertyShape a sh:NodeShape ;
+    rdfs:label "Supports Service property shape"@en ;
+    rdfs:comment "Checks values of os:supportsService. Service supported by OS unit."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/runtime#RuntimeService> ] [ sh:class <https://schema.example.org/se/core#Artifact> ] ) ;
+            sh:path os:supportsService ] ;
+    sh:targetSubjectsOf os:supportsService .
+

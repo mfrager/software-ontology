@@ -1,0 +1,142 @@
+@prefix composition: <https://schema.example.org/se/composition#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+composition:Adapter a owl:Class ;
+    rdfs:label "Adapter"@en ;
+    rdfs:comment "Artifact that translates between contracts."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/composition> ;
+    rdfs:subClassOf <https://schema.example.org/se/artifact#AdapterArtifact> .
+
+composition:AlternativeImplementation a owl:Class ;
+    rdfs:label "Alternative Implementation"@en ;
+    rdfs:comment "Alternative implementation option."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/composition> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+composition:CapabilityRequirement a owl:Class ;
+    rdfs:label "Capability Requirement"@en ;
+    rdfs:comment "Required capability for a slot or step."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/composition> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+composition:CompatibilityAssessment a owl:Class ;
+    rdfs:label "Compatibility Assessment"@en ;
+    rdfs:comment "Result of evaluating compatibility."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/composition> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+composition:CompatibilityRule a owl:Class ;
+    rdfs:label "Compatibility Rule"@en ;
+    rdfs:comment "Rule for compatibility."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/composition> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+composition:Composition a owl:Class ;
+    rdfs:label "Composition"@en ;
+    rdfs:comment "Actual or template assembly of artifacts."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/composition> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Composition> .
+
+composition:CompositionConflict a owl:Class ;
+    rdfs:label "Composition Conflict"@en ;
+    rdfs:comment "Incompatible combination."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/composition> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+composition:CompositionConstraint a owl:Class ;
+    rdfs:label "Composition Constraint"@en ;
+    rdfs:comment "Constraint on composition choices."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/composition> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+composition:CompositionInstance a owl:Class ;
+    rdfs:label "Composition Instance"@en ;
+    rdfs:comment "Materialized composition in a project or environment."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/composition> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Implementation> .
+
+composition:CompositionPlan a owl:Class ;
+    rdfs:label "Composition Plan"@en ;
+    rdfs:comment "Planned assembly before materialization."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/composition> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Specification> .
+
+composition:CompositionRecipe a owl:Class ;
+    rdfs:label "Composition Recipe"@en ;
+    rdfs:comment "Parameterized strategy to construct a capability."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/composition> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#CompositionRecipe> .
+
+composition:CompositionSlot a owl:Class ;
+    rdfs:label "Composition Slot"@en ;
+    rdfs:comment "Place in a composition where an artifact can go."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/composition> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+composition:CompositionStep a owl:Class ;
+    rdfs:label "Composition Step"@en ;
+    rdfs:comment "One construction step."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/composition> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+composition:CompositionValidation a owl:Class ;
+    rdfs:label "Composition Validation"@en ;
+    rdfs:comment "Validation result."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/composition> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+composition:ConfigurationBinding a owl:Class ;
+    rdfs:label "Configuration Binding"@en ;
+    rdfs:comment "Parameter-to-value binding for a composition."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/composition> ;
+    rdfs:subClassOf composition:Binding .
+
+composition:Connection a owl:Class ;
+    rdfs:label "Connection"@en ;
+    rdfs:comment "Typed link between two endpoints."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/composition> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+composition:Dependency a owl:Class ;
+    rdfs:label "Dependency"@en ;
+    rdfs:comment "Required artifact, capability, or package."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/composition> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Dependency> .
+
+composition:DependencyConstraint a owl:Class ;
+    rdfs:label "Dependency Constraint"@en ;
+    rdfs:comment "Version or capability limit."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/composition> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+composition:InputPort a owl:Class ;
+    rdfs:label "Input Port"@en ;
+    rdfs:comment "Input endpoint."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/composition> ;
+    rdfs:subClassOf <https://schema.example.org/se/contract#InputPort> .
+
+composition:OutputPort a owl:Class ;
+    rdfs:label "Output Port"@en ;
+    rdfs:comment "Output endpoint."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/composition> ;
+    rdfs:subClassOf <https://schema.example.org/se/contract#OutputPort> .
+
+composition:ResolutionStrategy a owl:Class ;
+    rdfs:label "Resolution Strategy"@en ;
+    rdfs:comment "Strategy used to resolve dependencies."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/composition> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+composition:Substitution a owl:Class ;
+    rdfs:label "Substitution"@en ;
+    rdfs:comment "Replacement of one artifact by another."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/composition> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+composition:Binding a owl:Class ;
+    rdfs:label "Binding"@en ;
+    rdfs:comment "Configuration or data binding."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/composition> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+

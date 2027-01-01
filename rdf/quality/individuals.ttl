@@ -1,0 +1,100 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix quality: <https://schema.example.org/se/quality#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+quality:Accessibility a owl:NamedIndividual,
+        quality:QualityAttribute ;
+    rdfs:label "Accessibility"@en ;
+    rdfs:comment "WCAG test results"@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/quality> .
+
+quality:Availability a owl:NamedIndividual,
+        quality:QualityAttribute ;
+    rdfs:label "Availability"@en ;
+    rdfs:comment "Uptime, recovery"@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/quality> .
+
+quality:Compatibility a owl:NamedIndividual,
+        quality:QualityAttribute ;
+    rdfs:label "Compatibility"@en ;
+    rdfs:comment "Platform and version coverage"@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/quality> .
+
+quality:Consistency a owl:NamedIndividual,
+        quality:QualityAttribute ;
+    rdfs:label "Consistency"@en ;
+    rdfs:comment "Data and behavior invariants"@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/quality> .
+
+quality:Correctness a owl:NamedIndividual,
+        quality:QualityAttribute ;
+    rdfs:label "Correctness"@en ;
+    rdfs:comment "Acceptance tests passing"@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/quality> .
+
+quality:Efficiency a owl:NamedIndividual,
+        quality:QualityAttribute ;
+    rdfs:label "Efficiency"@en ;
+    rdfs:comment "Compute and storage cost"@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/quality> .
+
+quality:Maintainability a owl:NamedIndividual,
+        quality:QualityAttribute ;
+    rdfs:label "Maintainability"@en ;
+    rdfs:comment "Change effort, coupling"@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/quality> .
+
+quality:Modularity a owl:NamedIndividual,
+        quality:QualityAttribute ;
+    rdfs:label "Modularity"@en ;
+    rdfs:comment "Dependency cohesion"@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/quality> .
+
+quality:Observability a owl:NamedIndividual,
+        quality:QualityAttribute ;
+    rdfs:label "Observability"@en ;
+    rdfs:comment "Trace and metric coverage"@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/quality> .
+
+quality:Performance a owl:NamedIndividual,
+        quality:QualityAttribute ;
+    rdfs:label "Performance"@en ;
+    rdfs:comment "Latency, throughput"@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/quality> .
+
+quality:Portability a owl:NamedIndividual,
+        quality:QualityAttribute ;
+    rdfs:label "Portability"@en ;
+    rdfs:comment "Deployment portability"@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/quality> .
+
+quality:Reliability a owl:NamedIndividual,
+        quality:QualityAttribute ;
+    rdfs:label "Reliability"@en ;
+    rdfs:comment "Failure rate, recovery success"@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/quality> .
+
+quality:Resilience a owl:NamedIndividual,
+        quality:QualityAttribute ;
+    rdfs:label "Resilience"@en ;
+    rdfs:comment "Fault tolerance"@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/quality> .
+
+quality:Scalability a owl:NamedIndividual,
+        quality:QualityAttribute ;
+    rdfs:label "Scalability"@en ;
+    rdfs:comment "Behavior under increased load"@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/quality> .
+
+quality:Security a owl:NamedIndividual,
+        quality:QualityAttribute ;
+    rdfs:label "Security"@en ;
+    rdfs:comment "Verified controls, findings"@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/quality> .
+
+quality:Usability a owl:NamedIndividual,
+        quality:QualityAttribute ;
+    rdfs:label "Usability"@en ;
+    rdfs:comment "Task completion and user effort"@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/quality> .
+

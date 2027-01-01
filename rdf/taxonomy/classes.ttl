@@ -1,0 +1,29 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix taxonomy: <https://schema.example.org/se/taxonomy#> .
+
+taxonomy:Category a owl:Class ;
+    rdfs:label "Category"@en ;
+    rdfs:comment "Classification category."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/taxonomy> ;
+    rdfs:subClassOf skos:Concept .
+
+taxonomy:Classification a owl:Class ;
+    rdfs:label "Classification"@en ;
+    rdfs:comment "Assignment of an object to a scheme concept."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/taxonomy> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+taxonomy:ConceptScheme a owl:Class ;
+    rdfs:label "Concept Scheme"@en ;
+    rdfs:comment "A controlled vocabulary."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/taxonomy> ;
+    rdfs:subClassOf skos:ConceptScheme .
+
+taxonomy:Tag a owl:Class ;
+    rdfs:label "Tag"@en ;
+    rdfs:comment "Free or controlled tag."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/taxonomy> ;
+    rdfs:subClassOf skos:Concept .
+

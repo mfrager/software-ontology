@@ -1,0 +1,279 @@
+@prefix agent: <https://schema.example.org/se/agent#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/agent#> .
+
+shape:callsToolPropertyShape a sh:NodeShape ;
+    rdfs:label "Calls Tool property shape"@en ;
+    rdfs:comment "Checks values of agent:callsTool. Called tool."@en ;
+    sh:property [ sh:class agent:RoleTool ;
+            sh:path agent:callsTool ] ;
+    sh:targetSubjectsOf agent:callsTool .
+
+shape:capabilitiesPropertyShape a sh:NodeShape ;
+    rdfs:label "Capabilities property shape"@en ;
+    rdfs:comment "Checks values of agent:capabilities. Capabilities."@en ;
+    sh:property [ sh:class agent:RoleCapability ;
+            sh:path agent:capabilities ] ;
+    sh:targetSubjectsOf agent:capabilities .
+
+shape:collaboratesWithPropertyShape a sh:NodeShape ;
+    rdfs:label "Collaborates With property shape"@en ;
+    rdfs:comment "Checks values of agent:collaboratesWith. Collaboration."@en ;
+    sh:property [ sh:class agent:Role ;
+            sh:path agent:collaboratesWith ] ;
+    sh:targetSubjectsOf agent:collaboratesWith .
+
+shape:consumesArtifactPropertyShape a sh:NodeShape ;
+    rdfs:label "Consumes Artifact property shape"@en ;
+    rdfs:comment "Checks values of agent:consumesArtifact. Input artifact."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/core#Artifact> ] [ sh:class <https://schema.example.org/se/core#Specification> ] ) ;
+            sh:path agent:consumesArtifact ] ;
+    sh:targetSubjectsOf agent:consumesArtifact .
+
+shape:costProfilePropertyShape a sh:NodeShape ;
+    rdfs:label "Cost Profile property shape"@en ;
+    rdfs:comment "Checks values of agent:costProfile. Cost characteristics."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/quality#QualityProfile> ] [ sh:class <https://schema.example.org/se/core#KnowledgeObject> ] ) ;
+            sh:path agent:costProfile ] ;
+    sh:targetSubjectsOf agent:costProfile .
+
+shape:delegatesToPropertyShape a sh:NodeShape ;
+    rdfs:label "Delegates To property shape"@en ;
+    rdfs:comment "Checks values of agent:delegatesTo. Delegation."@en ;
+    sh:property [ sh:class agent:Role ;
+            sh:path agent:delegatesTo ] ;
+    sh:targetSubjectsOf agent:delegatesTo .
+
+shape:evaluatesPropertyShape a sh:NodeShape ;
+    rdfs:label "Evaluates property shape"@en ;
+    rdfs:comment "Checks values of agent:evaluates. Evaluation target."@en ;
+    sh:property [ sh:or ( [ sh:class agent:Role ] [ sh:class <https://schema.example.org/se/core#KnowledgeObject> ] ) ;
+            sh:path agent:evaluates ] ;
+    sh:targetSubjectsOf agent:evaluates .
+
+shape:hasBenchmarkPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Benchmark property shape"@en ;
+    rdfs:comment "Checks values of agent:hasBenchmark. Benchmark."@en ;
+    sh:property [ sh:class agent:RoleBenchmark ;
+            sh:path agent:hasBenchmark ] ;
+    sh:targetSubjectsOf agent:hasBenchmark .
+
+shape:hasCapabilityPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Capability property shape"@en ;
+    rdfs:comment "Checks values of agent:hasCapability. Role capability."@en ;
+    sh:property [ sh:class agent:RoleCapability ;
+            sh:path agent:hasCapability ] ;
+    sh:targetSubjectsOf agent:hasCapability .
+
+shape:hasContractPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Contract property shape"@en ;
+    rdfs:comment "Checks values of agent:hasContract. Input/output contract."@en ;
+    sh:property [ sh:class agent:RoleContract ;
+            sh:path agent:hasContract ] ;
+    sh:targetSubjectsOf agent:hasContract .
+
+shape:hasCriterionPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Criterion property shape"@en ;
+    rdfs:comment "Checks values of agent:hasCriterion. Rubric criterion."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/core#Constraint> ] [ sh:class <https://schema.example.org/se/core#KnowledgeObject> ] ) ;
+            sh:path agent:hasCriterion ] ;
+    sh:targetSubjectsOf agent:hasCriterion .
+
+shape:hasEvaluationPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Evaluation property shape"@en ;
+    rdfs:comment "Checks values of agent:hasEvaluation. Evaluation."@en ;
+    sh:property [ sh:class agent:RoleEvaluation ;
+            sh:path agent:hasEvaluation ] ;
+    sh:targetSubjectsOf agent:hasEvaluation .
+
+shape:hasFailureCategoryPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Failure Category property shape"@en ;
+    rdfs:comment "Checks values of agent:hasFailureCategory. Failure category."@en ;
+    sh:property [ sh:class agent:FailureCategory ;
+            sh:path agent:hasFailureCategory ] ;
+    sh:targetSubjectsOf agent:hasFailureCategory .
+
+shape:hasFailureTaxonomyPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Failure Taxonomy property shape"@en ;
+    rdfs:comment "Checks values of agent:hasFailureTaxonomy. Failure taxonomy."@en ;
+    sh:property [ sh:class agent:FailureTaxonomy ;
+            sh:path agent:hasFailureTaxonomy ] ;
+    sh:targetSubjectsOf agent:hasFailureTaxonomy .
+
+shape:hasGuardrailOutcomePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Guardrail Outcome property shape"@en ;
+    rdfs:comment "Checks values of agent:hasGuardrailOutcome. Guardrail result."@en ;
+    sh:property [ sh:class agent:GuardrailOutcome ;
+            sh:path agent:hasGuardrailOutcome ] ;
+    sh:targetSubjectsOf agent:hasGuardrailOutcome .
+
+shape:hasPromptPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Prompt property shape"@en ;
+    rdfs:comment "Checks values of agent:hasPrompt. Prompt definition."@en ;
+    sh:property [ sh:class agent:RolePrompt ;
+            sh:path agent:hasPrompt ] ;
+    sh:targetSubjectsOf agent:hasPrompt .
+
+shape:hasRoleRelationshipPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Role Relationship property shape"@en ;
+    rdfs:comment "Checks values of agent:hasRoleRelationship. Role relation."@en ;
+    sh:property [ sh:class agent:RoleRelationship ;
+            sh:path agent:hasRoleRelationship ] ;
+    sh:targetSubjectsOf agent:hasRoleRelationship .
+
+shape:hasRubricPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Rubric property shape"@en ;
+    rdfs:comment "Checks values of agent:hasRubric. Evaluation rubric."@en ;
+    sh:property [ sh:class agent:EvaluationRubric ;
+            sh:path agent:hasRubric ] ;
+    sh:targetSubjectsOf agent:hasRubric .
+
+shape:hasVersionPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Version property shape"@en ;
+    rdfs:comment "Checks values of agent:hasVersion. Role version."@en ;
+    sh:property [ sh:class agent:RoleVersion ;
+            sh:path agent:hasVersion ] ;
+    sh:targetSubjectsOf agent:hasVersion .
+
+shape:hasWorkflowPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Workflow property shape"@en ;
+    rdfs:comment "Checks values of agent:hasWorkflow. Internal DAG."@en ;
+    sh:property [ sh:class agent:RoleWorkflow ;
+            sh:path agent:hasWorkflow ] ;
+    sh:targetSubjectsOf agent:hasWorkflow .
+
+shape:inheritsCapabilityFromPropertyShape a sh:NodeShape ;
+    rdfs:label "Inherits Capability From property shape"@en ;
+    rdfs:comment "Checks values of agent:inheritsCapabilityFrom. Inheritance."@en ;
+    sh:property [ sh:class agent:Role ;
+            sh:path agent:inheritsCapabilityFrom ] ;
+    sh:targetSubjectsOf agent:inheritsCapabilityFrom .
+
+shape:inputContractPropertyShape a sh:NodeShape ;
+    rdfs:label "Input Contract property shape"@en ;
+    rdfs:comment "Checks values of agent:inputContract. Input contract."@en ;
+    sh:property [ sh:class agent:RoleContract ;
+            sh:path agent:inputContract ] ;
+    sh:targetSubjectsOf agent:inputContract .
+
+shape:instantiatedAsPropertyShape a sh:NodeShape ;
+    rdfs:label "Instantiated As property shape"@en ;
+    rdfs:comment "Checks values of agent:instantiatedAs. Runtime invocation."@en ;
+    sh:property [ sh:class agent:RoleInstance ;
+            sh:path agent:instantiatedAs ] ;
+    sh:targetSubjectsOf agent:instantiatedAs .
+
+shape:latencyProfilePropertyShape a sh:NodeShape ;
+    rdfs:label "Latency Profile property shape"@en ;
+    rdfs:comment "Checks values of agent:latencyProfile. Latency characteristics."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/quality#QualityProfile> ] [ sh:class <https://schema.example.org/se/core#KnowledgeObject> ] ) ;
+            sh:path agent:latencyProfile ] ;
+    sh:targetSubjectsOf agent:latencyProfile .
+
+shape:outputContractPropertyShape a sh:NodeShape ;
+    rdfs:label "Output Contract property shape"@en ;
+    rdfs:comment "Checks values of agent:outputContract. Output contract."@en ;
+    sh:property [ sh:class agent:RoleContract ;
+            sh:path agent:outputContract ] ;
+    sh:targetSubjectsOf agent:outputContract .
+
+shape:performanceMetricPropertyShape a sh:NodeShape ;
+    rdfs:label "Performance Metric property shape"@en ;
+    rdfs:comment "Checks values of agent:performanceMetric. Metric used."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/evolution#FitnessMetric> ] [ sh:class <https://schema.example.org/se/quality#QualityMetric> ] ) ;
+            sh:path agent:performanceMetric ] ;
+    sh:targetSubjectsOf agent:performanceMetric .
+
+shape:producesArtifactPropertyShape a sh:NodeShape ;
+    rdfs:label "Produces Artifact property shape"@en ;
+    rdfs:comment "Checks values of agent:producesArtifact. Output artifact."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/core#Artifact> ] [ sh:class <https://schema.example.org/se/core#Specification> ] ) ;
+            sh:path agent:producesArtifact ] ;
+    sh:targetSubjectsOf agent:producesArtifact .
+
+shape:promptPerformanceForPropertyShape a sh:NodeShape ;
+    rdfs:label "Prompt Performance For property shape"@en ;
+    rdfs:comment "Checks values of agent:promptPerformanceFor. Measured prompt."@en ;
+    sh:property [ sh:or ( [ sh:class agent:RolePrompt ] [ sh:class agent:RoleVersion ] ) ;
+            sh:path agent:promptPerformanceFor ] ;
+    sh:targetSubjectsOf agent:promptPerformanceFor .
+
+shape:promptVersionPropertyShape a sh:NodeShape ;
+    rdfs:label "Prompt Version property shape"@en ;
+    rdfs:comment "Checks values of agent:promptVersion. Prompt version."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/core#Version> ] [ sh:class agent:RolePrompt ] ) ;
+            sh:path agent:promptVersion ] ;
+    sh:targetSubjectsOf agent:promptVersion .
+
+shape:proposesRolePropertyShape a sh:NodeShape ;
+    rdfs:label "Proposes Role property shape"@en ;
+    rdfs:comment "Checks values of agent:proposesRole. Proposed role."@en ;
+    sh:property [ sh:or ( [ sh:class agent:Role ] [ sh:class agent:RoleVersion ] ) ;
+            sh:path agent:proposesRole ] ;
+    sh:targetSubjectsOf agent:proposesRole .
+
+shape:reliabilityProfilePropertyShape a sh:NodeShape ;
+    rdfs:label "Reliability Profile property shape"@en ;
+    rdfs:comment "Checks values of agent:reliabilityProfile. Reliability characteristics."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/quality#QualityProfile> ] [ sh:class <https://schema.example.org/se/core#KnowledgeObject> ] ) ;
+            sh:path agent:reliabilityProfile ] ;
+    sh:targetSubjectsOf agent:reliabilityProfile .
+
+shape:requiresContextPropertyShape a sh:NodeShape ;
+    rdfs:label "Requires Context property shape"@en ;
+    rdfs:comment "Checks values of agent:requiresContext. Context needs."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/context#ContextRequirement> ;
+            sh:path agent:requiresContext ] ;
+    sh:targetSubjectsOf agent:requiresContext .
+
+shape:roleStatePropertyShape a sh:NodeShape ;
+    rdfs:label "Role State property shape"@en ;
+    rdfs:comment "Checks values of agent:roleState. Role lifecycle state."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/governance#LifecycleState> ;
+            sh:path agent:roleState ] ;
+    sh:targetSubjectsOf agent:roleState .
+
+shape:specializesInPropertyShape a sh:NodeShape ;
+    rdfs:label "Specializes In property shape"@en ;
+    rdfs:comment "Checks values of agent:specializesIn. Domain focus."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/core#Capability> ] [ sh:class <https://schema.example.org/se/core#EngineeringDomain> ] ) ;
+            sh:path agent:specializesIn ] ;
+    sh:targetSubjectsOf agent:specializesIn .
+
+shape:supervisesPropertyShape a sh:NodeShape ;
+    rdfs:label "Supervises property shape"@en ;
+    rdfs:comment "Checks values of agent:supervises. Supervision."@en ;
+    sh:property [ sh:or ( [ sh:class agent:Role ] [ sh:class agent:RoleInstance ] ) ;
+            sh:path agent:supervises ] ;
+    sh:targetSubjectsOf agent:supervises .
+
+shape:toolCallInPropertyShape a sh:NodeShape ;
+    rdfs:label "Tool Call In property shape"@en ;
+    rdfs:comment "Checks values of agent:toolCallIn. Execution context."@en ;
+    sh:property [ sh:or ( [ sh:class agent:RoleInstance ] [ sh:class <https://schema.example.org/se/context#ContextPackage> ] ) ;
+            sh:path agent:toolCallIn ] ;
+    sh:targetSubjectsOf agent:toolCallIn .
+
+shape:toolSetPropertyShape a sh:NodeShape ;
+    rdfs:label "Tool Set property shape"@en ;
+    rdfs:comment "Checks values of agent:toolSet. Tool set."@en ;
+    sh:property [ sh:class agent:RoleTool ;
+            sh:path agent:toolSet ] ;
+    sh:targetSubjectsOf agent:toolSet .
+
+shape:usesAgentPropertyShape a sh:NodeShape ;
+    rdfs:label "Uses Agent property shape"@en ;
+    rdfs:comment "Checks values of agent:usesAgent. Executing agent."@en ;
+    sh:property [ sh:class agent:Agent ;
+            sh:path agent:usesAgent ] ;
+    sh:targetSubjectsOf agent:usesAgent .
+
+shape:usesToolPropertyShape a sh:NodeShape ;
+    rdfs:label "Uses Tool property shape"@en ;
+    rdfs:comment "Checks values of agent:usesTool. Tool use."@en ;
+    sh:property [ sh:class agent:RoleTool ;
+            sh:path agent:usesTool ] ;
+    sh:targetSubjectsOf agent:usesTool .
+

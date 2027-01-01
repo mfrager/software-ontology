@@ -1,0 +1,132 @@
+@prefix ex: <https://schema.example.org/examples/technology#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix technology: <https://schema.example.org/se/technology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:ex10_Library a technology:Library ;
+    rdfs:label "Example Library"@en ;
+    rdfs:comment "Example instance of technology:Library."@en .
+
+ex:ex11_LibraryVersion a technology:LibraryVersion ;
+    rdfs:label "Example Library Version"@en ;
+    rdfs:comment "Example instance of technology:LibraryVersion."@en .
+
+ex:ex12_MessageBrokerTechnology a technology:MessageBrokerTechnology ;
+    rdfs:label "Example Message Broker Technology"@en ;
+    rdfs:comment "Example instance of technology:MessageBrokerTechnology."@en .
+
+ex:ex13_OperatingSystem a technology:OperatingSystem ;
+    rdfs:label "Example Operating System"@en ;
+    rdfs:comment "Example instance of technology:OperatingSystem."@en .
+
+ex:ex15_PackageManager a technology:PackageManager ;
+    rdfs:label "Example Package Manager"@en ;
+    rdfs:comment "Example instance of technology:PackageManager."@en .
+
+ex:ex16_PackageVersion a technology:PackageVersion ;
+    rdfs:label "Example Package Version"@en ;
+    rdfs:comment "Example instance of technology:PackageVersion."@en .
+
+ex:ex19_Protocol a technology:Protocol ;
+    rdfs:label "Example Protocol"@en ;
+    rdfs:comment "Example instance of technology:Protocol."@en .
+
+ex:ex1_BuildTool a technology:BuildTool ;
+    rdfs:label "Example Build Tool"@en ;
+    rdfs:comment "Example instance of technology:BuildTool."@en .
+
+ex:ex20_Runtime a technology:Runtime ;
+    rdfs:label "Example Runtime"@en ;
+    rdfs:comment "Example instance of technology:Runtime."@en ;
+    technology:supportsLanguage ex:ex18_ProgrammingLanguage .
+
+ex:ex21_RuntimeVersion a technology:RuntimeVersion ;
+    rdfs:label "Example Runtime Version"@en ;
+    rdfs:comment "Example instance of technology:RuntimeVersion."@en .
+
+ex:ex23_Standard a technology:Standard ;
+    rdfs:label "Example Standard"@en ;
+    rdfs:comment "Example instance of technology:Standard."@en .
+
+ex:ex25_Toolchain a technology:Toolchain ;
+    rdfs:label "Example Toolchain"@en ;
+    rdfs:comment "Example instance of technology:Toolchain."@en .
+
+ex:ex2_CloudProvider a technology:CloudProvider ;
+    rdfs:label "Example Cloud Provider"@en ;
+    rdfs:comment "Example instance of technology:CloudProvider."@en .
+
+ex:ex3_Compiler a technology:Compiler ;
+    rdfs:label "Example Compiler"@en ;
+    rdfs:comment "Example instance of technology:Compiler."@en .
+
+ex:ex4_DatabaseTechnology a technology:DatabaseTechnology ;
+    rdfs:label "Example Database Technology"@en ;
+    rdfs:comment "Example instance of technology:DatabaseTechnology."@en .
+
+ex:ex5_DevelopmentTool a technology:DevelopmentTool ;
+    rdfs:label "Example Development Tool"@en ;
+    rdfs:comment "Example instance of technology:DevelopmentTool."@en .
+
+ex:ex6_Framework a technology:Framework ;
+    rdfs:label "Example Framework"@en ;
+    rdfs:comment "Example instance of technology:Framework."@en ;
+    technology:runsOn ex:ex17_Platform .
+
+ex:ex7_FrameworkVersion a technology:FrameworkVersion ;
+    rdfs:label "Example Framework Version"@en ;
+    rdfs:comment "Example instance of technology:FrameworkVersion."@en .
+
+ex:ex8_InfrastructureTechnology a technology:InfrastructureTechnology ;
+    rdfs:label "Example Infrastructure Technology"@en ;
+    rdfs:comment "Example instance of technology:InfrastructureTechnology."@en .
+
+ex:ex9_LanguageVersion a technology:LanguageVersion ;
+    rdfs:label "Example Language Version"@en ;
+    rdfs:comment "Example instance of technology:LanguageVersion."@en .
+
+ex:ex14_Package a technology:Package ;
+    rdfs:label "Example Package"@en ;
+    rdfs:comment "Example instance of technology:Package."@en ;
+    technology:dependsOnPackage ex:ex14_Package .
+
+ex:ex17_Platform a technology:Platform ;
+    rdfs:label "Example Platform"@en ;
+    rdfs:comment "Example instance of technology:Platform."@en .
+
+ex:ex18_ProgrammingLanguage a technology:ProgrammingLanguage ;
+    rdfs:label "Example Programming Language"@en ;
+    rdfs:comment "Example instance of technology:ProgrammingLanguage."@en .
+
+ex:ex22_Specification a technology:Specification ;
+    rdfs:label "Example Specification"@en ;
+    rdfs:comment "Example instance of technology:Specification."@en .
+
+ex:ex26_VersionRange a technology:VersionRange ;
+    rdfs:label "Example Version Range"@en ;
+    rdfs:comment "Example instance of technology:VersionRange."@en ;
+    technology:versionRangeEnd "example"^^xsd:string ;
+    technology:versionRangeIncludes "example"^^xsd:string ;
+    technology:versionRangeStart "example"^^xsd:string .
+
+ex:ex28_Capability a <https://schema.example.org/se/core#Capability> ;
+    rdfs:label "Example Capability"@en ;
+    rdfs:comment "Example instance of core:Capability."@en .
+
+ex:ex24_Technology a technology:Technology ;
+    rdfs:label "Example Technology"@en ;
+    rdfs:comment "Example instance of technology:Technology."@en ;
+    technology:compatibleWith ex:ex24_Technology ;
+    technology:deprecatedIn ex:ex27_Version ;
+    technology:hasVersion ex:ex27_Version ;
+    technology:implementsSpecification ex:ex22_Specification ;
+    technology:introducedIn ex:ex27_Version ;
+    technology:providesCapability ex:ex28_Capability ;
+    technology:removedIn ex:ex27_Version ;
+    technology:replacedBy ex:ex24_Technology ;
+    technology:requiresVersion ex:ex26_VersionRange .
+
+ex:ex27_Version a <https://schema.example.org/se/core#Version> ;
+    rdfs:label "Example Version"@en ;
+    rdfs:comment "Example instance of core:Version."@en .
+

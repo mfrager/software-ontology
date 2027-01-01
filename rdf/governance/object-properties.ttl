@@ -1,0 +1,171 @@
+@prefix governance: <https://schema.example.org/se/governance#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+governance:affectsArtifact a owl:ObjectProperty ;
+    rdfs:label "Affects Artifact"@en ;
+    rdfs:comment "Affected resource."@en ;
+    rdfs:domain governance:ChangeImpact ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/core#Artifact> ;
+            rdf:rest ( <https://schema.example.org/se/core#Specification> <https://schema.example.org/se/test#TestSuite> ) ] .
+
+governance:approvedBy a owl:ObjectProperty ;
+    rdfs:label "Approved By"@en ;
+    rdfs:comment "Approver."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/core#KnowledgeObject> ;
+            rdf:rest ( governance:Approval ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> ;
+    rdfs:range prov:Agent .
+
+governance:entryFor a owl:ObjectProperty ;
+    rdfs:label "Entry For"@en ;
+    rdfs:comment "Linked resource."@en ;
+    rdfs:domain governance:LibraryEntry ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> ;
+    rdfs:range <https://schema.example.org/se/core#KnowledgeObject> .
+
+governance:hasApproval a owl:ObjectProperty ;
+    rdfs:label "Has Approval"@en ;
+    rdfs:comment "Approval."@en ;
+    rdfs:domain <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> ;
+    rdfs:range governance:Approval .
+
+governance:hasChangeImpact a owl:ObjectProperty ;
+    rdfs:label "Has Change Impact"@en ;
+    rdfs:comment "Impact analysis."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first governance:ChangeProposal ;
+            rdf:rest ( <https://schema.example.org/se/evolution#Mutation> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> ;
+    rdfs:range governance:ChangeImpact .
+
+governance:hasChangeProposal a owl:ObjectProperty ;
+    rdfs:label "Has Change Proposal"@en ;
+    rdfs:comment "Proposal."@en ;
+    rdfs:domain governance:Library ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> ;
+    rdfs:range governance:ChangeProposal .
+
+governance:hasComment a owl:ObjectProperty ;
+    rdfs:label "Has Comment"@en ;
+    rdfs:comment "Comment."@en ;
+    rdfs:domain governance:Review ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> ;
+    rdfs:range governance:ReviewComment .
+
+governance:hasContribution a owl:ObjectProperty ;
+    rdfs:label "Has Contribution"@en ;
+    rdfs:comment "Contribution membership."@en ;
+    rdfs:domain governance:Library ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> ;
+    rdfs:range governance:Contribution .
+
+governance:hasDeprecation a owl:ObjectProperty ;
+    rdfs:label "Has Deprecation"@en ;
+    rdfs:comment "Deprecation."@en ;
+    rdfs:domain <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> ;
+    rdfs:range governance:Deprecation .
+
+governance:hasLibraryEntry a owl:ObjectProperty ;
+    rdfs:label "Has Library Entry"@en ;
+    rdfs:comment "Entry membership."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first governance:Library ;
+            rdf:rest ( governance:LibraryCollection ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> ;
+    rdfs:range governance:LibraryEntry .
+
+governance:hasLineage a owl:ObjectProperty ;
+    rdfs:label "Has Lineage"@en ;
+    rdfs:comment "Lineage record."@en ;
+    rdfs:domain <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> ;
+    rdfs:range governance:ArtifactLineage .
+
+governance:hasMaturityDimension a owl:ObjectProperty ;
+    rdfs:label "Has Maturity Dimension"@en ;
+    rdfs:comment "Dimension assignment."@en ;
+    rdfs:domain <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> ;
+    rdfs:range governance:MaturityDimension .
+
+governance:hasRejection a owl:ObjectProperty ;
+    rdfs:label "Has Rejection"@en ;
+    rdfs:comment "Rejection."@en ;
+    rdfs:domain <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> ;
+    rdfs:range governance:Rejection .
+
+governance:hasRetirement a owl:ObjectProperty ;
+    rdfs:label "Has Retirement"@en ;
+    rdfs:comment "Retirement."@en ;
+    rdfs:domain <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> ;
+    rdfs:range governance:Retirement .
+
+governance:hasReview a owl:ObjectProperty ;
+    rdfs:label "Has Review"@en ;
+    rdfs:comment "Review."@en ;
+    rdfs:domain <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> ;
+    rdfs:range governance:Review .
+
+governance:inCollection a owl:ObjectProperty ;
+    rdfs:label "In Collection"@en ;
+    rdfs:comment "Collection membership."@en ;
+    rdfs:domain governance:LibraryEntry ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> ;
+    rdfs:range governance:LibraryCollection .
+
+governance:lineageFrom a owl:ObjectProperty ;
+    rdfs:label "Lineage From"@en ;
+    rdfs:comment "Ancestor."@en ;
+    rdfs:domain governance:ArtifactLineage ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> ;
+    rdfs:range <https://schema.example.org/se/core#KnowledgeObject> .
+
+governance:lineageTo a owl:ObjectProperty ;
+    rdfs:label "Lineage To"@en ;
+    rdfs:comment "Descendant."@en ;
+    rdfs:domain governance:ArtifactLineage ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> ;
+    rdfs:range <https://schema.example.org/se/core#KnowledgeObject> .
+
+governance:maintainedBy a owl:ObjectProperty ;
+    rdfs:label "Maintained By"@en ;
+    rdfs:comment "Maintainer."@en ;
+    rdfs:domain <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first governance:LibraryMaintainer ;
+            rdf:rest ( prov:Agent ) ] .
+
+governance:maturityDimension a owl:ObjectProperty ;
+    rdfs:label "Maturity Dimension"@en ;
+    rdfs:comment "Dimension of maturity."@en ;
+    rdfs:domain governance:MaturityLevel ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> ;
+    rdfs:range governance:MaturityDimension .
+
+governance:replacedBy a owl:ObjectProperty ;
+    rdfs:label "Replaced By"@en ;
+    rdfs:comment "Replacement."@en ;
+    rdfs:domain <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> ;
+    rdfs:range <https://schema.example.org/se/core#KnowledgeObject> .
+
+governance:supersedes a owl:ObjectProperty ;
+    rdfs:label "Supersedes"@en ;
+    rdfs:comment "Supersession; subproperty of `core:supersedes`."@en ;
+    rdfs:domain <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> ;
+    rdfs:range <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:subPropertyOf <https://schema.example.org/se/core#supersedes> .
+

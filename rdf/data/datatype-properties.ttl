@@ -1,0 +1,223 @@
+@prefix data: <https://schema.example.org/se/data#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+data:auditEnabled a owl:DatatypeProperty ;
+    rdfs:label "Audit Enabled"@en ;
+    rdfs:comment "Audit history enabled flag."@en ;
+    rdfs:domain data:Entity ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range xsd:boolean .
+
+data:columnName a owl:DatatypeProperty ;
+    rdfs:label "Column Name"@en ;
+    rdfs:comment "Column name."@en ;
+    rdfs:domain data:Column ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range xsd:string .
+
+data:columnType a owl:DatatypeProperty ;
+    rdfs:label "Column Type"@en ;
+    rdfs:comment "Column data type."@en ;
+    rdfs:domain data:Column ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range xsd:string .
+
+data:containsPII a owl:DatatypeProperty ;
+    rdfs:label "Contains PII"@en ;
+    rdfs:comment "Indicates that data contains personal information."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first data:Entity ;
+            rdf:rest ( data:Attribute ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range xsd:boolean .
+
+data:defaultValue a owl:DatatypeProperty ;
+    rdfs:label "Default Value"@en ;
+    rdfs:comment "Default value; distinct from `core:defaultValue` for parameters."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first data:Column ;
+            rdf:rest ( data:Attribute ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range xsd:string .
+
+data:effectiveDate a owl:DatatypeProperty ;
+    rdfs:label "Effective Date"@en ;
+    rdfs:comment "Start of validity."@en ;
+    rdfs:domain data:Entity ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range xsd:dateTime .
+
+data:encryptionAtRestRequired a owl:DatatypeProperty ;
+    rdfs:label "Encryption At Rest Required"@en ;
+    rdfs:comment "Encryption at rest requirement."@en ;
+    rdfs:domain data:Entity ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range xsd:boolean .
+
+data:encryptionInTransitRequired a owl:DatatypeProperty ;
+    rdfs:label "Encryption In Transit Required"@en ;
+    rdfs:comment "Encryption in transit requirement."@en ;
+    rdfs:domain data:Entity ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range xsd:boolean .
+
+data:expirationDate a owl:DatatypeProperty ;
+    rdfs:label "Expiration Date"@en ;
+    rdfs:comment "End of validity."@en ;
+    rdfs:domain data:Entity ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range xsd:dateTime .
+
+data:generatedValue a owl:DatatypeProperty ;
+    rdfs:label "Generated Value"@en ;
+    rdfs:comment "Generated or computed expression."@en ;
+    rdfs:domain data:Column ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range xsd:string .
+
+data:indexMethod a owl:DatatypeProperty ;
+    rdfs:label "Index Method"@en ;
+    rdfs:comment "Index method."@en ;
+    rdfs:domain data:Index ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range xsd:string .
+
+data:indexPredicate a owl:DatatypeProperty ;
+    rdfs:label "Index Predicate"@en ;
+    rdfs:comment "Partial index predicate."@en ;
+    rdfs:domain data:PartialIndex ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range xsd:string .
+
+data:keyOrder a owl:DatatypeProperty ;
+    rdfs:label "Key Order"@en ;
+    rdfs:comment "Key column order."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first data:PrimaryKey ;
+            rdf:rest ( data:CompositeKey ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range xsd:integer .
+
+data:mappingExpression a owl:DatatypeProperty ;
+    rdfs:label "Mapping Expression"@en ;
+    rdfs:comment "Mapping expression."@en ;
+    rdfs:domain data:SchemaMapping ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range xsd:string .
+
+data:migrationCompatible a owl:DatatypeProperty ;
+    rdfs:label "Migration Compatible"@en ;
+    rdfs:comment "Compatibility flag."@en ;
+    rdfs:domain data:Migration ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range xsd:boolean .
+
+data:mutable a owl:DatatypeProperty ;
+    rdfs:label "Mutable"@en ;
+    rdfs:comment "Whether relation can change."@en ;
+    rdfs:domain data:Relationship ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range xsd:boolean .
+
+data:nullable a owl:DatatypeProperty ;
+    rdfs:label "Nullable"@en ;
+    rdfs:comment "Nullable flag."@en ;
+    rdfs:domain data:Column ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range xsd:boolean .
+
+data:onDeleteAction a owl:DatatypeProperty ;
+    rdfs:label "On Delete Action"@en ;
+    rdfs:comment "Delete behavior."@en ;
+    rdfs:domain data:ForeignKey ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range xsd:string .
+
+data:onUpdateAction a owl:DatatypeProperty ;
+    rdfs:label "On Update Action"@en ;
+    rdfs:comment "Update behavior."@en ;
+    rdfs:domain data:ForeignKey ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range xsd:string .
+
+data:optionality a owl:DatatypeProperty ;
+    rdfs:label "Optionality"@en ;
+    rdfs:comment "Optional relation."@en ;
+    rdfs:domain data:Relationship ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range xsd:boolean .
+
+data:referentialBehavior a owl:DatatypeProperty ;
+    rdfs:label "Referential Behavior"@en ;
+    rdfs:comment "Referential action."@en ;
+    rdfs:domain data:Relationship ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range xsd:string .
+
+data:retentionPeriod a owl:DatatypeProperty ;
+    rdfs:label "Retention Period"@en ;
+    rdfs:comment "Retention period for data."@en ;
+    rdfs:domain data:Entity ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range xsd:duration .
+
+data:snapshotTime a owl:DatatypeProperty ;
+    rdfs:label "Snapshot Time"@en ;
+    rdfs:comment "Time represented by a snapshot."@en ;
+    rdfs:domain data:Entity ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range xsd:dateTime .
+
+data:softDelete a owl:DatatypeProperty ;
+    rdfs:label "Soft Delete"@en ;
+    rdfs:comment "Soft-delete support."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first data:Table ;
+            rdf:rest ( data:Entity ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range xsd:boolean .
+
+data:temporal a owl:DatatypeProperty ;
+    rdfs:label "Temporal"@en ;
+    rdfs:comment "Temporal flag."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first data:Relationship ;
+            rdf:rest ( data:Attribute ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range xsd:boolean .
+
+data:temporalStrategy a owl:DatatypeProperty ;
+    rdfs:label "Temporal Strategy"@en ;
+    rdfs:comment "Temporal strategy."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first data:Table ;
+            rdf:rest ( data:Entity ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range xsd:string .
+
+data:tenantScoped a owl:DatatypeProperty ;
+    rdfs:label "Tenant Scoped"@en ;
+    rdfs:comment "Tenant-scoped flag."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first data:Relationship ;
+            rdf:rest ( data:Entity data:Table data:Column ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range xsd:boolean .
+
+data:transactionIsolation a owl:DatatypeProperty ;
+    rdfs:label "Transaction Isolation"@en ;
+    rdfs:comment "Transaction isolation level."@en ;
+    rdfs:domain data:DataStore ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range xsd:string .
+
+data:transitionSideEffect a owl:DatatypeProperty ;
+    rdfs:label "Transition Side Effect"@en ;
+    rdfs:comment "Side effect description."@en ;
+    rdfs:domain data:Transition ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range rdf:langString .
+

@@ -1,0 +1,126 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix source: <https://schema.example.org/se/source#> .
+
+source:Citation a owl:Class ;
+    rdfs:label "Citation"@en ;
+    rdfs:comment "Reference to source material."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/source> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+source:CodeFragment a owl:Class ;
+    rdfs:label "Code Fragment"@en ;
+    rdfs:comment "Extracted code."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/source> ;
+    rdfs:subClassOf source:Source .
+
+source:Diagram a owl:Class ;
+    rdfs:label "Diagram"@en ;
+    rdfs:comment "Architectural or conceptual diagram."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/source> ;
+    rdfs:subClassOf source:ImageAsset .
+
+source:DocumentBlock a owl:Class ;
+    rdfs:label "Document Block"@en ;
+    rdfs:comment "Structured document element."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/source> ;
+    rdfs:subClassOf source:Source .
+
+source:DocumentParagraph a owl:Class ;
+    rdfs:label "Document Paragraph"@en ;
+    rdfs:comment "Paragraph."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/source> ;
+    rdfs:subClassOf source:Source .
+
+source:DocumentSection a owl:Class ;
+    rdfs:label "Document Section"@en ;
+    rdfs:comment "Logical section."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/source> ;
+    rdfs:subClassOf source:Source .
+
+source:ExtractionActivity a owl:Class ;
+    rdfs:label "Extraction Activity"@en ;
+    rdfs:comment "Content extraction operation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/source> ;
+    rdfs:subClassOf prov:Activity .
+
+source:ExtractionResult a owl:Class ;
+    rdfs:label "Extraction Result"@en ;
+    rdfs:comment "Result of an extraction."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/source> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+source:Repository a owl:Class ;
+    rdfs:label "Repository"@en ;
+    rdfs:comment "Source code repository."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/source> ;
+    rdfs:subClassOf source:Source .
+
+source:ResearchPaper a owl:Class ;
+    rdfs:label "Research Paper"@en ;
+    rdfs:comment "Research publication."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/source> ;
+    rdfs:subClassOf source:Document .
+
+source:SourceAuthority a owl:Class ;
+    rdfs:label "Source Authority"@en ;
+    rdfs:comment "Authority classification."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/source> ;
+    rdfs:subClassOf skos:Concept .
+
+source:SourceFile a owl:Class ;
+    rdfs:label "Source File"@en ;
+    rdfs:comment "Individual source file."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/source> ;
+    rdfs:subClassOf source:Source .
+
+source:SourceReliability a owl:Class ;
+    rdfs:label "Source Reliability"@en ;
+    rdfs:comment "Reliability assessment."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/source> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+source:SourceSnapshot a owl:Class ;
+    rdfs:label "Source Snapshot"@en ;
+    rdfs:comment "Versioned capture of a source."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/source> ;
+    rdfs:subClassOf source:Source .
+
+source:SpecificationDocument a owl:Class ;
+    rdfs:label "Specification Document"@en ;
+    rdfs:comment "Technical specification or standard."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/source> ;
+    rdfs:subClassOf source:Document .
+
+source:Table a owl:Class ;
+    rdfs:label "Table"@en ;
+    rdfs:comment "Structured tabular information; distinct from `data:Table`."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/source> ;
+    rdfs:subClassOf source:Source .
+
+source:WebPage a owl:Class ;
+    rdfs:label "Web Page"@en ;
+    rdfs:comment "Web document."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/source> ;
+    rdfs:subClassOf source:Document .
+
+source:ImageAsset a owl:Class ;
+    rdfs:label "Image Asset"@en ;
+    rdfs:comment "Diagram or image."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/source> ;
+    rdfs:subClassOf source:Source .
+
+source:Document a owl:Class ;
+    rdfs:label "Document"@en ;
+    rdfs:comment "Document or text artifact."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/source> ;
+    rdfs:subClassOf source:Source .
+
+source:Source a owl:Class ;
+    rdfs:label "Source"@en ;
+    rdfs:comment "Any original information source."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/source> ;
+    rdfs:subClassOf <https://schema.example.org/se/provenance#KnowledgeSource> .
+

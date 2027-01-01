@@ -1,0 +1,163 @@
+@prefix evolution: <https://schema.example.org/se/evolution#> .
+@prefix ex: <https://schema.example.org/examples/evolution#> .
+@prefix ns1: <https://schema.example.org/se/contract#> .
+@prefix ns2: <https://schema.example.org/se/agent#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+ex:ex11_Mutation a evolution:Mutation ;
+    rdfs:label "Example Mutation"@en ;
+    rdfs:comment "Example instance of evolution:Mutation."@en ;
+    evolution:mutates ex:ex27_KnowledgeObject ;
+    evolution:proposal ex:ex28_EvolutionProposal ;
+    evolution:usesOperator ex:ex12_MutationOperator .
+
+ex:ex13_OptimizationExperiment a evolution:OptimizationExperiment ;
+    rdfs:label "Example Optimization Experiment"@en ;
+    rdfs:comment "Example instance of evolution:OptimizationExperiment."@en ;
+    evolution:hasCandidate ex:ex1_CandidateVersion ;
+    evolution:usesFeedback ex:ex8_FeedbackRecord .
+
+ex:ex14_ParetoFrontier a evolution:ParetoFrontier ;
+    rdfs:label "Example Pareto Frontier"@en ;
+    rdfs:comment "Example instance of evolution:ParetoFrontier."@en .
+
+ex:ex16_PromptMutation a evolution:PromptMutation ;
+    rdfs:label "Example Prompt Mutation"@en ;
+    rdfs:comment "Example instance of evolution:PromptMutation."@en .
+
+ex:ex18_RoleCreation a evolution:RoleCreation ;
+    rdfs:label "Example Role Creation"@en ;
+    rdfs:comment "Example instance of evolution:RoleCreation."@en .
+
+ex:ex19_RoleMerge a evolution:RoleMerge ;
+    rdfs:label "Example Role Merge"@en ;
+    rdfs:comment "Example instance of evolution:RoleMerge."@en .
+
+ex:ex20_RoleRetirement a evolution:RoleRetirement ;
+    rdfs:label "Example Role Retirement"@en ;
+    rdfs:comment "Example instance of evolution:RoleRetirement."@en .
+
+ex:ex21_RoleSplit a evolution:RoleSplit ;
+    rdfs:label "Example Role Split"@en ;
+    rdfs:comment "Example instance of evolution:RoleSplit."@en .
+
+ex:ex23_ToolMutation a evolution:ToolMutation ;
+    rdfs:label "Example Tool Mutation"@en ;
+    rdfs:comment "Example instance of evolution:ToolMutation."@en .
+
+ex:ex24_WorkflowMutation a evolution:WorkflowMutation ;
+    rdfs:label "Example Workflow Mutation"@en ;
+    rdfs:comment "Example instance of evolution:WorkflowMutation."@en .
+
+ex:ex2_ContractMutation a evolution:ContractMutation ;
+    rdfs:label "Example Contract Mutation"@en ;
+    rdfs:comment "Example instance of evolution:ContractMutation."@en .
+
+ex:ex7_EvolutionProcess a evolution:EvolutionProcess ;
+    rdfs:label "Example Evolution Process"@en ;
+    rdfs:comment "Example instance of evolution:EvolutionProcess."@en ;
+    evolution:hasLineage ex:ex6_EvolutionLineage .
+
+ex:ex10_FitnessProfile a evolution:FitnessProfile ;
+    rdfs:label "Example Fitness Profile"@en ;
+    rdfs:comment "Example instance of evolution:FitnessProfile."@en ;
+    evolution:usesMetric ex:ex9_FitnessMetric .
+
+ex:ex12_MutationOperator a evolution:MutationOperator ;
+    rdfs:label "Example Mutation Operator"@en ;
+    rdfs:comment "Example instance of evolution:MutationOperator."@en .
+
+ex:ex15_Promotion a evolution:Promotion ;
+    rdfs:label "Example Promotion"@en ;
+    rdfs:comment "Example instance of evolution:Promotion."@en ;
+    evolution:hasRollback ex:ex22_Rollback .
+
+ex:ex17_Regression a evolution:Regression ;
+    rdfs:label "Example Regression"@en ;
+    rdfs:comment "Example instance of evolution:Regression."@en .
+
+ex:ex22_Rollback a evolution:Rollback ;
+    rdfs:label "Example Rollback"@en ;
+    rdfs:comment "Example instance of evolution:Rollback."@en .
+
+ex:ex27_KnowledgeObject a <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:label "Example Knowledge Object"@en ;
+    rdfs:comment "Example instance of core:KnowledgeObject."@en .
+
+ex:ex28_EvolutionProposal a <https://schema.example.org/se/governance#EvolutionProposal> ;
+    rdfs:label "Example Evolution Proposal"@en ;
+    rdfs:comment "Example instance of governance:EvolutionProposal."@en .
+
+ex:ex30_RoleVersion a ns2:RoleVersion ;
+    rdfs:label "Example Role Version"@en ;
+    rdfs:comment "Example instance of agent:RoleVersion."@en .
+
+ex:ex31_InputPort a ns1:InputPort ;
+    rdfs:label "Example Input Port"@en ;
+    rdfs:comment "Example instance of contract:InputPort."@en .
+
+ex:ex32_OutputPort a ns1:OutputPort ;
+    rdfs:label "Example Output Port"@en ;
+    rdfs:comment "Example instance of contract:OutputPort."@en .
+
+ex:ex3_EvaluationCase a evolution:EvaluationCase ;
+    rdfs:label "Example Evaluation Case"@en ;
+    rdfs:comment "Example instance of evolution:EvaluationCase."@en .
+
+ex:ex4_EvaluationDataset a evolution:EvaluationDataset ;
+    rdfs:label "Example Evaluation Dataset"@en ;
+    rdfs:comment "Example instance of evolution:EvaluationDataset."@en ;
+    evolution:hasCase ex:ex3_EvaluationCase .
+
+ex:ex5_EvaluationRun a evolution:EvaluationRun ;
+    rdfs:label "Example Evaluation Run"@en ;
+    rdfs:comment "Example instance of evolution:EvaluationRun."@en ;
+    evolution:evaluates ex:ex1_CandidateVersion ;
+    evolution:hasFitnessProfile ex:ex10_FitnessProfile ;
+    evolution:hasRegression ex:ex17_Regression ;
+    evolution:usesDataset ex:ex4_EvaluationDataset .
+
+ex:ex6_EvolutionLineage a evolution:EvolutionLineage ;
+    rdfs:label "Example Evolution Lineage"@en ;
+    rdfs:comment "Example instance of evolution:EvolutionLineage."@en .
+
+ex:ex8_FeedbackRecord a evolution:FeedbackRecord ;
+    rdfs:label "Example Feedback Record"@en ;
+    rdfs:comment "Example instance of evolution:FeedbackRecord."@en .
+
+ex:ex26_Role a ns2:Role ;
+    rdfs:label "Example Role"@en ;
+    rdfs:comment "Example instance of agent:Role."@en ;
+    ns2:hasVersion ex:ex30_RoleVersion ;
+    ns2:inputContract ex:ex29_RoleContract ;
+    ns2:outputContract ex:ex29_RoleContract ;
+    evolution:mergedFrom ex:ex26_Role ;
+    evolution:splitFrom ex:ex26_Role .
+
+ex:ex29_RoleContract a ns2:RoleContract ;
+    rdfs:label "Example Role Contract"@en ;
+    rdfs:comment "Example instance of agent:RoleContract."@en ;
+    ns1:contractVersion ex:ex25_Version ;
+    ns1:inputPort ex:ex31_InputPort ;
+    ns1:outputPort ex:ex32_OutputPort .
+
+ex:ex9_FitnessMetric a evolution:FitnessMetric ;
+    rdfs:label "Example Fitness Metric"@en ;
+    rdfs:comment "Example instance of evolution:FitnessMetric."@en .
+
+ex:ex1_CandidateVersion a evolution:CandidateVersion ;
+    rdfs:label "Example Candidate Version"@en ;
+    rdfs:comment "Example instance of evolution:CandidateVersion."@en ;
+    evolution:competesWith ex:ex1_CandidateVersion ;
+    evolution:derivedFrom ex:ex25_Version ;
+    evolution:evaluatedBy ex:ex5_EvaluationRun ;
+    evolution:hasPromotion ex:ex15_Promotion ;
+    evolution:outperforms ex:ex1_CandidateVersion ;
+    evolution:promotedTo ex:ex25_Version ;
+    evolution:regressesOn ex:ex9_FitnessMetric ;
+    evolution:rolledBackTo ex:ex25_Version .
+
+ex:ex25_Version a <https://schema.example.org/se/core#Version> ;
+    rdfs:label "Example Version"@en ;
+    rdfs:comment "Example instance of core:Version."@en .
+

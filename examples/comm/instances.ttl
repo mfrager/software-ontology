@@ -1,0 +1,83 @@
+@prefix comm: <https://schema.example.org/se/comm#> .
+@prefix ex: <https://schema.example.org/examples/comm#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:ex11_SmsMessage a comm:SmsMessage ;
+    rdfs:label "Example Sms Message"@en ;
+    rdfs:comment "Example instance of comm:SmsMessage."@en .
+
+ex:ex13_Notification a <https://schema.example.org/se/event#Notification> ;
+    rdfs:label "Example Notification"@en ;
+    rdfs:comment "Example instance of event:Notification."@en ;
+    comm:hasDeliveryReceipt ex:ex2_DeliveryReceipt .
+
+ex:ex14_NotificationRule a <https://schema.example.org/se/event#NotificationRule> ;
+    rdfs:label "Example Notification Rule"@en ;
+    rdfs:comment "Example instance of event:NotificationRule."@en ;
+    comm:hasDigest ex:ex3_Digest ;
+    comm:usesTemplate ex:ex5_MessageTemplate .
+
+ex:ex4_EmailMessage a comm:EmailMessage ;
+    rdfs:label "Example Email Message"@en ;
+    rdfs:comment "Example instance of comm:EmailMessage."@en ;
+    comm:hasBounce ex:ex1_Bounce ;
+    comm:sentFrom ex:ex10_SenderIdentity ;
+    comm:sentTo ex:ex15_Principal ;
+    comm:usesProviderConnection ex:ex7_ProviderConnection .
+
+ex:ex8_PushNotification a comm:PushNotification ;
+    rdfs:label "Example Push Notification"@en ;
+    rdfs:comment "Example instance of comm:PushNotification."@en .
+
+ex:ex10_SenderIdentity a comm:SenderIdentity ;
+    rdfs:label "Example Sender Identity"@en ;
+    rdfs:comment "Example instance of comm:SenderIdentity."@en .
+
+ex:ex12_TemplateVariable a comm:TemplateVariable ;
+    rdfs:label "Example Template Variable"@en ;
+    rdfs:comment "Example instance of comm:TemplateVariable."@en .
+
+ex:ex15_Principal a <https://schema.example.org/se/auth#Principal> ;
+    rdfs:label "Example Principal"@en ;
+    rdfs:comment "Example instance of auth:Principal."@en ;
+    comm:hasNotificationPreference ex:ex6_NotificationPreference .
+
+ex:ex16_DeliveryChannel a <https://schema.example.org/se/event#DeliveryChannel> ;
+    rdfs:label "Example Delivery Channel"@en ;
+    rdfs:comment "Example instance of event:DeliveryChannel."@en .
+
+ex:ex1_Bounce a comm:Bounce ;
+    rdfs:label "Example Bounce"@en ;
+    rdfs:comment "Example instance of comm:Bounce."@en .
+
+ex:ex2_DeliveryReceipt a comm:DeliveryReceipt ;
+    rdfs:label "Example Delivery Receipt"@en ;
+    rdfs:comment "Example instance of comm:DeliveryReceipt."@en ;
+    comm:deliveryStatus "example"^^xsd:string .
+
+ex:ex3_Digest a comm:Digest ;
+    rdfs:label "Example Digest"@en ;
+    rdfs:comment "Example instance of comm:Digest."@en .
+
+ex:ex5_MessageTemplate a comm:MessageTemplate ;
+    rdfs:label "Example Message Template"@en ;
+    rdfs:comment "Example instance of comm:MessageTemplate."@en ;
+    comm:hasVariable ex:ex12_TemplateVariable ;
+    comm:templateBody "example"^^xsd:string ;
+    comm:templateSubject "example"^^xsd:string .
+
+ex:ex6_NotificationPreference a comm:NotificationPreference ;
+    rdfs:label "Example Notification Preference"@en ;
+    rdfs:comment "Example instance of comm:NotificationPreference."@en ;
+    comm:hasQuietHours ex:ex9_QuietHours ;
+    comm:preferredChannel ex:ex16_DeliveryChannel .
+
+ex:ex7_ProviderConnection a comm:ProviderConnection ;
+    rdfs:label "Example Provider Connection"@en ;
+    rdfs:comment "Example instance of comm:ProviderConnection."@en .
+
+ex:ex9_QuietHours a comm:QuietHours ;
+    rdfs:label "Example Quiet Hours"@en ;
+    rdfs:comment "Example instance of comm:QuietHours."@en .
+

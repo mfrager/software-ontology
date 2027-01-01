@@ -1,0 +1,29 @@
+@prefix lineage: <https://schema.example.org/se/lineage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+lineage:freshness a owl:DatatypeProperty ;
+    rdfs:label "Freshness"@en ;
+    rdfs:comment "Freshness."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first lineage:DataLineageNode ;
+            rdf:rest ( <https://schema.example.org/se/bi#DataProjection> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/lineage> ;
+    rdfs:range rdfs:Literal .
+
+lineage:measuredValue a owl:DatatypeProperty ;
+    rdfs:label "Measured Value"@en ;
+    rdfs:comment "Value."@en ;
+    rdfs:domain lineage:DataQualityAssessment ;
+    rdfs:isDefinedBy <https://schema.example.org/se/lineage> ;
+    rdfs:range xsd:decimal .
+
+lineage:qualityThreshold a owl:DatatypeProperty ;
+    rdfs:label "Quality Threshold"@en ;
+    rdfs:comment "Threshold."@en ;
+    rdfs:domain lineage:DataQualityRule ;
+    rdfs:isDefinedBy <https://schema.example.org/se/lineage> ;
+    rdfs:range xsd:decimal .
+

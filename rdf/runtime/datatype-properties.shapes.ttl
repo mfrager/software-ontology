@@ -1,0 +1,41 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix runtime: <https://schema.example.org/se/runtime#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/runtime#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:cpuRequestPropertyShape a sh:NodeShape ;
+    rdfs:label "Cpu Request property shape"@en ;
+    rdfs:comment "Checks values of runtime:cpuRequest. CPU request."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path runtime:cpuRequest ] ;
+    sh:targetSubjectsOf runtime:cpuRequest .
+
+shape:memoryRequestPropertyShape a sh:NodeShape ;
+    rdfs:label "Memory Request property shape"@en ;
+    rdfs:comment "Checks values of runtime:memoryRequest. Memory request."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path runtime:memoryRequest ] ;
+    sh:targetSubjectsOf runtime:memoryRequest .
+
+shape:rotationEndPropertyShape a sh:NodeShape ;
+    rdfs:label "Rotation End property shape"@en ;
+    rdfs:comment "Checks values of runtime:rotationEnd. End time."@en ;
+    sh:property [ sh:datatype xsd:dateTime ;
+            sh:path runtime:rotationEnd ] ;
+    sh:targetSubjectsOf runtime:rotationEnd .
+
+shape:rotationStartPropertyShape a sh:NodeShape ;
+    rdfs:label "Rotation Start property shape"@en ;
+    rdfs:comment "Checks values of runtime:rotationStart. Start time."@en ;
+    sh:property [ sh:datatype xsd:dateTime ;
+            sh:path runtime:rotationStart ] ;
+    sh:targetSubjectsOf runtime:rotationStart .
+
+shape:storageRequestPropertyShape a sh:NodeShape ;
+    rdfs:label "Storage Request property shape"@en ;
+    rdfs:comment "Checks values of runtime:storageRequest. Storage request."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path runtime:storageRequest ] ;
+    sh:targetSubjectsOf runtime:storageRequest .
+

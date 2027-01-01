@@ -1,0 +1,167 @@
+@prefix design: <https://schema.example.org/se/design#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+design:Active a owl:NamedIndividual,
+        skos:Concept,
+        design:VisualState ;
+    rdfs:label "Active"@en ;
+    rdfs:comment "Semantic token role: Active."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> .
+
+design:BorderColor a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Border Color"@en ;
+    rdfs:comment "Semantic token role: Border Color."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> .
+
+design:Collapsed a owl:NamedIndividual,
+        design:VisualState ;
+    rdfs:label "Collapsed"@en ;
+    rdfs:comment "Visual state: Collapsed."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> .
+
+design:Default a owl:NamedIndividual,
+        design:VisualState ;
+    rdfs:label "Default"@en ;
+    rdfs:comment "Visual state: Default."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> .
+
+design:DestructiveAction a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Destructive Action"@en ;
+    rdfs:comment "Semantic token role: Destructive Action."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> .
+
+design:Disabled a owl:NamedIndividual,
+        skos:Concept,
+        design:VisualState ;
+    rdfs:label "Disabled"@en ;
+    rdfs:comment "Semantic token role: Disabled."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> .
+
+design:ElevatedSurface a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Elevated Surface"@en ;
+    rdfs:comment "Semantic token role: Elevated Surface."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> .
+
+design:Error a owl:NamedIndividual,
+        skos:Concept,
+        design:VisualState ;
+    rdfs:label "Error"@en ;
+    rdfs:comment "Semantic token role: Error."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> .
+
+design:Expanded a owl:NamedIndividual,
+        design:VisualState ;
+    rdfs:label "Expanded"@en ;
+    rdfs:comment "Visual state: Expanded."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> .
+
+design:Focus a owl:NamedIndividual,
+        design:VisualState ;
+    rdfs:label "Focus"@en ;
+    rdfs:comment "Visual state: Focus."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> .
+
+design:FocusRing a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Focus Ring"@en ;
+    rdfs:comment "Semantic token role: Focus Ring."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> .
+
+design:Hover a owl:NamedIndividual,
+        skos:Concept,
+        design:VisualState ;
+    rdfs:label "Hover"@en ;
+    rdfs:comment "Semantic token role: Hover."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> .
+
+design:Informational a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Informational"@en ;
+    rdfs:comment "Semantic token role: Informational."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> .
+
+design:Loading a owl:NamedIndividual,
+        design:VisualState ;
+    rdfs:label "Loading"@en ;
+    rdfs:comment "Visual state: Loading."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> .
+
+design:MutedSurface a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Muted Surface"@en ;
+    rdfs:comment "Semantic token role: Muted Surface."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> .
+
+design:PrimaryAction a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Primary Action"@en ;
+    rdfs:comment "Semantic token role: Primary Action."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> .
+
+design:ReadOnly a owl:NamedIndividual,
+        design:VisualState ;
+    rdfs:label "Read Only"@en ;
+    rdfs:comment "Visual state: Read Only."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> .
+
+design:SecondaryAction a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Secondary Action"@en ;
+    rdfs:comment "Semantic token role: Secondary Action."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> .
+
+design:Selected a owl:NamedIndividual,
+        design:VisualState ;
+    rdfs:label "Selected"@en ;
+    rdfs:comment "Visual state: Selected."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> .
+
+design:Selection a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Selection"@en ;
+    rdfs:comment "Semantic token role: Selection."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> .
+
+design:Success a owl:NamedIndividual,
+        skos:Concept,
+        design:VisualState ;
+    rdfs:label "Success"@en ;
+    rdfs:comment "Semantic token role: Success."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> .
+
+design:Surface a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Surface"@en ;
+    rdfs:comment "Semantic token role: Surface."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> .
+
+design:TextDisabled a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Text Disabled"@en ;
+    rdfs:comment "Semantic token role: Text Disabled."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> .
+
+design:TextPrimary a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Text Primary"@en ;
+    rdfs:comment "Semantic token role: Text Primary."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> .
+
+design:TextSecondary a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Text Secondary"@en ;
+    rdfs:comment "Semantic token role: Text Secondary."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> .
+
+design:Warning a owl:NamedIndividual,
+        skos:Concept,
+        design:VisualState ;
+    rdfs:label "Warning"@en ;
+    rdfs:comment "Semantic token role: Warning."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> .
+

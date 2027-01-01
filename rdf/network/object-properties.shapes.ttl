@@ -1,0 +1,251 @@
+@prefix network: <https://schema.example.org/se/network#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/network#> .
+
+shape:bandwidthValuePropertyShape a sh:NodeShape ;
+    rdfs:label "Bandwidth Value property shape"@en ;
+    rdfs:comment "Checks values of network:bandwidthValue. Bandwidth."@en ;
+    sh:property [ sh:or ( [ sh:class network:Bandwidth ] [ sh:class <https://schema.example.org/se/measure#Quantity> ] ) ;
+            sh:path network:bandwidthValue ] ;
+    sh:targetSubjectsOf network:bandwidthValue .
+
+shape:connectsToPropertyShape a sh:NodeShape ;
+    rdfs:label "Connects To property shape"@en ;
+    rdfs:comment "Checks values of network:connectsTo. Connection."@en ;
+    sh:property [ sh:or ( [ sh:class network:Endpoint ] [ sh:class network:TopologyLink ] ) ;
+            sh:path network:connectsTo ] ;
+    sh:targetSubjectsOf network:connectsTo .
+
+shape:destinationAddressPropertyShape a sh:NodeShape ;
+    rdfs:label "Destination Address property shape"@en ;
+    rdfs:comment "Checks values of network:destinationAddress. Destination."@en ;
+    sh:property [ sh:or ( [ sh:class network:CIDRBlock ] [ sh:class network:IPAddress ] [ sh:class network:NetworkSegment ] ) ;
+            sh:path network:destinationAddress ] ;
+    sh:targetSubjectsOf network:destinationAddress .
+
+shape:endpointPortPropertyShape a sh:NodeShape ;
+    rdfs:label "Endpoint Port property shape"@en ;
+    rdfs:comment "Checks values of network:endpointPort. Port."@en ;
+    sh:property [ sh:class network:Port ;
+            sh:path network:endpointPort ] ;
+    sh:targetSubjectsOf network:endpointPort .
+
+shape:hasCIDRPropertyShape a sh:NodeShape ;
+    rdfs:label "Has CIDR property shape"@en ;
+    rdfs:comment "Checks values of network:hasCIDR. CIDR block."@en ;
+    sh:property [ sh:class network:CIDRBlock ;
+            sh:path network:hasCIDR ] ;
+    sh:targetSubjectsOf network:hasCIDR .
+
+shape:hasDNSRecordPropertyShape a sh:NodeShape ;
+    rdfs:label "Has DNSRecord property shape"@en ;
+    rdfs:comment "Checks values of network:hasDNSRecord. DNS record."@en ;
+    sh:property [ sh:class network:DNSRecord ;
+            sh:path network:hasDNSRecord ] ;
+    sh:targetSubjectsOf network:hasDNSRecord .
+
+shape:hasEgressPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Egress property shape"@en ;
+    rdfs:comment "Checks values of network:hasEgress. Egress."@en ;
+    sh:property [ sh:class network:Egress ;
+            sh:path network:hasEgress ] ;
+    sh:targetSubjectsOf network:hasEgress .
+
+shape:hasEndpointPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Endpoint property shape"@en ;
+    rdfs:comment "Checks values of network:hasEndpoint. Endpoint."@en ;
+    sh:property [ sh:class network:Endpoint ;
+            sh:path network:hasEndpoint ] ;
+    sh:targetSubjectsOf network:hasEndpoint .
+
+shape:hasFirewallRulePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Firewall Rule property shape"@en ;
+    rdfs:comment "Checks values of network:hasFirewallRule. Firewall rule."@en ;
+    sh:property [ sh:class network:FirewallRule ;
+            sh:path network:hasFirewallRule ] ;
+    sh:targetSubjectsOf network:hasFirewallRule .
+
+shape:hasIPAddressPropertyShape a sh:NodeShape ;
+    rdfs:label "Has IPAddress property shape"@en ;
+    rdfs:comment "Checks values of network:hasIPAddress. IP address."@en ;
+    sh:property [ sh:class network:IPAddress ;
+            sh:path network:hasIPAddress ] ;
+    sh:targetSubjectsOf network:hasIPAddress .
+
+shape:hasIngressPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Ingress property shape"@en ;
+    rdfs:comment "Checks values of network:hasIngress. Ingress."@en ;
+    sh:property [ sh:class network:Ingress ;
+            sh:path network:hasIngress ] ;
+    sh:targetSubjectsOf network:hasIngress .
+
+shape:hasLatencySpecificationPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Latency Specification property shape"@en ;
+    rdfs:comment "Checks values of network:hasLatencySpecification. Latency requirement."@en ;
+    sh:property [ sh:class network:LatencySpecification ;
+            sh:path network:hasLatencySpecification ] ;
+    sh:targetSubjectsOf network:hasLatencySpecification .
+
+shape:hasLoadBalancerPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Load Balancer property shape"@en ;
+    rdfs:comment "Checks values of network:hasLoadBalancer. Load balancer."@en ;
+    sh:property [ sh:class network:LoadBalancer ;
+            sh:path network:hasLoadBalancer ] ;
+    sh:targetSubjectsOf network:hasLoadBalancer .
+
+shape:hasNATRulePropertyShape a sh:NodeShape ;
+    rdfs:label "Has NATRule property shape"@en ;
+    rdfs:comment "Checks values of network:hasNATRule. NAT rule."@en ;
+    sh:property [ sh:class network:NATRule ;
+            sh:path network:hasNATRule ] ;
+    sh:targetSubjectsOf network:hasNATRule .
+
+shape:hasNetworkInterfacePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Network Interface property shape"@en ;
+    rdfs:comment "Checks values of network:hasNetworkInterface. Interface."@en ;
+    sh:property [ sh:class network:NetworkInterface ;
+            sh:path network:hasNetworkInterface ] ;
+    sh:targetSubjectsOf network:hasNetworkInterface .
+
+shape:hasNetworkPolicyPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Network Policy property shape"@en ;
+    rdfs:comment "Checks values of network:hasNetworkPolicy. Network policy."@en ;
+    sh:property [ sh:class network:NetworkPolicy ;
+            sh:path network:hasNetworkPolicy ] ;
+    sh:targetSubjectsOf network:hasNetworkPolicy .
+
+shape:hasNetworkZonePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Network Zone property shape"@en ;
+    rdfs:comment "Checks values of network:hasNetworkZone. Zone."@en ;
+    sh:property [ sh:class network:NetworkZone ;
+            sh:path network:hasNetworkZone ] ;
+    sh:targetSubjectsOf network:hasNetworkZone .
+
+shape:hasRoutePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Route property shape"@en ;
+    rdfs:comment "Checks values of network:hasRoute. Route."@en ;
+    sh:property [ sh:class network:Route ;
+            sh:path network:hasRoute ] ;
+    sh:targetSubjectsOf network:hasRoute .
+
+shape:hasRoutingTablePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Routing Table property shape"@en ;
+    rdfs:comment "Checks values of network:hasRoutingTable. Routing table."@en ;
+    sh:property [ sh:class network:RoutingTable ;
+            sh:path network:hasRoutingTable ] ;
+    sh:targetSubjectsOf network:hasRoutingTable .
+
+shape:hasSegmentPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Segment property shape"@en ;
+    rdfs:comment "Checks values of network:hasSegment. Network segment."@en ;
+    sh:property [ sh:class network:NetworkSegment ;
+            sh:path network:hasSegment ] ;
+    sh:targetSubjectsOf network:hasSegment .
+
+shape:hasSubnetPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Subnet property shape"@en ;
+    rdfs:comment "Checks values of network:hasSubnet. Subnet."@en ;
+    sh:property [ sh:class network:Subnet ;
+            sh:path network:hasSubnet ] ;
+    sh:targetSubjectsOf network:hasSubnet .
+
+shape:hasTopologyLinkPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Topology Link property shape"@en ;
+    rdfs:comment "Checks values of network:hasTopologyLink. Link."@en ;
+    sh:property [ sh:class network:TopologyLink ;
+            sh:path network:hasTopologyLink ] ;
+    sh:targetSubjectsOf network:hasTopologyLink .
+
+shape:hasVPNPropertyShape a sh:NodeShape ;
+    rdfs:label "Has VPN property shape"@en ;
+    rdfs:comment "Checks values of network:hasVPN. VPN."@en ;
+    sh:property [ sh:class network:VPN ;
+            sh:path network:hasVPN ] ;
+    sh:targetSubjectsOf network:hasVPN .
+
+shape:inVLANPropertyShape a sh:NodeShape ;
+    rdfs:label "In VLAN property shape"@en ;
+    rdfs:comment "Checks values of network:inVLAN. VLAN membership."@en ;
+    sh:property [ sh:class network:VLAN ;
+            sh:path network:inVLAN ] ;
+    sh:targetSubjectsOf network:inVLAN .
+
+shape:linkFromPropertyShape a sh:NodeShape ;
+    rdfs:label "Link From property shape"@en ;
+    rdfs:comment "Checks values of network:linkFrom. Link source."@en ;
+    sh:property [ sh:or ( [ sh:class network:Endpoint ] [ sh:class <https://schema.example.org/se/hardware#NetworkInterfaceCard> ] ) ;
+            sh:path network:linkFrom ] ;
+    sh:targetSubjectsOf network:linkFrom .
+
+shape:linkToPropertyShape a sh:NodeShape ;
+    rdfs:label "Link To property shape"@en ;
+    rdfs:comment "Checks values of network:linkTo. Link target."@en ;
+    sh:property [ sh:or ( [ sh:class network:Endpoint ] [ sh:class <https://schema.example.org/se/hardware#NetworkInterfaceCard> ] ) ;
+            sh:path network:linkTo ] ;
+    sh:targetSubjectsOf network:linkTo .
+
+shape:loadBalancesToPropertyShape a sh:NodeShape ;
+    rdfs:label "Load Balances To property shape"@en ;
+    rdfs:comment "Checks values of network:loadBalancesTo. Backend target."@en ;
+    sh:property [ sh:or ( [ sh:class network:Endpoint ] [ sh:class <https://schema.example.org/se/runtime#RuntimeService> ] ) ;
+            sh:path network:loadBalancesTo ] ;
+    sh:targetSubjectsOf network:loadBalancesTo .
+
+shape:qosClassPropertyShape a sh:NodeShape ;
+    rdfs:label "Qos Class property shape"@en ;
+    rdfs:comment "Checks values of network:qosClass. QoS class."@en ;
+    sh:property [ sh:class network:QoSClass ;
+            sh:path network:qosClass ] ;
+    sh:targetSubjectsOf network:qosClass .
+
+shape:routeDestinationPropertyShape a sh:NodeShape ;
+    rdfs:label "Route Destination property shape"@en ;
+    rdfs:comment "Checks values of network:routeDestination. Destination."@en ;
+    sh:property [ sh:or ( [ sh:class network:CIDRBlock ] [ sh:class network:Subnet ] ) ;
+            sh:path network:routeDestination ] ;
+    sh:targetSubjectsOf network:routeDestination .
+
+shape:routeNextHopPropertyShape a sh:NodeShape ;
+    rdfs:label "Route Next Hop property shape"@en ;
+    rdfs:comment "Checks values of network:routeNextHop. Next hop."@en ;
+    sh:property [ sh:or ( [ sh:class network:Endpoint ] [ sh:class network:IPAddress ] [ sh:class network:NetworkInterface ] ) ;
+            sh:path network:routeNextHop ] ;
+    sh:targetSubjectsOf network:routeNextHop .
+
+shape:sourceAddressPropertyShape a sh:NodeShape ;
+    rdfs:label "Source Address property shape"@en ;
+    rdfs:comment "Checks values of network:sourceAddress. Source."@en ;
+    sh:property [ sh:or ( [ sh:class network:CIDRBlock ] [ sh:class network:IPAddress ] [ sh:class network:NetworkSegment ] ) ;
+            sh:path network:sourceAddress ] ;
+    sh:targetSubjectsOf network:sourceAddress .
+
+shape:usesMACAddressPropertyShape a sh:NodeShape ;
+    rdfs:label "Uses MACAddress property shape"@en ;
+    rdfs:comment "Checks values of network:usesMACAddress. MAC address."@en ;
+    sh:property [ sh:class network:MACAddress ;
+            sh:path network:usesMACAddress ] ;
+    sh:targetSubjectsOf network:usesMACAddress .
+
+shape:usesProtocolPropertyShape a sh:NodeShape ;
+    rdfs:label "Uses Protocol property shape"@en ;
+    rdfs:comment "Checks values of network:usesProtocol. Protocol."@en ;
+    sh:property [ sh:or ( [ sh:class network:NetworkProtocolSpec ] [ sh:class <https://schema.example.org/se/technology#Protocol> ] ) ;
+            sh:path network:usesProtocol ] ;
+    sh:targetSubjectsOf network:usesProtocol .
+
+shape:usesServiceMeshPropertyShape a sh:NodeShape ;
+    rdfs:label "Uses Service Mesh property shape"@en ;
+    rdfs:comment "Checks values of network:usesServiceMesh. Service mesh."@en ;
+    sh:property [ sh:class network:ServiceMesh ;
+            sh:path network:usesServiceMesh ] ;
+    sh:targetSubjectsOf network:usesServiceMesh .
+
+shape:usesTunnelPropertyShape a sh:NodeShape ;
+    rdfs:label "Uses Tunnel property shape"@en ;
+    rdfs:comment "Checks values of network:usesTunnel. Tunnel."@en ;
+    sh:property [ sh:class network:Tunnel ;
+            sh:path network:usesTunnel ] ;
+    sh:targetSubjectsOf network:usesTunnel .
+

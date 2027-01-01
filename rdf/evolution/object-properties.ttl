@@ -1,0 +1,184 @@
+@prefix evolution: <https://schema.example.org/se/evolution#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+evolution:competesWith a owl:ObjectProperty ;
+    rdfs:label "Competes With"@en ;
+    rdfs:comment "Competing candidate."@en ;
+    rdfs:domain evolution:CandidateVersion ;
+    rdfs:isDefinedBy <https://schema.example.org/se/evolution> ;
+    rdfs:range evolution:CandidateVersion .
+
+evolution:derivedFrom a owl:ObjectProperty ;
+    rdfs:label "Derived From"@en ;
+    rdfs:comment "Source version."@en ;
+    rdfs:domain evolution:CandidateVersion ;
+    rdfs:isDefinedBy <https://schema.example.org/se/evolution> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/core#Version> ;
+            rdf:rest ( <https://schema.example.org/se/core#KnowledgeObject> ) ] .
+
+evolution:evaluatedBy a owl:ObjectProperty ;
+    rdfs:label "Evaluated By"@en ;
+    rdfs:comment "Evaluation."@en ;
+    rdfs:domain evolution:CandidateVersion ;
+    rdfs:isDefinedBy <https://schema.example.org/se/evolution> ;
+    rdfs:range evolution:EvaluationRun .
+
+evolution:evaluates a owl:ObjectProperty ;
+    rdfs:label "Evaluates"@en ;
+    rdfs:comment "Evaluation target."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first evolution:EvaluationRun ;
+            rdf:rest ( evolution:OptimizationExperiment ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/evolution> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first evolution:CandidateVersion ;
+            rdf:rest ( <https://schema.example.org/se/agent#Role> <https://schema.example.org/se/core#KnowledgeObject> ) ] .
+
+evolution:hasCandidate a owl:ObjectProperty ;
+    rdfs:label "Has Candidate"@en ;
+    rdfs:comment "Candidate."@en ;
+    rdfs:domain evolution:OptimizationExperiment ;
+    rdfs:isDefinedBy <https://schema.example.org/se/evolution> ;
+    rdfs:range evolution:CandidateVersion .
+
+evolution:hasCase a owl:ObjectProperty ;
+    rdfs:label "Has Case"@en ;
+    rdfs:comment "Case."@en ;
+    rdfs:domain evolution:EvaluationDataset ;
+    rdfs:isDefinedBy <https://schema.example.org/se/evolution> ;
+    rdfs:range evolution:EvaluationCase .
+
+evolution:hasFitnessProfile a owl:ObjectProperty ;
+    rdfs:label "Has Fitness Profile"@en ;
+    rdfs:comment "Fitness profile."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first evolution:EvaluationRun ;
+            rdf:rest ( evolution:CandidateVersion ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/evolution> ;
+    rdfs:range evolution:FitnessProfile .
+
+evolution:hasLineage a owl:ObjectProperty ;
+    rdfs:label "Has Lineage"@en ;
+    rdfs:comment "Lineage."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first evolution:EvolutionProcess ;
+            rdf:rest ( evolution:CandidateVersion ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/evolution> ;
+    rdfs:range evolution:EvolutionLineage .
+
+evolution:hasPromotion a owl:ObjectProperty ;
+    rdfs:label "Has Promotion"@en ;
+    rdfs:comment "Promotion."@en ;
+    rdfs:domain evolution:CandidateVersion ;
+    rdfs:isDefinedBy <https://schema.example.org/se/evolution> ;
+    rdfs:range evolution:Promotion .
+
+evolution:hasRegression a owl:ObjectProperty ;
+    rdfs:label "Has Regression"@en ;
+    rdfs:comment "Regression."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first evolution:EvaluationRun ;
+            rdf:rest ( evolution:Promotion ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/evolution> ;
+    rdfs:range evolution:Regression .
+
+evolution:hasRollback a owl:ObjectProperty ;
+    rdfs:label "Has Rollback"@en ;
+    rdfs:comment "Rollback."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first evolution:Promotion ;
+            rdf:rest ( <https://schema.example.org/se/core#Version> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/evolution> ;
+    rdfs:range evolution:Rollback .
+
+evolution:mergedFrom a owl:ObjectProperty ;
+    rdfs:label "Merged From"@en ;
+    rdfs:comment "Source roles."@en ;
+    rdfs:domain <https://schema.example.org/se/agent#Role> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/evolution> ;
+    rdfs:range <https://schema.example.org/se/agent#Role> .
+
+evolution:mutates a owl:ObjectProperty ;
+    rdfs:label "Mutates"@en ;
+    rdfs:comment "Target of mutation."@en ;
+    rdfs:domain evolution:Mutation ;
+    rdfs:isDefinedBy <https://schema.example.org/se/evolution> ;
+    rdfs:range <https://schema.example.org/se/core#KnowledgeObject> .
+
+evolution:outperforms a owl:ObjectProperty ;
+    rdfs:label "Outperforms"@en ;
+    rdfs:comment "Dominance result."@en ;
+    rdfs:domain evolution:CandidateVersion ;
+    rdfs:isDefinedBy <https://schema.example.org/se/evolution> ;
+    rdfs:range evolution:CandidateVersion .
+
+evolution:promotedTo a owl:ObjectProperty ;
+    rdfs:label "Promoted To"@en ;
+    rdfs:comment "Promoted version."@en ;
+    rdfs:domain evolution:CandidateVersion ;
+    rdfs:isDefinedBy <https://schema.example.org/se/evolution> ;
+    rdfs:range <https://schema.example.org/se/core#Version> .
+
+evolution:proposal a owl:ObjectProperty ;
+    rdfs:label "Proposal"@en ;
+    rdfs:comment "Governance proposal."@en ;
+    rdfs:domain evolution:Mutation ;
+    rdfs:isDefinedBy <https://schema.example.org/se/evolution> ;
+    rdfs:range <https://schema.example.org/se/governance#EvolutionProposal> .
+
+evolution:regressesOn a owl:ObjectProperty ;
+    rdfs:label "Regresses On"@en ;
+    rdfs:comment "Regression axis."@en ;
+    rdfs:domain evolution:CandidateVersion ;
+    rdfs:isDefinedBy <https://schema.example.org/se/evolution> ;
+    rdfs:range evolution:FitnessMetric .
+
+evolution:rolledBackTo a owl:ObjectProperty ;
+    rdfs:label "Rolled Back To"@en ;
+    rdfs:comment "Rollback target."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first evolution:CandidateVersion ;
+            rdf:rest ( <https://schema.example.org/se/core#KnowledgeObject> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/evolution> ;
+    rdfs:range <https://schema.example.org/se/core#Version> .
+
+evolution:splitFrom a owl:ObjectProperty ;
+    rdfs:label "Split From"@en ;
+    rdfs:comment "Source role."@en ;
+    rdfs:domain <https://schema.example.org/se/agent#Role> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/evolution> ;
+    rdfs:range <https://schema.example.org/se/agent#Role> .
+
+evolution:usesDataset a owl:ObjectProperty ;
+    rdfs:label "Uses Dataset"@en ;
+    rdfs:comment "Dataset."@en ;
+    rdfs:domain evolution:EvaluationRun ;
+    rdfs:isDefinedBy <https://schema.example.org/se/evolution> ;
+    rdfs:range evolution:EvaluationDataset .
+
+evolution:usesFeedback a owl:ObjectProperty ;
+    rdfs:label "Uses Feedback"@en ;
+    rdfs:comment "Feedback source."@en ;
+    rdfs:domain evolution:OptimizationExperiment ;
+    rdfs:isDefinedBy <https://schema.example.org/se/evolution> ;
+    rdfs:range evolution:FeedbackRecord .
+
+evolution:usesMetric a owl:ObjectProperty ;
+    rdfs:label "Uses Metric"@en ;
+    rdfs:comment "Metric."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first evolution:FitnessProfile ;
+            rdf:rest ( evolution:EvaluationRun ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/evolution> ;
+    rdfs:range evolution:FitnessMetric .
+
+evolution:usesOperator a owl:ObjectProperty ;
+    rdfs:label "Uses Operator"@en ;
+    rdfs:comment "Operator."@en ;
+    rdfs:domain evolution:Mutation ;
+    rdfs:isDefinedBy <https://schema.example.org/se/evolution> ;
+    rdfs:range evolution:MutationOperator .
+

@@ -1,0 +1,94 @@
+@prefix documentation: <https://schema.example.org/se/documentation#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+documentation:APIReference a owl:Class ;
+    rdfs:label "APIReference"@en ;
+    rdfs:comment "API reference."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/documentation> ;
+    rdfs:subClassOf documentation:DocumentationPage .
+
+documentation:ArchitectureDocument a owl:Class ;
+    rdfs:label "Architecture Document"@en ;
+    rdfs:comment "Architecture document."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/documentation> ;
+    rdfs:subClassOf documentation:DocumentationPage .
+
+documentation:CodeExample a owl:Class ;
+    rdfs:label "Code Example"@en ;
+    rdfs:comment "Example code."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/documentation> ;
+    rdfs:subClassOf <https://schema.example.org/se/knowledge#Example> .
+
+documentation:DecisionRecord a owl:Class ;
+    rdfs:label "Decision Record"@en ;
+    rdfs:comment "Published decision record."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/documentation> ;
+    rdfs:subClassOf <https://schema.example.org/se/architecture#ArchitecturalDecision> .
+
+documentation:DeploymentGuide a owl:Class ;
+    rdfs:label "Deployment Guide"@en ;
+    rdfs:comment "Deployment guide."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/documentation> ;
+    rdfs:subClassOf documentation:DocumentationPage .
+
+documentation:DeveloperGuide a owl:Class ;
+    rdfs:label "Developer Guide"@en ;
+    rdfs:comment "Developer guide."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/documentation> ;
+    rdfs:subClassOf documentation:DocumentationPage .
+
+documentation:DocumentationCoverage a owl:Class ;
+    rdfs:label "Documentation Coverage"@en ;
+    rdfs:comment "Coverage of artifacts by documentation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/documentation> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+documentation:DocumentationGeneration a owl:Class ;
+    rdfs:label "Documentation Generation"@en ;
+    rdfs:comment "Documentation generation activity/result."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/documentation> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+documentation:DocumentationSection a owl:Class ;
+    rdfs:label "Documentation Section"@en ;
+    rdfs:comment "Section of a page."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/documentation> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+documentation:DocumentationSet a owl:Class ;
+    rdfs:label "Documentation Set"@en ;
+    rdfs:comment "Collection of documentation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/documentation> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+documentation:Runbook a owl:Class ;
+    rdfs:label "Runbook"@en ;
+    rdfs:comment "Operational runbook."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/documentation> ;
+    rdfs:subClassOf documentation:DocumentationPage .
+
+documentation:TroubleshootingGuide a owl:Class ;
+    rdfs:label "Troubleshooting Guide"@en ;
+    rdfs:comment "Troubleshooting guide."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/documentation> ;
+    rdfs:subClassOf documentation:DocumentationPage .
+
+documentation:Tutorial a owl:Class ;
+    rdfs:label "Tutorial"@en ;
+    rdfs:comment "Tutorial."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/documentation> ;
+    rdfs:subClassOf documentation:DocumentationPage .
+
+documentation:UserGuide a owl:Class ;
+    rdfs:label "User Guide"@en ;
+    rdfs:comment "User guide."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/documentation> ;
+    rdfs:subClassOf documentation:DocumentationPage .
+
+documentation:DocumentationPage a owl:Class ;
+    rdfs:label "Documentation Page"@en ;
+    rdfs:comment "One documentation page."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/documentation> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+

@@ -1,0 +1,16 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://schema.example.org/se/formal> a owl:Ontology ;
+    rdfs:label "Formal contracts and verification"@en ;
+    dct:description "Model formal specifications, temporal properties, refinement, proofs, and counterexamples."@en ;
+    dct:title "Formal contracts and verification"@en ;
+    rdfs:comment "Model formal specifications, temporal properties, refinement, proofs, and counterexamples."@en ;
+    owl:imports <https://schema.example.org/se/contract>,
+        <https://schema.example.org/se/core>,
+        <https://schema.example.org/se/technology>,
+        <https://schema.example.org/se/test> ;
+    owl:versionIRI <https://schema.example.org/se/formal/1.0.0> ;
+    owl:versionInfo "1.0.0" .
+

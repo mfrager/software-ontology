@@ -1,0 +1,19 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix privacy: <https://schema.example.org/se/privacy#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+privacy:requestType a owl:DatatypeProperty ;
+    rdfs:label "Request Type"@en ;
+    rdfs:comment "Access, deletion, correction, export, or restriction."@en ;
+    rdfs:domain privacy:DataSubjectRequest ;
+    rdfs:isDefinedBy <https://schema.example.org/se/privacy> ;
+    rdfs:range xsd:string .
+
+privacy:retentionPeriod a owl:DatatypeProperty ;
+    rdfs:label "Retention Period"@en ;
+    rdfs:comment "Retention duration."@en ;
+    rdfs:domain privacy:RetentionRule ;
+    rdfs:isDefinedBy <https://schema.example.org/se/privacy> ;
+    rdfs:range xsd:duration .
+

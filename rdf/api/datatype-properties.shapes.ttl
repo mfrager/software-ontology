@@ -1,0 +1,42 @@
+@prefix api: <https://schema.example.org/se/api#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/api#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:operationIdPropertyShape a sh:NodeShape ;
+    rdfs:label "Operation Id property shape"@en ;
+    rdfs:comment "Checks values of api:operationId. Operation identifier."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path api:operationId ] ;
+    sh:targetSubjectsOf api:operationId .
+
+shape:paginationPropertyShape a sh:NodeShape ;
+    rdfs:label "Pagination property shape"@en ;
+    rdfs:comment "Checks values of api:pagination. Pagination behavior."@en ;
+    sh:property [ sh:datatype rdf:langString ;
+            sh:path api:pagination ] ;
+    sh:targetSubjectsOf api:pagination .
+
+shape:pathPropertyShape a sh:NodeShape ;
+    rdfs:label "Path property shape"@en ;
+    rdfs:comment "Checks values of api:path. URL path."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path api:path ] ;
+    sh:targetSubjectsOf api:path .
+
+shape:statusCodePropertyShape a sh:NodeShape ;
+    rdfs:label "Status Code property shape"@en ;
+    rdfs:comment "Checks values of api:statusCode. HTTP status."@en ;
+    sh:property [ sh:datatype xsd:integer ;
+            sh:path api:statusCode ] ;
+    sh:targetSubjectsOf api:statusCode .
+
+shape:timeoutPropertyShape a sh:NodeShape ;
+    rdfs:label "Timeout property shape"@en ;
+    rdfs:comment "Checks values of api:timeout. Timeout."@en ;
+    sh:property [ sh:datatype xsd:duration ;
+            sh:path api:timeout ] ;
+    sh:targetSubjectsOf api:timeout .
+

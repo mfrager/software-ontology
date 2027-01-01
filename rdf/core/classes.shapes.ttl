@@ -1,0 +1,262 @@
+@prefix core: <https://schema.example.org/se/core#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:AbstractionLevelShape a sh:NodeShape ;
+    rdfs:label "Abstraction Level class shape"@en ;
+    rdfs:comment "Checks label and description on core:AbstractionLevel instances."@en ;
+    sh:property [ sh:message "Every core:AbstractionLevel instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every core:AbstractionLevel instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass core:AbstractionLevel .
+
+shape:ArtifactShape a sh:NodeShape ;
+    rdfs:label "Artifact class shape"@en ;
+    rdfs:comment "Checks label and description on core:Artifact instances."@en ;
+    sh:property [ sh:message "Every core:Artifact instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every core:Artifact instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass core:Artifact .
+
+shape:CapabilityShape a sh:NodeShape ;
+    rdfs:label "Capability class shape"@en ;
+    rdfs:comment "Checks label and description on core:Capability instances."@en ;
+    sh:property [ sh:message "Every core:Capability instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every core:Capability instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass core:Capability .
+
+shape:CompositionRecipeShape a sh:NodeShape ;
+    rdfs:label "Composition Recipe class shape"@en ;
+    rdfs:comment "Checks label and description on core:CompositionRecipe instances."@en ;
+    sh:property [ sh:message "Every core:CompositionRecipe instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every core:CompositionRecipe instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass core:CompositionRecipe .
+
+shape:CompositionShape a sh:NodeShape ;
+    rdfs:label "Composition class shape"@en ;
+    rdfs:comment "Checks label and description on core:Composition instances."@en ;
+    sh:property [ sh:message "Every core:Composition instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every core:Composition instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass core:Composition .
+
+shape:ConstraintShape a sh:NodeShape ;
+    rdfs:label "Constraint class shape"@en ;
+    rdfs:comment "Checks label and description on core:Constraint instances."@en ;
+    sh:property [ sh:message "Every core:Constraint instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every core:Constraint instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass core:Constraint .
+
+shape:ContractShape a sh:NodeShape ;
+    rdfs:label "Contract class shape"@en ;
+    rdfs:comment "Checks label and description on core:Contract instances."@en ;
+    sh:property [ sh:message "Every core:Contract instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every core:Contract instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass core:Contract .
+
+shape:DependencyShape a sh:NodeShape ;
+    rdfs:label "Dependency class shape"@en ;
+    rdfs:comment "Checks label and description on core:Dependency instances."@en ;
+    sh:property [ sh:message "Every core:Dependency instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every core:Dependency instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass core:Dependency .
+
+shape:EngineeringDecisionShape a sh:NodeShape ;
+    rdfs:label "Engineering Decision class shape"@en ;
+    rdfs:comment "Checks label and description on core:EngineeringDecision instances."@en ;
+    sh:property [ sh:message "Every core:EngineeringDecision instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every core:EngineeringDecision instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass core:EngineeringDecision .
+
+shape:EngineeringDomainShape a sh:NodeShape ;
+    rdfs:label "Engineering Domain class shape"@en ;
+    rdfs:comment "Checks label and description on core:EngineeringDomain instances."@en ;
+    sh:property [ sh:message "Every core:EngineeringDomain instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every core:EngineeringDomain instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass core:EngineeringDomain .
+
+shape:ImplementationShape a sh:NodeShape ;
+    rdfs:label "Implementation class shape"@en ;
+    rdfs:comment "Checks label and description on core:Implementation instances."@en ;
+    sh:property [ sh:message "Every core:Implementation instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every core:Implementation instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass core:Implementation .
+
+shape:InterfaceShape a sh:NodeShape ;
+    rdfs:label "Interface class shape"@en ;
+    rdfs:comment "Checks label and description on core:Interface instances."@en ;
+    sh:property [ sh:message "Every core:Interface instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every core:Interface instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass core:Interface .
+
+shape:InvariantShape a sh:NodeShape ;
+    rdfs:label "Invariant class shape"@en ;
+    rdfs:comment "Checks label and description on core:Invariant instances."@en ;
+    sh:property [ sh:message "Every core:Invariant instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every core:Invariant instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass core:Invariant .
+
+shape:KnowledgeObjectShape a sh:NodeShape ;
+    rdfs:label "Knowledge Object class shape"@en ;
+    rdfs:comment "Checks label and description on core:KnowledgeObject instances."@en ;
+    sh:property [ sh:message "Every core:KnowledgeObject instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every core:KnowledgeObject instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass core:KnowledgeObject .
+
+shape:ParameterShape a sh:NodeShape ;
+    rdfs:label "Parameter class shape"@en ;
+    rdfs:comment "Checks label and description on core:Parameter instances."@en ;
+    sh:property [ sh:message "Every core:Parameter instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every core:Parameter instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass core:Parameter .
+
+shape:PortShape a sh:NodeShape ;
+    rdfs:label "Port class shape"@en ;
+    rdfs:comment "Checks label and description on core:Port instances."@en ;
+    sh:property [ sh:message "Every core:Port instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every core:Port instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass core:Port .
+
+shape:SpecVerifiedImplementationShape a sh:NodeShape ;
+    rdfs:label "VerifiedImplementationShape"@en ;
+    rdfs:comment "Specification shape for core:Implementation."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/test#VerificationEvidence> ;
+            sh:message "core:Implementation requires core:verifiedBy."@en ;
+            sh:minCount 1 ;
+            sh:path core:verifiedBy ] ;
+    sh:targetClass core:Implementation .
+
+shape:SpecificationShape a sh:NodeShape ;
+    rdfs:label "Specification class shape"@en ;
+    rdfs:comment "Checks label and description on core:Specification instances."@en ;
+    sh:property [ sh:message "Every core:Specification instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every core:Specification instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass core:Specification .
+
+shape:TemplateShape a sh:NodeShape ;
+    rdfs:label "Template class shape"@en ;
+    rdfs:comment "Checks label and description on core:Template instances."@en ;
+    sh:property [ sh:message "Every core:Template instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every core:Template instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass core:Template .
+
+shape:VersionShape a sh:NodeShape ;
+    rdfs:label "Version class shape"@en ;
+    rdfs:comment "Checks label and description on core:Version instances."@en ;
+    sh:property [ sh:message "Every core:Version instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every core:Version instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass core:Version .
+

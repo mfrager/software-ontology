@@ -1,0 +1,90 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix search: <https://schema.example.org/se/search#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/search#> .
+
+shape:chunkedByPropertyShape a sh:NodeShape ;
+    rdfs:label "Chunked By property shape"@en ;
+    rdfs:comment "Checks values of search:chunkedBy. Chunking strategy."@en ;
+    sh:property [ sh:class search:ChunkingStrategy ;
+            sh:path search:chunkedBy ] ;
+    sh:targetSubjectsOf search:chunkedBy .
+
+shape:hasChunkPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Chunk property shape"@en ;
+    rdfs:comment "Checks values of search:hasChunk. Chunk of content."@en ;
+    sh:property [ sh:class search:Chunk ;
+            sh:path search:hasChunk ] ;
+    sh:targetSubjectsOf search:hasChunk .
+
+shape:hasFacetPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Facet property shape"@en ;
+    rdfs:comment "Checks values of search:hasFacet. Facet."@en ;
+    sh:property [ sh:class search:Facet ;
+            sh:path search:hasFacet ] ;
+    sh:targetSubjectsOf search:hasFacet .
+
+shape:hasGoldenQuerySetPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Golden Query Set property shape"@en ;
+    rdfs:comment "Checks values of search:hasGoldenQuerySet. Golden queries."@en ;
+    sh:property [ sh:class search:GoldenQuerySet ;
+            sh:path search:hasGoldenQuerySet ] ;
+    sh:targetSubjectsOf search:hasGoldenQuerySet .
+
+shape:hasIndexedFieldPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Indexed Field property shape"@en ;
+    rdfs:comment "Checks values of search:hasIndexedField. Indexed field."@en ;
+    sh:property [ sh:class search:IndexedField ;
+            sh:path search:hasIndexedField ] ;
+    sh:targetSubjectsOf search:hasIndexedField .
+
+shape:hasRankingRulePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Ranking Rule property shape"@en ;
+    rdfs:comment "Checks values of search:hasRankingRule. Ranking rule."@en ;
+    sh:property [ sh:class search:RankingRule ;
+            sh:path search:hasRankingRule ] ;
+    sh:targetSubjectsOf search:hasRankingRule .
+
+shape:hasSynonymSetPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Synonym Set property shape"@en ;
+    rdfs:comment "Checks values of search:hasSynonymSet. Synonym set."@en ;
+    sh:property [ sh:class search:SynonymSet ;
+            sh:path search:hasSynonymSet ] ;
+    sh:targetSubjectsOf search:hasSynonymSet .
+
+shape:inPipelinePropertyShape a sh:NodeShape ;
+    rdfs:label "In Pipeline property shape"@en ;
+    rdfs:comment "Checks values of search:inPipeline. Pipeline membership."@en ;
+    sh:property [ sh:class search:RetrievalPipeline ;
+            sh:path search:inPipeline ] ;
+    sh:targetSubjectsOf search:inPipeline .
+
+shape:indexesDocumentPropertyShape a sh:NodeShape ;
+    rdfs:label "Indexes Document property shape"@en ;
+    rdfs:comment "Checks values of search:indexesDocument. Indexed content."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/source#Source> ] [ sh:class <https://schema.example.org/se/documentation#DocumentationPage> ] [ sh:class <https://schema.example.org/se/core#KnowledgeObject> ] ) ;
+            sh:path search:indexesDocument ] ;
+    sh:targetSubjectsOf search:indexesDocument .
+
+shape:judgedRelevantPropertyShape a sh:NodeShape ;
+    rdfs:label "Judged Relevant property shape"@en ;
+    rdfs:comment "Checks values of search:judgedRelevant. Judged item."@en ;
+    sh:property [ sh:or ( [ sh:class search:QueryResult ] [ sh:class <https://schema.example.org/se/core#KnowledgeObject> ] ) ;
+            sh:path search:judgedRelevant ] ;
+    sh:targetSubjectsOf search:judgedRelevant .
+
+shape:rerankedByPropertyShape a sh:NodeShape ;
+    rdfs:label "Reranked By property shape"@en ;
+    rdfs:comment "Checks values of search:rerankedBy. Reranker."@en ;
+    sh:property [ sh:class search:Reranker ;
+            sh:path search:rerankedBy ] ;
+    sh:targetSubjectsOf search:rerankedBy .
+
+shape:retrievedByPropertyShape a sh:NodeShape ;
+    rdfs:label "Retrieved By property shape"@en ;
+    rdfs:comment "Checks values of search:retrievedBy. Retrieved by."@en ;
+    sh:property [ sh:or ( [ sh:class search:RetrievalPipeline ] [ sh:class search:SearchQuery ] ) ;
+            sh:path search:retrievedBy ] ;
+    sh:targetSubjectsOf search:retrievedBy .
+

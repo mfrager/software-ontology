@@ -1,0 +1,94 @@
+@prefix experiment: <https://schema.example.org/se/experiment#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+experiment:Assignment a owl:Class ;
+    rdfs:label "Assignment"@en ;
+    rdfs:comment "Assignment of a subject to a variant."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/experiment> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+experiment:CanaryRelease a owl:Class ;
+    rdfs:label "Canary Release"@en ;
+    rdfs:comment "Small early release to a limited audience."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/experiment> ;
+    rdfs:subClassOf experiment:Rollout .
+
+experiment:ConfigurationSpace a owl:Class ;
+    rdfs:label "Configuration Space"@en ;
+    rdfs:comment "Set of allowed configurations."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/experiment> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+experiment:Experiment a owl:Class ;
+    rdfs:label "Experiment"@en ;
+    rdfs:comment "Controlled comparison of variants."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/experiment> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Specification> .
+
+experiment:ExperimentVariant a owl:Class ;
+    rdfs:label "Experiment Variant"@en ;
+    rdfs:comment "One treatment in an experiment."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/experiment> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+experiment:ExposureRecord a owl:Class ;
+    rdfs:label "Exposure Record"@en ;
+    rdfs:comment "Record that a subject saw a variant."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/experiment> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+experiment:FeatureConstraint a owl:Class ;
+    rdfs:label "Feature Constraint"@en ;
+    rdfs:comment "Constraint between features."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/experiment> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+experiment:FeatureFlag a owl:Class ;
+    rdfs:label "Feature Flag"@en ;
+    rdfs:comment "Named switch that controls behavior at runtime."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/experiment> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Parameter> .
+
+experiment:FeatureModel a owl:Class ;
+    rdfs:label "Feature Model"@en ;
+    rdfs:comment "Model of features and constraints in a product line."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/experiment> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Specification> .
+
+experiment:FlagRule a owl:Class ;
+    rdfs:label "Flag Rule"@en ;
+    rdfs:comment "Rule that decides a flag value for a context."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/experiment> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+experiment:GuardrailMetric a owl:Class ;
+    rdfs:label "Guardrail Metric"@en ;
+    rdfs:comment "Metric that must not worsen."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/experiment> ;
+    rdfs:subClassOf experiment:ExperimentMetric .
+
+experiment:TargetSegment a owl:Class ;
+    rdfs:label "Target Segment"@en ;
+    rdfs:comment "Group that receives a variant or rollout."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/experiment> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+experiment:ValidConfiguration a owl:Class ;
+    rdfs:label "Valid Configuration"@en ;
+    rdfs:comment "One allowed configuration."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/experiment> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+experiment:ExperimentMetric a owl:Class ;
+    rdfs:label "Experiment Metric"@en ;
+    rdfs:comment "Metric used to judge an experiment."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/experiment> ;
+    rdfs:subClassOf <https://schema.example.org/se/bi#Metric> .
+
+experiment:Rollout a owl:Class ;
+    rdfs:label "Rollout"@en ;
+    rdfs:comment "Gradual release of a feature."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/experiment> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+

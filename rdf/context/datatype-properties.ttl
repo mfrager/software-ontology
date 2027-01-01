@@ -1,0 +1,150 @@
+@prefix context: <https://schema.example.org/se/context#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+context:budgetAllocation a owl:DatatypeProperty ;
+    rdfs:label "Budget Allocation"@en ;
+    rdfs:comment "Allocated budget."@en ;
+    rdfs:domain context:RecursiveInvestigation ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:range xsd:integer .
+
+context:conflictCount a owl:DatatypeProperty ;
+    rdfs:label "Conflict Count"@en ;
+    rdfs:comment "Detected conflicts."@en ;
+    rdfs:domain context:ContextPackage ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:range xsd:integer .
+
+context:contextCost a owl:DatatypeProperty ;
+    rdfs:label "Context Cost"@en ;
+    rdfs:comment "Cost value."@en ;
+    rdfs:domain context:TokenAccountingRecord ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:range xsd:decimal .
+
+context:createdAt a owl:DatatypeProperty ;
+    rdfs:label "Created At"@en ;
+    rdfs:comment "Creation time."@en ;
+    rdfs:domain context:ContextPackage ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:range xsd:dateTime .
+
+context:evidenceCoverage a owl:DatatypeProperty ;
+    rdfs:label "Evidence Coverage"@en ;
+    rdfs:comment "Evidence coverage."@en ;
+    rdfs:domain context:ContextPackage ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:range xsd:decimal .
+
+context:expiresAt a owl:DatatypeProperty ;
+    rdfs:label "Expires At"@en ;
+    rdfs:comment "Expiry time."@en ;
+    rdfs:domain context:ContextPackage ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:range xsd:dateTime .
+
+context:inputTokenCount a owl:DatatypeProperty ;
+    rdfs:label "Input Token Count"@en ;
+    rdfs:comment "Input tokens."@en ;
+    rdfs:domain context:TokenAccountingRecord ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:range xsd:integer .
+
+context:mandatoryCoverage a owl:DatatypeProperty ;
+    rdfs:label "Mandatory Coverage"@en ;
+    rdfs:comment "Required coverage."@en ;
+    rdfs:domain context:ContextPackage ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:range xsd:decimal .
+
+context:mergeOperation a owl:DatatypeProperty ;
+    rdfs:label "Merge Operation"@en ;
+    rdfs:comment "How child results merge."@en ;
+    rdfs:domain context:RecursiveInvestigation ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:range rdf:langString .
+
+context:outputTokenCount a owl:DatatypeProperty ;
+    rdfs:label "Output Token Count"@en ;
+    rdfs:comment "Output tokens."@en ;
+    rdfs:domain context:TokenAccountingRecord ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:range xsd:integer .
+
+context:recursionDepth a owl:DatatypeProperty ;
+    rdfs:label "Recursion Depth"@en ;
+    rdfs:comment "Current depth."@en ;
+    rdfs:domain context:RecursiveInvestigation ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:range xsd:integer .
+
+context:retrievalQuery a owl:DatatypeProperty ;
+    rdfs:label "Retrieval Query"@en ;
+    rdfs:comment "Query text or query resource."@en ;
+    rdfs:domain context:RetrievalStep ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:range xsd:string .
+
+context:retrievalScore a owl:DatatypeProperty ;
+    rdfs:label "Retrieval Score"@en ;
+    rdfs:comment "Relevance score."@en ;
+    rdfs:domain context:RetrievalStep ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:range xsd:decimal .
+
+context:selected a owl:DatatypeProperty ;
+    rdfs:label "Selected"@en ;
+    rdfs:comment "Selection result."@en ;
+    rdfs:domain context:RetrievalStep ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:range xsd:boolean .
+
+context:staleness a owl:DatatypeProperty ;
+    rdfs:label "Staleness"@en ;
+    rdfs:comment "Staleness."@en ;
+    rdfs:domain context:ContextPackage ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:range rdfs:Literal .
+
+context:sufficiencyScore a owl:DatatypeProperty ;
+    rdfs:label "Sufficiency Score"@en ;
+    rdfs:comment "Sufficiency score."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first context:ContextPackage ;
+            rdf:rest ( context:ContextSufficiencyAssessment ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:range xsd:decimal .
+
+context:taskId a owl:DatatypeProperty ;
+    rdfs:label "Task Id"@en ;
+    rdfs:comment "Task identifier."@en ;
+    rdfs:domain context:ContextPackage ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:range xsd:string .
+
+context:terminationCondition a owl:DatatypeProperty ;
+    rdfs:label "Termination Condition"@en ;
+    rdfs:comment "Stop condition."@en ;
+    rdfs:domain context:RecursiveInvestigation ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:range rdf:langString .
+
+context:tokenBudget a owl:DatatypeProperty ;
+    rdfs:label "Token Budget"@en ;
+    rdfs:comment "Token budget."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first context:ContextPackage ;
+            rdf:rest ( context:ContextBudget ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:range xsd:integer .
+
+context:tokenCount a owl:DatatypeProperty ;
+    rdfs:label "Token Count"@en ;
+    rdfs:comment "Total tokens."@en ;
+    rdfs:domain context:TokenAccountingRecord ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:range xsd:integer .
+

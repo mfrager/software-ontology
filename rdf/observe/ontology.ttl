@@ -1,0 +1,17 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://schema.example.org/se/observe> a owl:Ontology ;
+    rdfs:label "Observability"@en ;
+    dct:description "Logs, metrics, traces, alerts, SLOs"@en ;
+    dct:title "Observability"@en ;
+    rdfs:comment "Logs, metrics, traces, alerts, SLOs"@en ;
+    owl:imports <https://schema.example.org/se/bi>,
+        <https://schema.example.org/se/code>,
+        <https://schema.example.org/se/contract>,
+        <https://schema.example.org/se/core>,
+        <https://schema.example.org/se/runtime> ;
+    owl:versionIRI <https://schema.example.org/se/observe/1.0.0> ;
+    owl:versionInfo "1.0.0" .
+

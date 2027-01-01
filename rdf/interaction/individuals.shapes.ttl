@@ -1,0 +1,17 @@
+@prefix interaction: <https://schema.example.org/se/interaction#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/interaction#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:InteractionPatternIndividualShape a sh:NodeShape ;
+    rdfs:label "Interaction Pattern individual shape"@en ;
+    rdfs:comment "Checks label and description on interaction:InteractionPattern individuals."@en ;
+    sh:property [ sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass interaction:InteractionPattern .
+

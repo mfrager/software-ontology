@@ -1,0 +1,156 @@
+@prefix ex: <https://schema.example.org/examples/knowledge#> .
+@prefix knowledge: <https://schema.example.org/se/knowledge#> .
+@prefix ns1: <https://schema.example.org/se/test#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:ex10_Example a knowledge:Example ;
+    rdfs:label "Example Example"@en ;
+    rdfs:comment "Example instance of knowledge:Example."@en ;
+    knowledge:illustrates ex:ex24_KnowledgeObject .
+
+ex:ex11_Explanation a knowledge:Explanation ;
+    rdfs:label "Example Explanation"@en ;
+    rdfs:comment "Example instance of knowledge:Explanation."@en .
+
+ex:ex12_Fact a knowledge:Fact ;
+    rdfs:label "Example Fact"@en ;
+    rdfs:comment "Example instance of knowledge:Fact."@en .
+
+ex:ex13_Guideline a knowledge:Guideline ;
+    rdfs:label "Example Guideline"@en ;
+    rdfs:comment "Example instance of knowledge:Guideline."@en .
+
+ex:ex14_Heuristic a knowledge:Heuristic ;
+    rdfs:label "Example Heuristic"@en ;
+    rdfs:comment "Example instance of knowledge:Heuristic."@en .
+
+ex:ex15_Limitation a knowledge:Limitation ;
+    rdfs:label "Example Limitation"@en ;
+    rdfs:comment "Example instance of knowledge:Limitation."@en .
+
+ex:ex16_OpenQuestion a knowledge:OpenQuestion ;
+    rdfs:label "Example Open Question"@en ;
+    rdfs:comment "Example instance of knowledge:OpenQuestion."@en .
+
+ex:ex18_Principle a knowledge:Principle ;
+    rdfs:label "Example Principle"@en ;
+    rdfs:comment "Example instance of knowledge:Principle."@en .
+
+ex:ex19_Recommendation a knowledge:Recommendation ;
+    rdfs:label "Example Recommendation"@en ;
+    rdfs:comment "Example instance of knowledge:Recommendation."@en .
+
+ex:ex1_AntiPattern a knowledge:AntiPattern ;
+    rdfs:label "Example Anti Pattern"@en ;
+    rdfs:comment "Example instance of knowledge:AntiPattern."@en .
+
+ex:ex20_ResearchFinding a knowledge:ResearchFinding ;
+    rdfs:label "Example Research Finding"@en ;
+    rdfs:comment "Example instance of knowledge:ResearchFinding."@en .
+
+ex:ex21_Rule a knowledge:Rule ;
+    rdfs:label "Example Rule"@en ;
+    rdfs:comment "Example instance of knowledge:Rule."@en ;
+    knowledge:constrains ex:ex24_KnowledgeObject .
+
+ex:ex22_Term a knowledge:Term ;
+    rdfs:label "Example Term"@en ;
+    rdfs:comment "Example instance of knowledge:Term."@en .
+
+ex:ex23_Tradeoff a knowledge:Tradeoff ;
+    rdfs:label "Example Tradeoff"@en ;
+    rdfs:comment "Example instance of knowledge:Tradeoff."@en .
+
+ex:ex2_ArchitecturePattern a knowledge:ArchitecturePattern ;
+    rdfs:label "Example Architecture Pattern"@en ;
+    rdfs:comment "Example instance of knowledge:ArchitecturePattern."@en .
+
+ex:ex3_Assumption a knowledge:Assumption ;
+    rdfs:label "Example Assumption"@en ;
+    rdfs:comment "Example instance of knowledge:Assumption."@en .
+
+ex:ex6_CounterExample a knowledge:CounterExample ;
+    rdfs:label "Example Counter Example"@en ;
+    rdfs:comment "Example instance of knowledge:CounterExample."@en .
+
+ex:ex7_Decision a knowledge:Decision ;
+    rdfs:label "Example Decision"@en ;
+    rdfs:comment "Example instance of knowledge:Decision."@en .
+
+ex:ex8_Definition a knowledge:Definition ;
+    rdfs:label "Example Definition"@en ;
+    rdfs:comment "Example instance of knowledge:Definition."@en .
+
+ex:ex9_Documentation a knowledge:Documentation ;
+    rdfs:label "Example Documentation"@en ;
+    rdfs:comment "Example instance of knowledge:Documentation."@en .
+
+ex:ex17_Pattern a knowledge:Pattern ;
+    rdfs:label "Example Pattern"@en ;
+    rdfs:comment "Example instance of knowledge:Pattern."@en .
+
+ex:ex25_Agent a prov:Agent ;
+    rdfs:label "Example Agent"@en ;
+    rdfs:comment "Example instance of prov:Agent."@en .
+
+ex:ex26_Activity a prov:Activity ;
+    rdfs:label "Example Activity"@en ;
+    rdfs:comment "Example instance of prov:Activity."@en .
+
+ex:ex27_Interval a prov:Interval ;
+    rdfs:label "Example Interval"@en ;
+    rdfs:comment "Example instance of prov:Interval."@en .
+
+ex:ex29_VerificationEvidence a ns1:VerificationEvidence ;
+    rdfs:label "Example Verification Evidence"@en ;
+    rdfs:comment "Example instance of test:VerificationEvidence."@en ;
+    ns1:actualOutcome "Example text"@en ;
+    ns1:artifactVersion ex:ex28_Version ;
+    ns1:testedConfiguration ex:ex30_TestedConfiguration ;
+    ns1:timestamp "2026-01-01T00:00:00+00:00"^^xsd:dateTime .
+
+ex:ex30_TestedConfiguration a ns1:TestedConfiguration ;
+    rdfs:label "Example Tested Configuration"@en ;
+    rdfs:comment "Example instance of test:TestedConfiguration."@en .
+
+ex:ex28_Version a <https://schema.example.org/se/core#Version> ;
+    rdfs:label "Example Version"@en ;
+    rdfs:comment "Example instance of core:Version."@en .
+
+ex:ex4_Claim a knowledge:Claim ;
+    rdfs:label "Example Claim"@en ;
+    rdfs:comment "Example instance of knowledge:Claim."@en ;
+    knowledge:assertedBy ex:ex25_Agent ;
+    knowledge:contradicts ex:ex4_Claim ;
+    knowledge:disputedBy ex:ex4_Claim ;
+    knowledge:inferredBy ex:ex26_Activity ;
+    knowledge:supports ex:ex4_Claim ;
+    knowledge:verifiedBy ex:ex29_VerificationEvidence .
+
+ex:ex5_Concept a knowledge:Concept ;
+    rdfs:label "Example Concept"@en ;
+    rdfs:comment "Example instance of knowledge:Concept."@en ;
+    knowledge:broaderThan ex:ex5_Concept ;
+    knowledge:generalizes ex:ex5_Concept ;
+    knowledge:narrowerThan ex:ex5_Concept ;
+    knowledge:specializes ex:ex5_Concept .
+
+ex:ex24_KnowledgeObject a <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:label "Example Knowledge Object"@en ;
+    rdfs:comment "Example instance of core:KnowledgeObject."@en ;
+    knowledge:applicableTo ex:ex24_KnowledgeObject ;
+    knowledge:basedOn ex:ex24_KnowledgeObject ;
+    knowledge:defines ex:ex24_KnowledgeObject ;
+    knowledge:describes ex:ex24_KnowledgeObject ;
+    knowledge:exemplifies ex:ex17_Pattern ;
+    knowledge:explains ex:ex24_KnowledgeObject ;
+    knowledge:hasPart ex:ex24_KnowledgeObject ;
+    knowledge:motivates ex:ex24_KnowledgeObject ;
+    knowledge:notApplicableTo ex:ex24_KnowledgeObject ;
+    knowledge:requires ex:ex24_KnowledgeObject ;
+    knowledge:supersedes ex:ex24_KnowledgeObject ;
+    knowledge:validDuring ex:ex27_Interval ;
+    knowledge:validForVersion ex:ex28_Version .
+

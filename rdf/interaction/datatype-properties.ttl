@@ -1,0 +1,26 @@
+@prefix interaction: <https://schema.example.org/se/interaction#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+interaction:hasBehavior a owl:DatatypeProperty ;
+    rdfs:label "Has Behavior"@en ;
+    rdfs:comment "Interaction behavior."@en ;
+    rdfs:domain interaction:State ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> ;
+    rdfs:range rdf:langString .
+
+interaction:hasConcurrencyBehavior a owl:DatatypeProperty ;
+    rdfs:label "Has Concurrency Behavior"@en ;
+    rdfs:comment "Concurrency behavior."@en ;
+    rdfs:domain interaction:InteractionPattern ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> ;
+    rdfs:range rdf:langString .
+
+interaction:hasFailureMode a owl:DatatypeProperty ;
+    rdfs:label "Has Failure Mode"@en ;
+    rdfs:comment "Failure mode."@en ;
+    rdfs:domain interaction:InteractionPattern ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> ;
+    rdfs:range rdf:langString .
+

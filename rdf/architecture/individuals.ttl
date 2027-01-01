@@ -1,0 +1,124 @@
+@prefix architecture: <https://schema.example.org/se/architecture#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+architecture:APIGateway a owl:NamedIndividual,
+        architecture:ArchitecturePattern ;
+    rdfs:label "APIGateway"@en ;
+    rdfs:comment "Architecture pattern: APIGateway."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> .
+
+architecture:ActorModel a owl:NamedIndividual,
+        architecture:ArchitecturePattern ;
+    rdfs:label "Actor Model"@en ;
+    rdfs:comment "Architecture pattern: Actor Model."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> .
+
+architecture:BackendForFrontend a owl:NamedIndividual,
+        architecture:ArchitecturePattern ;
+    rdfs:label "Backend For Frontend"@en ;
+    rdfs:comment "Architecture pattern: Backend For Frontend."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> .
+
+architecture:CQRS a owl:NamedIndividual,
+        architecture:ArchitecturePattern ;
+    rdfs:label "CQRS"@en ;
+    rdfs:comment "Architecture pattern: CQRS."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> .
+
+architecture:CleanArchitecture a owl:NamedIndividual,
+        architecture:ArchitecturePattern ;
+    rdfs:label "Clean Architecture"@en ;
+    rdfs:comment "Architecture pattern: Clean Architecture."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> .
+
+architecture:DataOrientedArchitecture a owl:NamedIndividual,
+        architecture:ArchitecturePattern ;
+    rdfs:label "Data Oriented Architecture"@en ;
+    rdfs:comment "Architecture pattern: Data Oriented Architecture."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> .
+
+architecture:EventDrivenArchitecture a owl:NamedIndividual,
+        architecture:ArchitecturePattern ;
+    rdfs:label "Event Driven Architecture"@en ;
+    rdfs:comment "Architecture pattern: Event Driven Architecture."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> .
+
+architecture:EventSourcing a owl:NamedIndividual,
+        architecture:ArchitecturePattern ;
+    rdfs:label "Event Sourcing"@en ;
+    rdfs:comment "Architecture pattern: Event Sourcing."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> .
+
+architecture:FunctionalCoreImperativeShell a owl:NamedIndividual,
+        architecture:ArchitecturePattern ;
+    rdfs:label "Functional Core Imperative Shell"@en ;
+    rdfs:comment "Architecture pattern: Functional Core Imperative Shell."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> .
+
+architecture:HexagonalArchitecture a owl:NamedIndividual,
+        architecture:ArchitecturePattern ;
+    rdfs:label "Hexagonal Architecture"@en ;
+    rdfs:comment "Architecture pattern: Hexagonal Architecture."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> .
+
+architecture:LayeredArchitecture a owl:NamedIndividual,
+        architecture:ArchitecturePattern ;
+    rdfs:label "Layered Architecture"@en ;
+    rdfs:comment "Architecture pattern: Layered Architecture."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> .
+
+architecture:Microservices a owl:NamedIndividual,
+        architecture:ArchitecturePattern ;
+    rdfs:label "Microservices"@en ;
+    rdfs:comment "Architecture pattern: Microservices."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> .
+
+architecture:ModularMonolith a owl:NamedIndividual,
+        architecture:ArchitecturePattern ;
+    rdfs:label "Modular Monolith"@en ;
+    rdfs:comment "Architecture pattern: Modular Monolith."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> .
+
+architecture:MultiTenantArchitecture a owl:NamedIndividual,
+        architecture:ArchitecturePattern ;
+    rdfs:label "Multi Tenant Architecture"@en ;
+    rdfs:comment "Architecture pattern: Multi Tenant Architecture."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> .
+
+architecture:OutboxPattern a owl:NamedIndividual,
+        architecture:ArchitecturePattern ;
+    rdfs:label "Outbox Pattern"@en ;
+    rdfs:comment "Architecture pattern: Outbox Pattern."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> .
+
+architecture:PluginArchitecture a owl:NamedIndividual,
+        architecture:ArchitecturePattern ;
+    rdfs:label "Plugin Architecture"@en ;
+    rdfs:comment "Architecture pattern: Plugin Architecture."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> .
+
+architecture:RepositoryPattern a owl:NamedIndividual,
+        architecture:ArchitecturePattern ;
+    rdfs:label "Repository Pattern"@en ;
+    rdfs:comment "Architecture pattern: Repository Pattern."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> .
+
+architecture:Saga a owl:NamedIndividual,
+        architecture:ArchitecturePattern ;
+    rdfs:label "Saga"@en ;
+    rdfs:comment "Architecture pattern: Saga."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> .
+
+architecture:StranglerMigration a owl:NamedIndividual,
+        architecture:ArchitecturePattern ;
+    rdfs:label "Strangler Migration"@en ;
+    rdfs:comment "Architecture pattern: Strangler Migration."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> .
+
+architecture:UnitOfWork a owl:NamedIndividual,
+        architecture:ArchitecturePattern ;
+    rdfs:label "Unit Of Work"@en ;
+    rdfs:comment "Architecture pattern: Unit Of Work."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> .
+

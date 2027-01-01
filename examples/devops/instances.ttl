@@ -1,0 +1,215 @@
+@prefix devops: <https://schema.example.org/se/devops#> .
+@prefix ex: <https://schema.example.org/examples/devops#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:ex13_EnvironmentPromotion a devops:EnvironmentPromotion ;
+    rdfs:label "Example Environment Promotion"@en ;
+    rdfs:comment "Example instance of devops:EnvironmentPromotion."@en ;
+    devops:fromEnvironment ex:ex37_Environment ;
+    devops:promotesArtifact ex:ex3_BuildArtifact ;
+    devops:toEnvironment ex:ex37_Environment .
+
+ex:ex14_GitOpsSync a devops:GitOpsSync ;
+    rdfs:label "Example Git Ops Sync"@en ;
+    rdfs:comment "Example instance of devops:GitOpsSync."@en ;
+    devops:syncsRepository ex:ex41_Repository .
+
+ex:ex19_IaCTemplate a devops:IaCTemplate ;
+    rdfs:label "Example Ia CTemplate"@en ;
+    rdfs:comment "Example instance of devops:IaCTemplate."@en ;
+    devops:usesIaCModule ex:ex15_IaCModule .
+
+ex:ex1_ArtifactPromotion a devops:ArtifactPromotion ;
+    rdfs:label "Example Artifact Promotion"@en ;
+    rdfs:comment "Example instance of devops:ArtifactPromotion."@en .
+
+ex:ex23_PipelineRun a devops:PipelineRun ;
+    rdfs:label "Example Pipeline Run"@en ;
+    rdfs:comment "Example instance of devops:PipelineRun."@en ;
+    devops:checksOutSource ex:ex32_SourceCheckout ;
+    devops:pipelineRunStatus "example"^^xsd:string ;
+    devops:runsPipeline ex:ex20_Pipeline .
+
+ex:ex2_Build a devops:Build ;
+    rdfs:label "Example Build"@en ;
+    rdfs:comment "Example instance of devops:Build."@en ;
+    devops:producedArtifact ex:ex3_BuildArtifact ;
+    devops:usesBuildCache ex:ex4_BuildCache ;
+    devops:usesBuildEnvironment ex:ex5_BuildEnvironment .
+
+ex:ex40_Project a <https://schema.example.org/se/delivery#Project> ;
+    rdfs:label "Example Project"@en ;
+    rdfs:comment "Example instance of delivery:Project."@en ;
+    devops:hasReleaseTrain ex:ex29_ReleaseTrain .
+
+ex:ex10_DeploymentStage a devops:DeploymentStage ;
+    rdfs:label "Example Deployment Stage"@en ;
+    rdfs:comment "Example instance of devops:DeploymentStage."@en .
+
+ex:ex11_DriftDetection a devops:DriftDetection ;
+    rdfs:label "Example Drift Detection"@en ;
+    rdfs:comment "Example instance of devops:DriftDetection."@en ;
+    devops:detectedDrift ex:ex12_DriftFinding .
+
+ex:ex12_DriftFinding a devops:DriftFinding ;
+    rdfs:label "Example Drift Finding"@en ;
+    rdfs:comment "Example instance of devops:DriftFinding."@en ;
+    devops:driftResource ex:ex36_InfrastructureResource .
+
+ex:ex15_IaCModule a devops:IaCModule ;
+    rdfs:label "Example Ia CModule"@en ;
+    rdfs:comment "Example instance of devops:IaCModule."@en .
+
+ex:ex16_IaCPlan a devops:IaCPlan ;
+    rdfs:label "Example Ia CPlan"@en ;
+    rdfs:comment "Example instance of devops:IaCPlan."@en ;
+    devops:planAppliesTo ex:ex36_InfrastructureResource .
+
+ex:ex17_IaCStack a devops:IaCStack ;
+    rdfs:label "Example Ia CStack"@en ;
+    rdfs:comment "Example instance of devops:IaCStack."@en ;
+    devops:hasDriftDetection ex:ex11_DriftDetection ;
+    devops:hasIaCPlan ex:ex16_IaCPlan ;
+    devops:hasIaCState ex:ex18_IaCState .
+
+ex:ex18_IaCState a devops:IaCState ;
+    rdfs:label "Example Ia CState"@en ;
+    rdfs:comment "Example instance of devops:IaCState."@en .
+
+ex:ex20_Pipeline a devops:Pipeline ;
+    rdfs:label "Example Pipeline"@en ;
+    rdfs:comment "Example instance of devops:Pipeline."@en ;
+    devops:hasDeploymentStage ex:ex10_DeploymentStage ;
+    devops:hasPipelinePolicy ex:ex22_PipelinePolicy ;
+    devops:hasQualityGate ex:ex28_QualityGate ;
+    devops:hasStage ex:ex24_PipelineStage ;
+    devops:hasTestStage ex:ex33_TestStage ;
+    devops:hasTrigger ex:ex26_PipelineTrigger ;
+    devops:hasVariable ex:ex27_PipelineVariable ;
+    devops:usesConfigAsCode ex:ex9_ConfigAsCode .
+
+ex:ex22_PipelinePolicy a devops:PipelinePolicy ;
+    rdfs:label "Example Pipeline Policy"@en ;
+    rdfs:comment "Example instance of devops:PipelinePolicy."@en .
+
+ex:ex24_PipelineStage a devops:PipelineStage ;
+    rdfs:label "Example Pipeline Stage"@en ;
+    rdfs:comment "Example instance of devops:PipelineStage."@en ;
+    devops:hasJob ex:ex21_PipelineJob ;
+    devops:stageOrder 1 .
+
+ex:ex25_PipelineStep a devops:PipelineStep ;
+    rdfs:label "Example Pipeline Step"@en ;
+    rdfs:comment "Example instance of devops:PipelineStep."@en .
+
+ex:ex26_PipelineTrigger a devops:PipelineTrigger ;
+    rdfs:label "Example Pipeline Trigger"@en ;
+    rdfs:comment "Example instance of devops:PipelineTrigger."@en ;
+    devops:triggeredByCommit ex:ex39_Commit ;
+    devops:triggeredByPullRequest ex:ex42_PullRequest ;
+    devops:triggeredBySchedule "example"^^xsd:string .
+
+ex:ex27_PipelineVariable a devops:PipelineVariable ;
+    rdfs:label "Example Pipeline Variable"@en ;
+    rdfs:comment "Example instance of devops:PipelineVariable."@en .
+
+ex:ex28_QualityGate a devops:QualityGate ;
+    rdfs:label "Example Quality Gate"@en ;
+    rdfs:comment "Example instance of devops:QualityGate."@en ;
+    devops:gateCondition ex:ex38_Constraint .
+
+ex:ex29_ReleaseTrain a devops:ReleaseTrain ;
+    rdfs:label "Example Release Train"@en ;
+    rdfs:comment "Example instance of devops:ReleaseTrain."@en ;
+    devops:containsRelease ex:ex35_Release .
+
+ex:ex30_RollbackAction a devops:RollbackAction ;
+    rdfs:label "Example Rollback Action"@en ;
+    rdfs:comment "Example instance of devops:RollbackAction."@en .
+
+ex:ex31_SecretReference a devops:SecretReference ;
+    rdfs:label "Example Secret Reference"@en ;
+    rdfs:comment "Example instance of devops:SecretReference."@en .
+
+ex:ex32_SourceCheckout a devops:SourceCheckout ;
+    rdfs:label "Example Source Checkout"@en ;
+    rdfs:comment "Example instance of devops:SourceCheckout."@en .
+
+ex:ex33_TestStage a devops:TestStage ;
+    rdfs:label "Example Test Stage"@en ;
+    rdfs:comment "Example instance of devops:TestStage."@en .
+
+ex:ex34_Artifact a <https://schema.example.org/se/core#Artifact> ;
+    rdfs:label "Example Artifact"@en ;
+    rdfs:comment "Example instance of core:Artifact."@en ;
+    devops:hasChangeRequest ex:ex7_ChangeRequest .
+
+ex:ex35_Release a <https://schema.example.org/se/deploy#Release> ;
+    rdfs:label "Example Release"@en ;
+    rdfs:comment "Example instance of deploy:Release."@en .
+
+ex:ex38_Constraint a <https://schema.example.org/se/core#Constraint> ;
+    rdfs:label "Example Constraint"@en ;
+    rdfs:comment "Example instance of core:Constraint."@en .
+
+ex:ex39_Commit a <https://schema.example.org/se/code#Commit> ;
+    rdfs:label "Example Commit"@en ;
+    rdfs:comment "Example instance of code:Commit."@en ;
+    devops:hasCommitStatus ex:ex8_CommitStatus .
+
+ex:ex41_Repository a <https://schema.example.org/se/code#Repository> ;
+    rdfs:label "Example Repository"@en ;
+    rdfs:comment "Example instance of code:Repository."@en .
+
+ex:ex42_PullRequest a <https://schema.example.org/se/code#PullRequest> ;
+    rdfs:label "Example Pull Request"@en ;
+    rdfs:comment "Example instance of code:PullRequest."@en .
+
+ex:ex4_BuildCache a devops:BuildCache ;
+    rdfs:label "Example Build Cache"@en ;
+    rdfs:comment "Example instance of devops:BuildCache."@en .
+
+ex:ex5_BuildEnvironment a devops:BuildEnvironment ;
+    rdfs:label "Example Build Environment"@en ;
+    rdfs:comment "Example instance of devops:BuildEnvironment."@en .
+
+ex:ex6_BuildRunner a devops:BuildRunner ;
+    rdfs:label "Example Build Runner"@en ;
+    rdfs:comment "Example instance of devops:BuildRunner."@en .
+
+ex:ex7_ChangeRequest a devops:ChangeRequest ;
+    rdfs:label "Example Change Request"@en ;
+    rdfs:comment "Example instance of devops:ChangeRequest."@en ;
+    devops:changeTargets ex:ex34_Artifact ;
+    devops:hasRollbackAction ex:ex30_RollbackAction .
+
+ex:ex8_CommitStatus a devops:CommitStatus ;
+    rdfs:label "Example Commit Status"@en ;
+    rdfs:comment "Example instance of devops:CommitStatus."@en .
+
+ex:ex9_ConfigAsCode a devops:ConfigAsCode ;
+    rdfs:label "Example Config As Code"@en ;
+    rdfs:comment "Example instance of devops:ConfigAsCode."@en .
+
+ex:ex21_PipelineJob a devops:PipelineJob ;
+    rdfs:label "Example Pipeline Job"@en ;
+    rdfs:comment "Example instance of devops:PipelineJob."@en ;
+    devops:hasStep ex:ex25_PipelineStep ;
+    devops:jobNeedsJob ex:ex21_PipelineJob ;
+    devops:referencesSecret ex:ex31_SecretReference ;
+    devops:runsOnRunner ex:ex6_BuildRunner .
+
+ex:ex36_InfrastructureResource a <https://schema.example.org/se/deploy#InfrastructureResource> ;
+    rdfs:label "Example Infrastructure Resource"@en ;
+    rdfs:comment "Example instance of deploy:InfrastructureResource."@en ;
+    devops:managedByStack ex:ex17_IaCStack .
+
+ex:ex37_Environment a <https://schema.example.org/se/deploy#Environment> ;
+    rdfs:label "Example Environment"@en ;
+    rdfs:comment "Example instance of deploy:Environment."@en .
+
+ex:ex3_BuildArtifact a devops:BuildArtifact ;
+    rdfs:label "Example Build Artifact"@en ;
+    rdfs:comment "Example instance of devops:BuildArtifact."@en .
+

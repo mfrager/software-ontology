@@ -1,0 +1,274 @@
+@prefix interaction: <https://schema.example.org/se/interaction#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+interaction:AttachRelatedEntity a owl:NamedIndividual,
+        interaction:InteractionPattern ;
+    rdfs:label "Attach Related Entity"@en ;
+    rdfs:comment "Interaction pattern (Relationship management): Attach Related Entity."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> .
+
+interaction:Autosave a owl:NamedIndividual,
+        interaction:InteractionPattern ;
+    rdfs:label "Autosave"@en ;
+    rdfs:comment "Interaction pattern (Editing): Autosave."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> .
+
+interaction:BackNavigation a owl:NamedIndividual,
+        interaction:InteractionPattern ;
+    rdfs:label "Back Navigation"@en ;
+    rdfs:comment "Interaction pattern (Navigation): Back Navigation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> .
+
+interaction:BreadcrumbNavigation a owl:NamedIndividual,
+        interaction:InteractionPattern ;
+    rdfs:label "Breadcrumb Navigation"@en ;
+    rdfs:comment "Interaction pattern (Navigation): Breadcrumb Navigation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> .
+
+interaction:BulkSelection a owl:NamedIndividual,
+        interaction:InteractionPattern ;
+    rdfs:label "Bulk Selection"@en ;
+    rdfs:comment "Interaction pattern (Collection management): Bulk Selection."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> .
+
+interaction:ChangeRelationshipRole a owl:NamedIndividual,
+        interaction:InteractionPattern ;
+    rdfs:label "Change Relationship Role"@en ;
+    rdfs:comment "Interaction pattern (Relationship management): Change Relationship Role."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> .
+
+interaction:Collapse a owl:NamedIndividual,
+        interaction:InteractionPattern ;
+    rdfs:label "Collapse"@en ;
+    rdfs:comment "Interaction pattern (Navigation): Collapse."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> .
+
+interaction:ColumnCustomization a owl:NamedIndividual,
+        interaction:InteractionPattern ;
+    rdfs:label "Column Customization"@en ;
+    rdfs:comment "Interaction pattern (Collection management): Column Customization."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> .
+
+interaction:Confirmation a owl:NamedIndividual,
+        interaction:InteractionPattern ;
+    rdfs:label "Confirmation"@en ;
+    rdfs:comment "Interaction pattern (Feedback): Confirmation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> .
+
+interaction:ConflictNotification a owl:NamedIndividual,
+        interaction:InteractionPattern ;
+    rdfs:label "Conflict Notification"@en ;
+    rdfs:comment "Interaction pattern (Real-time): Conflict Notification."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> .
+
+interaction:ConflictResolution a owl:NamedIndividual,
+        interaction:InteractionPattern ;
+    rdfs:label "Conflict Resolution"@en ;
+    rdfs:comment "Interaction pattern (Editing): Conflict Resolution."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> .
+
+interaction:CreateRelatedRecordInContext a owl:NamedIndividual,
+        interaction:InteractionPattern ;
+    rdfs:label "Create Related Record In Context"@en ;
+    rdfs:comment "Interaction pattern (Relationship management): Create Related Record In Context."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> .
+
+interaction:DraftState a owl:NamedIndividual,
+        interaction:InteractionPattern ;
+    rdfs:label "Draft State"@en ;
+    rdfs:comment "Interaction pattern (Editing): Draft State."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> .
+
+interaction:DragAndDrop a owl:NamedIndividual,
+        interaction:InteractionPattern ;
+    rdfs:label "Drag And Drop"@en ;
+    rdfs:comment "Interaction pattern (Collection management): Drag And Drop."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> .
+
+interaction:DrillDown a owl:NamedIndividual,
+        interaction:InteractionPattern ;
+    rdfs:label "Drill Down"@en ;
+    rdfs:comment "Interaction pattern (Navigation): Drill Down."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> .
+
+interaction:EmptyState a owl:NamedIndividual,
+        interaction:InteractionPattern ;
+    rdfs:label "Empty State"@en ;
+    rdfs:comment "Interaction pattern (Feedback): Empty State."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> .
+
+interaction:ErrorState a owl:NamedIndividual,
+        interaction:InteractionPattern ;
+    rdfs:label "Error State"@en ;
+    rdfs:comment "Interaction pattern (Feedback): Error State."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> .
+
+interaction:EventAcknowledgement a owl:NamedIndividual,
+        interaction:InteractionPattern ;
+    rdfs:label "Event Acknowledgement"@en ;
+    rdfs:comment "Interaction pattern (Real-time): Event Acknowledgement."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> .
+
+interaction:Expand a owl:NamedIndividual,
+        interaction:InteractionPattern ;
+    rdfs:label "Expand"@en ;
+    rdfs:comment "Interaction pattern (Navigation): Expand."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> .
+
+interaction:ExplicitSave a owl:NamedIndividual,
+        interaction:InteractionPattern ;
+    rdfs:label "Explicit Save"@en ;
+    rdfs:comment "Interaction pattern (Editing): Explicit Save."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> .
+
+interaction:Filtering a owl:NamedIndividual,
+        interaction:InteractionPattern ;
+    rdfs:label "Filtering"@en ;
+    rdfs:comment "Interaction pattern (Collection management): Filtering."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> .
+
+interaction:Grouping a owl:NamedIndividual,
+        interaction:InteractionPattern ;
+    rdfs:label "Grouping"@en ;
+    rdfs:comment "Interaction pattern (Collection management): Grouping."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> .
+
+interaction:InlineEditing a owl:NamedIndividual,
+        interaction:InteractionPattern ;
+    rdfs:label "Inline Editing"@en ;
+    rdfs:comment "Interaction pattern (Editing): Inline Editing."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> .
+
+interaction:InlineValidation a owl:NamedIndividual,
+        interaction:InteractionPattern ;
+    rdfs:label "Inline Validation"@en ;
+    rdfs:comment "Interaction pattern (Feedback): Inline Validation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> .
+
+interaction:KeyboardNavigation a owl:NamedIndividual,
+        interaction:InteractionPattern ;
+    rdfs:label "Keyboard Navigation"@en ;
+    rdfs:comment "Interaction pattern (Navigation): Keyboard Navigation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> .
+
+interaction:LiveRefresh a owl:NamedIndividual,
+        interaction:InteractionPattern ;
+    rdfs:label "Live Refresh"@en ;
+    rdfs:comment "Interaction pattern (Real-time): Live Refresh."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> .
+
+interaction:LoadingSkeleton a owl:NamedIndividual,
+        interaction:InteractionPattern ;
+    rdfs:label "Loading Skeleton"@en ;
+    rdfs:comment "Interaction pattern (Feedback): Loading Skeleton."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> .
+
+interaction:MultiFieldEditing a owl:NamedIndividual,
+        interaction:InteractionPattern ;
+    rdfs:label "Multi Field Editing"@en ;
+    rdfs:comment "Interaction pattern (Editing): Multi Field Editing."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> .
+
+interaction:OpenDetail a owl:NamedIndividual,
+        interaction:InteractionPattern ;
+    rdfs:label "Open Detail"@en ;
+    rdfs:comment "Interaction pattern (Navigation): Open Detail."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> .
+
+interaction:OptimisticInlineEdit a owl:NamedIndividual,
+        interaction:InteractionPattern ;
+    rdfs:label "Optimistic Inline Edit"@en ;
+    rdfs:comment "Interaction pattern (Editing): Optimistic Inline Edit."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> .
+
+interaction:OptimisticUpdate a owl:NamedIndividual,
+        interaction:InteractionPattern ;
+    rdfs:label "Optimistic Update"@en ;
+    rdfs:comment "Interaction pattern (Real-time): Optimistic Update."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> .
+
+interaction:PresenceIndication a owl:NamedIndividual,
+        interaction:InteractionPattern ;
+    rdfs:label "Presence Indication"@en ;
+    rdfs:comment "Interaction pattern (Real-time): Presence Indication."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> .
+
+interaction:ProgressIndicator a owl:NamedIndividual,
+        interaction:InteractionPattern ;
+    rdfs:label "Progress Indicator"@en ;
+    rdfs:comment "Interaction pattern (Feedback): Progress Indicator."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> .
+
+interaction:ReassignOwnership a owl:NamedIndividual,
+        interaction:InteractionPattern ;
+    rdfs:label "Reassign Ownership"@en ;
+    rdfs:comment "Interaction pattern (Relationship management): Reassign Ownership."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> .
+
+interaction:Reconciliation a owl:NamedIndividual,
+        interaction:InteractionPattern ;
+    rdfs:label "Reconciliation"@en ;
+    rdfs:comment "Interaction pattern (Real-time): Reconciliation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> .
+
+interaction:RemoveAssociation a owl:NamedIndividual,
+        interaction:InteractionPattern ;
+    rdfs:label "Remove Association"@en ;
+    rdfs:comment "Interaction pattern (Relationship management): Remove Association."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> .
+
+interaction:Reordering a owl:NamedIndividual,
+        interaction:InteractionPattern ;
+    rdfs:label "Reordering"@en ;
+    rdfs:comment "Interaction pattern (Collection management): Reordering."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> .
+
+interaction:SavedViews a owl:NamedIndividual,
+        interaction:InteractionPattern ;
+    rdfs:label "Saved Views"@en ;
+    rdfs:comment "Interaction pattern (Collection management): Saved Views."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> .
+
+interaction:SelectMultipleRelatedRecords a owl:NamedIndividual,
+        interaction:InteractionPattern ;
+    rdfs:label "Select Multiple Related Records"@en ;
+    rdfs:comment "Interaction pattern (Relationship management): Select Multiple Related Records."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> .
+
+interaction:Selection a owl:NamedIndividual,
+        interaction:InteractionPattern ;
+    rdfs:label "Selection"@en ;
+    rdfs:comment "Interaction pattern (Collection management): Selection."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> .
+
+interaction:Sorting a owl:NamedIndividual,
+        interaction:InteractionPattern ;
+    rdfs:label "Sorting"@en ;
+    rdfs:comment "Interaction pattern (Collection management): Sorting."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> .
+
+interaction:SuccessState a owl:NamedIndividual,
+        interaction:InteractionPattern ;
+    rdfs:label "Success State"@en ;
+    rdfs:comment "Interaction pattern (Feedback): Success State."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> .
+
+interaction:Toast a owl:NamedIndividual,
+        interaction:InteractionPattern ;
+    rdfs:label "Toast"@en ;
+    rdfs:comment "Interaction pattern (Feedback): Toast."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> .
+
+interaction:UndoRedo a owl:NamedIndividual,
+        interaction:InteractionPattern ;
+    rdfs:label "Undo Redo"@en ;
+    rdfs:comment "Interaction pattern (Editing): Undo Redo."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> .
+
+interaction:Validation a owl:NamedIndividual,
+        interaction:InteractionPattern ;
+    rdfs:label "Validation"@en ;
+    rdfs:comment "Interaction pattern (Editing): Validation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> .
+

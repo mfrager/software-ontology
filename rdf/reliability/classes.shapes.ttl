@@ -1,0 +1,162 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix reliability: <https://schema.example.org/se/reliability#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/reliability#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:BlastRadiusShape a sh:NodeShape ;
+    rdfs:label "Blast Radius class shape"@en ;
+    rdfs:comment "Checks label and description on reliability:BlastRadius instances."@en ;
+    sh:property [ sh:message "Every reliability:BlastRadius instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every reliability:BlastRadius instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass reliability:BlastRadius .
+
+shape:BulkheadShape a sh:NodeShape ;
+    rdfs:label "Bulkhead class shape"@en ;
+    rdfs:comment "Checks label and description on reliability:Bulkhead instances."@en ;
+    sh:property [ sh:message "Every reliability:Bulkhead instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every reliability:Bulkhead instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass reliability:Bulkhead .
+
+shape:ChaosExperimentShape a sh:NodeShape ;
+    rdfs:label "Chaos Experiment class shape"@en ;
+    rdfs:comment "Checks label and description on reliability:ChaosExperiment instances."@en ;
+    sh:property [ sh:message "Every reliability:ChaosExperiment instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every reliability:ChaosExperiment instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass reliability:ChaosExperiment .
+
+shape:CircuitBreakerShape a sh:NodeShape ;
+    rdfs:label "Circuit Breaker class shape"@en ;
+    rdfs:comment "Checks label and description on reliability:CircuitBreaker instances."@en ;
+    sh:property [ sh:message "Every reliability:CircuitBreaker instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every reliability:CircuitBreaker instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass reliability:CircuitBreaker .
+
+shape:DegradationModeShape a sh:NodeShape ;
+    rdfs:label "Degradation Mode class shape"@en ;
+    rdfs:comment "Checks label and description on reliability:DegradationMode instances."@en ;
+    sh:property [ sh:message "Every reliability:DegradationMode instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every reliability:DegradationMode instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass reliability:DegradationMode .
+
+shape:FailureModeShape a sh:NodeShape ;
+    rdfs:label "Failure Mode class shape"@en ;
+    rdfs:comment "Checks label and description on reliability:FailureMode instances."@en ;
+    sh:property [ sh:message "Every reliability:FailureMode instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every reliability:FailureMode instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass reliability:FailureMode .
+
+shape:FailurePropagationShape a sh:NodeShape ;
+    rdfs:label "Failure Propagation class shape"@en ;
+    rdfs:comment "Checks label and description on reliability:FailurePropagation instances."@en ;
+    sh:property [ sh:message "Every reliability:FailurePropagation instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every reliability:FailurePropagation instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass reliability:FailurePropagation .
+
+shape:FallbackPolicyShape a sh:NodeShape ;
+    rdfs:label "Fallback Policy class shape"@en ;
+    rdfs:comment "Checks label and description on reliability:FallbackPolicy instances."@en ;
+    sh:property [ sh:message "Every reliability:FallbackPolicy instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every reliability:FallbackPolicy instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass reliability:FallbackPolicy .
+
+shape:FaultInjectionShape a sh:NodeShape ;
+    rdfs:label "Fault Injection class shape"@en ;
+    rdfs:comment "Checks label and description on reliability:FaultInjection instances."@en ;
+    sh:property [ sh:message "Every reliability:FaultInjection instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every reliability:FaultInjection instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass reliability:FaultInjection .
+
+shape:FaultTreeShape a sh:NodeShape ;
+    rdfs:label "Fault Tree class shape"@en ;
+    rdfs:comment "Checks label and description on reliability:FaultTree instances."@en ;
+    sh:property [ sh:message "Every reliability:FaultTree instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every reliability:FaultTree instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass reliability:FaultTree .
+
+shape:ResilienceTestShape a sh:NodeShape ;
+    rdfs:label "Resilience Test class shape"@en ;
+    rdfs:comment "Checks label and description on reliability:ResilienceTest instances."@en ;
+    sh:property [ sh:message "Every reliability:ResilienceTest instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every reliability:ResilienceTest instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass reliability:ResilienceTest .
+
+shape:RetryBudgetShape a sh:NodeShape ;
+    rdfs:label "Retry Budget class shape"@en ;
+    rdfs:comment "Checks label and description on reliability:RetryBudget instances."@en ;
+    sh:property [ sh:message "Every reliability:RetryBudget instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every reliability:RetryBudget instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass reliability:RetryBudget .
+

@@ -1,0 +1,227 @@
+@prefix context: <https://schema.example.org/se/context#> .
+@prefix ex: <https://schema.example.org/examples/context#> .
+@prefix ns1: <https://schema.example.org/se/agent#> .
+@prefix ns2: <https://schema.example.org/se/source#> .
+@prefix ns3: <https://schema.example.org/se/contract#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:ex15_ContextSelection a context:ContextSelection ;
+    rdfs:label "Example Context Selection"@en ;
+    rdfs:comment "Example instance of context:ContextSelection."@en .
+
+ex:ex16_ContextSnapshot a context:ContextSnapshot ;
+    rdfs:label "Example Context Snapshot"@en ;
+    rdfs:comment "Example instance of context:ContextSnapshot."@en .
+
+ex:ex17_ContextSource a context:ContextSource ;
+    rdfs:label "Example Context Source"@en ;
+    rdfs:comment "Example instance of context:ContextSource."@en ;
+    context:partitionedInto ex:ex10_ContextPartition .
+
+ex:ex19_ContextView a context:ContextView ;
+    rdfs:label "Example Context View"@en ;
+    rdfs:comment "Example instance of context:ContextView."@en .
+
+ex:ex1_CompactionOperation a context:CompactionOperation ;
+    rdfs:label "Example Compaction Operation"@en ;
+    rdfs:comment "Example instance of context:CompactionOperation."@en .
+
+ex:ex2_ContextAssembly a context:ContextAssembly ;
+    rdfs:label "Example Context Assembly"@en ;
+    rdfs:comment "Example instance of context:ContextAssembly."@en .
+
+ex:ex3_ContextBudget a context:ContextBudget ;
+    rdfs:label "Example Context Budget"@en ;
+    rdfs:comment "Example instance of context:ContextBudget."@en .
+
+ex:ex4_ContextCandidate a context:ContextCandidate ;
+    rdfs:label "Example Context Candidate"@en ;
+    rdfs:comment "Example instance of context:ContextCandidate."@en .
+
+ex:ex6_ContextExpansionRequest a context:ContextExpansionRequest ;
+    rdfs:label "Example Context Expansion Request"@en ;
+    rdfs:comment "Example instance of context:ContextExpansionRequest."@en .
+
+ex:ex10_ContextPartition a context:ContextPartition ;
+    rdfs:label "Example Context Partition"@en ;
+    rdfs:comment "Example instance of context:ContextPartition."@en .
+
+ex:ex11_ContextPolicy a context:ContextPolicy ;
+    rdfs:label "Example Context Policy"@en ;
+    rdfs:comment "Example instance of context:ContextPolicy."@en .
+
+ex:ex12_ContextRefresh a context:ContextRefresh ;
+    rdfs:label "Example Context Refresh"@en ;
+    rdfs:comment "Example instance of context:ContextRefresh."@en .
+
+ex:ex13_ContextRequirement a context:ContextRequirement ;
+    rdfs:label "Example Context Requirement"@en ;
+    rdfs:comment "Example instance of context:ContextRequirement."@en ;
+    context:requires ex:ex31_KnowledgeObject .
+
+ex:ex14_ContextRetrievalTrace a context:ContextRetrievalTrace ;
+    rdfs:label "Example Context Retrieval Trace"@en ;
+    rdfs:comment "Example instance of context:ContextRetrievalTrace."@en ;
+    context:hasRetrievalStep ex:ex24_RetrievalStep .
+
+ex:ex18_ContextSufficiencyAssessment a context:ContextSufficiencyAssessment ;
+    rdfs:label "Example Context Sufficiency Assessment"@en ;
+    rdfs:comment "Example instance of context:ContextSufficiencyAssessment."@en .
+
+ex:ex20_EvidenceBundle a context:EvidenceBundle ;
+    rdfs:label "Example Evidence Bundle"@en ;
+    rdfs:comment "Example instance of context:EvidenceBundle."@en .
+
+ex:ex21_InvestigationNode a context:InvestigationNode ;
+    rdfs:label "Example Investigation Node"@en ;
+    rdfs:comment "Example instance of context:InvestigationNode."@en .
+
+ex:ex22_InvestigationResult a context:InvestigationResult ;
+    rdfs:label "Example Investigation Result"@en ;
+    rdfs:comment "Example instance of context:InvestigationResult."@en ;
+    context:answers ex:ex25_Subquestion .
+
+ex:ex23_RecursiveInvestigation a context:RecursiveInvestigation ;
+    rdfs:label "Example Recursive Investigation"@en ;
+    rdfs:comment "Example instance of context:RecursiveInvestigation."@en ;
+    context:budgetAllocation 1 ;
+    context:hasChildInvestigation ex:ex23_RecursiveInvestigation ;
+    context:hasEvidenceBundle ex:ex20_EvidenceBundle ;
+    context:hasInvestigationNode ex:ex21_InvestigationNode ;
+    context:hasResult ex:ex22_InvestigationResult ;
+    context:investigates ex:ex25_Subquestion ;
+    context:mergeOperation "Example text"@en ;
+    context:recursionDepth 1 ;
+    context:terminationCondition "Example text"@en ;
+    context:unresolvedQuestion ex:ex25_Subquestion .
+
+ex:ex24_RetrievalStep a context:RetrievalStep ;
+    rdfs:label "Example Retrieval Step"@en ;
+    rdfs:comment "Example instance of context:RetrievalStep."@en ;
+    context:retrievalQuery "example"^^xsd:string ;
+    context:retrievalScore 0.5 ;
+    context:retrievedFragment ex:ex7_ContextFragment ;
+    context:selected true .
+
+ex:ex26_TokenAccountingRecord a context:TokenAccountingRecord ;
+    rdfs:label "Example Token Accounting Record"@en ;
+    rdfs:comment "Example instance of context:TokenAccountingRecord."@en ;
+    context:contextCost 0.5 ;
+    context:inputTokenCount 1 ;
+    context:outputTokenCount 1 ;
+    context:tokenCount 1 .
+
+ex:ex27_Transcript a context:Transcript ;
+    rdfs:label "Example Transcript"@en ;
+    rdfs:comment "Example instance of context:Transcript."@en ;
+    context:hasCheckpoint ex:ex28_TranscriptCheckpoint ;
+    context:hasMessage ex:ex29_TranscriptMessage ;
+    context:hasMutation ex:ex30_TranscriptMutation .
+
+ex:ex28_TranscriptCheckpoint a context:TranscriptCheckpoint ;
+    rdfs:label "Example Transcript Checkpoint"@en ;
+    rdfs:comment "Example instance of context:TranscriptCheckpoint."@en .
+
+ex:ex29_TranscriptMessage a context:TranscriptMessage ;
+    rdfs:label "Example Transcript Message"@en ;
+    rdfs:comment "Example instance of context:TranscriptMessage."@en .
+
+ex:ex30_TranscriptMutation a context:TranscriptMutation ;
+    rdfs:label "Example Transcript Mutation"@en ;
+    rdfs:comment "Example instance of context:TranscriptMutation."@en .
+
+ex:ex33_Source a ns2:Source ;
+    rdfs:label "Example Source"@en ;
+    rdfs:comment "Example instance of source:Source."@en ;
+    ns2:authorityLevel ex:ex37_SourceAuthority ;
+    ns2:retrievedAt "2026-01-01T00:00:00+00:00"^^xsd:dateTime ;
+    ns2:sourceURL "https://example.org/resource"^^xsd:anyURI .
+
+ex:ex36_RoleVersion a ns1:RoleVersion ;
+    rdfs:label "Example Role Version"@en ;
+    rdfs:comment "Example instance of agent:RoleVersion."@en .
+
+ex:ex37_SourceAuthority a ns2:SourceAuthority ;
+    rdfs:label "Example Source Authority"@en ;
+    rdfs:comment "Example instance of source:SourceAuthority."@en .
+
+ex:ex38_InputPort a ns3:InputPort ;
+    rdfs:label "Example Input Port"@en ;
+    rdfs:comment "Example instance of contract:InputPort."@en .
+
+ex:ex39_OutputPort a ns3:OutputPort ;
+    rdfs:label "Example Output Port"@en ;
+    rdfs:comment "Example instance of contract:OutputPort."@en .
+
+ex:ex5_ContextEnvironment a context:ContextEnvironment ;
+    rdfs:label "Example Context Environment"@en ;
+    rdfs:comment "Example instance of context:ContextEnvironment."@en .
+
+ex:ex8_ContextInvalidation a context:ContextInvalidation ;
+    rdfs:label "Example Context Invalidation"@en ;
+    rdfs:comment "Example instance of context:ContextInvalidation."@en .
+
+ex:ex9_ContextPackage a context:ContextPackage ;
+    rdfs:label "Example Context Package"@en ;
+    rdfs:comment "Example instance of context:ContextPackage."@en ;
+    context:conflictCount 1 ;
+    context:createdAt "2026-01-01T00:00:00+00:00"^^xsd:dateTime ;
+    context:derivedFrom ex:ex31_KnowledgeObject ;
+    context:evidenceCoverage 0.5 ;
+    context:excludes ex:ex31_KnowledgeObject ;
+    context:expiresAt "2026-01-01T00:00:00+00:00"^^xsd:dateTime ;
+    context:forArtifact ex:ex31_KnowledgeObject ;
+    context:forRole ex:ex32_Role ;
+    context:governedByContextPolicy ex:ex11_ContextPolicy ;
+    context:hasFragment ex:ex7_ContextFragment ;
+    context:hasRetrievalTrace ex:ex14_ContextRetrievalTrace ;
+    context:hasSufficiencyAssessment ex:ex18_ContextSufficiencyAssessment ;
+    context:hasTokenAccounting ex:ex26_TokenAccountingRecord ;
+    context:hasTranscript ex:ex27_Transcript ;
+    context:inEnvironment ex:ex5_ContextEnvironment ;
+    context:includesEvidence ex:ex31_KnowledgeObject ;
+    context:invalidatedBy ex:ex8_ContextInvalidation ;
+    context:mandatoryCoverage 0.5 ;
+    context:refreshedBy ex:ex12_ContextRefresh ;
+    context:satisfies ex:ex13_ContextRequirement ;
+    context:sourceVersions ex:ex34_Version ;
+    context:staleness "PT1H"^^xsd:duration ;
+    context:sufficiencyScore 0.5 ;
+    context:supersedes ex:ex9_ContextPackage ;
+    context:targetArtifact ex:ex31_KnowledgeObject ;
+    context:targetRole ex:ex32_Role ;
+    context:taskId "example"^^xsd:string ;
+    context:tokenBudget 1 .
+
+ex:ex32_Role a ns1:Role ;
+    rdfs:label "Example Role"@en ;
+    rdfs:comment "Example instance of agent:Role."@en ;
+    ns1:hasVersion ex:ex36_RoleVersion ;
+    ns1:inputContract ex:ex35_RoleContract ;
+    ns1:outputContract ex:ex35_RoleContract .
+
+ex:ex34_Version a <https://schema.example.org/se/core#Version> ;
+    rdfs:label "Example Version"@en ;
+    rdfs:comment "Example instance of core:Version."@en .
+
+ex:ex35_RoleContract a ns1:RoleContract ;
+    rdfs:label "Example Role Contract"@en ;
+    rdfs:comment "Example instance of agent:RoleContract."@en ;
+    ns3:contractVersion ex:ex34_Version ;
+    ns3:inputPort ex:ex38_InputPort ;
+    ns3:outputPort ex:ex39_OutputPort .
+
+ex:ex7_ContextFragment a context:ContextFragment ;
+    rdfs:label "Example Context Fragment"@en ;
+    rdfs:comment "Example instance of context:ContextFragment."@en ;
+    context:fragmentOf ex:ex33_Source .
+
+ex:ex25_Subquestion a context:Subquestion ;
+    rdfs:label "Example Subquestion"@en ;
+    rdfs:comment "Example instance of context:Subquestion."@en .
+
+ex:ex31_KnowledgeObject a <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:label "Example Knowledge Object"@en ;
+    rdfs:comment "Example instance of core:KnowledgeObject."@en .
+

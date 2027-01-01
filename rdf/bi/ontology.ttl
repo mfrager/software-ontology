@@ -1,0 +1,15 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://schema.example.org/se/bi> a owl:Ontology ;
+    rdfs:label "Business intelligence"@en ;
+    dct:description "Define reusable analytical semantics and visualizations, traceable to data."@en ;
+    dct:title "Business intelligence"@en ;
+    rdfs:comment "Define reusable analytical semantics and visualizations, traceable to data."@en ;
+    owl:imports <https://schema.example.org/se/auth>,
+        <https://schema.example.org/se/core>,
+        <https://schema.example.org/se/data> ;
+    owl:versionIRI <https://schema.example.org/se/bi/1.0.0> ;
+    owl:versionInfo "1.0.0" .
+

@@ -1,0 +1,83 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix support: <https://schema.example.org/se/support#> .
+
+support:AgentAssignment a owl:Class ;
+    rdfs:label "Agent Assignment"@en ;
+    rdfs:comment "Assignment of a case to a support agent."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/support> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+support:CasePriority a owl:Class ;
+    rdfs:label "Case Priority"@en ;
+    rdfs:comment "Urgency and impact classification."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/support> ;
+    rdfs:subClassOf skos:Concept .
+
+support:Defect a owl:Class ;
+    rdfs:label "Defect"@en ;
+    rdfs:comment "Confirmed product defect."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/support> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+support:Escalation a owl:Class ;
+    rdfs:label "Escalation"@en ;
+    rdfs:comment "Move of a case to a higher support tier."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/support> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+support:KnowledgeArticle a owl:Class ;
+    rdfs:label "Knowledge Article"@en ;
+    rdfs:comment "Reusable support article."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/support> ;
+    rdfs:subClassOf <https://schema.example.org/se/documentation#DocumentationPage> .
+
+support:Macro a owl:Class ;
+    rdfs:label "Macro"@en ;
+    rdfs:comment "Reusable response or action sequence for a case."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/support> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Template> .
+
+support:Queue a owl:Class ;
+    rdfs:label "Queue"@en ;
+    rdfs:comment "Ordered work queue for cases."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/support> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+support:RootCause a owl:Class ;
+    rdfs:label "Root Cause"@en ;
+    rdfs:comment "Underlying cause of an issue."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/support> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+support:SLA a owl:Class ;
+    rdfs:label "SLA"@en ;
+    rdfs:comment "Service-level agreement for support."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/support> ;
+    rdfs:subClassOf <https://schema.example.org/se/contract#Contract> .
+
+support:SatisfactionScore a owl:Class ;
+    rdfs:label "Satisfaction Score"@en ;
+    rdfs:comment "User satisfaction rating."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/support> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+support:SupportCase a owl:Class ;
+    rdfs:label "Support Case"@en ;
+    rdfs:comment "Customer or internal support request."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/support> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+support:SupportTier a owl:Class ;
+    rdfs:label "Support Tier"@en ;
+    rdfs:comment "Tier zero, one, two, or three."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/support> ;
+    rdfs:subClassOf skos:Concept .
+
+support:Triage a owl:Class ;
+    rdfs:label "Triage"@en ;
+    rdfs:comment "Assessment of priority, impact, and ownership."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/support> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+

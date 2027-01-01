@@ -1,0 +1,48 @@
+@prefix geo1: <https://schema.example.org/se/geo#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/geo#> .
+
+shape:containsPlacePropertyShape a sh:NodeShape ;
+    rdfs:label "Contains Place property shape"@en ;
+    rdfs:comment "Checks values of geo:containsPlace. Member place."@en ;
+    sh:property [ sh:or ( [ sh:class geo1:Country ] [ sh:class geo1:Region ] [ sh:class geo1:Address ] ) ;
+            sh:path geo1:containsPlace ] ;
+    sh:targetSubjectsOf geo1:containsPlace .
+
+shape:hasAddressPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Address property shape"@en ;
+    rdfs:comment "Checks values of geo:hasAddress. Address."@en ;
+    sh:property [ sh:class geo1:Address ;
+            sh:path geo1:hasAddress ] ;
+    sh:targetSubjectsOf geo1:hasAddress .
+
+shape:hasBoundaryPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Boundary property shape"@en ;
+    rdfs:comment "Checks values of geo:hasBoundary. Boundary."@en ;
+    sh:property [ sh:class geo1:GeoBoundary ;
+            sh:path geo1:hasBoundary ] ;
+    sh:targetSubjectsOf geo1:hasBoundary .
+
+shape:hasGeoPointPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Geo Point property shape"@en ;
+    rdfs:comment "Checks values of geo:hasGeoPoint. Coordinates."@en ;
+    sh:property [ sh:class geo1:GeoPoint ;
+            sh:path geo1:hasGeoPoint ] ;
+    sh:targetSubjectsOf geo1:hasGeoPoint .
+
+shape:hasJurisdictionPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Jurisdiction property shape"@en ;
+    rdfs:comment "Checks values of geo:hasJurisdiction. Applicable jurisdiction."@en ;
+    sh:property [ sh:class geo1:Jurisdiction ;
+            sh:path geo1:hasJurisdiction ] ;
+    sh:targetSubjectsOf geo1:hasJurisdiction .
+
+shape:locatedInPropertyShape a sh:NodeShape ;
+    rdfs:label "Located In property shape"@en ;
+    rdfs:comment "Checks values of geo:locatedIn. Location."@en ;
+    sh:property [ sh:or ( [ sh:class geo1:Country ] [ sh:class geo1:Region ] [ sh:class geo1:Jurisdiction ] ) ;
+            sh:path geo1:locatedIn ] ;
+    sh:targetSubjectsOf geo1:locatedIn .
+

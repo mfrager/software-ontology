@@ -1,0 +1,125 @@
+@prefix ex: <https://schema.example.org/examples/performance#> .
+@prefix ns1: <https://schema.example.org/se/contract#> .
+@prefix ns2: <https://schema.example.org/se/requirement#> .
+@prefix ns3: <https://schema.example.org/se/core#> .
+@prefix ns4: <https://schema.example.org/se/test#> .
+@prefix performance: <https://schema.example.org/se/performance#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:ex11_Artifact a ns3:Artifact ;
+    rdfs:label "Example Artifact"@en ;
+    rdfs:comment "Example instance of core:Artifact."@en ;
+    performance:hasBaseline ex:ex6_PerformanceBaseline ;
+    performance:hasWorkloadModel ex:ex10_WorkloadModel ;
+    performance:measuredByBenchmark ex:ex1_Benchmark .
+
+ex:ex12_System a <https://schema.example.org/se/architecture#System> ;
+    rdfs:label "Example System"@en ;
+    rdfs:comment "Example instance of architecture:System."@en ;
+    performance:hasCapacityPlan ex:ex3_CapacityPlan .
+
+ex:ex13_RuntimeInstance a <https://schema.example.org/se/runtime#RuntimeInstance> ;
+    rdfs:label "Example Runtime Instance"@en ;
+    rdfs:comment "Example instance of runtime:RuntimeInstance."@en ;
+    ns3:verifiedBy ex:ex17_VerificationEvidence ;
+    performance:hasResourceUtilization ex:ex8_ResourceUtilization .
+
+ex:ex4_LatencyBudget a performance:LatencyBudget ;
+    rdfs:label "Example Latency Budget"@en ;
+    rdfs:comment "Example instance of performance:LatencyBudget."@en ;
+    performance:budgetValue "PT1H"^^xsd:duration ;
+    performance:setsBudget ex:ex15_Operation .
+
+ex:ex5_LoadProfile a performance:LoadProfile ;
+    rdfs:label "Example Load Profile"@en ;
+    rdfs:comment "Example instance of performance:LoadProfile."@en ;
+    performance:modelsWorkload ex:ex14_Requirement .
+
+ex:ex7_PerformanceTestRun a performance:PerformanceTestRun ;
+    rdfs:label "Example Performance Test Run"@en ;
+    rdfs:comment "Example instance of performance:PerformanceTestRun."@en .
+
+ex:ex9_ThroughputTarget a performance:ThroughputTarget ;
+    rdfs:label "Example Throughput Target"@en ;
+    rdfs:comment "Example instance of performance:ThroughputTarget."@en ;
+    performance:targetThroughput 0.5 ;
+    ns2:hasAcceptanceCriterion ex:ex18_AcceptanceCriterion ;
+    ns2:verificationMethod ex:ex19_VerificationMethod .
+
+ex:ex10_WorkloadModel a performance:WorkloadModel ;
+    rdfs:label "Example Workload Model"@en ;
+    rdfs:comment "Example instance of performance:WorkloadModel."@en .
+
+ex:ex14_Requirement a ns2:Requirement ;
+    rdfs:label "Example Requirement"@en ;
+    rdfs:comment "Example instance of requirement:Requirement."@en ;
+    ns2:hasAcceptanceCriterion ex:ex18_AcceptanceCriterion ;
+    ns2:verificationMethod ex:ex19_VerificationMethod .
+
+ex:ex15_Operation a <https://schema.example.org/se/api#Operation> ;
+    rdfs:label "Example Operation"@en ;
+    rdfs:comment "Example instance of api:Operation."@en ;
+    ns1:contractVersion ex:ex22_Version ;
+    ns1:inputPort ex:ex20_InputPort ;
+    ns1:outputPort ex:ex21_OutputPort .
+
+ex:ex16_InfrastructureResource a <https://schema.example.org/se/deploy#InfrastructureResource> ;
+    rdfs:label "Example Infrastructure Resource"@en ;
+    rdfs:comment "Example instance of deploy:InfrastructureResource."@en .
+
+ex:ex17_VerificationEvidence a ns4:VerificationEvidence ;
+    rdfs:label "Example Verification Evidence"@en ;
+    rdfs:comment "Example instance of test:VerificationEvidence."@en ;
+    ns4:actualOutcome "Example text"@en ;
+    ns4:artifactVersion ex:ex22_Version ;
+    ns4:testedConfiguration ex:ex23_TestedConfiguration ;
+    ns4:timestamp "2026-01-01T00:00:00+00:00"^^xsd:dateTime .
+
+ex:ex1_Benchmark a performance:Benchmark ;
+    rdfs:label "Example Benchmark"@en ;
+    rdfs:comment "Example instance of performance:Benchmark."@en ;
+    performance:identifiedBottleneck ex:ex2_Bottleneck .
+
+ex:ex20_InputPort a ns1:InputPort ;
+    rdfs:label "Example Input Port"@en ;
+    rdfs:comment "Example instance of contract:InputPort."@en .
+
+ex:ex21_OutputPort a ns1:OutputPort ;
+    rdfs:label "Example Output Port"@en ;
+    rdfs:comment "Example instance of contract:OutputPort."@en .
+
+ex:ex23_TestedConfiguration a ns4:TestedConfiguration ;
+    rdfs:label "Example Tested Configuration"@en ;
+    rdfs:comment "Example instance of test:TestedConfiguration."@en .
+
+ex:ex2_Bottleneck a performance:Bottleneck ;
+    rdfs:label "Example Bottleneck"@en ;
+    rdfs:comment "Example instance of performance:Bottleneck."@en .
+
+ex:ex3_CapacityPlan a performance:CapacityPlan ;
+    rdfs:label "Example Capacity Plan"@en ;
+    rdfs:comment "Example instance of performance:CapacityPlan."@en .
+
+ex:ex6_PerformanceBaseline a performance:PerformanceBaseline ;
+    rdfs:label "Example Performance Baseline"@en ;
+    rdfs:comment "Example instance of performance:PerformanceBaseline."@en .
+
+ex:ex8_ResourceUtilization a performance:ResourceUtilization ;
+    rdfs:label "Example Resource Utilization"@en ;
+    rdfs:comment "Example instance of performance:ResourceUtilization."@en ;
+    performance:utilizationResource ex:ex16_InfrastructureResource ;
+    performance:utilizationValue 0.5 .
+
+ex:ex18_AcceptanceCriterion a ns2:AcceptanceCriterion ;
+    rdfs:label "Example Acceptance Criterion"@en ;
+    rdfs:comment "Example instance of requirement:AcceptanceCriterion."@en .
+
+ex:ex19_VerificationMethod a ns4:VerificationMethod ;
+    rdfs:label "Example Verification Method"@en ;
+    rdfs:comment "Example instance of test:VerificationMethod."@en .
+
+ex:ex22_Version a ns3:Version ;
+    rdfs:label "Example Version"@en ;
+    rdfs:comment "Example instance of core:Version."@en .
+

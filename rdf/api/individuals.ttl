@@ -1,0 +1,52 @@
+@prefix api: <https://schema.example.org/se/api#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+api:AddedOptionalField a owl:NamedIndividual,
+        api:SchemaCompatibility ;
+    rdfs:label "Added Optional Field"@en ;
+    rdfs:comment "API schema compatibility kind: Added Optional Field."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/api> .
+
+api:BackwardCompatible a owl:NamedIndividual,
+        api:SchemaCompatibility ;
+    rdfs:label "Backward Compatible"@en ;
+    rdfs:comment "API schema compatibility kind: Backward Compatible."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/api> .
+
+api:BreakingChange a owl:NamedIndividual,
+        api:SchemaCompatibility ;
+    rdfs:label "Breaking Change"@en ;
+    rdfs:comment "API schema compatibility kind: Breaking Change."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/api> .
+
+api:DeprecatedField a owl:NamedIndividual,
+        api:SchemaCompatibility ;
+    rdfs:label "Deprecated Field"@en ;
+    rdfs:comment "API schema compatibility kind: Deprecated Field."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/api> .
+
+api:ForwardCompatible a owl:NamedIndividual,
+        api:SchemaCompatibility ;
+    rdfs:label "Forward Compatible"@en ;
+    rdfs:comment "API schema compatibility kind: Forward Compatible."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/api> .
+
+api:FullyCompatible a owl:NamedIndividual,
+        api:SchemaCompatibility ;
+    rdfs:label "Fully Compatible"@en ;
+    rdfs:comment "API schema compatibility kind: Fully Compatible."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/api> .
+
+api:RemovedField a owl:NamedIndividual,
+        api:SchemaCompatibility ;
+    rdfs:label "Removed Field"@en ;
+    rdfs:comment "API schema compatibility kind: Removed Field."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/api> .
+
+api:RenamedField a owl:NamedIndividual,
+        api:SchemaCompatibility ;
+    rdfs:label "Renamed Field"@en ;
+    rdfs:comment "API schema compatibility kind: Renamed Field."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/api> .
+

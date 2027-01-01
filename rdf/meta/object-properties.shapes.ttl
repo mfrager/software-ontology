@@ -1,0 +1,126 @@
+@prefix meta: <https://schema.example.org/se/meta#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/meta#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+shape:alignmentTypePropertyShape a sh:NodeShape ;
+    rdfs:label "Alignment Type property shape"@en ;
+    rdfs:comment "Checks values of meta:alignmentType. Exact match, close match, broader, narrower, or related."@en ;
+    sh:property [ sh:class skos:Concept ;
+            sh:path meta:alignmentType ] ;
+    sh:targetSubjectsOf meta:alignmentType .
+
+shape:alignsWithVocabularyPropertyShape a sh:NodeShape ;
+    rdfs:label "Aligns With Vocabulary property shape"@en ;
+    rdfs:comment "Checks values of meta:alignsWithVocabulary. External vocabulary."@en ;
+    sh:property [ sh:class meta:ExternalVocabulary ;
+            sh:path meta:alignsWithVocabulary ] ;
+    sh:targetSubjectsOf meta:alignsWithVocabulary .
+
+shape:definesTermPropertyShape a sh:NodeShape ;
+    rdfs:label "Defines Term property shape"@en ;
+    rdfs:comment "Checks values of meta:definesTerm. Defined term."@en ;
+    sh:property [ sh:class meta:TermDefinition ;
+            sh:path meta:definesTerm ] ;
+    sh:targetSubjectsOf meta:definesTerm .
+
+shape:deprecatedInReleasePropertyShape a sh:NodeShape ;
+    rdfs:label "Deprecated In Release property shape"@en ;
+    rdfs:comment "Checks values of meta:deprecatedInRelease. Deprecation release."@en ;
+    sh:property [ sh:class meta:SchemaRelease ;
+            sh:path meta:deprecatedInRelease ] ;
+    sh:targetSubjectsOf meta:deprecatedInRelease .
+
+shape:hasAlignmentPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Alignment property shape"@en ;
+    rdfs:comment "Checks values of meta:hasAlignment. Alignment assertion."@en ;
+    sh:property [ sh:class meta:AlignmentAssertion ;
+            sh:path meta:hasAlignment ] ;
+    sh:targetSubjectsOf meta:hasAlignment .
+
+shape:hasEditorialNotePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Editorial Note property shape"@en ;
+    rdfs:comment "Checks values of meta:hasEditorialNote. Note."@en ;
+    sh:property [ sh:class meta:EditorialNote ;
+            sh:path meta:hasEditorialNote ] ;
+    sh:targetSubjectsOf meta:hasEditorialNote .
+
+shape:hasImportPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Import property shape"@en ;
+    rdfs:comment "Checks values of meta:hasImport. Import."@en ;
+    sh:property [ sh:class meta:ImportDeclaration ;
+            sh:path meta:hasImport ] ;
+    sh:targetSubjectsOf meta:hasImport .
+
+shape:hasValidationShapePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Validation Shape property shape"@en ;
+    rdfs:comment "Checks values of meta:hasValidationShape. Shape for the term."@en ;
+    sh:property [ sh:class meta:ValidationShape ;
+            sh:path meta:hasValidationShape ] ;
+    sh:targetSubjectsOf meta:hasValidationShape .
+
+shape:importsModulePropertyShape a sh:NodeShape ;
+    rdfs:label "Imports Module property shape"@en ;
+    rdfs:comment "Checks values of meta:importsModule. Imported module."@en ;
+    sh:property [ sh:class meta:OntologyModule ;
+            sh:path meta:importsModule ] ;
+    sh:targetSubjectsOf meta:importsModule .
+
+shape:includesModulePropertyShape a sh:NodeShape ;
+    rdfs:label "Includes Module property shape"@en ;
+    rdfs:comment "Checks values of meta:includesModule. Module in release."@en ;
+    sh:property [ sh:class meta:OntologyModule ;
+            sh:path meta:includesModule ] ;
+    sh:targetSubjectsOf meta:includesModule .
+
+shape:mappingSourcePropertyShape a sh:NodeShape ;
+    rdfs:label "Mapping Source property shape"@en ;
+    rdfs:comment "Checks values of meta:mappingSource. Source term."@en ;
+    sh:property [ sh:or ( [ sh:class meta:TermDefinition ] [ sh:class <https://schema.example.org/se/core#KnowledgeObject> ] ) ;
+            sh:path meta:mappingSource ] ;
+    sh:targetSubjectsOf meta:mappingSource .
+
+shape:mapsToTermPropertyShape a sh:NodeShape ;
+    rdfs:label "Maps To Term property shape"@en ;
+    rdfs:comment "Checks values of meta:mapsToTerm. Target term."@en ;
+    sh:property [ sh:or ( [ sh:class meta:TermDefinition ] [ sh:class meta:ExternalVocabulary ] ) ;
+            sh:path meta:mapsToTerm ] ;
+    sh:targetSubjectsOf meta:mapsToTerm .
+
+shape:proposesTermPropertyShape a sh:NodeShape ;
+    rdfs:label "Proposes Term property shape"@en ;
+    rdfs:comment "Checks values of meta:proposesTerm. Proposed term."@en ;
+    sh:property [ sh:or ( [ sh:class meta:TermDefinition ] [ sh:class <https://schema.example.org/se/core#KnowledgeObject> ] ) ;
+            sh:path meta:proposesTerm ] ;
+    sh:targetSubjectsOf meta:proposesTerm .
+
+shape:releaseVersionPropertyShape a sh:NodeShape ;
+    rdfs:label "Release Version property shape"@en ;
+    rdfs:comment "Checks values of meta:releaseVersion. Release version."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#Version> ;
+            sh:path meta:releaseVersion ] ;
+    sh:targetSubjectsOf meta:releaseVersion .
+
+shape:replacedByTermPropertyShape a sh:NodeShape ;
+    rdfs:label "Replaced By Term property shape"@en ;
+    rdfs:comment "Checks values of meta:replacedByTerm. Replacement term."@en ;
+    sh:property [ sh:class meta:TermDefinition ;
+            sh:path meta:replacedByTerm ] ;
+    sh:targetSubjectsOf meta:replacedByTerm .
+
+shape:termOwnerModulePropertyShape a sh:NodeShape ;
+    rdfs:label "Term Owner Module property shape"@en ;
+    rdfs:comment "Checks values of meta:termOwnerModule. Owner module."@en ;
+    sh:property [ sh:class meta:OntologyModule ;
+            sh:path meta:termOwnerModule ] ;
+    sh:targetSubjectsOf meta:termOwnerModule .
+
+shape:termStatusPropertyShape a sh:NodeShape ;
+    rdfs:label "Term Status property shape"@en ;
+    rdfs:comment "Checks values of meta:termStatus. Term status."@en ;
+    sh:property [ sh:class meta:TermStatus ;
+            sh:path meta:termStatus ] ;
+    sh:targetSubjectsOf meta:termStatus .
+

@@ -1,0 +1,118 @@
+@prefix finops: <https://schema.example.org/se/finops#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/finops#> .
+
+shape:allocatesCostToPropertyShape a sh:NodeShape ;
+    rdfs:label "Allocates Cost To property shape"@en ;
+    rdfs:comment "Checks values of finops:allocatesCostTo. Cost target."@en ;
+    sh:property [ sh:or ( [ sh:class finops:CostCenter ] [ sh:class <https://schema.example.org/se/delivery#Team> ] [ sh:class <https://schema.example.org/se/tenancy#Tenant> ] ) ;
+            sh:path finops:allocatesCostTo ] ;
+    sh:targetSubjectsOf finops:allocatesCostTo .
+
+shape:budgetLimitPropertyShape a sh:NodeShape ;
+    rdfs:label "Budget Limit property shape"@en ;
+    rdfs:comment "Checks values of finops:budgetLimit. Budget limit."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/measure#MoneyAmount> ;
+            sh:path finops:budgetLimit ] ;
+    sh:targetSubjectsOf finops:budgetLimit .
+
+shape:computedChargebackPropertyShape a sh:NodeShape ;
+    rdfs:label "Computed Chargeback property shape"@en ;
+    rdfs:comment "Checks values of finops:computedChargeback. Chargeback."@en ;
+    sh:property [ sh:or ( [ sh:class finops:CostAllocation ] [ sh:class <https://schema.example.org/se/commerce#BillingAccount> ] ) ;
+            sh:path finops:computedChargeback ] ;
+    sh:targetSubjectsOf finops:computedChargeback .
+
+shape:costTagPropertyShape a sh:NodeShape ;
+    rdfs:label "Cost Tag property shape"@en ;
+    rdfs:comment "Checks values of finops:costTag. Cost tag."@en ;
+    sh:property [ sh:class finops:CostTag ;
+            sh:path finops:costTag ] ;
+    sh:targetSubjectsOf finops:costTag .
+
+shape:forecastAmountPropertyShape a sh:NodeShape ;
+    rdfs:label "Forecast Amount property shape"@en ;
+    rdfs:comment "Checks values of finops:forecastAmount. Forecast amount."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/measure#MoneyAmount> ;
+            sh:path finops:forecastAmount ] ;
+    sh:targetSubjectsOf finops:forecastAmount .
+
+shape:hasBudgetPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Budget property shape"@en ;
+    rdfs:comment "Checks values of finops:hasBudget. Budget."@en ;
+    sh:property [ sh:class finops:Budget ;
+            sh:path finops:hasBudget ] ;
+    sh:targetSubjectsOf finops:hasBudget .
+
+shape:hasCostAllocationPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Cost Allocation property shape"@en ;
+    rdfs:comment "Checks values of finops:hasCostAllocation. Allocation."@en ;
+    sh:property [ sh:class finops:CostAllocation ;
+            sh:path finops:hasCostAllocation ] ;
+    sh:targetSubjectsOf finops:hasCostAllocation .
+
+shape:hasCostAnomalyPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Cost Anomaly property shape"@en ;
+    rdfs:comment "Checks values of finops:hasCostAnomaly. Cost anomaly."@en ;
+    sh:property [ sh:class finops:CostAnomaly ;
+            sh:path finops:hasCostAnomaly ] ;
+    sh:targetSubjectsOf finops:hasCostAnomaly .
+
+shape:hasCostCenterPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Cost Center property shape"@en ;
+    rdfs:comment "Checks values of finops:hasCostCenter. Cost center."@en ;
+    sh:property [ sh:class finops:CostCenter ;
+            sh:path finops:hasCostCenter ] ;
+    sh:targetSubjectsOf finops:hasCostCenter .
+
+shape:hasCostForecastPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Cost Forecast property shape"@en ;
+    rdfs:comment "Checks values of finops:hasCostForecast. Forecast."@en ;
+    sh:property [ sh:class finops:CostForecast ;
+            sh:path finops:hasCostForecast ] ;
+    sh:targetSubjectsOf finops:hasCostForecast .
+
+shape:hasCostModelPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Cost Model property shape"@en ;
+    rdfs:comment "Checks values of finops:hasCostModel. Cost model."@en ;
+    sh:property [ sh:class finops:CostModel ;
+            sh:path finops:hasCostModel ] ;
+    sh:targetSubjectsOf finops:hasCostModel .
+
+shape:hasResourcePricePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Resource Price property shape"@en ;
+    rdfs:comment "Checks values of finops:hasResourcePrice. Resource price."@en ;
+    sh:property [ sh:class finops:ResourcePrice ;
+            sh:path finops:hasResourcePrice ] ;
+    sh:targetSubjectsOf finops:hasResourcePrice .
+
+shape:hasShowbackReportPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Showback Report property shape"@en ;
+    rdfs:comment "Checks values of finops:hasShowbackReport. Showback report."@en ;
+    sh:property [ sh:class finops:ShowbackReport ;
+            sh:path finops:hasShowbackReport ] ;
+    sh:targetSubjectsOf finops:hasShowbackReport .
+
+shape:hasUnitEconomicsPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Unit Economics property shape"@en ;
+    rdfs:comment "Checks values of finops:hasUnitEconomics. Unit economics."@en ;
+    sh:property [ sh:class finops:UnitEconomics ;
+            sh:path finops:hasUnitEconomics ] ;
+    sh:targetSubjectsOf finops:hasUnitEconomics .
+
+shape:pricePerUnitPropertyShape a sh:NodeShape ;
+    rdfs:label "Price Per Unit property shape"@en ;
+    rdfs:comment "Checks values of finops:pricePerUnit. Price per unit."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/measure#MoneyAmount> ] [ sh:class <https://schema.example.org/se/measure#Quantity> ] ) ;
+            sh:path finops:pricePerUnit ] ;
+    sh:targetSubjectsOf finops:pricePerUnit .
+
+shape:unitCostPropertyShape a sh:NodeShape ;
+    rdfs:label "Unit Cost property shape"@en ;
+    rdfs:comment "Checks values of finops:unitCost. Cost per unit."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/measure#MoneyAmount> ;
+            sh:path finops:unitCost ] ;
+    sh:targetSubjectsOf finops:unitCost .
+

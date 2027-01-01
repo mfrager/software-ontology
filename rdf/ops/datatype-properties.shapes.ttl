@@ -1,0 +1,21 @@
+@prefix ops: <https://schema.example.org/se/ops#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/ops#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:knownErrorWorkaroundPropertyShape a sh:NodeShape ;
+    rdfs:label "Known Error Workaround property shape"@en ;
+    rdfs:comment "Checks values of ops:knownErrorWorkaround. Workaround."@en ;
+    sh:property [ sh:datatype rdf:langString ;
+            sh:path ops:knownErrorWorkaround ] ;
+    sh:targetSubjectsOf ops:knownErrorWorkaround .
+
+shape:timelineTimePropertyShape a sh:NodeShape ;
+    rdfs:label "Timeline Time property shape"@en ;
+    rdfs:comment "Checks values of ops:timelineTime. Entry time."@en ;
+    sh:property [ sh:datatype xsd:dateTime ;
+            sh:path ops:timelineTime ] ;
+    sh:targetSubjectsOf ops:timelineTime .
+

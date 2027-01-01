@@ -1,0 +1,578 @@
+@prefix design: <https://schema.example.org/se/design#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/design#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:BorderShape a sh:NodeShape ;
+    rdfs:label "Border class shape"@en ;
+    rdfs:comment "Checks label and description on design:Border instances."@en ;
+    sh:property [ sh:message "Every design:Border instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every design:Border instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass design:Border .
+
+shape:BreakpointShape a sh:NodeShape ;
+    rdfs:label "Breakpoint class shape"@en ;
+    rdfs:comment "Checks label and description on design:Breakpoint instances."@en ;
+    sh:property [ sh:message "Every design:Breakpoint instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every design:Breakpoint instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass design:Breakpoint .
+
+shape:ColorPaletteShape a sh:NodeShape ;
+    rdfs:label "Color Palette class shape"@en ;
+    rdfs:comment "Checks label and description on design:ColorPalette instances."@en ;
+    sh:property [ sh:message "Every design:ColorPalette instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every design:ColorPalette instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass design:ColorPalette .
+
+shape:ColorRoleShape a sh:NodeShape ;
+    rdfs:label "Color Role class shape"@en ;
+    rdfs:comment "Checks label and description on design:ColorRole instances."@en ;
+    sh:property [ sh:message "Every design:ColorRole instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every design:ColorRole instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass design:ColorRole .
+
+shape:ColorShape a sh:NodeShape ;
+    rdfs:label "Color class shape"@en ;
+    rdfs:comment "Checks label and description on design:Color instances."@en ;
+    sh:property [ sh:message "Every design:Color instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every design:Color instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass design:Color .
+
+shape:ColorTokenShape a sh:NodeShape ;
+    rdfs:label "Color Token class shape"@en ;
+    rdfs:comment "Checks label and description on design:ColorToken instances."@en ;
+    sh:property [ sh:message "Every design:ColorToken instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every design:ColorToken instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass design:ColorToken .
+
+shape:ComponentStyleShape a sh:NodeShape ;
+    rdfs:label "Component Style class shape"@en ;
+    rdfs:comment "Checks label and description on design:ComponentStyle instances."@en ;
+    sh:property [ sh:message "Every design:ComponentStyle instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every design:ComponentStyle instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass design:ComponentStyle .
+
+shape:ComponentVariantShape a sh:NodeShape ;
+    rdfs:label "Component Variant class shape"@en ;
+    rdfs:comment "Checks label and description on design:ComponentVariant instances."@en ;
+    sh:property [ sh:message "Every design:ComponentVariant instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every design:ComponentVariant instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass design:ComponentVariant .
+
+shape:DensityModeShape a sh:NodeShape ;
+    rdfs:label "Density Mode class shape"@en ;
+    rdfs:comment "Checks label and description on design:DensityMode instances."@en ;
+    sh:property [ sh:message "Every design:DensityMode instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every design:DensityMode instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass design:DensityMode .
+
+shape:DesignConstraintShape a sh:NodeShape ;
+    rdfs:label "Design Constraint class shape"@en ;
+    rdfs:comment "Checks label and description on design:DesignConstraint instances."@en ;
+    sh:property [ sh:message "Every design:DesignConstraint instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every design:DesignConstraint instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass design:DesignConstraint .
+
+shape:DesignLanguageShape a sh:NodeShape ;
+    rdfs:label "Design Language class shape"@en ;
+    rdfs:comment "Checks label and description on design:DesignLanguage instances."@en ;
+    sh:property [ sh:message "Every design:DesignLanguage instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every design:DesignLanguage instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass design:DesignLanguage .
+
+shape:DesignSystemShape a sh:NodeShape ;
+    rdfs:label "Design System class shape"@en ;
+    rdfs:comment "Checks label and description on design:DesignSystem instances."@en ;
+    sh:property [ sh:message "Every design:DesignSystem instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every design:DesignSystem instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass design:DesignSystem .
+
+shape:DesignTokenShape a sh:NodeShape ;
+    rdfs:label "Design Token class shape"@en ;
+    rdfs:comment "Checks label and description on design:DesignToken instances."@en ;
+    sh:property [ sh:message "Every design:DesignToken instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every design:DesignToken instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass design:DesignToken .
+
+shape:EasingShape a sh:NodeShape ;
+    rdfs:label "Easing class shape"@en ;
+    rdfs:comment "Checks label and description on design:Easing instances."@en ;
+    sh:property [ sh:message "Every design:Easing instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every design:Easing instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass design:Easing .
+
+shape:ElevationScaleShape a sh:NodeShape ;
+    rdfs:label "Elevation Scale class shape"@en ;
+    rdfs:comment "Checks label and description on design:ElevationScale instances."@en ;
+    sh:property [ sh:message "Every design:ElevationScale instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every design:ElevationScale instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass design:ElevationScale .
+
+shape:ElevationShape a sh:NodeShape ;
+    rdfs:label "Elevation class shape"@en ;
+    rdfs:comment "Checks label and description on design:Elevation instances."@en ;
+    sh:property [ sh:message "Every design:Elevation instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every design:Elevation instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass design:Elevation .
+
+shape:FontFamilyShape a sh:NodeShape ;
+    rdfs:label "Font Family class shape"@en ;
+    rdfs:comment "Checks label and description on design:FontFamily instances."@en ;
+    sh:property [ sh:message "Every design:FontFamily instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every design:FontFamily instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass design:FontFamily .
+
+shape:FontSizeShape a sh:NodeShape ;
+    rdfs:label "Font Size class shape"@en ;
+    rdfs:comment "Checks label and description on design:FontSize instances."@en ;
+    sh:property [ sh:message "Every design:FontSize instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every design:FontSize instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass design:FontSize .
+
+shape:FontWeightShape a sh:NodeShape ;
+    rdfs:label "Font Weight class shape"@en ;
+    rdfs:comment "Checks label and description on design:FontWeight instances."@en ;
+    sh:property [ sh:message "Every design:FontWeight instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every design:FontWeight instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass design:FontWeight .
+
+shape:IconSetShape a sh:NodeShape ;
+    rdfs:label "Icon Set class shape"@en ;
+    rdfs:comment "Checks label and description on design:IconSet instances."@en ;
+    sh:property [ sh:message "Every design:IconSet instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every design:IconSet instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass design:IconSet .
+
+shape:IconographyShape a sh:NodeShape ;
+    rdfs:label "Iconography class shape"@en ;
+    rdfs:comment "Checks label and description on design:Iconography instances."@en ;
+    sh:property [ sh:message "Every design:Iconography instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every design:Iconography instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass design:Iconography .
+
+shape:IllustrationStyleShape a sh:NodeShape ;
+    rdfs:label "Illustration Style class shape"@en ;
+    rdfs:comment "Checks label and description on design:IllustrationStyle instances."@en ;
+    sh:property [ sh:message "Every design:IllustrationStyle instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every design:IllustrationStyle instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass design:IllustrationStyle .
+
+shape:LetterSpacingShape a sh:NodeShape ;
+    rdfs:label "Letter Spacing class shape"@en ;
+    rdfs:comment "Checks label and description on design:LetterSpacing instances."@en ;
+    sh:property [ sh:message "Every design:LetterSpacing instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every design:LetterSpacing instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass design:LetterSpacing .
+
+shape:LineHeightShape a sh:NodeShape ;
+    rdfs:label "Line Height class shape"@en ;
+    rdfs:comment "Checks label and description on design:LineHeight instances."@en ;
+    sh:property [ sh:message "Every design:LineHeight instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every design:LineHeight instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass design:LineHeight .
+
+shape:MotionDurationShape a sh:NodeShape ;
+    rdfs:label "Motion Duration class shape"@en ;
+    rdfs:comment "Checks label and description on design:MotionDuration instances."@en ;
+    sh:property [ sh:message "Every design:MotionDuration instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every design:MotionDuration instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass design:MotionDuration .
+
+shape:MotionScaleShape a sh:NodeShape ;
+    rdfs:label "Motion Scale class shape"@en ;
+    rdfs:comment "Checks label and description on design:MotionScale instances."@en ;
+    sh:property [ sh:message "Every design:MotionScale instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every design:MotionScale instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass design:MotionScale .
+
+shape:OpacityShape a sh:NodeShape ;
+    rdfs:label "Opacity class shape"@en ;
+    rdfs:comment "Checks label and description on design:Opacity instances."@en ;
+    sh:property [ sh:message "Every design:Opacity instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every design:Opacity instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass design:Opacity .
+
+shape:PrimitiveTokenShape a sh:NodeShape ;
+    rdfs:label "Primitive Token class shape"@en ;
+    rdfs:comment "Checks label and description on design:PrimitiveToken instances."@en ;
+    sh:property [ sh:message "Every design:PrimitiveToken instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every design:PrimitiveToken instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass design:PrimitiveToken .
+
+shape:RadiusShape a sh:NodeShape ;
+    rdfs:label "Radius class shape"@en ;
+    rdfs:comment "Checks label and description on design:Radius instances."@en ;
+    sh:property [ sh:message "Every design:Radius instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every design:Radius instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass design:Radius .
+
+shape:ResponsiveRuleShape a sh:NodeShape ;
+    rdfs:label "Responsive Rule class shape"@en ;
+    rdfs:comment "Checks label and description on design:ResponsiveRule instances."@en ;
+    sh:property [ sh:message "Every design:ResponsiveRule instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every design:ResponsiveRule instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass design:ResponsiveRule .
+
+shape:SemanticTokenShape a sh:NodeShape ;
+    rdfs:label "Semantic Token class shape"@en ;
+    rdfs:comment "Checks label and description on design:SemanticToken instances."@en ;
+    sh:property [ sh:message "Every design:SemanticToken instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every design:SemanticToken instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass design:SemanticToken .
+
+shape:ShadowShape a sh:NodeShape ;
+    rdfs:label "Shadow class shape"@en ;
+    rdfs:comment "Checks label and description on design:Shadow instances."@en ;
+    sh:property [ sh:message "Every design:Shadow instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every design:Shadow instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass design:Shadow .
+
+shape:SizingShape a sh:NodeShape ;
+    rdfs:label "Sizing class shape"@en ;
+    rdfs:comment "Checks label and description on design:Sizing instances."@en ;
+    sh:property [ sh:message "Every design:Sizing instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every design:Sizing instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass design:Sizing .
+
+shape:SpacingScaleShape a sh:NodeShape ;
+    rdfs:label "Spacing Scale class shape"@en ;
+    rdfs:comment "Checks label and description on design:SpacingScale instances."@en ;
+    sh:property [ sh:message "Every design:SpacingScale instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every design:SpacingScale instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass design:SpacingScale .
+
+shape:SpacingShape a sh:NodeShape ;
+    rdfs:label "Spacing class shape"@en ;
+    rdfs:comment "Checks label and description on design:Spacing instances."@en ;
+    sh:property [ sh:message "Every design:Spacing instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every design:Spacing instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass design:Spacing .
+
+shape:SpecDesignTokenShape a sh:NodeShape ;
+    rdfs:label "DesignTokenShape"@en ;
+    rdfs:comment "Specification shape for design:DesignToken."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:message "design:DesignToken requires design:tokenValue."@en ;
+            sh:minCount 1 ;
+            sh:path design:tokenValue ],
+        [ sh:datatype xsd:string ;
+            sh:message "design:DesignToken requires design:tokenType."@en ;
+            sh:minCount 1 ;
+            sh:path design:tokenType ] ;
+    sh:targetClass design:DesignToken .
+
+shape:ThemeShape a sh:NodeShape ;
+    rdfs:label "Theme class shape"@en ;
+    rdfs:comment "Checks label and description on design:Theme instances."@en ;
+    sh:property [ sh:message "Every design:Theme instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every design:Theme instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass design:Theme .
+
+shape:ThemeVariantShape a sh:NodeShape ;
+    rdfs:label "Theme Variant class shape"@en ;
+    rdfs:comment "Checks label and description on design:ThemeVariant instances."@en ;
+    sh:property [ sh:message "Every design:ThemeVariant instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every design:ThemeVariant instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass design:ThemeVariant .
+
+shape:TokenAliasShape a sh:NodeShape ;
+    rdfs:label "Token Alias class shape"@en ;
+    rdfs:comment "Checks label and description on design:TokenAlias instances."@en ;
+    sh:property [ sh:message "Every design:TokenAlias instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every design:TokenAlias instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass design:TokenAlias .
+
+shape:TokenGroupShape a sh:NodeShape ;
+    rdfs:label "Token Group class shape"@en ;
+    rdfs:comment "Checks label and description on design:TokenGroup instances."@en ;
+    sh:property [ sh:message "Every design:TokenGroup instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every design:TokenGroup instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass design:TokenGroup .
+
+shape:TypographyRoleShape a sh:NodeShape ;
+    rdfs:label "Typography Role class shape"@en ;
+    rdfs:comment "Checks label and description on design:TypographyRole instances."@en ;
+    sh:property [ sh:message "Every design:TypographyRole instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every design:TypographyRole instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass design:TypographyRole .
+
+shape:TypographyScaleShape a sh:NodeShape ;
+    rdfs:label "Typography Scale class shape"@en ;
+    rdfs:comment "Checks label and description on design:TypographyScale instances."@en ;
+    sh:property [ sh:message "Every design:TypographyScale instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every design:TypographyScale instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass design:TypographyScale .
+
+shape:VisualStateShape a sh:NodeShape ;
+    rdfs:label "Visual State class shape"@en ;
+    rdfs:comment "Checks label and description on design:VisualState instances."@en ;
+    sh:property [ sh:message "Every design:VisualState instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every design:VisualState instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass design:VisualState .
+
+shape:ZIndexShape a sh:NodeShape ;
+    rdfs:label "ZIndex class shape"@en ;
+    rdfs:comment "Checks label and description on design:ZIndex instances."@en ;
+    sh:property [ sh:message "Every design:ZIndex instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every design:ZIndex instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass design:ZIndex .
+

@@ -1,0 +1,62 @@
+@prefix governance: <https://schema.example.org/se/governance#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+governance:approvedAt a owl:DatatypeProperty ;
+    rdfs:label "Approved At"@en ;
+    rdfs:comment "Approval time."@en ;
+    rdfs:domain <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> ;
+    rdfs:range xsd:dateTime .
+
+governance:deprecatedAt a owl:DatatypeProperty ;
+    rdfs:label "Deprecated At"@en ;
+    rdfs:comment "Deprecation time."@en ;
+    rdfs:domain <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> ;
+    rdfs:range xsd:dateTime .
+
+governance:impactDescription a owl:DatatypeProperty ;
+    rdfs:label "Impact Description"@en ;
+    rdfs:comment "Impact description."@en ;
+    rdfs:domain governance:ChangeImpact ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> ;
+    rdfs:range rdf:langString .
+
+governance:proposedAt a owl:DatatypeProperty ;
+    rdfs:label "Proposed At"@en ;
+    rdfs:comment "Proposal time."@en ;
+    rdfs:domain <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> ;
+    rdfs:range xsd:dateTime .
+
+governance:publishedAt a owl:DatatypeProperty ;
+    rdfs:label "Published At"@en ;
+    rdfs:comment "Publication time."@en ;
+    rdfs:domain <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> ;
+    rdfs:range xsd:dateTime .
+
+governance:requiresReview a owl:DatatypeProperty ;
+    rdfs:label "Requires Review"@en ;
+    rdfs:comment "Review requirement."@en ;
+    rdfs:domain <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> ;
+    rdfs:range xsd:boolean .
+
+governance:retiredAt a owl:DatatypeProperty ;
+    rdfs:label "Retired At"@en ;
+    rdfs:comment "Retirement time."@en ;
+    rdfs:domain <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> ;
+    rdfs:range xsd:dateTime .
+
+governance:reviewedAt a owl:DatatypeProperty ;
+    rdfs:label "Reviewed At"@en ;
+    rdfs:comment "Review time."@en ;
+    rdfs:domain <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/governance> ;
+    rdfs:range xsd:dateTime .
+

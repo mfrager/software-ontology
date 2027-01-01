@@ -1,0 +1,64 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix quality: <https://schema.example.org/se/quality#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+quality:QualityAssessment a owl:Class ;
+    rdfs:label "Quality Assessment"@en ;
+    rdfs:comment "Evaluation event/result."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/quality> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+quality:QualityAttribute a owl:Class ;
+    rdfs:label "Quality Attribute"@en ;
+    rdfs:comment "Measurable quality dimension."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/quality> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+quality:QualityImprovement a owl:Class ;
+    rdfs:label "Quality Improvement"@en ;
+    rdfs:comment "Proposed or applied improvement."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/quality> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+quality:QualityMetric a owl:Class ;
+    rdfs:label "Quality Metric"@en ;
+    rdfs:comment "Quantitative quality measure."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/quality> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+quality:QualityModel a owl:Class ;
+    rdfs:label "Quality Model"@en ;
+    rdfs:comment "Structure of quality attributes."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/quality> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Specification> .
+
+quality:QualityProfile a owl:Class ;
+    rdfs:label "Quality Profile"@en ;
+    rdfs:comment "Measured quality of an artifact or composition."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/quality> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+quality:QualityRequirement a owl:Class ;
+    rdfs:label "Quality Requirement"@en ;
+    rdfs:comment "Requirement on a quality attribute."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/quality> ;
+    rdfs:subClassOf <https://schema.example.org/se/requirement#NonFunctionalRequirement> .
+
+quality:QualityThreshold a owl:Class ;
+    rdfs:label "Quality Threshold"@en ;
+    rdfs:comment "Acceptable boundary."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/quality> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+quality:QualityTradeoff a owl:Class ;
+    rdfs:label "Quality Tradeoff"@en ;
+    rdfs:comment "Competing quality considerations."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/quality> ;
+    rdfs:subClassOf <https://schema.example.org/se/knowledge#Tradeoff> .
+
+quality:QualityViolation a owl:Class ;
+    rdfs:label "Quality Violation"@en ;
+    rdfs:comment "Failed quality condition."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/quality> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+

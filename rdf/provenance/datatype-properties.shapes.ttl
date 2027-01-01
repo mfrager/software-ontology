@@ -1,0 +1,27 @@
+@prefix provenance: <https://schema.example.org/se/provenance#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/provenance#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:confidencePropertyShape a sh:NodeShape ;
+    rdfs:label "Confidence property shape"@en ;
+    rdfs:comment "Checks values of provenance:confidence. Statement confidence."@en ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:path provenance:confidence ] ;
+    sh:targetSubjectsOf provenance:confidence .
+
+shape:hasConfidencePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Confidence property shape"@en ;
+    rdfs:comment "Checks values of provenance:hasConfidence. Alias of `core:confidence`."@en ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:path provenance:hasConfidence ] ;
+    sh:targetSubjectsOf provenance:hasConfidence .
+
+shape:recordedAtPropertyShape a sh:NodeShape ;
+    rdfs:label "Recorded At property shape"@en ;
+    rdfs:comment "Checks values of provenance:recordedAt. Recording time."@en ;
+    sh:property [ sh:datatype xsd:dateTime ;
+            sh:path provenance:recordedAt ] ;
+    sh:targetSubjectsOf provenance:recordedAt .
+

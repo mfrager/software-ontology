@@ -1,0 +1,159 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix security: <https://schema.example.org/se/security#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+security:authenticationMethod a owl:DatatypeProperty ;
+    rdfs:label "Authentication Method"@en ;
+    rdfs:comment "Authentication method."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/core#Artifact> ;
+            rdf:rest ( <https://schema.example.org/se/api#API> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:range <https://schema.example.org/se/api#AuthenticationScheme> .
+
+security:authorizationMechanism a owl:DatatypeProperty ;
+    rdfs:label "Authorization Mechanism"@en ;
+    rdfs:comment "Authorization mechanism."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/core#Artifact> ;
+            rdf:rest ( <https://schema.example.org/se/api#API> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:range rdfs:Literal .
+
+security:availabilityLevel a owl:DatatypeProperty ;
+    rdfs:label "Availability Level"@en ;
+    rdfs:comment "Availability rating."@en ;
+    rdfs:domain <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:range xsd:string .
+
+security:confidentialityLevel a owl:DatatypeProperty ;
+    rdfs:label "Confidentiality Level"@en ;
+    rdfs:comment "Confidentiality rating."@en ;
+    rdfs:domain <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:range xsd:string .
+
+security:cvssScore a owl:DatatypeProperty ;
+    rdfs:label "Cvss Score"@en ;
+    rdfs:comment "Severity score if available."@en ;
+    rdfs:domain security:KnownVulnerability ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:range xsd:decimal .
+
+security:dataClassification a owl:DatatypeProperty ;
+    rdfs:label "Data Classification"@en ;
+    rdfs:comment "Classification; subproperty of `data:dataClassification`."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/data#Entity> ;
+            rdf:rest ( <https://schema.example.org/se/data#Attribute> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:range skos:Concept ;
+    rdfs:subPropertyOf <https://schema.example.org/se/data#dataClassification> .
+
+security:encryptionAtRest a owl:DatatypeProperty ;
+    rdfs:label "Encryption At Rest"@en ;
+    rdfs:comment "Encryption at rest."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/data#DataStore> ;
+            rdf:rest ( <https://schema.example.org/se/deploy#StorageVolume> <https://schema.example.org/se/core#Artifact> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:range xsd:boolean .
+
+security:encryptionInTransit a owl:DatatypeProperty ;
+    rdfs:label "Encryption In Transit"@en ;
+    rdfs:comment "Encryption in transit."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/core#Artifact> ;
+            rdf:rest ( <https://schema.example.org/se/composition#Connection> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:range xsd:boolean .
+
+security:impact a owl:DatatypeProperty ;
+    rdfs:label "Impact"@en ;
+    rdfs:comment "Impact."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first security:Risk ;
+            rdf:rest ( security:SecurityFinding ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:range xsd:string .
+
+security:integrityLevel a owl:DatatypeProperty ;
+    rdfs:label "Integrity Level"@en ;
+    rdfs:comment "Integrity rating."@en ;
+    rdfs:domain <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:range xsd:string .
+
+security:mitigationStatus a owl:DatatypeProperty ;
+    rdfs:label "Mitigation Status"@en ;
+    rdfs:comment "Status."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first security:Risk ;
+            rdf:rest ( security:Mitigation ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:range xsd:string .
+
+security:riskScore a owl:DatatypeProperty ;
+    rdfs:label "Risk Score"@en ;
+    rdfs:comment "Score."@en ;
+    rdfs:domain security:Risk ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:range xsd:decimal .
+
+security:rotationInterval a owl:DatatypeProperty ;
+    rdfs:label "Rotation Interval"@en ;
+    rdfs:comment "Rotation interval."@en ;
+    rdfs:domain security:KeyRotationPolicy ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:range xsd:duration .
+
+security:sensitivity a owl:DatatypeProperty ;
+    rdfs:label "Sensitivity"@en ;
+    rdfs:comment "Sensitivity rating."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/data#Attribute> ;
+            rdf:rest ( <https://schema.example.org/se/data#Entity> <https://schema.example.org/se/core#KnowledgeObject> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:range xsd:string .
+
+security:slsaLevel a owl:DatatypeProperty ;
+    rdfs:label "Slsa Level"@en ;
+    rdfs:comment "SLSA level."@en ;
+    rdfs:domain security:SLSACompliance ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:range xsd:integer .
+
+security:threatLikelihood a owl:DatatypeProperty ;
+    rdfs:label "Threat Likelihood"@en ;
+    rdfs:comment "Likelihood."@en ;
+    rdfs:domain security:Risk ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:range xsd:decimal .
+
+security:trustLevel a owl:DatatypeProperty ;
+    rdfs:label "Trust Level"@en ;
+    rdfs:comment "Trust level."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first security:TrustBoundary ;
+            rdf:rest ( security:SecurityContext ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:range xsd:string .
+
+security:vexStatus a owl:DatatypeProperty ;
+    rdfs:label "Vex Status"@en ;
+    rdfs:comment "Not affected, affected, fixed, or under investigation."@en ;
+    rdfs:domain security:VEXStatement ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:range xsd:string .
+
+security:vulnerabilityStatus a owl:DatatypeProperty ;
+    rdfs:label "Vulnerability Status"@en ;
+    rdfs:comment "Open, patched, accepted, or unknown."@en ;
+    rdfs:domain security:VulnerabilityAssessment ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:range xsd:string .
+

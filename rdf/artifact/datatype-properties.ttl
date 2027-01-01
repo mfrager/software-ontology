@@ -1,0 +1,26 @@
+@prefix artifact: <https://schema.example.org/se/artifact#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+artifact:hasConcurrencyModel a owl:DatatypeProperty ;
+    rdfs:label "Has Concurrency Model"@en ;
+    rdfs:comment "Concurrency behavior."@en ;
+    rdfs:domain <https://schema.example.org/se/core#Artifact> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/artifact> ;
+    rdfs:range rdf:langString .
+
+artifact:hasFailureMode a owl:DatatypeProperty ;
+    rdfs:label "Has Failure Mode"@en ;
+    rdfs:comment "Failure mode."@en ;
+    rdfs:domain <https://schema.example.org/se/core#Artifact> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/artifact> ;
+    rdfs:range rdf:langString .
+
+artifact:hasSideEffect a owl:DatatypeProperty ;
+    rdfs:label "Has Side Effect"@en ;
+    rdfs:comment "Observable side effect."@en ;
+    rdfs:domain <https://schema.example.org/se/core#Artifact> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/artifact> ;
+    rdfs:range rdf:langString .
+

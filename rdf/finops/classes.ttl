@@ -1,0 +1,71 @@
+@prefix finops: <https://schema.example.org/se/finops#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+finops:Budget a owl:Class ;
+    rdfs:label "Budget"@en ;
+    rdfs:comment "Spending limit for a scope or period."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/finops> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+finops:Chargeback a owl:Class ;
+    rdfs:label "Chargeback"@en ;
+    rdfs:comment "Internal charge for consumed resources."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/finops> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+finops:CostAllocation a owl:Class ;
+    rdfs:label "Cost Allocation"@en ;
+    rdfs:comment "Allocation of cost to a center, team, or tenant."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/finops> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+finops:CostAnomaly a owl:Class ;
+    rdfs:label "Cost Anomaly"@en ;
+    rdfs:comment "Unexpected cost change."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/finops> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+finops:CostCenter a owl:Class ;
+    rdfs:label "Cost Center"@en ;
+    rdfs:comment "Organizational unit that owns cost."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/finops> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+finops:CostForecast a owl:Class ;
+    rdfs:label "Cost Forecast"@en ;
+    rdfs:comment "Predicted future cost."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/finops> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+finops:CostModel a owl:Class ;
+    rdfs:label "Cost Model"@en ;
+    rdfs:comment "Model of cost drivers and rates."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/finops> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Specification> .
+
+finops:CostTag a owl:Class ;
+    rdfs:label "Cost Tag"@en ;
+    rdfs:comment "Tag used to group cost."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/finops> ;
+    rdfs:subClassOf skos:Concept .
+
+finops:ResourcePrice a owl:Class ;
+    rdfs:label "Resource Price"@en ;
+    rdfs:comment "Price for a resource unit."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/finops> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+finops:ShowbackReport a owl:Class ;
+    rdfs:label "Showback Report"@en ;
+    rdfs:comment "Report of cost without chargeback."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/finops> ;
+    rdfs:subClassOf <https://schema.example.org/se/bi#Report> .
+
+finops:UnitEconomics a owl:Class ;
+    rdfs:label "Unit Economics"@en ;
+    rdfs:comment "Cost and revenue per unit."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/finops> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+

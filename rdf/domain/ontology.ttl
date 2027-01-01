@@ -1,0 +1,14 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://schema.example.org/se/domain> a owl:Ontology ;
+    rdfs:label "Domain modeling"@en ;
+    dct:description "Describe the business world the software supports, independent of implementation."@en ;
+    dct:title "Domain modeling"@en ;
+    rdfs:comment "Describe the business world the software supports, independent of implementation."@en ;
+    owl:imports <https://schema.example.org/se/core>,
+        <https://schema.example.org/se/knowledge> ;
+    owl:versionIRI <https://schema.example.org/se/domain/1.0.0> ;
+    owl:versionInfo "1.0.0" .
+

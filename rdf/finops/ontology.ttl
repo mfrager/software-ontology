@@ -1,0 +1,21 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://schema.example.org/se/finops> a owl:Ontology ;
+    rdfs:label "Cost and financial operations"@en ;
+    dct:description "Model costs, budgets, cost allocation, chargeback, unit economics, resource prices, anomalies, and forecasts."@en ;
+    dct:title "Cost and financial operations"@en ;
+    rdfs:comment "Model costs, budgets, cost allocation, chargeback, unit economics, resource prices, anomalies, and forecasts."@en ;
+    owl:imports <https://schema.example.org/se/architecture>,
+        <https://schema.example.org/se/bi>,
+        <https://schema.example.org/se/commerce>,
+        <https://schema.example.org/se/core>,
+        <https://schema.example.org/se/delivery>,
+        <https://schema.example.org/se/deploy>,
+        <https://schema.example.org/se/measure>,
+        <https://schema.example.org/se/runtime>,
+        <https://schema.example.org/se/tenancy> ;
+    owl:versionIRI <https://schema.example.org/se/finops/1.0.0> ;
+    owl:versionInfo "1.0.0" .
+

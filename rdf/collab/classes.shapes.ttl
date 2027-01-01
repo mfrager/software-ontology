@@ -1,0 +1,136 @@
+@prefix collab: <https://schema.example.org/se/collab#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/collab#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:ActivityFeedShape a sh:NodeShape ;
+    rdfs:label "Activity Feed class shape"@en ;
+    rdfs:comment "Checks label and description on collab:ActivityFeed instances."@en ;
+    sh:property [ sh:message "Every collab:ActivityFeed instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every collab:ActivityFeed instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass collab:ActivityFeed .
+
+shape:CommentShape a sh:NodeShape ;
+    rdfs:label "Comment class shape"@en ;
+    rdfs:comment "Checks label and description on collab:Comment instances."@en ;
+    sh:property [ sh:message "Every collab:Comment instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every collab:Comment instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass collab:Comment .
+
+shape:CursorShape a sh:NodeShape ;
+    rdfs:label "Cursor class shape"@en ;
+    rdfs:comment "Checks label and description on collab:Cursor instances."@en ;
+    sh:property [ sh:message "Every collab:Cursor instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every collab:Cursor instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass collab:Cursor .
+
+shape:MentionShape a sh:NodeShape ;
+    rdfs:label "Mention class shape"@en ;
+    rdfs:comment "Checks label and description on collab:Mention instances."@en ;
+    sh:property [ sh:message "Every collab:Mention instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every collab:Mention instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass collab:Mention .
+
+shape:PresenceShape a sh:NodeShape ;
+    rdfs:label "Presence class shape"@en ;
+    rdfs:comment "Checks label and description on collab:Presence instances."@en ;
+    sh:property [ sh:message "Every collab:Presence instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every collab:Presence instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass collab:Presence .
+
+shape:ReactionShape a sh:NodeShape ;
+    rdfs:label "Reaction class shape"@en ;
+    rdfs:comment "Checks label and description on collab:Reaction instances."@en ;
+    sh:property [ sh:message "Every collab:Reaction instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every collab:Reaction instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass collab:Reaction .
+
+shape:ShareLinkShape a sh:NodeShape ;
+    rdfs:label "Share Link class shape"@en ;
+    rdfs:comment "Checks label and description on collab:ShareLink instances."@en ;
+    sh:property [ sh:message "Every collab:ShareLink instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every collab:ShareLink instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass collab:ShareLink .
+
+shape:SharePermissionShape a sh:NodeShape ;
+    rdfs:label "Share Permission class shape"@en ;
+    rdfs:comment "Checks label and description on collab:SharePermission instances."@en ;
+    sh:property [ sh:message "Every collab:SharePermission instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every collab:SharePermission instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass collab:SharePermission .
+
+shape:SubscriptionShape a sh:NodeShape ;
+    rdfs:label "Subscription class shape"@en ;
+    rdfs:comment "Checks label and description on collab:Subscription instances."@en ;
+    sh:property [ sh:message "Every collab:Subscription instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every collab:Subscription instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass collab:Subscription .
+
+shape:ThreadShape a sh:NodeShape ;
+    rdfs:label "Thread class shape"@en ;
+    rdfs:comment "Checks label and description on collab:Thread instances."@en ;
+    sh:property [ sh:message "Every collab:Thread instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every collab:Thread instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass collab:Thread .
+

@@ -1,0 +1,111 @@
+@prefix domain: <https://schema.example.org/se/domain#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/domain#> .
+
+shape:changesStateOfPropertyShape a sh:NodeShape ;
+    rdfs:label "Changes State Of property shape"@en ;
+    rdfs:comment "Checks values of domain:changesStateOf. Changes business state."@en ;
+    sh:property [ sh:class domain:BusinessEntity ;
+            sh:path domain:changesStateOf ] ;
+    sh:targetSubjectsOf domain:changesStateOf .
+
+shape:containsCapabilityPropertyShape a sh:NodeShape ;
+    rdfs:label "Contains Capability property shape"@en ;
+    rdfs:comment "Checks values of domain:containsCapability. Capability ownership."@en ;
+    sh:property [ sh:class domain:BusinessCapability ;
+            sh:path domain:containsCapability ] ;
+    sh:targetSubjectsOf domain:containsCapability .
+
+shape:containsDomainPropertyShape a sh:NodeShape ;
+    rdfs:label "Contains Domain property shape"@en ;
+    rdfs:comment "Checks values of domain:containsDomain. Domain containment."@en ;
+    sh:property [ sh:class domain:Subdomain ;
+            sh:path domain:containsDomain ] ;
+    sh:targetSubjectsOf domain:containsDomain .
+
+shape:dependsOnCapabilityPropertyShape a sh:NodeShape ;
+    rdfs:label "Depends On Capability property shape"@en ;
+    rdfs:comment "Checks values of domain:dependsOnCapability. Capability dependency."@en ;
+    sh:property [ sh:class domain:BusinessCapability ;
+            sh:path domain:dependsOnCapability ] ;
+    sh:targetSubjectsOf domain:dependsOnCapability .
+
+shape:governsPropertyShape a sh:NodeShape ;
+    rdfs:label "Governs property shape"@en ;
+    rdfs:comment "Checks values of domain:governs. Policy scope."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#KnowledgeObject> ;
+            sh:path domain:governs ] ;
+    sh:targetSubjectsOf domain:governs .
+
+shape:hasLifecyclePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Lifecycle property shape"@en ;
+    rdfs:comment "Checks values of domain:hasLifecycle. Lifecycle of entity."@en ;
+    sh:property [ sh:class domain:BusinessLifecycle ;
+            sh:path domain:hasLifecycle ] ;
+    sh:targetSubjectsOf domain:hasLifecycle .
+
+shape:hasStatePropertyShape a sh:NodeShape ;
+    rdfs:label "Has State property shape"@en ;
+    rdfs:comment "Checks values of domain:hasState. State membership."@en ;
+    sh:property [ sh:class domain:BusinessState ;
+            sh:path domain:hasState ] ;
+    sh:targetSubjectsOf domain:hasState .
+
+shape:hasTransitionPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Transition property shape"@en ;
+    rdfs:comment "Checks values of domain:hasTransition. Allowed transition."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/data#Transition> ] [ sh:class domain:BusinessTransition ] ) ;
+            sh:path domain:hasTransition ] ;
+    sh:targetSubjectsOf domain:hasTransition .
+
+shape:measuredByPropertyShape a sh:NodeShape ;
+    rdfs:label "Measured By property shape"@en ;
+    rdfs:comment "Checks values of domain:measuredBy. Measurement link."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/bi#Metric> ] [ sh:class domain:BusinessMetric ] ) ;
+            sh:path domain:measuredBy ] ;
+    sh:targetSubjectsOf domain:measuredBy .
+
+shape:ownsBusinessObjectPropertyShape a sh:NodeShape ;
+    rdfs:label "Owns Business Object property shape"@en ;
+    rdfs:comment "Checks values of domain:ownsBusinessObject. Ownership."@en ;
+    sh:property [ sh:class domain:BusinessObject ;
+            sh:path domain:ownsBusinessObject ] ;
+    sh:targetSubjectsOf domain:ownsBusinessObject .
+
+shape:participatesInProcessPropertyShape a sh:NodeShape ;
+    rdfs:label "Participates In Process property shape"@en ;
+    rdfs:comment "Checks values of domain:participatesInProcess. Participation."@en ;
+    sh:property [ sh:class domain:BusinessProcess ;
+            sh:path domain:participatesInProcess ] ;
+    sh:targetSubjectsOf domain:participatesInProcess .
+
+shape:producesOutcomePropertyShape a sh:NodeShape ;
+    rdfs:label "Produces Outcome property shape"@en ;
+    rdfs:comment "Checks values of domain:producesOutcome. Result produced."@en ;
+    sh:property [ sh:class domain:BusinessOutcome ;
+            sh:path domain:producesOutcome ] ;
+    sh:targetSubjectsOf domain:producesOutcome .
+
+shape:realizesCapabilityPropertyShape a sh:NodeShape ;
+    rdfs:label "Realizes Capability property shape"@en ;
+    rdfs:comment "Checks values of domain:realizesCapability. Implements a business capability."@en ;
+    sh:property [ sh:class domain:BusinessCapability ;
+            sh:path domain:realizesCapability ] ;
+    sh:targetSubjectsOf domain:realizesCapability .
+
+shape:supportsProcessPropertyShape a sh:NodeShape ;
+    rdfs:label "Supports Process property shape"@en ;
+    rdfs:comment "Checks values of domain:supportsProcess. Enables a process."@en ;
+    sh:property [ sh:class domain:BusinessProcess ;
+            sh:path domain:supportsProcess ] ;
+    sh:targetSubjectsOf domain:supportsProcess .
+
+shape:triggersPropertyShape a sh:NodeShape ;
+    rdfs:label "Triggers property shape"@en ;
+    rdfs:comment "Checks values of domain:triggers. Initiates a process or event."@en ;
+    sh:property [ sh:or ( [ sh:class domain:BusinessProcess ] [ sh:class <https://schema.example.org/se/event#EventType> ] ) ;
+            sh:path domain:triggers ] ;
+    sh:targetSubjectsOf domain:triggers .
+

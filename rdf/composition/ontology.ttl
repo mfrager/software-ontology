@@ -1,0 +1,14 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://schema.example.org/se/composition> a owl:Ontology ;
+    rdfs:label "Composition"@en ;
+    dct:description "Make assembly, connections, alternatives, dependency resolution, and reusable construction strategies first-class."@en ;
+    dct:title "Composition"@en ;
+    rdfs:comment "Make assembly, connections, alternatives, dependency resolution, and reusable construction strategies first-class."@en ;
+    owl:imports <https://schema.example.org/se/artifact>,
+        <https://schema.example.org/se/core> ;
+    owl:versionIRI <https://schema.example.org/se/composition/1.0.0> ;
+    owl:versionInfo "1.0.0" .
+

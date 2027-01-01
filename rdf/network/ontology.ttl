@@ -1,0 +1,20 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://schema.example.org/se/network> a owl:Ontology ;
+    rdfs:label "Network specs"@en ;
+    dct:description "Model networks, segments, addresses, routes, DNS, interfaces, firewall rules, load balancing, service mesh, ingress, egress, and performance specifications."@en ;
+    dct:title "Network specs"@en ;
+    rdfs:comment "Model networks, segments, addresses, routes, DNS, interfaces, firewall rules, load balancing, service mesh, ingress, egress, and performance specifications."@en ;
+    owl:imports <https://schema.example.org/se/api>,
+        <https://schema.example.org/se/core>,
+        <https://schema.example.org/se/deploy>,
+        <https://schema.example.org/se/hardware>,
+        <https://schema.example.org/se/measure>,
+        <https://schema.example.org/se/runtime>,
+        <https://schema.example.org/se/security>,
+        <https://schema.example.org/se/technology> ;
+    owl:versionIRI <https://schema.example.org/se/network/1.0.0> ;
+    owl:versionInfo "1.0.0" .
+

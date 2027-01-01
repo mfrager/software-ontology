@@ -1,0 +1,202 @@
+@prefix contract: <https://schema.example.org/se/contract#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/contract#> .
+
+shape:assumesPropertyShape a sh:NodeShape ;
+    rdfs:label "Assumes property shape"@en ;
+    rdfs:comment "Checks values of contract:assumes. Contract assumption."@en ;
+    sh:property [ sh:class contract:ContractAssumption ;
+            sh:path contract:assumes ] ;
+    sh:targetSubjectsOf contract:assumes .
+
+shape:compatibleWithContractPropertyShape a sh:NodeShape ;
+    rdfs:label "Compatible With Contract property shape"@en ;
+    rdfs:comment "Checks values of contract:compatibleWithContract. Compatible contracts."@en ;
+    sh:property [ sh:class contract:Contract ;
+            sh:path contract:compatibleWithContract ] ;
+    sh:targetSubjectsOf contract:compatibleWithContract .
+
+shape:compatibleWithVersionPropertyShape a sh:NodeShape ;
+    rdfs:label "Compatible With Version property shape"@en ;
+    rdfs:comment "Checks values of contract:compatibleWithVersion. Compatible interface version."@en ;
+    sh:property [ sh:class contract:InterfaceVersion ;
+            sh:path contract:compatibleWithVersion ] ;
+    sh:targetSubjectsOf contract:compatibleWithVersion .
+
+shape:consumesPropertyShape a sh:NodeShape ;
+    rdfs:label "Consumes property shape"@en ;
+    rdfs:comment "Checks values of contract:consumes. Consumed interface."@en ;
+    sh:property [ sh:class contract:Interface ;
+            sh:path contract:consumes ] ;
+    sh:targetSubjectsOf contract:consumes .
+
+shape:contractVersionPropertyShape a sh:NodeShape ;
+    rdfs:label "Contract Version property shape"@en ;
+    rdfs:comment "Checks values of contract:contractVersion. Contract version."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#Version> ;
+            sh:path contract:contractVersion ] ;
+    sh:targetSubjectsOf contract:contractVersion .
+
+shape:exposesPropertyShape a sh:NodeShape ;
+    rdfs:label "Exposes property shape"@en ;
+    rdfs:comment "Checks values of contract:exposes. Exposed interface; subproperty of `core:hasInterface`."@en ;
+    sh:property [ sh:class contract:Interface ;
+            sh:path contract:exposes ] ;
+    sh:targetSubjectsOf contract:exposes .
+
+shape:guaranteesPropertyShape a sh:NodeShape ;
+    rdfs:label "Guarantees property shape"@en ;
+    rdfs:comment "Checks values of contract:guarantees. Contract guarantee."@en ;
+    sh:property [ sh:class contract:ContractGuarantee ;
+            sh:path contract:guarantees ] ;
+    sh:targetSubjectsOf contract:guarantees .
+
+shape:hasConstraintPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Constraint property shape"@en ;
+    rdfs:comment "Checks values of contract:hasConstraint. Constraint."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#Constraint> ;
+            sh:path contract:hasConstraint ] ;
+    sh:targetSubjectsOf contract:hasConstraint .
+
+shape:hasErrorBehaviorPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Error Behavior property shape"@en ;
+    rdfs:comment "Checks values of contract:hasErrorBehavior. Failure contract."@en ;
+    sh:property [ sh:class contract:ErrorContract ;
+            sh:path contract:hasErrorBehavior ] ;
+    sh:targetSubjectsOf contract:hasErrorBehavior .
+
+shape:hasInputPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Input property shape"@en ;
+    rdfs:comment "Checks values of contract:hasInput. Accepted input."@en ;
+    sh:property [ sh:or ( [ sh:class contract:DataContract ] [ sh:class contract:Schema ] ) ;
+            sh:path contract:hasInput ] ;
+    sh:targetSubjectsOf contract:hasInput .
+
+shape:hasInterfaceVersionPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Interface Version property shape"@en ;
+    rdfs:comment "Checks values of contract:hasInterfaceVersion. Interface version."@en ;
+    sh:property [ sh:class contract:InterfaceVersion ;
+            sh:path contract:hasInterfaceVersion ] ;
+    sh:targetSubjectsOf contract:hasInterfaceVersion .
+
+shape:hasInvariantPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Invariant property shape"@en ;
+    rdfs:comment "Checks values of contract:hasInvariant. Invariant."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#Invariant> ;
+            sh:path contract:hasInvariant ] ;
+    sh:targetSubjectsOf contract:hasInvariant .
+
+shape:hasLivenessObligationPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Liveness Obligation property shape"@en ;
+    rdfs:comment "Checks values of contract:hasLivenessObligation. Liveness obligation."@en ;
+    sh:property [ sh:class contract:LivenessObligation ;
+            sh:path contract:hasLivenessObligation ] ;
+    sh:targetSubjectsOf contract:hasLivenessObligation .
+
+shape:hasOutputPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Output property shape"@en ;
+    rdfs:comment "Checks values of contract:hasOutput. Produced output."@en ;
+    sh:property [ sh:or ( [ sh:class contract:DataContract ] [ sh:class contract:Schema ] ) ;
+            sh:path contract:hasOutput ] ;
+    sh:targetSubjectsOf contract:hasOutput .
+
+shape:hasPortPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Port property shape"@en ;
+    rdfs:comment "Checks values of contract:hasPort. Port."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#Port> ;
+            sh:path contract:hasPort ] ;
+    sh:targetSubjectsOf contract:hasPort .
+
+shape:hasPostconditionPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Postcondition property shape"@en ;
+    rdfs:comment "Checks values of contract:hasPostcondition. Postcondition."@en ;
+    sh:property [ sh:class contract:Postcondition ;
+            sh:path contract:hasPostcondition ] ;
+    sh:targetSubjectsOf contract:hasPostcondition .
+
+shape:hasPreconditionPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Precondition property shape"@en ;
+    rdfs:comment "Checks values of contract:hasPrecondition. Precondition."@en ;
+    sh:property [ sh:class contract:Precondition ;
+            sh:path contract:hasPrecondition ] ;
+    sh:targetSubjectsOf contract:hasPrecondition .
+
+shape:hasPropertyPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Property property shape"@en ;
+    rdfs:comment "Checks values of contract:hasProperty. Schema property."@en ;
+    sh:property [ sh:class contract:SchemaProperty ;
+            sh:path contract:hasProperty ] ;
+    sh:targetSubjectsOf contract:hasProperty .
+
+shape:hasProtocolPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Protocol property shape"@en ;
+    rdfs:comment "Checks values of contract:hasProtocol. Protocol."@en ;
+    sh:property [ sh:class contract:Protocol ;
+            sh:path contract:hasProtocol ] ;
+    sh:targetSubjectsOf contract:hasProtocol .
+
+shape:hasSafetyObligationPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Safety Obligation property shape"@en ;
+    rdfs:comment "Checks values of contract:hasSafetyObligation. Safety obligation."@en ;
+    sh:property [ sh:class contract:SafetyObligation ;
+            sh:path contract:hasSafetyObligation ] ;
+    sh:targetSubjectsOf contract:hasSafetyObligation .
+
+shape:hasTemporalObligationPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Temporal Obligation property shape"@en ;
+    rdfs:comment "Checks values of contract:hasTemporalObligation. Temporal obligation."@en ;
+    sh:property [ sh:or ( [ sh:class contract:SafetyObligation ] [ sh:class contract:LivenessObligation ] ) ;
+            sh:path contract:hasTemporalObligation ] ;
+    sh:targetSubjectsOf contract:hasTemporalObligation .
+
+shape:inputPortPropertyShape a sh:NodeShape ;
+    rdfs:label "Input Port property shape"@en ;
+    rdfs:comment "Checks values of contract:inputPort. Input port."@en ;
+    sh:property [ sh:class contract:InputPort ;
+            sh:path contract:inputPort ] ;
+    sh:targetSubjectsOf contract:inputPort .
+
+shape:outputPortPropertyShape a sh:NodeShape ;
+    rdfs:label "Output Port property shape"@en ;
+    rdfs:comment "Checks values of contract:outputPort. Output port."@en ;
+    sh:property [ sh:class contract:OutputPort ;
+            sh:path contract:outputPort ] ;
+    sh:targetSubjectsOf contract:outputPort .
+
+shape:parentSchemaPropertyShape a sh:NodeShape ;
+    rdfs:label "Parent Schema property shape"@en ;
+    rdfs:comment "Checks values of contract:parentSchema. Schema inheritance."@en ;
+    sh:property [ sh:class contract:Schema ;
+            sh:path contract:parentSchema ] ;
+    sh:targetSubjectsOf contract:parentSchema .
+
+shape:propertyTypePropertyShape a sh:NodeShape ;
+    rdfs:label "Property Type property shape"@en ;
+    rdfs:comment "Checks values of contract:propertyType. Property type."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/data#DataType> ] [ sh:class contract:Schema ] ) ;
+            sh:path contract:propertyType ] ;
+    sh:targetSubjectsOf contract:propertyType .
+
+shape:refinedByPropertyShape a sh:NodeShape ;
+    rdfs:label "Refined By property shape"@en ;
+    rdfs:comment "Checks values of contract:refinedBy. Refining contract."@en ;
+    sh:property [ sh:class contract:Contract ;
+            sh:path contract:refinedBy ] ;
+    sh:targetSubjectsOf contract:refinedBy .
+
+shape:refinesContractPropertyShape a sh:NodeShape ;
+    rdfs:label "Refines Contract property shape"@en ;
+    rdfs:comment "Checks values of contract:refinesContract. Refined contract."@en ;
+    sh:property [ sh:class contract:Contract ;
+            sh:path contract:refinesContract ] ;
+    sh:targetSubjectsOf contract:refinesContract .
+
+shape:underConditionPropertyShape a sh:NodeShape ;
+    rdfs:label "Under Condition property shape"@en ;
+    rdfs:comment "Checks values of contract:underCondition. Condition under which guarantee holds."@en ;
+    sh:property [ sh:or ( [ sh:class contract:ContractAssumption ] [ sh:class <https://schema.example.org/se/core#Constraint> ] ) ;
+            sh:path contract:underCondition ] ;
+    sh:targetSubjectsOf contract:underCondition .
+

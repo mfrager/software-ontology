@@ -1,0 +1,104 @@
+@prefix accessibility: <https://schema.example.org/se/accessibility#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/accessibility#> .
+
+shape:announcesStateChangePropertyShape a sh:NodeShape ;
+    rdfs:label "Announces State Change property shape"@en ;
+    rdfs:comment "Checks values of accessibility:announcesStateChange. State announcement."@en ;
+    sh:property [ sh:class accessibility:ScreenReaderBehavior ;
+            sh:path accessibility:announcesStateChange ] ;
+    sh:targetSubjectsOf accessibility:announcesStateChange .
+
+shape:conformsToCriterionPropertyShape a sh:NodeShape ;
+    rdfs:label "Conforms To Criterion property shape"@en ;
+    rdfs:comment "Checks values of accessibility:conformsToCriterion. Conformance target."@en ;
+    sh:property [ sh:class accessibility:AccessibilityCriterion ;
+            sh:path accessibility:conformsToCriterion ] ;
+    sh:targetSubjectsOf accessibility:conformsToCriterion .
+
+shape:hasAccessibleNamePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Accessible Name property shape"@en ;
+    rdfs:comment "Checks values of accessibility:hasAccessibleName. Accessible name."@en ;
+    sh:property [ sh:class accessibility:AccessibleName ;
+            sh:path accessibility:hasAccessibleName ] ;
+    sh:targetSubjectsOf accessibility:hasAccessibleName .
+
+shape:hasAccessiblePropertyPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Accessible Property property shape"@en ;
+    rdfs:comment "Checks values of accessibility:hasAccessibleProperty. Property."@en ;
+    sh:property [ sh:class accessibility:AccessibleProperty ;
+            sh:path accessibility:hasAccessibleProperty ] ;
+    sh:targetSubjectsOf accessibility:hasAccessibleProperty .
+
+shape:hasAccessibleStatePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Accessible State property shape"@en ;
+    rdfs:comment "Checks values of accessibility:hasAccessibleState. State property."@en ;
+    sh:property [ sh:class accessibility:AccessibleState ;
+            sh:path accessibility:hasAccessibleState ] ;
+    sh:targetSubjectsOf accessibility:hasAccessibleState .
+
+shape:hasContrastRequirementPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Contrast Requirement property shape"@en ;
+    rdfs:comment "Checks values of accessibility:hasContrastRequirement. Contrast requirement."@en ;
+    sh:property [ sh:class accessibility:ContrastRequirement ;
+            sh:path accessibility:hasContrastRequirement ] ;
+    sh:targetSubjectsOf accessibility:hasContrastRequirement .
+
+shape:hasFindingPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Finding property shape"@en ;
+    rdfs:comment "Checks values of accessibility:hasFinding. Finding."@en ;
+    sh:property [ sh:class accessibility:AccessibilityFinding ;
+            sh:path accessibility:hasFinding ] ;
+    sh:targetSubjectsOf accessibility:hasFinding .
+
+shape:hasFocusOrderPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Focus Order property shape"@en ;
+    rdfs:comment "Checks values of accessibility:hasFocusOrder. Focus order."@en ;
+    sh:property [ sh:class accessibility:FocusOrder ;
+            sh:path accessibility:hasFocusOrder ] ;
+    sh:targetSubjectsOf accessibility:hasFocusOrder .
+
+shape:implementsSemanticRolePropertyShape a sh:NodeShape ;
+    rdfs:label "Implements Semantic Role property shape"@en ;
+    rdfs:comment "Checks values of accessibility:implementsSemanticRole. Semantic role."@en ;
+    sh:property [ sh:class accessibility:SemanticRole ;
+            sh:path accessibility:implementsSemanticRole ] ;
+    sh:targetSubjectsOf accessibility:implementsSemanticRole .
+
+shape:providesAlternativeTextPropertyShape a sh:NodeShape ;
+    rdfs:label "Provides Alternative Text property shape"@en ;
+    rdfs:comment "Checks values of accessibility:providesAlternativeText. Text alternative."@en ;
+    sh:property [ sh:class accessibility:AlternativeText ;
+            sh:path accessibility:providesAlternativeText ] ;
+    sh:targetSubjectsOf accessibility:providesAlternativeText .
+
+shape:remediatesPropertyShape a sh:NodeShape ;
+    rdfs:label "Remediates property shape"@en ;
+    rdfs:comment "Checks values of accessibility:remediates. Fix link."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/ui#Component> ] [ sh:class <https://schema.example.org/se/design#DesignConstraint> ] ) ;
+            sh:path accessibility:remediates ] ;
+    sh:targetSubjectsOf accessibility:remediates .
+
+shape:respectsMotionPreferencePropertyShape a sh:NodeShape ;
+    rdfs:label "Respects Motion Preference property shape"@en ;
+    rdfs:comment "Checks values of accessibility:respectsMotionPreference. Motion preference."@en ;
+    sh:property [ sh:class accessibility:MotionPreference ;
+            sh:path accessibility:respectsMotionPreference ] ;
+    sh:targetSubjectsOf accessibility:respectsMotionPreference .
+
+shape:supportsKeyboardOperationPropertyShape a sh:NodeShape ;
+    rdfs:label "Supports Keyboard Operation property shape"@en ;
+    rdfs:comment "Checks values of accessibility:supportsKeyboardOperation. Keyboard operation."@en ;
+    sh:property [ sh:class accessibility:KeyboardInteraction ;
+            sh:path accessibility:supportsKeyboardOperation ] ;
+    sh:targetSubjectsOf accessibility:supportsKeyboardOperation .
+
+shape:testedByPropertyShape a sh:NodeShape ;
+    rdfs:label "Tested By property shape"@en ;
+    rdfs:comment "Checks values of accessibility:testedBy. Test evidence."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/test#AccessibilityTest> ] [ sh:class accessibility:AccessibilityTest ] ) ;
+            sh:path accessibility:testedBy ] ;
+    sh:targetSubjectsOf accessibility:testedBy .
+

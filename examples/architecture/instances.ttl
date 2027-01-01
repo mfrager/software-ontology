@@ -1,0 +1,331 @@
+@prefix architecture: <https://schema.example.org/se/architecture#> .
+@prefix ex: <https://schema.example.org/examples/architecture#> .
+@prefix ns1: <https://schema.example.org/se/test#> .
+@prefix ns2: <https://schema.example.org/se/requirement#> .
+@prefix ns3: <https://schema.example.org/se/core#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:ex10_BoundedContextMapping a architecture:BoundedContextMapping ;
+    rdfs:label "Example Bounded Context Mapping"@en ;
+    rdfs:comment "Example instance of architecture:BoundedContextMapping."@en ;
+    architecture:contextRelationship ex:ex55_Concept ;
+    architecture:mapsToContext ex:ex9_BoundedContext .
+
+ex:ex12_Cache a architecture:Cache ;
+    rdfs:label "Example Cache"@en ;
+    rdfs:comment "Example instance of architecture:Cache."@en .
+
+ex:ex14_Cluster a architecture:Cluster ;
+    rdfs:label "Example Cluster"@en ;
+    rdfs:comment "Example instance of architecture:Cluster."@en .
+
+ex:ex15_ComponentView a architecture:ComponentView ;
+    rdfs:label "Example Component View"@en ;
+    rdfs:comment "Example instance of architecture:ComponentView."@en .
+
+ex:ex16_Connector a architecture:Connector ;
+    rdfs:label "Example Connector"@en ;
+    rdfs:comment "Example instance of architecture:Connector."@en ;
+    architecture:connectsTo ex:ex13_Channel .
+
+ex:ex17_ContainerView a architecture:ContainerView ;
+    rdfs:label "Example Container View"@en ;
+    rdfs:comment "Example instance of architecture:ContainerView."@en .
+
+ex:ex19_DataView a architecture:DataView ;
+    rdfs:label "Example Data View"@en ;
+    rdfs:comment "Example instance of architecture:DataView."@en .
+
+ex:ex1_Adapter a architecture:Adapter ;
+    rdfs:label "Example Adapter"@en ;
+    rdfs:comment "Example instance of architecture:Adapter."@en .
+
+ex:ex20_DatabaseServer a architecture:DatabaseServer ;
+    rdfs:label "Example Database Server"@en ;
+    rdfs:comment "Example instance of architecture:DatabaseServer."@en .
+
+ex:ex22_DeploymentView a architecture:DeploymentView ;
+    rdfs:label "Example Deployment View"@en ;
+    rdfs:comment "Example instance of architecture:DeploymentView."@en .
+
+ex:ex23_DevelopmentView a architecture:DevelopmentView ;
+    rdfs:label "Example Development View"@en ;
+    rdfs:comment "Example instance of architecture:DevelopmentView."@en .
+
+ex:ex25_IntegrationBoundary a architecture:IntegrationBoundary ;
+    rdfs:label "Example Integration Boundary"@en ;
+    rdfs:comment "Example instance of architecture:IntegrationBoundary."@en .
+
+ex:ex26_Job a architecture:Job ;
+    rdfs:label "Example Job"@en ;
+    rdfs:comment "Example instance of architecture:Job."@en .
+
+ex:ex28_LayeringRule a architecture:LayeringRule ;
+    rdfs:label "Example Layering Rule"@en ;
+    rdfs:comment "Example instance of architecture:LayeringRule."@en .
+
+ex:ex29_LogicalView a architecture:LogicalView ;
+    rdfs:label "Example Logical View"@en ;
+    rdfs:comment "Example instance of architecture:LogicalView."@en .
+
+ex:ex2_Application a architecture:Application ;
+    rdfs:label "Example Application"@en ;
+    rdfs:comment "Example instance of architecture:Application."@en .
+
+ex:ex30_MessageBroker a architecture:MessageBroker ;
+    rdfs:label "Example Message Broker"@en ;
+    rdfs:comment "Example instance of architecture:MessageBroker."@en .
+
+ex:ex33_Package a architecture:Package ;
+    rdfs:label "Example Package"@en ;
+    rdfs:comment "Example instance of architecture:Package."@en .
+
+ex:ex34_PhysicalView a architecture:PhysicalView ;
+    rdfs:label "Example Physical View"@en ;
+    rdfs:comment "Example instance of architecture:PhysicalView."@en .
+
+ex:ex35_Platform a architecture:Platform ;
+    rdfs:label "Example Platform"@en ;
+    rdfs:comment "Example instance of architecture:Platform."@en .
+
+ex:ex36_Process a architecture:Process ;
+    rdfs:label "Example Process"@en ;
+    rdfs:comment "Example instance of architecture:Process."@en ;
+    architecture:runsOn ex:ex32_Node .
+
+ex:ex37_ProcessView a architecture:ProcessView ;
+    rdfs:label "Example Process View"@en ;
+    rdfs:comment "Example instance of architecture:ProcessView."@en .
+
+ex:ex41_Service a architecture:Service ;
+    rdfs:label "Example Service"@en ;
+    rdfs:comment "Example instance of architecture:Service."@en .
+
+ex:ex42_ServiceInstance a architecture:ServiceInstance ;
+    rdfs:label "Example Service Instance"@en ;
+    rdfs:comment "Example instance of architecture:ServiceInstance."@en ;
+    ns3:verifiedBy ex:ex62_VerificationEvidence .
+
+ex:ex44_System a architecture:System ;
+    rdfs:label "Example System"@en ;
+    rdfs:comment "Example instance of architecture:System."@en ;
+    architecture:containsSubsystem ex:ex43_Subsystem ;
+    architecture:hasBoundary ex:ex45_SystemBoundary ;
+    architecture:hasTrustBoundary ex:ex49_TrustBoundary ;
+    architecture:integrates ex:ex24_ExternalSystem .
+
+ex:ex46_SystemContextView a architecture:SystemContextView ;
+    rdfs:label "Example System Context View"@en ;
+    rdfs:comment "Example instance of architecture:SystemContextView."@en .
+
+ex:ex52_Worker a architecture:Worker ;
+    rdfs:label "Example Worker"@en ;
+    rdfs:comment "Example instance of architecture:Worker."@en .
+
+ex:ex8_BoundaryInvariant a architecture:BoundaryInvariant ;
+    rdfs:label "Example Boundary Invariant"@en ;
+    rdfs:comment "Example instance of architecture:BoundaryInvariant."@en .
+
+ex:ex11_C4Level a architecture:C4Level ;
+    rdfs:label "Example C4 Level"@en ;
+    rdfs:comment "Example instance of architecture:C4Level."@en .
+
+ex:ex13_Channel a architecture:Channel ;
+    rdfs:label "Example Channel"@en ;
+    rdfs:comment "Example instance of architecture:Channel."@en .
+
+ex:ex18_ContextMap a architecture:ContextMap ;
+    rdfs:label "Example Context Map"@en ;
+    rdfs:comment "Example instance of architecture:ContextMap."@en .
+
+ex:ex21_DependencyRule a architecture:DependencyRule ;
+    rdfs:label "Example Dependency Rule"@en ;
+    rdfs:comment "Example instance of architecture:DependencyRule."@en .
+
+ex:ex24_ExternalSystem a architecture:ExternalSystem ;
+    rdfs:label "Example External System"@en ;
+    rdfs:comment "Example instance of architecture:ExternalSystem."@en .
+
+ex:ex27_Layer a architecture:Layer ;
+    rdfs:label "Example Layer"@en ;
+    rdfs:comment "Example instance of architecture:Layer."@en .
+
+ex:ex31_Module a architecture:Module ;
+    rdfs:label "Example Module"@en ;
+    rdfs:comment "Example instance of architecture:Module."@en .
+
+ex:ex32_Node a architecture:Node ;
+    rdfs:label "Example Node"@en ;
+    rdfs:comment "Example instance of architecture:Node."@en .
+
+ex:ex38_QualityAttributeScenario a architecture:QualityAttributeScenario ;
+    rdfs:label "Example Quality Attribute Scenario"@en ;
+    rdfs:comment "Example instance of architecture:QualityAttributeScenario."@en ;
+    architecture:response "Example text"@en ;
+    architecture:responseMeasure "example"^^xsd:string ;
+    architecture:scenarioArtifact ex:ex53_Artifact ;
+    architecture:scenarioEnvironment "Example text"@en ;
+    architecture:scenarioSource ex:ex54_KnowledgeObject ;
+    architecture:stimulus "Example text"@en ;
+    ns2:hasAcceptanceCriterion ex:ex60_AcceptanceCriterion ;
+    ns2:verificationMethod ex:ex61_VerificationMethod .
+
+ex:ex39_RiskTheme a architecture:RiskTheme ;
+    rdfs:label "Example Risk Theme"@en ;
+    rdfs:comment "Example instance of architecture:RiskTheme."@en .
+
+ex:ex40_SensitivityPoint a architecture:SensitivityPoint ;
+    rdfs:label "Example Sensitivity Point"@en ;
+    rdfs:comment "Example instance of architecture:SensitivityPoint."@en ;
+    architecture:sensitiveTo ex:ex57_QualityAttribute .
+
+ex:ex43_Subsystem a architecture:Subsystem ;
+    rdfs:label "Example Subsystem"@en ;
+    rdfs:comment "Example instance of architecture:Subsystem."@en ;
+    architecture:containsModule ex:ex31_Module ;
+    architecture:dependsOn ex:ex54_KnowledgeObject .
+
+ex:ex45_SystemBoundary a architecture:SystemBoundary ;
+    rdfs:label "Example System Boundary"@en ;
+    rdfs:comment "Example instance of architecture:SystemBoundary."@en .
+
+ex:ex47_Topology a architecture:Topology ;
+    rdfs:label "Example Topology"@en ;
+    rdfs:comment "Example instance of architecture:Topology."@en .
+
+ex:ex48_TradeoffPoint a architecture:TradeoffPoint ;
+    rdfs:label "Example Tradeoff Point"@en ;
+    rdfs:comment "Example instance of architecture:TradeoffPoint."@en ;
+    architecture:tradeoffAt ex:ex57_QualityAttribute .
+
+ex:ex49_TrustBoundary a architecture:TrustBoundary ;
+    rdfs:label "Example Trust Boundary"@en ;
+    rdfs:comment "Example instance of architecture:TrustBoundary."@en .
+
+ex:ex4_Architecture a architecture:Architecture ;
+    rdfs:label "Example Architecture"@en ;
+    rdfs:comment "Example instance of architecture:Architecture."@en ;
+    architecture:containsLayer ex:ex27_Layer ;
+    architecture:governedBy ex:ex21_DependencyRule ;
+    architecture:hasContextMap ex:ex18_ContextMap ;
+    architecture:hasDecision ex:ex3_ArchitecturalDecision ;
+    architecture:hasQualityScenario ex:ex38_QualityAttributeScenario ;
+    architecture:hasRiskTheme ex:ex39_RiskTheme ;
+    architecture:hasSensitivityPoint ex:ex40_SensitivityPoint ;
+    architecture:hasTactic ex:ex6_ArchitectureTactic ;
+    architecture:hasTradeoffPoint ex:ex48_TradeoffPoint ;
+    architecture:hasView ex:ex7_ArchitectureView ;
+    architecture:realizesPattern ex:ex5_ArchitecturePattern ;
+    architecture:usesTopology ex:ex47_Topology .
+
+ex:ex50_UbiquitousLanguage a architecture:UbiquitousLanguage ;
+    rdfs:label "Example Ubiquitous Language"@en ;
+    rdfs:comment "Example instance of architecture:UbiquitousLanguage."@en ;
+    architecture:definesTerm ex:ex51_UbiquitousTerm .
+
+ex:ex51_UbiquitousTerm a architecture:UbiquitousTerm ;
+    rdfs:label "Example Ubiquitous Term"@en ;
+    rdfs:comment "Example instance of architecture:UbiquitousTerm."@en .
+
+ex:ex55_Concept a skos:Concept ;
+    rdfs:label "Example Concept"@en ;
+    rdfs:comment "Example instance of skos:Concept."@en .
+
+ex:ex56_Agent a prov:Agent ;
+    rdfs:label "Example Agent"@en ;
+    rdfs:comment "Example instance of prov:Agent."@en .
+
+ex:ex58_Requirement a ns2:Requirement ;
+    rdfs:label "Example Requirement"@en ;
+    rdfs:comment "Example instance of requirement:Requirement."@en ;
+    ns2:hasAcceptanceCriterion ex:ex60_AcceptanceCriterion ;
+    ns2:verificationMethod ex:ex61_VerificationMethod .
+
+ex:ex59_Tradeoff a <https://schema.example.org/se/knowledge#Tradeoff> ;
+    rdfs:label "Example Tradeoff"@en ;
+    rdfs:comment "Example instance of knowledge:Tradeoff."@en .
+
+ex:ex5_ArchitecturePattern a architecture:ArchitecturePattern ;
+    rdfs:label "Example Architecture Pattern"@en ;
+    rdfs:comment "Example instance of architecture:ArchitecturePattern."@en ;
+    architecture:applicability "Example text"@en ;
+    architecture:collaboration "Example text"@en ;
+    architecture:consequence "Example text"@en ;
+    architecture:context "Example text"@en ;
+    architecture:force "Example text"@en ;
+    architecture:knownLimitation "Example text"@en ;
+    architecture:participant ex:ex54_KnowledgeObject ;
+    architecture:problem "Example text"@en ;
+    architecture:solution "Example text"@en ;
+    architecture:structure ex:ex54_KnowledgeObject ;
+    architecture:tradeoff ex:ex59_Tradeoff .
+
+ex:ex62_VerificationEvidence a ns1:VerificationEvidence ;
+    rdfs:label "Example Verification Evidence"@en ;
+    rdfs:comment "Example instance of test:VerificationEvidence."@en ;
+    ns1:actualOutcome "Example text"@en ;
+    ns1:artifactVersion ex:ex63_Version ;
+    ns1:testedConfiguration ex:ex64_TestedConfiguration ;
+    ns1:timestamp "2026-01-01T00:00:00+00:00"^^xsd:dateTime .
+
+ex:ex63_Version a ns3:Version ;
+    rdfs:label "Example Version"@en ;
+    rdfs:comment "Example instance of core:Version."@en .
+
+ex:ex64_TestedConfiguration a ns1:TestedConfiguration ;
+    rdfs:label "Example Tested Configuration"@en ;
+    rdfs:comment "Example instance of test:TestedConfiguration."@en .
+
+ex:ex6_ArchitectureTactic a architecture:ArchitectureTactic ;
+    rdfs:label "Example Architecture Tactic"@en ;
+    rdfs:comment "Example instance of architecture:ArchitectureTactic."@en ;
+    architecture:improvesAttribute ex:ex57_QualityAttribute .
+
+ex:ex7_ArchitectureView a architecture:ArchitectureView ;
+    rdfs:label "Example Architecture View"@en ;
+    rdfs:comment "Example instance of architecture:ArchitectureView."@en ;
+    architecture:hasC4Level ex:ex11_C4Level ;
+    architecture:viewOf ex:ex4_Architecture .
+
+ex:ex9_BoundedContext a architecture:BoundedContext ;
+    rdfs:label "Example Bounded Context"@en ;
+    rdfs:comment "Example instance of architecture:BoundedContext."@en ;
+    architecture:usesUbiquitousLanguage ex:ex50_UbiquitousLanguage .
+
+ex:ex3_ArchitecturalDecision a architecture:ArchitecturalDecision ;
+    rdfs:label "Example Architectural Decision"@en ;
+    rdfs:comment "Example instance of architecture:ArchitecturalDecision."@en ;
+    architecture:affectedArtifact ex:ex53_Artifact ;
+    architecture:chosenAlternative ex:ex54_KnowledgeObject ;
+    architecture:consideredAlternative ex:ex54_KnowledgeObject ;
+    architecture:decisionConsequence "Example text"@en ;
+    architecture:decisionContext "Example text"@en ;
+    architecture:decisionOwner ex:ex56_Agent ;
+    architecture:rationale "Example text"@en ;
+    architecture:rejectedAlternative ex:ex54_KnowledgeObject ;
+    architecture:relatedRequirement ex:ex58_Requirement ;
+    architecture:supersededBy ex:ex3_ArchitecturalDecision .
+
+ex:ex53_Artifact a ns3:Artifact ;
+    rdfs:label "Example Artifact"@en ;
+    rdfs:comment "Example instance of core:Artifact."@en .
+
+ex:ex60_AcceptanceCriterion a ns2:AcceptanceCriterion ;
+    rdfs:label "Example Acceptance Criterion"@en ;
+    rdfs:comment "Example instance of requirement:AcceptanceCriterion."@en .
+
+ex:ex61_VerificationMethod a ns1:VerificationMethod ;
+    rdfs:label "Example Verification Method"@en ;
+    rdfs:comment "Example instance of test:VerificationMethod."@en .
+
+ex:ex57_QualityAttribute a <https://schema.example.org/se/quality#QualityAttribute> ;
+    rdfs:label "Example Quality Attribute"@en ;
+    rdfs:comment "Example instance of quality:QualityAttribute."@en .
+
+ex:ex54_KnowledgeObject a ns3:KnowledgeObject ;
+    rdfs:label "Example Knowledge Object"@en ;
+    rdfs:comment "Example instance of core:KnowledgeObject."@en .
+

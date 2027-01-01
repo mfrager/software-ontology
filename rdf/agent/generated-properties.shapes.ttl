@@ -1,0 +1,15 @@
+@prefix agent: <https://schema.example.org/se/agent#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/agent#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:autonomyLevelPropertyShape a sh:NodeShape ;
+    rdfs:label "Autonomy Level property shape"@en ;
+    rdfs:comment "Checks values of agent:autonomyLevel. Autonomy level."@en ;
+    sh:property [ sh:or ( [ sh:datatype xsd:string ] [ sh:class skos:Concept ] ) ;
+            sh:path agent:autonomyLevel ] ;
+    sh:targetSubjectsOf agent:autonomyLevel .
+

@@ -1,0 +1,89 @@
+@prefix code: <https://schema.example.org/se/code#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+code:codeHash a owl:DatatypeProperty ;
+    rdfs:label "Code Hash"@en ;
+    rdfs:comment "Content hash."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first code:SourceFile ;
+            rdf:rest ( code:CodeFragment ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/code> ;
+    rdfs:range xsd:string .
+
+code:complexity a owl:DatatypeProperty ;
+    rdfs:label "Complexity"@en ;
+    rdfs:comment "Cyclomatic or other complexity."@en ;
+    rdfs:domain code:Symbol ;
+    rdfs:isDefinedBy <https://schema.example.org/se/code> ;
+    rdfs:range xsd:decimal .
+
+code:deprecated a owl:DatatypeProperty ;
+    rdfs:label "Deprecated"@en ;
+    rdfs:comment "Deprecated flag."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first code:Symbol ;
+            rdf:rest ( code:SourceFile ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/code> ;
+    rdfs:range xsd:boolean .
+
+code:generated a owl:DatatypeProperty ;
+    rdfs:label "Generated"@en ;
+    rdfs:comment "Generated flag."@en ;
+    rdfs:domain code:SourceFile ;
+    rdfs:isDefinedBy <https://schema.example.org/se/code> ;
+    rdfs:range xsd:boolean .
+
+code:hasFilePath a owl:DatatypeProperty ;
+    rdfs:label "Has File Path"@en ;
+    rdfs:comment "File path."@en ;
+    rdfs:domain code:SourceFile ;
+    rdfs:isDefinedBy <https://schema.example.org/se/code> ;
+    rdfs:range xsd:string .
+
+code:hasSymbolName a owl:DatatypeProperty ;
+    rdfs:label "Has Symbol Name"@en ;
+    rdfs:comment "Symbol name."@en ;
+    rdfs:domain code:Symbol ;
+    rdfs:isDefinedBy <https://schema.example.org/se/code> ;
+    rdfs:range xsd:string .
+
+code:qualifiedName a owl:DatatypeProperty ;
+    rdfs:label "Qualified Name"@en ;
+    rdfs:comment "Fully qualified name."@en ;
+    rdfs:domain code:Symbol ;
+    rdfs:isDefinedBy <https://schema.example.org/se/code> ;
+    rdfs:range xsd:string .
+
+code:signature a owl:DatatypeProperty ;
+    rdfs:label "Signature"@en ;
+    rdfs:comment "Signature."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first code:Function ;
+            rdf:rest ( code:Method ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/code> ;
+    rdfs:range xsd:string .
+
+code:sourceRange a owl:DatatypeProperty ;
+    rdfs:label "Source Range"@en ;
+    rdfs:comment "Line or character range."@en ;
+    rdfs:domain code:Symbol ;
+    rdfs:isDefinedBy <https://schema.example.org/se/code> ;
+    rdfs:range xsd:string .
+
+code:testCoverage a owl:DatatypeProperty ;
+    rdfs:label "Test Coverage"@en ;
+    rdfs:comment "Coverage percentage."@en ;
+    rdfs:domain code:Symbol ;
+    rdfs:isDefinedBy <https://schema.example.org/se/code> ;
+    rdfs:range xsd:decimal .
+
+code:visibility a owl:DatatypeProperty ;
+    rdfs:label "Visibility"@en ;
+    rdfs:comment "Visibility (`public`, `private`, `protected`, `internal`)."@en ;
+    rdfs:domain code:Symbol ;
+    rdfs:isDefinedBy <https://schema.example.org/se/code> ;
+    rdfs:range xsd:string .
+

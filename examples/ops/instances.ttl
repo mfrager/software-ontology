@@ -1,0 +1,231 @@
+@prefix ex: <https://schema.example.org/examples/ops#> .
+@prefix ns1: <https://schema.example.org/se/bi#> .
+@prefix ops: <https://schema.example.org/se/ops#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:ex11_EmergencyChange a ops:EmergencyChange ;
+    rdfs:label "Example Emergency Change"@en ;
+    rdfs:comment "Example instance of ops:EmergencyChange."@en .
+
+ex:ex19_MajorIncident a ops:MajorIncident ;
+    rdfs:label "Example Major Incident"@en ;
+    rdfs:comment "Example instance of ops:MajorIncident."@en .
+
+ex:ex20_NormalChange a ops:NormalChange ;
+    rdfs:label "Example Normal Change"@en ;
+    rdfs:comment "Example instance of ops:NormalChange."@en .
+
+ex:ex21_OperationalMetric a ops:OperationalMetric ;
+    rdfs:label "Example Operational Metric"@en ;
+    rdfs:comment "Example instance of ops:OperationalMetric."@en ;
+    ns1:aggregation ex:ex45_Aggregation ;
+    ns1:hasDefinition ex:ex43_MetricDefinition ;
+    ns1:measures ex:ex44_Attribute .
+
+ex:ex27_RunbookExecution a ops:RunbookExecution ;
+    rdfs:label "Example Runbook Execution"@en ;
+    rdfs:comment "Example instance of ops:RunbookExecution."@en ;
+    ops:executesRunbook ex:ex37_Runbook ;
+    ops:runbookFor ex:ex14_IncidentRecord .
+
+ex:ex28_ServiceCatalog a ops:ServiceCatalog ;
+    rdfs:label "Example Service Catalog"@en ;
+    rdfs:comment "Example instance of ops:ServiceCatalog."@en ;
+    ops:hasCatalogItem ex:ex29_ServiceCatalogItem .
+
+ex:ex32_ServiceRequest a ops:ServiceRequest ;
+    rdfs:label "Example Service Request"@en ;
+    rdfs:comment "Example instance of ops:ServiceRequest."@en ;
+    ops:fulfilledBy ex:ex30_ServiceDeskTicket ;
+    ops:requestedBy ex:ex42_Principal ;
+    ops:requestsService ex:ex29_ServiceCatalogItem .
+
+ex:ex35_StandardChange a ops:StandardChange ;
+    rdfs:label "Example Standard Change"@en ;
+    rdfs:comment "Example instance of ops:StandardChange."@en .
+
+ex:ex38_Alert a <https://schema.example.org/se/observe#Alert> ;
+    rdfs:label "Example Alert"@en ;
+    rdfs:comment "Example instance of observe:Alert."@en ;
+    ops:hasAlertRoute ex:ex2_AlertRoute .
+
+ex:ex39_RuntimeService a <https://schema.example.org/se/runtime#RuntimeService> ;
+    rdfs:label "Example Runtime Service"@en ;
+    rdfs:comment "Example instance of runtime:RuntimeService."@en ;
+    ops:hasCapacityReview ex:ex4_CapacityReview ;
+    ops:hasHealthReview ex:ex31_ServiceHealthReview ;
+    ops:hasMaintenancePlan ex:ex17_MaintenancePlan ;
+    ops:hasOperationalRisk ex:ex23_OperationalRisk ;
+    ops:hasOperationsTeam ex:ex24_OperationsTeam .
+
+ex:ex3_CMDB a ops:CMDB ;
+    rdfs:label "Example CMDB"@en ;
+    rdfs:comment "Example instance of ops:CMDB."@en ;
+    ops:hasBaseline ex:ex7_ConfigurationBaseline ;
+    ops:hasConfigurationItem ex:ex8_ConfigurationItem .
+
+ex:ex40_Release a <https://schema.example.org/se/deploy#Release> ;
+    rdfs:label "Example Release"@en ;
+    rdfs:comment "Example instance of deploy:Release."@en ;
+    ops:hasReadinessReview ex:ex22_OperationalReadinessReview .
+
+ex:ex10_CorrectiveAction a ops:CorrectiveAction ;
+    rdfs:label "Example Corrective Action"@en ;
+    rdfs:comment "Example instance of ops:CorrectiveAction."@en .
+
+ex:ex12_EscalationMatrix a ops:EscalationMatrix ;
+    rdfs:label "Example Escalation Matrix"@en ;
+    rdfs:comment "Example instance of ops:EscalationMatrix."@en .
+
+ex:ex13_Handover a ops:Handover ;
+    rdfs:label "Example Handover"@en ;
+    rdfs:comment "Example instance of ops:Handover."@en ;
+    ops:handoverTo ex:ex24_OperationsTeam .
+
+ex:ex15_IncidentTimelineEntry a ops:IncidentTimelineEntry ;
+    rdfs:label "Example Incident Timeline Entry"@en ;
+    rdfs:comment "Example instance of ops:IncidentTimelineEntry."@en ;
+    ops:timelineTime "2026-01-01T00:00:00+00:00"^^xsd:dateTime .
+
+ex:ex16_KnownError a ops:KnownError ;
+    rdfs:label "Example Known Error"@en ;
+    rdfs:comment "Example instance of ops:KnownError."@en ;
+    ops:knownErrorWorkaround "Example text"@en .
+
+ex:ex17_MaintenancePlan a ops:MaintenancePlan ;
+    rdfs:label "Example Maintenance Plan"@en ;
+    rdfs:comment "Example instance of ops:MaintenancePlan."@en ;
+    ops:hasMaintenanceTask ex:ex18_MaintenanceTask .
+
+ex:ex18_MaintenanceTask a ops:MaintenanceTask ;
+    rdfs:label "Example Maintenance Task"@en ;
+    rdfs:comment "Example instance of ops:MaintenanceTask."@en ;
+    ops:maintenanceFor ex:ex8_ConfigurationItem ;
+    ops:maintenanceWindow ex:ex41_MaintenanceWindow .
+
+ex:ex1_ActionItem a ops:ActionItem ;
+    rdfs:label "Example Action Item"@en ;
+    rdfs:comment "Example instance of ops:ActionItem."@en .
+
+ex:ex22_OperationalReadinessReview a ops:OperationalReadinessReview ;
+    rdfs:label "Example Operational Readiness Review"@en ;
+    rdfs:comment "Example instance of ops:OperationalReadinessReview."@en .
+
+ex:ex23_OperationalRisk a ops:OperationalRisk ;
+    rdfs:label "Example Operational Risk"@en ;
+    rdfs:comment "Example instance of ops:OperationalRisk."@en .
+
+ex:ex25_Postmortem a ops:Postmortem ;
+    rdfs:label "Example Postmortem"@en ;
+    rdfs:comment "Example instance of ops:Postmortem."@en ;
+    ops:postmortemAction ex:ex1_ActionItem .
+
+ex:ex26_ProblemRecord a ops:ProblemRecord ;
+    rdfs:label "Example Problem Record"@en ;
+    rdfs:comment "Example instance of ops:ProblemRecord."@en ;
+    ops:hasCorrectiveAction ex:ex10_CorrectiveAction ;
+    ops:problemHasKnownError ex:ex16_KnownError .
+
+ex:ex2_AlertRoute a ops:AlertRoute ;
+    rdfs:label "Example Alert Route"@en ;
+    rdfs:comment "Example instance of ops:AlertRoute."@en ;
+    ops:alertRouteTarget ex:ex24_OperationsTeam .
+
+ex:ex30_ServiceDeskTicket a ops:ServiceDeskTicket ;
+    rdfs:label "Example Service Desk Ticket"@en ;
+    rdfs:comment "Example instance of ops:ServiceDeskTicket."@en .
+
+ex:ex31_ServiceHealthReview a ops:ServiceHealthReview ;
+    rdfs:label "Example Service Health Review"@en ;
+    rdfs:comment "Example instance of ops:ServiceHealthReview."@en .
+
+ex:ex33_Shift a ops:Shift ;
+    rdfs:label "Example Shift"@en ;
+    rdfs:comment "Example instance of ops:Shift."@en ;
+    ops:hasHandover ex:ex13_Handover ;
+    ops:shiftMember ex:ex42_Principal .
+
+ex:ex34_ShiftSchedule a ops:ShiftSchedule ;
+    rdfs:label "Example Shift Schedule"@en ;
+    rdfs:comment "Example instance of ops:ShiftSchedule."@en .
+
+ex:ex36_Artifact a <https://schema.example.org/se/core#Artifact> ;
+    rdfs:label "Example Artifact"@en ;
+    rdfs:comment "Example instance of core:Artifact."@en .
+
+ex:ex37_Runbook a <https://schema.example.org/se/documentation#Runbook> ;
+    rdfs:label "Example Runbook"@en ;
+    rdfs:comment "Example instance of documentation:Runbook."@en .
+
+ex:ex41_MaintenanceWindow a <https://schema.example.org/se/deploy#MaintenanceWindow> ;
+    rdfs:label "Example Maintenance Window"@en ;
+    rdfs:comment "Example instance of deploy:MaintenanceWindow."@en .
+
+ex:ex43_MetricDefinition a ns1:MetricDefinition ;
+    rdfs:label "Example Metric Definition"@en ;
+    rdfs:comment "Example instance of bi:MetricDefinition."@en .
+
+ex:ex44_Attribute a <https://schema.example.org/se/data#Attribute> ;
+    rdfs:label "Example Attribute"@en ;
+    rdfs:comment "Example instance of data:Attribute."@en .
+
+ex:ex45_Aggregation a ns1:Aggregation ;
+    rdfs:label "Example Aggregation"@en ;
+    rdfs:comment "Example instance of bi:Aggregation."@en .
+
+ex:ex4_CapacityReview a ops:CapacityReview ;
+    rdfs:label "Example Capacity Review"@en ;
+    rdfs:comment "Example instance of ops:CapacityReview."@en .
+
+ex:ex5_ChangeAdvisoryBoard a ops:ChangeAdvisoryBoard ;
+    rdfs:label "Example Change Advisory Board"@en ;
+    rdfs:comment "Example instance of ops:ChangeAdvisoryBoard."@en .
+
+ex:ex6_ChangeRecord a ops:ChangeRecord ;
+    rdfs:label "Example Change Record"@en ;
+    rdfs:comment "Example instance of ops:ChangeRecord."@en ;
+    ops:approvedByBoard ex:ex5_ChangeAdvisoryBoard ;
+    ops:changeOf ex:ex8_ConfigurationItem .
+
+ex:ex7_ConfigurationBaseline a ops:ConfigurationBaseline ;
+    rdfs:label "Example Configuration Baseline"@en ;
+    rdfs:comment "Example instance of ops:ConfigurationBaseline."@en ;
+    ops:baselineIncludes ex:ex8_ConfigurationItem .
+
+ex:ex9_ConfigurationRelationship a ops:ConfigurationRelationship ;
+    rdfs:label "Example Configuration Relationship"@en ;
+    rdfs:comment "Example instance of ops:ConfigurationRelationship."@en ;
+    ops:relatedCI ex:ex8_ConfigurationItem .
+
+ex:ex14_IncidentRecord a ops:IncidentRecord ;
+    rdfs:label "Example Incident Record"@en ;
+    rdfs:comment "Example instance of ops:IncidentRecord."@en ;
+    ops:hasPostmortem ex:ex25_Postmortem ;
+    ops:hasProblemRecord ex:ex26_ProblemRecord ;
+    ops:hasTimelineEntry ex:ex15_IncidentTimelineEntry ;
+    ops:incidentOf ex:ex8_ConfigurationItem .
+
+ex:ex29_ServiceCatalogItem a ops:ServiceCatalogItem ;
+    rdfs:label "Example Service Catalog Item"@en ;
+    rdfs:comment "Example instance of ops:ServiceCatalogItem."@en .
+
+ex:ex42_Principal a <https://schema.example.org/se/auth#Principal> ;
+    rdfs:label "Example Principal"@en ;
+    rdfs:comment "Example instance of auth:Principal."@en .
+
+ex:ex24_OperationsTeam a ops:OperationsTeam ;
+    rdfs:label "Example Operations Team"@en ;
+    rdfs:comment "Example instance of ops:OperationsTeam."@en ;
+    ops:hasEscalationMatrix ex:ex12_EscalationMatrix ;
+    ops:hasShift ex:ex33_Shift ;
+    ops:hasShiftSchedule ex:ex34_ShiftSchedule .
+
+ex:ex8_ConfigurationItem a ops:ConfigurationItem ;
+    rdfs:label "Example Configuration Item"@en ;
+    rdfs:comment "Example instance of ops:ConfigurationItem."@en ;
+    ops:configurationOf ex:ex36_Artifact ;
+    ops:hasChangeRecord ex:ex6_ChangeRecord ;
+    ops:hasIncidentRecord ex:ex14_IncidentRecord ;
+    ops:hasRelationship ex:ex9_ConfigurationRelationship .
+

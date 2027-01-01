@@ -1,0 +1,20 @@
+@prefix ex: <https://schema.example.org/examples/taxonomy#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix taxonomy: <https://schema.example.org/se/taxonomy#> .
+
+ex:ex1_Category a taxonomy:Category ;
+    rdfs:label "Example Category"@en ;
+    rdfs:comment "Example instance of taxonomy:Category."@en .
+
+ex:ex2_Classification a taxonomy:Classification ;
+    rdfs:label "Example Classification"@en ;
+    rdfs:comment "Example instance of taxonomy:Classification."@en .
+
+ex:ex3_ConceptScheme a taxonomy:ConceptScheme ;
+    rdfs:label "Example Concept Scheme"@en ;
+    rdfs:comment "Example instance of taxonomy:ConceptScheme."@en .
+
+ex:ex4_Tag a taxonomy:Tag ;
+    rdfs:label "Example Tag"@en ;
+    rdfs:comment "Example instance of taxonomy:Tag."@en .
+

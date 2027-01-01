@@ -1,0 +1,36 @@
+@prefix auth: <https://schema.example.org/se/auth#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+auth:decisionTime a owl:DatatypeProperty ;
+    rdfs:label "Decision Time"@en ;
+    rdfs:comment "Evaluation time."@en ;
+    rdfs:domain auth:Decision ;
+    rdfs:isDefinedBy <https://schema.example.org/se/auth> ;
+    rdfs:range xsd:dateTime .
+
+auth:defaultDeny a owl:DatatypeProperty ;
+    rdfs:label "Default Deny"@en ;
+    rdfs:comment "Default-deny marker."@en ;
+    rdfs:domain auth:Policy ;
+    rdfs:isDefinedBy <https://schema.example.org/se/auth> ;
+    rdfs:range xsd:boolean .
+
+auth:effect a owl:DatatypeProperty ;
+    rdfs:label "Effect"@en ;
+    rdfs:comment "`allow`, `deny`, or `not-applicable`."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first auth:PolicyDecision ;
+            rdf:rest ( auth:Decision ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/auth> ;
+    rdfs:range xsd:string .
+
+auth:policyExpression a owl:DatatypeProperty ;
+    rdfs:label "Policy Expression"@en ;
+    rdfs:comment "Structured or textual condition expression."@en ;
+    rdfs:domain auth:PolicyCondition ;
+    rdfs:isDefinedBy <https://schema.example.org/se/auth> ;
+    rdfs:range xsd:string .
+

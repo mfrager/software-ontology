@@ -1,0 +1,133 @@
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix runtime: <https://schema.example.org/se/runtime#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/runtime#> .
+
+shape:consumesQueuePropertyShape a sh:NodeShape ;
+    rdfs:label "Consumes Queue property shape"@en ;
+    rdfs:comment "Checks values of runtime:consumesQueue. Consumed queue."@en ;
+    sh:property [ sh:class runtime:Queue ;
+            sh:path runtime:consumesQueue ] ;
+    sh:targetSubjectsOf runtime:consumesQueue .
+
+shape:dependsOnServicePropertyShape a sh:NodeShape ;
+    rdfs:label "Depends On Service property shape"@en ;
+    rdfs:comment "Checks values of runtime:dependsOnService. Runtime dependency."@en ;
+    sh:property [ sh:or ( [ sh:class runtime:RuntimeService ] [ sh:class <https://schema.example.org/se/core#Artifact> ] ) ;
+            sh:path runtime:dependsOnService ] ;
+    sh:targetSubjectsOf runtime:dependsOnService .
+
+shape:escalatesToPropertyShape a sh:NodeShape ;
+    rdfs:label "Escalates To property shape"@en ;
+    rdfs:comment "Checks values of runtime:escalatesTo. Escalation target."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/auth#Principal> ] [ sh:class <https://schema.example.org/se/agent#Role> ] ) ;
+            sh:path runtime:escalatesTo ] ;
+    sh:targetSubjectsOf runtime:escalatesTo .
+
+shape:graphContainsPropertyShape a sh:NodeShape ;
+    rdfs:label "Graph Contains property shape"@en ;
+    rdfs:comment "Checks values of runtime:graphContains. Graph node."@en ;
+    sh:property [ sh:class runtime:RuntimeService ;
+            sh:path runtime:graphContains ] ;
+    sh:targetSubjectsOf runtime:graphContains .
+
+shape:hasBreakerStatePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Breaker State property shape"@en ;
+    rdfs:comment "Checks values of runtime:hasBreakerState. Breaker state."@en ;
+    sh:property [ sh:class runtime:CircuitBreakerState ;
+            sh:path runtime:hasBreakerState ] ;
+    sh:targetSubjectsOf runtime:hasBreakerState .
+
+shape:hasDependencyGraphPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Dependency Graph property shape"@en ;
+    rdfs:comment "Checks values of runtime:hasDependencyGraph. Dependency graph."@en ;
+    sh:property [ sh:class runtime:ServiceDependencyGraph ;
+            sh:path runtime:hasDependencyGraph ] ;
+    sh:targetSubjectsOf runtime:hasDependencyGraph .
+
+shape:hasHealthStatusPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Health Status property shape"@en ;
+    rdfs:comment "Checks values of runtime:hasHealthStatus. Health."@en ;
+    sh:property [ sh:class runtime:HealthStatus ;
+            sh:path runtime:hasHealthStatus ] ;
+    sh:targetSubjectsOf runtime:hasHealthStatus .
+
+shape:hasOnCallSchedulePropertyShape a sh:NodeShape ;
+    rdfs:label "Has On Call Schedule property shape"@en ;
+    rdfs:comment "Checks values of runtime:hasOnCallSchedule. On-call schedule."@en ;
+    sh:property [ sh:class runtime:OnCallSchedule ;
+            sh:path runtime:hasOnCallSchedule ] ;
+    sh:targetSubjectsOf runtime:hasOnCallSchedule .
+
+shape:hasResourceRequirementPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Resource Requirement property shape"@en ;
+    rdfs:comment "Checks values of runtime:hasResourceRequirement. Requirement."@en ;
+    sh:property [ sh:class runtime:ResourceRequirement ;
+            sh:path runtime:hasResourceRequirement ] ;
+    sh:targetSubjectsOf runtime:hasResourceRequirement .
+
+shape:hasRotationPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Rotation property shape"@en ;
+    rdfs:comment "Checks values of runtime:hasRotation. Rotation."@en ;
+    sh:property [ sh:class runtime:OnCallRotation ;
+            sh:path runtime:hasRotation ] ;
+    sh:targetSubjectsOf runtime:hasRotation .
+
+shape:incidentAffectsPropertyShape a sh:NodeShape ;
+    rdfs:label "Incident Affects property shape"@en ;
+    rdfs:comment "Checks values of runtime:incidentAffects. Affected resource."@en ;
+    sh:property [ sh:or ( [ sh:class runtime:RuntimeService ] [ sh:class runtime:RuntimeInstance ] ) ;
+            sh:path runtime:incidentAffects ] ;
+    sh:targetSubjectsOf runtime:incidentAffects .
+
+shape:instanceOfPropertyShape a sh:NodeShape ;
+    rdfs:label "Instance Of property shape"@en ;
+    rdfs:comment "Checks values of runtime:instanceOf. Instantiated service."@en ;
+    sh:property [ sh:or ( [ sh:class runtime:RuntimeService ] [ sh:class <https://schema.example.org/se/core#Artifact> ] ) ;
+            sh:path runtime:instanceOf ] ;
+    sh:targetSubjectsOf runtime:instanceOf .
+
+shape:recoversThroughPropertyShape a sh:NodeShape ;
+    rdfs:label "Recovers Through property shape"@en ;
+    rdfs:comment "Checks values of runtime:recoversThrough. Recovery."@en ;
+    sh:property [ sh:or ( [ sh:class runtime:RecoveryAction ] [ sh:class runtime:Runbook ] ) ;
+            sh:path runtime:recoversThrough ] ;
+    sh:targetSubjectsOf runtime:recoversThrough .
+
+shape:rotationMemberPropertyShape a sh:NodeShape ;
+    rdfs:label "Rotation Member property shape"@en ;
+    rdfs:comment "Checks values of runtime:rotationMember. Responder."@en ;
+    sh:property [ sh:or ( [ sh:class prov:Agent ] [ sh:class <https://schema.example.org/se/auth#Principal> ] ) ;
+            sh:path runtime:rotationMember ] ;
+    sh:targetSubjectsOf runtime:rotationMember .
+
+shape:runsOnNodePropertyShape a sh:NodeShape ;
+    rdfs:label "Runs On Node property shape"@en ;
+    rdfs:comment "Checks values of runtime:runsOnNode. Host."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/deploy#Node> ;
+            sh:path runtime:runsOnNode ] ;
+    sh:targetSubjectsOf runtime:runsOnNode .
+
+shape:usesConfigurationPropertyShape a sh:NodeShape ;
+    rdfs:label "Uses Configuration property shape"@en ;
+    rdfs:comment "Checks values of runtime:usesConfiguration. Configuration."@en ;
+    sh:property [ sh:class runtime:RuntimeConfiguration ;
+            sh:path runtime:usesConfiguration ] ;
+    sh:targetSubjectsOf runtime:usesConfiguration .
+
+shape:usesEscalationPolicyPropertyShape a sh:NodeShape ;
+    rdfs:label "Uses Escalation Policy property shape"@en ;
+    rdfs:comment "Checks values of runtime:usesEscalationPolicy. Escalation policy."@en ;
+    sh:property [ sh:class runtime:EscalationPolicy ;
+            sh:path runtime:usesEscalationPolicy ] ;
+    sh:targetSubjectsOf runtime:usesEscalationPolicy .
+
+shape:usesQueuePropertyShape a sh:NodeShape ;
+    rdfs:label "Uses Queue property shape"@en ;
+    rdfs:comment "Checks values of runtime:usesQueue. Queue."@en ;
+    sh:property [ sh:class runtime:Queue ;
+            sh:path runtime:usesQueue ] ;
+    sh:targetSubjectsOf runtime:usesQueue .
+

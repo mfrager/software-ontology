@@ -1,0 +1,125 @@
+@prefix privacy: <https://schema.example.org/se/privacy#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/privacy#> .
+
+shape:anonymizesPropertyShape a sh:NodeShape ;
+    rdfs:label "Anonymizes property shape"@en ;
+    rdfs:comment "Checks values of privacy:anonymizes. Anonymized data."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/data#Attribute> ] [ sh:class <https://schema.example.org/se/data#Entity> ] ) ;
+            sh:path privacy:anonymizes ] ;
+    sh:targetSubjectsOf privacy:anonymizes .
+
+shape:collectsDataPropertyShape a sh:NodeShape ;
+    rdfs:label "Collects Data property shape"@en ;
+    rdfs:comment "Checks values of privacy:collectsData. Collected data."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/data#Entity> ] [ sh:class <https://schema.example.org/se/data#Attribute> ] [ sh:class privacy:PIIIdentifier ] ) ;
+            sh:path privacy:collectsData ] ;
+    sh:targetSubjectsOf privacy:collectsData .
+
+shape:hasImpactAssessmentPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Impact Assessment property shape"@en ;
+    rdfs:comment "Checks values of privacy:hasImpactAssessment. Privacy impact assessment."@en ;
+    sh:property [ sh:class privacy:PrivacyImpactAssessment ;
+            sh:path privacy:hasImpactAssessment ] ;
+    sh:targetSubjectsOf privacy:hasImpactAssessment .
+
+shape:hasLegalBasisPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Legal Basis property shape"@en ;
+    rdfs:comment "Checks values of privacy:hasLegalBasis. Legal basis."@en ;
+    sh:property [ sh:class privacy:LegalBasis ;
+            sh:path privacy:hasLegalBasis ] ;
+    sh:targetSubjectsOf privacy:hasLegalBasis .
+
+shape:hasLegalHoldPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Legal Hold property shape"@en ;
+    rdfs:comment "Checks values of privacy:hasLegalHold. Legal hold."@en ;
+    sh:property [ sh:class privacy:LegalHold ;
+            sh:path privacy:hasLegalHold ] ;
+    sh:targetSubjectsOf privacy:hasLegalHold .
+
+shape:hasProcessingRecordPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Processing Record property shape"@en ;
+    rdfs:comment "Checks values of privacy:hasProcessingRecord. Processing record."@en ;
+    sh:property [ sh:class privacy:DataProcessingRecord ;
+            sh:path privacy:hasProcessingRecord ] ;
+    sh:targetSubjectsOf privacy:hasProcessingRecord .
+
+shape:processesDataPropertyShape a sh:NodeShape ;
+    rdfs:label "Processes Data property shape"@en ;
+    rdfs:comment "Checks values of privacy:processesData. Processed data."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/data#Entity> ] [ sh:class <https://schema.example.org/se/data#Attribute> ] ) ;
+            sh:path privacy:processesData ] ;
+    sh:targetSubjectsOf privacy:processesData .
+
+shape:pseudonymizesPropertyShape a sh:NodeShape ;
+    rdfs:label "Pseudonymizes property shape"@en ;
+    rdfs:comment "Checks values of privacy:pseudonymizes. Pseudonymized data."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/data#Attribute> ] [ sh:class privacy:PIIIdentifier ] ) ;
+            sh:path privacy:pseudonymizes ] ;
+    sh:targetSubjectsOf privacy:pseudonymizes .
+
+shape:requestedDataPropertyShape a sh:NodeShape ;
+    rdfs:label "Requested Data property shape"@en ;
+    rdfs:comment "Checks values of privacy:requestedData. Requested data."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/data#Entity> ] [ sh:class <https://schema.example.org/se/data#Attribute> ] ) ;
+            sh:path privacy:requestedData ] ;
+    sh:targetSubjectsOf privacy:requestedData .
+
+shape:requiresConsentPropertyShape a sh:NodeShape ;
+    rdfs:label "Requires Consent property shape"@en ;
+    rdfs:comment "Checks values of privacy:requiresConsent. Required consent."@en ;
+    sh:property [ sh:or ( [ sh:class privacy:ConsentPurpose ] [ sh:class privacy:Consent ] ) ;
+            sh:path privacy:requiresConsent ] ;
+    sh:targetSubjectsOf privacy:requiresConsent .
+
+shape:requiresDPAPropertyShape a sh:NodeShape ;
+    rdfs:label "Requires DPA property shape"@en ;
+    rdfs:comment "Checks values of privacy:requiresDPA. Required data processing agreement."@en ;
+    sh:property [ sh:class privacy:DataProcessingAgreement ;
+            sh:path privacy:requiresDPA ] ;
+    sh:targetSubjectsOf privacy:requiresDPA .
+
+shape:retainedUnderPropertyShape a sh:NodeShape ;
+    rdfs:label "Retained Under property shape"@en ;
+    rdfs:comment "Checks values of privacy:retainedUnder. Retention rule."@en ;
+    sh:property [ sh:class privacy:RetentionRule ;
+            sh:path privacy:retainedUnder ] ;
+    sh:targetSubjectsOf privacy:retainedUnder .
+
+shape:subjectOfRequestPropertyShape a sh:NodeShape ;
+    rdfs:label "Subject Of Request property shape"@en ;
+    rdfs:comment "Checks values of privacy:subjectOfRequest. Data subject."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/auth#Principal> ] [ sh:class <https://schema.example.org/se/domain#BusinessActor> ] ) ;
+            sh:path privacy:subjectOfRequest ] ;
+    sh:targetSubjectsOf privacy:subjectOfRequest .
+
+shape:transferFromJurisdictionPropertyShape a sh:NodeShape ;
+    rdfs:label "Transfer From Jurisdiction property shape"@en ;
+    rdfs:comment "Checks values of privacy:transferFromJurisdiction. Source jurisdiction."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/geo#Jurisdiction> ;
+            sh:path privacy:transferFromJurisdiction ] ;
+    sh:targetSubjectsOf privacy:transferFromJurisdiction .
+
+shape:transferToJurisdictionPropertyShape a sh:NodeShape ;
+    rdfs:label "Transfer To Jurisdiction property shape"@en ;
+    rdfs:comment "Checks values of privacy:transferToJurisdiction. Target jurisdiction."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/geo#Jurisdiction> ;
+            sh:path privacy:transferToJurisdiction ] ;
+    sh:targetSubjectsOf privacy:transferToJurisdiction .
+
+shape:transfersAcrossBorderPropertyShape a sh:NodeShape ;
+    rdfs:label "Transfers Across Border property shape"@en ;
+    rdfs:comment "Checks values of privacy:transfersAcrossBorder. Transferred data."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/data#Entity> ] [ sh:class <https://schema.example.org/se/data#DataProduct> ] ) ;
+            sh:path privacy:transfersAcrossBorder ] ;
+    sh:targetSubjectsOf privacy:transfersAcrossBorder .
+
+shape:withdrawsConsentPropertyShape a sh:NodeShape ;
+    rdfs:label "Withdraws Consent property shape"@en ;
+    rdfs:comment "Checks values of privacy:withdrawsConsent. Withdrawn consent."@en ;
+    sh:property [ sh:class privacy:Consent ;
+            sh:path privacy:withdrawsConsent ] ;
+    sh:targetSubjectsOf privacy:withdrawsConsent .
+

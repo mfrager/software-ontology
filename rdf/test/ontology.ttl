@@ -1,0 +1,22 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://schema.example.org/se/test> a owl:Ontology ;
+    rdfs:label "Testing and verification"@en ;
+    dct:description "Represent verification as scoped evidence. Every artifact and composition should link to what was actually tested."@en ;
+    dct:title "Testing and verification"@en ;
+    rdfs:comment "Represent verification as scoped evidence. Every artifact and composition should link to what was actually tested."@en ;
+    owl:imports <https://schema.example.org/se/architecture>,
+        <https://schema.example.org/se/auth>,
+        <https://schema.example.org/se/code>,
+        <https://schema.example.org/se/composition>,
+        <https://schema.example.org/se/contract>,
+        <https://schema.example.org/se/core>,
+        <https://schema.example.org/se/interaction>,
+        <https://schema.example.org/se/quality>,
+        <https://schema.example.org/se/requirement>,
+        <https://schema.example.org/se/ui> ;
+    owl:versionIRI <https://schema.example.org/se/test/1.0.0> ;
+    owl:versionInfo "1.0.0" .
+

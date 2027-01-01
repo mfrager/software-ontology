@@ -1,0 +1,83 @@
+@prefix identity: <https://schema.example.org/se/identity#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/identity#> .
+
+shape:authenticatedByPropertyShape a sh:NodeShape ;
+    rdfs:label "Authenticated By property shape"@en ;
+    rdfs:comment "Checks values of identity:authenticatedBy. Authenticator."@en ;
+    sh:property [ sh:or ( [ sh:class identity:IdentityProvider ] [ sh:class identity:AuthFactor ] ) ;
+            sh:path identity:authenticatedBy ] ;
+    sh:targetSubjectsOf identity:authenticatedBy .
+
+shape:authenticatesAsPropertyShape a sh:NodeShape ;
+    rdfs:label "Authenticates As property shape"@en ;
+    rdfs:comment "Checks values of identity:authenticatesAs. Authenticated subject."@en ;
+    sh:property [ sh:class identity:Subject ;
+            sh:path identity:authenticatesAs ] ;
+    sh:targetSubjectsOf identity:authenticatesAs .
+
+shape:enrolledFactorPropertyShape a sh:NodeShape ;
+    rdfs:label "Enrolled Factor property shape"@en ;
+    rdfs:comment "Checks values of identity:enrolledFactor. Enrolled factor."@en ;
+    sh:property [ sh:or ( [ sh:class identity:AuthFactor ] [ sh:class identity:MFAEnrollment ] ) ;
+            sh:path identity:enrolledFactor ] ;
+    sh:targetSubjectsOf identity:enrolledFactor .
+
+shape:federatesWithPropertyShape a sh:NodeShape ;
+    rdfs:label "Federates With property shape"@en ;
+    rdfs:comment "Checks values of identity:federatesWith. Federation partner."@en ;
+    sh:property [ sh:or ( [ sh:class identity:IdentityProvider ] [ sh:class identity:Federation ] ) ;
+            sh:path identity:federatesWith ] ;
+    sh:targetSubjectsOf identity:federatesWith .
+
+shape:hasCredentialPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Credential property shape"@en ;
+    rdfs:comment "Checks values of identity:hasCredential. Credential."@en ;
+    sh:property [ sh:class identity:Credential ;
+            sh:path identity:hasCredential ] ;
+    sh:targetSubjectsOf identity:hasCredential .
+
+shape:hasRecoveryMethodPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Recovery Method property shape"@en ;
+    rdfs:comment "Checks values of identity:hasRecoveryMethod. Recovery method."@en ;
+    sh:property [ sh:class identity:RecoveryMethod ;
+            sh:path identity:hasRecoveryMethod ] ;
+    sh:targetSubjectsOf identity:hasRecoveryMethod .
+
+shape:hasSSOConnectionPropertyShape a sh:NodeShape ;
+    rdfs:label "Has SSOConnection property shape"@en ;
+    rdfs:comment "Checks values of identity:hasSSOConnection. SSO connection."@en ;
+    sh:property [ sh:class identity:SSOConnection ;
+            sh:path identity:hasSSOConnection ] ;
+    sh:targetSubjectsOf identity:hasSSOConnection .
+
+shape:hasSessionPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Session property shape"@en ;
+    rdfs:comment "Checks values of identity:hasSession. Active session."@en ;
+    sh:property [ sh:class identity:Session ;
+            sh:path identity:hasSession ] ;
+    sh:targetSubjectsOf identity:hasSession .
+
+shape:issuedTokenPropertyShape a sh:NodeShape ;
+    rdfs:label "Issued Token property shape"@en ;
+    rdfs:comment "Checks values of identity:issuedToken. Issued token."@en ;
+    sh:property [ sh:or ( [ sh:class identity:AccessToken ] [ sh:class identity:RefreshToken ] ) ;
+            sh:path identity:issuedToken ] ;
+    sh:targetSubjectsOf identity:issuedToken .
+
+shape:linkedIdentityPropertyShape a sh:NodeShape ;
+    rdfs:label "Linked Identity property shape"@en ;
+    rdfs:comment "Checks values of identity:linkedIdentity. Linked subject."@en ;
+    sh:property [ sh:class identity:Subject ;
+            sh:path identity:linkedIdentity ] ;
+    sh:targetSubjectsOf identity:linkedIdentity .
+
+shape:usesPasswordPolicyPropertyShape a sh:NodeShape ;
+    rdfs:label "Uses Password Policy property shape"@en ;
+    rdfs:comment "Checks values of identity:usesPasswordPolicy. Password policy."@en ;
+    sh:property [ sh:class identity:PasswordPolicy ;
+            sh:path identity:usesPasswordPolicy ] ;
+    sh:targetSubjectsOf identity:usesPasswordPolicy .
+

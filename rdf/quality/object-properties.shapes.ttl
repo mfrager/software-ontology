@@ -1,0 +1,77 @@
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix quality: <https://schema.example.org/se/quality#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/quality#> .
+
+shape:assessedByPropertyShape a sh:NodeShape ;
+    rdfs:label "Assessed By property shape"@en ;
+    rdfs:comment "Checks values of quality:assessedBy. Evaluator."@en ;
+    sh:property [ sh:or ( [ sh:class prov:Agent ] [ sh:class <https://schema.example.org/se/test#TestRun> ] ) ;
+            sh:path quality:assessedBy ] ;
+    sh:targetSubjectsOf quality:assessedBy .
+
+shape:hasAttributePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Attribute property shape"@en ;
+    rdfs:comment "Checks values of quality:hasAttribute. Attribute in model/profile."@en ;
+    sh:property [ sh:class quality:QualityAttribute ;
+            sh:path quality:hasAttribute ] ;
+    sh:targetSubjectsOf quality:hasAttribute .
+
+shape:hasMetricPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Metric property shape"@en ;
+    rdfs:comment "Checks values of quality:hasMetric. Metric used."@en ;
+    sh:property [ sh:class quality:QualityMetric ;
+            sh:path quality:hasMetric ] ;
+    sh:targetSubjectsOf quality:hasMetric .
+
+shape:hasThresholdPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Threshold property shape"@en ;
+    rdfs:comment "Checks values of quality:hasThreshold. Threshold."@en ;
+    sh:property [ sh:class quality:QualityThreshold ;
+            sh:path quality:hasThreshold ] ;
+    sh:targetSubjectsOf quality:hasThreshold .
+
+shape:hasTradeoffPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Tradeoff property shape"@en ;
+    rdfs:comment "Checks values of quality:hasTradeoff. Tradeoff."@en ;
+    sh:property [ sh:class quality:QualityTradeoff ;
+            sh:path quality:hasTradeoff ] ;
+    sh:targetSubjectsOf quality:hasTradeoff .
+
+shape:hasViolationPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Violation property shape"@en ;
+    rdfs:comment "Checks values of quality:hasViolation. Violation."@en ;
+    sh:property [ sh:class quality:QualityViolation ;
+            sh:path quality:hasViolation ] ;
+    sh:targetSubjectsOf quality:hasViolation .
+
+shape:improvementProposalPropertyShape a sh:NodeShape ;
+    rdfs:label "Improvement Proposal property shape"@en ;
+    rdfs:comment "Checks values of quality:improvementProposal. Evolution proposal."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/governance#EvolutionProposal> ;
+            sh:path quality:improvementProposal ] ;
+    sh:targetSubjectsOf quality:improvementProposal .
+
+shape:improvesPropertyShape a sh:NodeShape ;
+    rdfs:label "Improves property shape"@en ;
+    rdfs:comment "Checks values of quality:improves. Improved artifact."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#KnowledgeObject> ;
+            sh:path quality:improves ] ;
+    sh:targetSubjectsOf quality:improves .
+
+shape:measuresAttributePropertyShape a sh:NodeShape ;
+    rdfs:label "Measures Attribute property shape"@en ;
+    rdfs:comment "Checks values of quality:measuresAttribute. Measured attribute."@en ;
+    sh:property [ sh:class quality:QualityAttribute ;
+            sh:path quality:measuresAttribute ] ;
+    sh:targetSubjectsOf quality:measuresAttribute .
+
+shape:profileOfPropertyShape a sh:NodeShape ;
+    rdfs:label "Profile Of property shape"@en ;
+    rdfs:comment "Checks values of quality:profileOf. Subject of profile."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/core#Artifact> ] [ sh:class <https://schema.example.org/se/composition#Composition> ] ) ;
+            sh:path quality:profileOf ] ;
+    sh:targetSubjectsOf quality:profileOf .
+

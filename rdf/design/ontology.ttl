@@ -1,0 +1,15 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://schema.example.org/se/design> a owl:Ontology ;
+    rdfs:label "Design systems"@en ;
+    dct:description "Encode visual and behavioral conventions as a system, not only CSS variables."@en ;
+    dct:title "Design systems"@en ;
+    rdfs:comment "Encode visual and behavioral conventions as a system, not only CSS variables."@en ;
+    owl:imports <https://schema.example.org/se/core>,
+        <https://schema.example.org/se/interaction>,
+        <https://schema.example.org/se/ui> ;
+    owl:versionIRI <https://schema.example.org/se/design/1.0.0> ;
+    owl:versionInfo "1.0.0" .
+

@@ -1,0 +1,344 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/technology#> .
+@prefix technology: <https://schema.example.org/se/technology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:BuildToolShape a sh:NodeShape ;
+    rdfs:label "Build Tool class shape"@en ;
+    rdfs:comment "Checks label and description on technology:BuildTool instances."@en ;
+    sh:property [ sh:message "Every technology:BuildTool instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every technology:BuildTool instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass technology:BuildTool .
+
+shape:CloudProviderShape a sh:NodeShape ;
+    rdfs:label "Cloud Provider class shape"@en ;
+    rdfs:comment "Checks label and description on technology:CloudProvider instances."@en ;
+    sh:property [ sh:message "Every technology:CloudProvider instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every technology:CloudProvider instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass technology:CloudProvider .
+
+shape:CompilerShape a sh:NodeShape ;
+    rdfs:label "Compiler class shape"@en ;
+    rdfs:comment "Checks label and description on technology:Compiler instances."@en ;
+    sh:property [ sh:message "Every technology:Compiler instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every technology:Compiler instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass technology:Compiler .
+
+shape:DatabaseTechnologyShape a sh:NodeShape ;
+    rdfs:label "Database Technology class shape"@en ;
+    rdfs:comment "Checks label and description on technology:DatabaseTechnology instances."@en ;
+    sh:property [ sh:message "Every technology:DatabaseTechnology instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every technology:DatabaseTechnology instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass technology:DatabaseTechnology .
+
+shape:DevelopmentToolShape a sh:NodeShape ;
+    rdfs:label "Development Tool class shape"@en ;
+    rdfs:comment "Checks label and description on technology:DevelopmentTool instances."@en ;
+    sh:property [ sh:message "Every technology:DevelopmentTool instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every technology:DevelopmentTool instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass technology:DevelopmentTool .
+
+shape:FrameworkShape a sh:NodeShape ;
+    rdfs:label "Framework class shape"@en ;
+    rdfs:comment "Checks label and description on technology:Framework instances."@en ;
+    sh:property [ sh:message "Every technology:Framework instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every technology:Framework instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass technology:Framework .
+
+shape:FrameworkVersionShape a sh:NodeShape ;
+    rdfs:label "Framework Version class shape"@en ;
+    rdfs:comment "Checks label and description on technology:FrameworkVersion instances."@en ;
+    sh:property [ sh:message "Every technology:FrameworkVersion instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every technology:FrameworkVersion instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass technology:FrameworkVersion .
+
+shape:InfrastructureTechnologyShape a sh:NodeShape ;
+    rdfs:label "Infrastructure Technology class shape"@en ;
+    rdfs:comment "Checks label and description on technology:InfrastructureTechnology instances."@en ;
+    sh:property [ sh:message "Every technology:InfrastructureTechnology instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every technology:InfrastructureTechnology instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass technology:InfrastructureTechnology .
+
+shape:LanguageVersionShape a sh:NodeShape ;
+    rdfs:label "Language Version class shape"@en ;
+    rdfs:comment "Checks label and description on technology:LanguageVersion instances."@en ;
+    sh:property [ sh:message "Every technology:LanguageVersion instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every technology:LanguageVersion instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass technology:LanguageVersion .
+
+shape:LibraryShape a sh:NodeShape ;
+    rdfs:label "Library class shape"@en ;
+    rdfs:comment "Checks label and description on technology:Library instances."@en ;
+    sh:property [ sh:message "Every technology:Library instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every technology:Library instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass technology:Library .
+
+shape:LibraryVersionShape a sh:NodeShape ;
+    rdfs:label "Library Version class shape"@en ;
+    rdfs:comment "Checks label and description on technology:LibraryVersion instances."@en ;
+    sh:property [ sh:message "Every technology:LibraryVersion instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every technology:LibraryVersion instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass technology:LibraryVersion .
+
+shape:MessageBrokerTechnologyShape a sh:NodeShape ;
+    rdfs:label "Message Broker Technology class shape"@en ;
+    rdfs:comment "Checks label and description on technology:MessageBrokerTechnology instances."@en ;
+    sh:property [ sh:message "Every technology:MessageBrokerTechnology instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every technology:MessageBrokerTechnology instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass technology:MessageBrokerTechnology .
+
+shape:OperatingSystemShape a sh:NodeShape ;
+    rdfs:label "Operating System class shape"@en ;
+    rdfs:comment "Checks label and description on technology:OperatingSystem instances."@en ;
+    sh:property [ sh:message "Every technology:OperatingSystem instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every technology:OperatingSystem instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass technology:OperatingSystem .
+
+shape:PackageManagerShape a sh:NodeShape ;
+    rdfs:label "Package Manager class shape"@en ;
+    rdfs:comment "Checks label and description on technology:PackageManager instances."@en ;
+    sh:property [ sh:message "Every technology:PackageManager instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every technology:PackageManager instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass technology:PackageManager .
+
+shape:PackageShape a sh:NodeShape ;
+    rdfs:label "Package class shape"@en ;
+    rdfs:comment "Checks label and description on technology:Package instances."@en ;
+    sh:property [ sh:message "Every technology:Package instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every technology:Package instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass technology:Package .
+
+shape:PackageVersionShape a sh:NodeShape ;
+    rdfs:label "Package Version class shape"@en ;
+    rdfs:comment "Checks label and description on technology:PackageVersion instances."@en ;
+    sh:property [ sh:message "Every technology:PackageVersion instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every technology:PackageVersion instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass technology:PackageVersion .
+
+shape:PlatformShape a sh:NodeShape ;
+    rdfs:label "Platform class shape"@en ;
+    rdfs:comment "Checks label and description on technology:Platform instances."@en ;
+    sh:property [ sh:message "Every technology:Platform instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every technology:Platform instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass technology:Platform .
+
+shape:ProgrammingLanguageShape a sh:NodeShape ;
+    rdfs:label "Programming Language class shape"@en ;
+    rdfs:comment "Checks label and description on technology:ProgrammingLanguage instances."@en ;
+    sh:property [ sh:message "Every technology:ProgrammingLanguage instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every technology:ProgrammingLanguage instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass technology:ProgrammingLanguage .
+
+shape:ProtocolShape a sh:NodeShape ;
+    rdfs:label "Protocol class shape"@en ;
+    rdfs:comment "Checks label and description on technology:Protocol instances."@en ;
+    sh:property [ sh:message "Every technology:Protocol instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every technology:Protocol instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass technology:Protocol .
+
+shape:RuntimeShape a sh:NodeShape ;
+    rdfs:label "Runtime class shape"@en ;
+    rdfs:comment "Checks label and description on technology:Runtime instances."@en ;
+    sh:property [ sh:message "Every technology:Runtime instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every technology:Runtime instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass technology:Runtime .
+
+shape:RuntimeVersionShape a sh:NodeShape ;
+    rdfs:label "Runtime Version class shape"@en ;
+    rdfs:comment "Checks label and description on technology:RuntimeVersion instances."@en ;
+    sh:property [ sh:message "Every technology:RuntimeVersion instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every technology:RuntimeVersion instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass technology:RuntimeVersion .
+
+shape:SpecificationShape a sh:NodeShape ;
+    rdfs:label "Specification class shape"@en ;
+    rdfs:comment "Checks label and description on technology:Specification instances."@en ;
+    sh:property [ sh:message "Every technology:Specification instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every technology:Specification instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass technology:Specification .
+
+shape:StandardShape a sh:NodeShape ;
+    rdfs:label "Standard class shape"@en ;
+    rdfs:comment "Checks label and description on technology:Standard instances."@en ;
+    sh:property [ sh:message "Every technology:Standard instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every technology:Standard instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass technology:Standard .
+
+shape:TechnologyShape a sh:NodeShape ;
+    rdfs:label "Technology class shape"@en ;
+    rdfs:comment "Checks label and description on technology:Technology instances."@en ;
+    sh:property [ sh:message "Every technology:Technology instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every technology:Technology instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass technology:Technology .
+
+shape:ToolchainShape a sh:NodeShape ;
+    rdfs:label "Toolchain class shape"@en ;
+    rdfs:comment "Checks label and description on technology:Toolchain instances."@en ;
+    sh:property [ sh:message "Every technology:Toolchain instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every technology:Toolchain instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass technology:Toolchain .
+
+shape:VersionRangeShape a sh:NodeShape ;
+    rdfs:label "Version Range class shape"@en ;
+    rdfs:comment "Checks label and description on technology:VersionRange instances."@en ;
+    sh:property [ sh:message "Every technology:VersionRange instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every technology:VersionRange instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass technology:VersionRange .
+

@@ -1,0 +1,97 @@
+@prefix lineage: <https://schema.example.org/se/lineage#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/lineage#> .
+
+shape:affectsMetricPropertyShape a sh:NodeShape ;
+    rdfs:label "Affects Metric property shape"@en ;
+    rdfs:comment "Checks values of lineage:affectsMetric. Affected metric."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/bi#Metric> ;
+            sh:path lineage:affectsMetric ] ;
+    sh:targetSubjectsOf lineage:affectsMetric .
+
+shape:containsAnomalyPropertyShape a sh:NodeShape ;
+    rdfs:label "Contains Anomaly property shape"@en ;
+    rdfs:comment "Checks values of lineage:containsAnomaly. Anomaly."@en ;
+    sh:property [ sh:class lineage:DataAnomaly ;
+            sh:path lineage:containsAnomaly ] ;
+    sh:targetSubjectsOf lineage:containsAnomaly .
+
+shape:dependsOnDataPropertyShape a sh:NodeShape ;
+    rdfs:label "Depends On Data property shape"@en ;
+    rdfs:comment "Checks values of lineage:dependsOnData. Data dependency."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#KnowledgeObject> ;
+            sh:path lineage:dependsOnData ] ;
+    sh:targetSubjectsOf lineage:dependsOnData .
+
+shape:derivedFromDataPropertyShape a sh:NodeShape ;
+    rdfs:label "Derived From Data property shape"@en ;
+    rdfs:comment "Checks values of lineage:derivedFromData. Source data."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/data#Entity> ] [ sh:class <https://schema.example.org/se/data#Table> ] [ sh:class lineage:DataLineageNode ] ) ;
+            sh:path lineage:derivedFromData ] ;
+    sh:targetSubjectsOf lineage:derivedFromData .
+
+shape:hasAssessmentPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Assessment property shape"@en ;
+    rdfs:comment "Checks values of lineage:hasAssessment. Assessment."@en ;
+    sh:property [ sh:class lineage:DataQualityAssessment ;
+            sh:path lineage:hasAssessment ] ;
+    sh:targetSubjectsOf lineage:hasAssessment .
+
+shape:hasLineageNodePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Lineage Node property shape"@en ;
+    rdfs:comment "Checks values of lineage:hasLineageNode. Node membership."@en ;
+    sh:property [ sh:class lineage:DataLineageNode ;
+            sh:path lineage:hasLineageNode ] ;
+    sh:targetSubjectsOf lineage:hasLineageNode .
+
+shape:hasQualityRulePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Quality Rule property shape"@en ;
+    rdfs:comment "Checks values of lineage:hasQualityRule. Rule."@en ;
+    sh:property [ sh:class lineage:DataQualityRule ;
+            sh:path lineage:hasQualityRule ] ;
+    sh:targetSubjectsOf lineage:hasQualityRule .
+
+shape:hasSourcePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Source property shape"@en ;
+    rdfs:comment "Checks values of lineage:hasSource. Lineage source."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/data#Table> ] [ sh:class <https://schema.example.org/se/data#Entity> ] [ sh:class lineage:DataLineageNode ] ) ;
+            sh:path lineage:hasSource ] ;
+    sh:targetSubjectsOf lineage:hasSource .
+
+shape:hasTargetPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Target property shape"@en ;
+    rdfs:comment "Checks values of lineage:hasTarget. Lineage target."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/data#Table> ] [ sh:class <https://schema.example.org/se/data#Entity> ] [ sh:class <https://schema.example.org/se/bi#DataProjection> ] ) ;
+            sh:path lineage:hasTarget ] ;
+    sh:targetSubjectsOf lineage:hasTarget .
+
+shape:measuredByPropertyShape a sh:NodeShape ;
+    rdfs:label "Measured By property shape"@en ;
+    rdfs:comment "Checks values of lineage:measuredBy. Quality metric."@en ;
+    sh:property [ sh:class lineage:DataQualityMetric ;
+            sh:path lineage:measuredBy ] ;
+    sh:targetSubjectsOf lineage:measuredBy .
+
+shape:qualityDimensionPropertyShape a sh:NodeShape ;
+    rdfs:label "Quality Dimension property shape"@en ;
+    rdfs:comment "Checks values of lineage:qualityDimension. Dimension."@en ;
+    sh:property [ sh:class lineage:DataQualityDimension ;
+            sh:path lineage:qualityDimension ] ;
+    sh:targetSubjectsOf lineage:qualityDimension .
+
+shape:transformedByPropertyShape a sh:NodeShape ;
+    rdfs:label "Transformed By property shape"@en ;
+    rdfs:comment "Checks values of lineage:transformedBy. Transformation."@en ;
+    sh:property [ sh:class lineage:DataTransformation ;
+            sh:path lineage:transformedBy ] ;
+    sh:targetSubjectsOf lineage:transformedBy .
+
+shape:validatedByPropertyShape a sh:NodeShape ;
+    rdfs:label "Validated By property shape"@en ;
+    rdfs:comment "Checks values of lineage:validatedBy. Quality rule."@en ;
+    sh:property [ sh:class lineage:DataQualityRule ;
+            sh:path lineage:validatedBy ] ;
+    sh:targetSubjectsOf lineage:validatedBy .
+

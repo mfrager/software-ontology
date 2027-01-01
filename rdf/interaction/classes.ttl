@@ -1,0 +1,125 @@
+@prefix interaction: <https://schema.example.org/se/interaction#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+interaction:ActionSequence a owl:Class ;
+    rdfs:label "Action Sequence"@en ;
+    rdfs:comment "Ordered actions in a transition."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+interaction:Animation a owl:Class ;
+    rdfs:label "Animation"@en ;
+    rdfs:comment "Animation or motion behavior."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+interaction:ErrorRecovery a owl:Class ;
+    rdfs:label "Error Recovery"@en ;
+    rdfs:comment "Recovery behavior after failure."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+interaction:Feedback a owl:Class ;
+    rdfs:label "Feedback"@en ;
+    rdfs:comment "User-visible feedback."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+interaction:FocusTransition a owl:Class ;
+    rdfs:label "Focus Transition"@en ;
+    rdfs:comment "Focus movement rule."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+interaction:Gesture a owl:Class ;
+    rdfs:label "Gesture"@en ;
+    rdfs:comment "Pointer or touch gesture."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+interaction:Guard a owl:Class ;
+    rdfs:label "Guard"@en ;
+    rdfs:comment "Condition that must hold for a transition."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+interaction:Interaction a owl:Class ;
+    rdfs:label "Interaction"@en ;
+    rdfs:comment "Concrete interaction instance or definition."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+interaction:InteractionContext a owl:Class ;
+    rdfs:label "Interaction Context"@en ;
+    rdfs:comment "Context affecting interaction."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+interaction:InteractionPattern a owl:Class ;
+    rdfs:label "Interaction Pattern"@en ;
+    rdfs:comment "Reusable interaction behavior."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject>,
+        <https://schema.example.org/se/knowledge#Pattern> .
+
+interaction:InteractionSpecification a owl:Class ;
+    rdfs:label "Interaction Specification"@en ;
+    rdfs:comment "Complete reusable interaction definition."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Specification> .
+
+interaction:KeyboardBinding a owl:Class ;
+    rdfs:label "Keyboard Binding"@en ;
+    rdfs:comment "Key binding."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+interaction:OptimisticOperation a owl:Class ;
+    rdfs:label "Optimistic Operation"@en ;
+    rdfs:comment "Operation applied before confirmation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+interaction:SideEffect a owl:Class ;
+    rdfs:label "Side Effect"@en ;
+    rdfs:comment "Side effect of an interaction."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+interaction:State a owl:Class ;
+    rdfs:label "State"@en ;
+    rdfs:comment "State in an interaction."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+interaction:StateMachine a owl:Class ;
+    rdfs:label "State Machine"@en ;
+    rdfs:comment "Interaction state machine."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Specification> .
+
+interaction:Transition a owl:Class ;
+    rdfs:label "Transition"@en ;
+    rdfs:comment "State transition."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+interaction:Trigger a owl:Class ;
+    rdfs:label "Trigger"@en ;
+    rdfs:comment "Event or condition that starts a transition."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+interaction:UndoOperation a owl:Class ;
+    rdfs:label "Undo Operation"@en ;
+    rdfs:comment "Undo behavior."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+interaction:UserAction a owl:Class ;
+    rdfs:label "User Action"@en ;
+    rdfs:comment "Action a user can take."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+

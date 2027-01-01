@@ -1,0 +1,492 @@
+@prefix data: <https://schema.example.org/se/data#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+data:Aggregate a owl:Class ;
+    rdfs:label "Aggregate"@en ;
+    rdfs:comment "Consistency boundary of entities and value objects."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+data:AggregateRoot a owl:Class ;
+    rdfs:label "Aggregate Root"@en ;
+    rdfs:comment "Entity that owns an aggregate boundary."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf data:Entity .
+
+data:Association a owl:Class ;
+    rdfs:label "Association"@en ;
+    rdfs:comment "Many-to-many or qualified association."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf data:Relationship .
+
+data:AssociationAttribute a owl:Class ;
+    rdfs:label "Association Attribute"@en ;
+    rdfs:comment "Attribute carried by an association."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf data:Attribute .
+
+data:BatchJob a owl:Class ;
+    rdfs:label "Batch Job"@en ;
+    rdfs:comment "Scheduled batch data job."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+data:CDCStream a owl:Class ;
+    rdfs:label "CDCStream"@en ;
+    rdfs:comment "Change-data-capture stream."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+data:CalculatedAttribute a owl:Class ;
+    rdfs:label "Calculated Attribute"@en ;
+    rdfs:comment "Calculated value."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf data:DerivedAttribute .
+
+data:Cardinality a owl:Class ;
+    rdfs:label "Cardinality"@en ;
+    rdfs:comment "Cardinality of a relationship."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf skos:Concept .
+
+data:CheckConstraint a owl:Class ;
+    rdfs:label "Check Constraint"@en ;
+    rdfs:comment "Check constraint."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf data:Constraint .
+
+data:Column a owl:Class ;
+    rdfs:label "Column"@en ;
+    rdfs:comment "Database column."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+data:CompatibilityMode a owl:Class ;
+    rdfs:label "Compatibility Mode"@en ;
+    rdfs:comment "Schema compatibility policy."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf skos:Concept .
+
+data:CompositeIndex a owl:Class ;
+    rdfs:label "Composite Index"@en ;
+    rdfs:comment "Multi-column index."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf data:Index .
+
+data:CompositeKey a owl:Class ;
+    rdfs:label "Composite Key"@en ;
+    rdfs:comment "Key made of several attributes."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf data:EntityIdentifier .
+
+data:DataArchive a owl:Class ;
+    rdfs:label "Data Archive"@en ;
+    rdfs:comment "Archived data store."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+data:DataContract a owl:Class ;
+    rdfs:label "Data Contract"@en ;
+    rdfs:comment "Data shape and semantics; alias of contract class."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf <https://schema.example.org/se/contract#DataContract> .
+
+data:DataDomain a owl:Class ;
+    rdfs:label "Data Domain"@en ;
+    rdfs:comment "Data domain owned by a team."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf <https://schema.example.org/se/domain#BusinessDomain> .
+
+data:DataDomainOwner a owl:Class ;
+    rdfs:label "Data Domain Owner"@en ;
+    rdfs:comment "Owner of a data domain or product."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf prov:Agent .
+
+data:DataLineage a owl:Class ;
+    rdfs:label "Data Lineage"@en ;
+    rdfs:comment "Lineage; see `lineage:` module."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+data:DataMeshContract a owl:Class ;
+    rdfs:label "Data Mesh Contract"@en ;
+    rdfs:comment "Contract between data producer and consumer."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf <https://schema.example.org/se/contract#DataContract> .
+
+data:DataMigration a owl:Class ;
+    rdfs:label "Data Migration"@en ;
+    rdfs:comment "Data content migration."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf data:Migration .
+
+data:DataPipeline a owl:Class ;
+    rdfs:label "Data Pipeline"@en ;
+    rdfs:comment "Ordered data movement and transformation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+data:DataProduct a owl:Class ;
+    rdfs:label "Data Product"@en ;
+    rdfs:comment "Owned, documented, and discoverable data asset."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+data:DataQualityRule a owl:Class ;
+    rdfs:label "Data Quality Rule"@en ;
+    rdfs:comment "Data quality rule; see `lineage:`."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+data:DataRetentionPolicy a owl:Class ;
+    rdfs:label "Data Retention Policy"@en ;
+    rdfs:comment "Retention and deletion rule."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+data:DataSink a owl:Class ;
+    rdfs:label "Data Sink"@en ;
+    rdfs:comment "Output data destination."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+data:DataSnapshot a owl:Class ;
+    rdfs:label "Data Snapshot"@en ;
+    rdfs:comment "Point-in-time copy."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+data:DataSource a owl:Class ;
+    rdfs:label "Data Source"@en ;
+    rdfs:comment "Input data source."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+data:DataStore a owl:Class ;
+    rdfs:label "Data Store"@en ;
+    rdfs:comment "Storage system or logical store."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+data:DataTransferObject a owl:Class ;
+    rdfs:label "Data Transfer Object"@en ;
+    rdfs:comment "Data exchange shape."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf <https://schema.example.org/se/contract#DataContract> .
+
+data:DataTransformation a owl:Class ;
+    rdfs:label "Data Transformation"@en ;
+    rdfs:comment "Transformation rule or operation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+data:DataValidationRule a owl:Class ;
+    rdfs:label "Data Validation Rule"@en ;
+    rdfs:comment "Validation rule."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+data:Database a owl:Class ;
+    rdfs:label "Database"@en ;
+    rdfs:comment "Database system or instance definition."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+data:DatabaseSchema a owl:Class ;
+    rdfs:label "Database Schema"@en ;
+    rdfs:comment "Logical or physical schema."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+data:DomainEvent a owl:Class ;
+    rdfs:label "Domain Event"@en ;
+    rdfs:comment "Domain occurrence; maps to `event:EventType`."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+data:DomainModel a owl:Class ;
+    rdfs:label "Domain Model"@en ;
+    rdfs:comment "Business domain representation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Specification> .
+
+data:EntityType a owl:Class ;
+    rdfs:label "Entity Type"@en ;
+    rdfs:comment "Classification of entity kind."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf <https://schema.example.org/se/knowledge#Concept> .
+
+data:Enumeration a owl:Class ;
+    rdfs:label "Enumeration"@en ;
+    rdfs:comment "Finite set of allowed values."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf data:DataType .
+
+data:ExpressionIndex a owl:Class ;
+    rdfs:label "Expression Index"@en ;
+    rdfs:comment "Index on an expression."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf data:Index .
+
+data:FederatedQuery a owl:Class ;
+    rdfs:label "Federated Query"@en ;
+    rdfs:comment "Query across multiple data sources."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf <https://schema.example.org/se/bi#QueryDefinition> .
+
+data:ForeignKey a owl:Class ;
+    rdfs:label "Foreign Key"@en ;
+    rdfs:comment "Foreign key."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf data:Constraint .
+
+data:Function a owl:Class ;
+    rdfs:label "Function"@en ;
+    rdfs:comment "Database function."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+data:HistoryRecord a owl:Class ;
+    rdfs:label "History Record"@en ;
+    rdfs:comment "Historical version of a record."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+data:Lifecycle a owl:Class ;
+    rdfs:label "Lifecycle"@en ;
+    rdfs:comment "Entity lifecycle."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+data:MaterializedView a owl:Class ;
+    rdfs:label "Materialized View"@en ;
+    rdfs:comment "Materialized view."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf data:View .
+
+data:NaturalKey a owl:Class ;
+    rdfs:label "Natural Key"@en ;
+    rdfs:comment "Business-meaning key."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf data:EntityIdentifier .
+
+data:NotNullConstraint a owl:Class ;
+    rdfs:label "Not Null Constraint"@en ;
+    rdfs:comment "Non-null constraint."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf data:Constraint .
+
+data:PartialIndex a owl:Class ;
+    rdfs:label "Partial Index"@en ;
+    rdfs:comment "Index over a subset of rows."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf data:Index .
+
+data:Partition a owl:Class ;
+    rdfs:label "Partition"@en ;
+    rdfs:comment "Data partition."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+data:PartitionStrategy a owl:Class ;
+    rdfs:label "Partition Strategy"@en ;
+    rdfs:comment "Partitioning strategy."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+data:PrimaryKey a owl:Class ;
+    rdfs:label "Primary Key"@en ;
+    rdfs:comment "Primary key."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf data:Constraint .
+
+data:Projection a owl:Class ;
+    rdfs:label "Projection"@en ;
+    rdfs:comment "Derived data representation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+data:Query a owl:Class ;
+    rdfs:label "Query"@en ;
+    rdfs:comment "Query over data."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+data:ReadModel a owl:Class ;
+    rdfs:label "Read Model"@en ;
+    rdfs:comment "Query-optimized model."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+data:SchemaCompatibilityRule a owl:Class ;
+    rdfs:label "Schema Compatibility Rule"@en ;
+    rdfs:comment "Compatibility rule for schema evolution."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+data:SchemaMapping a owl:Class ;
+    rdfs:label "Schema Mapping"@en ;
+    rdfs:comment "Mapping between two schemas."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+data:SchemaRegistry a owl:Class ;
+    rdfs:label "Schema Registry"@en ;
+    rdfs:comment "Registry of data schemas and subjects."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+data:SchemaSubject a owl:Class ;
+    rdfs:label "Schema Subject"@en ;
+    rdfs:comment "Named subject in a schema registry."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+data:Sequence a owl:Class ;
+    rdfs:label "Sequence"@en ;
+    rdfs:comment "Sequence generator."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+data:State a owl:Class ;
+    rdfs:label "State"@en ;
+    rdfs:comment "Lifecycle state."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+data:StoredProcedure a owl:Class ;
+    rdfs:label "Stored Procedure"@en ;
+    rdfs:comment "Stored procedure."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+data:SurrogateKey a owl:Class ;
+    rdfs:label "Surrogate Key"@en ;
+    rdfs:comment "Generated key."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf data:EntityIdentifier .
+
+data:Table a owl:Class ;
+    rdfs:label "Table"@en ;
+    rdfs:comment "Database table."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+data:TemporalAttribute a owl:Class ;
+    rdfs:label "Temporal Attribute"@en ;
+    rdfs:comment "Attribute valid over time."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf data:Attribute .
+
+data:TemporalRecord a owl:Class ;
+    rdfs:label "Temporal Record"@en ;
+    rdfs:comment "Record with valid-time or transaction-time semantics."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+data:Transition a owl:Class ;
+    rdfs:label "Transition"@en ;
+    rdfs:comment "Allowed state transition."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+data:Trigger a owl:Class ;
+    rdfs:label "Trigger"@en ;
+    rdfs:comment "Database trigger."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+data:UniqueConstraint a owl:Class ;
+    rdfs:label "Unique Constraint"@en ;
+    rdfs:comment "Uniqueness constraint."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf data:Constraint .
+
+data:ValueObject a owl:Class ;
+    rdfs:label "Value Object"@en ;
+    rdfs:comment "Immutable value defined by its attributes."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+data:VirtualView a owl:Class ;
+    rdfs:label "Virtual View"@en ;
+    rdfs:comment "Virtual view over federated data."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf data:View .
+
+data:WriteModel a owl:Class ;
+    rdfs:label "Write Model"@en ;
+    rdfs:comment "Command-optimized model."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+data:changeEvent a owl:Class ;
+    rdfs:label "Change Event"@en ;
+    rdfs:comment "Event recording a data change."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+data:DataType a owl:Class ;
+    rdfs:label "Data Type"@en ;
+    rdfs:comment "Data type."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+data:DerivedAttribute a owl:Class ;
+    rdfs:label "Derived Attribute"@en ;
+    rdfs:comment "Computed from other data."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf data:Attribute .
+
+data:Entity a owl:Class ;
+    rdfs:label "Entity"@en ;
+    rdfs:comment "Business entity type."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf <https://schema.example.org/se/knowledge#Concept> .
+
+data:Migration a owl:Class ;
+    rdfs:label "Migration"@en ;
+    rdfs:comment "Schema migration."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+data:Relationship a owl:Class ;
+    rdfs:label "Relationship"@en ;
+    rdfs:comment "Semantic relation between entities."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+data:View a owl:Class ;
+    rdfs:label "View"@en ;
+    rdfs:comment "Database view."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+data:Attribute a owl:Class ;
+    rdfs:label "Attribute"@en ;
+    rdfs:comment "Entity property."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+data:EntityIdentifier a owl:Class ;
+    rdfs:label "Entity Identifier"@en ;
+    rdfs:comment "Identifier of an entity."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+data:Index a owl:Class ;
+    rdfs:label "Index"@en ;
+    rdfs:comment "Index definition."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+data:Constraint a owl:Class ;
+    rdfs:label "Constraint"@en ;
+    rdfs:comment "Database constraint base class."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+

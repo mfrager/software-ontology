@@ -1,0 +1,26 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix provenance: <https://schema.example.org/se/provenance#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+provenance:confidence a owl:DatatypeProperty ;
+    rdfs:label "Confidence"@en ;
+    rdfs:comment "Statement confidence."@en ;
+    rdfs:domain provenance:StatementAnnotation ;
+    rdfs:isDefinedBy <https://schema.example.org/se/provenance> ;
+    rdfs:range xsd:decimal .
+
+provenance:hasConfidence a owl:DatatypeProperty ;
+    rdfs:label "Has Confidence"@en ;
+    rdfs:comment "Alias of `core:confidence`."@en ;
+    rdfs:domain <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/provenance> ;
+    rdfs:range xsd:decimal .
+
+provenance:recordedAt a owl:DatatypeProperty ;
+    rdfs:label "Recorded At"@en ;
+    rdfs:comment "Recording time."@en ;
+    rdfs:domain provenance:ProvenanceRecord ;
+    rdfs:isDefinedBy <https://schema.example.org/se/provenance> ;
+    rdfs:range xsd:dateTime .
+

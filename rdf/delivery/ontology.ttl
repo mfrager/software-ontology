@@ -1,0 +1,17 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://schema.example.org/se/delivery> a owl:Ontology ;
+    rdfs:label "Project delivery"@en ;
+    dct:description "Model projects, work items, estimates, capacity, sprints, milestones, and delivery flow."@en ;
+    dct:title "Project delivery"@en ;
+    rdfs:comment "Model projects, work items, estimates, capacity, sprints, milestones, and delivery flow."@en ;
+    owl:imports <https://schema.example.org/se/auth>,
+        <https://schema.example.org/se/bi>,
+        <https://schema.example.org/se/core>,
+        <https://schema.example.org/se/domain>,
+        <https://schema.example.org/se/time> ;
+    owl:versionIRI <https://schema.example.org/se/delivery/1.0.0> ;
+    owl:versionInfo "1.0.0" .
+

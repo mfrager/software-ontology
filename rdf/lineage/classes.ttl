@@ -1,0 +1,101 @@
+@prefix lineage: <https://schema.example.org/se/lineage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+lineage:DataAccuracy a owl:Class ;
+    rdfs:label "Data Accuracy"@en ;
+    rdfs:comment "Accuracy dimension."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/lineage> ;
+    rdfs:subClassOf lineage:DataQualityDimension .
+
+lineage:DataAnomaly a owl:Class ;
+    rdfs:label "Data Anomaly"@en ;
+    rdfs:comment "Unexpected data pattern."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/lineage> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+lineage:DataCompleteness a owl:Class ;
+    rdfs:label "Data Completeness"@en ;
+    rdfs:comment "Completeness dimension."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/lineage> ;
+    rdfs:subClassOf lineage:DataQualityDimension .
+
+lineage:DataConsistency a owl:Class ;
+    rdfs:label "Data Consistency"@en ;
+    rdfs:comment "Consistency dimension."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/lineage> ;
+    rdfs:subClassOf lineage:DataQualityDimension .
+
+lineage:DataDependency a owl:Class ;
+    rdfs:label "Data Dependency"@en ;
+    rdfs:comment "Data dependency."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/lineage> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Dependency> .
+
+lineage:DataFreshness a owl:Class ;
+    rdfs:label "Data Freshness"@en ;
+    rdfs:comment "Freshness dimension."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/lineage> ;
+    rdfs:subClassOf lineage:DataQualityDimension .
+
+lineage:DataLineage a owl:Class ;
+    rdfs:label "Data Lineage"@en ;
+    rdfs:comment "Graph of data derivation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/lineage> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+lineage:DataLineageNode a owl:Class ;
+    rdfs:label "Data Lineage Node"@en ;
+    rdfs:comment "Node in a lineage graph."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/lineage> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+lineage:DataQualityAssessment a owl:Class ;
+    rdfs:label "Data Quality Assessment"@en ;
+    rdfs:comment "Assessment result."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/lineage> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+lineage:DataQualityIssue a owl:Class ;
+    rdfs:label "Data Quality Issue"@en ;
+    rdfs:comment "Detected quality problem."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/lineage> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+lineage:DataQualityMetric a owl:Class ;
+    rdfs:label "Data Quality Metric"@en ;
+    rdfs:comment "Measurement of a data quality dimension."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/lineage> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+lineage:DataQualityRule a owl:Class ;
+    rdfs:label "Data Quality Rule"@en ;
+    rdfs:comment "Rule for acceptable data."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/lineage> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+lineage:DataTransformation a owl:Class ;
+    rdfs:label "Data Transformation"@en ;
+    rdfs:comment "Transformation between data sets."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/lineage> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+lineage:DataUniqueness a owl:Class ;
+    rdfs:label "Data Uniqueness"@en ;
+    rdfs:comment "Uniqueness dimension."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/lineage> ;
+    rdfs:subClassOf lineage:DataQualityDimension .
+
+lineage:DataValidity a owl:Class ;
+    rdfs:label "Data Validity"@en ;
+    rdfs:comment "Validity dimension."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/lineage> ;
+    rdfs:subClassOf lineage:DataQualityDimension .
+
+lineage:DataQualityDimension a owl:Class ;
+    rdfs:label "Data Quality Dimension"@en ;
+    rdfs:comment "Quality dimension, e.g. completeness."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/lineage> ;
+    rdfs:subClassOf skos:Concept .
+

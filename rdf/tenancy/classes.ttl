@@ -1,0 +1,72 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix tenancy: <https://schema.example.org/se/tenancy#> .
+
+tenancy:CrossTenantAccess a owl:Class ;
+    rdfs:label "Cross Tenant Access"@en ;
+    rdfs:comment "Explicit access from one tenant to another."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/tenancy> ;
+    rdfs:subClassOf <https://schema.example.org/se/auth#Grant> .
+
+tenancy:IsolationModel a owl:Class ;
+    rdfs:label "Isolation Model"@en ;
+    rdfs:comment "Shared database, schema per tenant, database per tenant, or silo."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/tenancy> ;
+    rdfs:subClassOf skos:Concept .
+
+tenancy:NoisyNeighborPolicy a owl:Class ;
+    rdfs:label "Noisy Neighbor Policy"@en ;
+    rdfs:comment "Policy that limits shared-resource interference."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/tenancy> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+tenancy:Tenant a owl:Class ;
+    rdfs:label "Tenant"@en ;
+    rdfs:comment "Customer or organization boundary."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/tenancy> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+tenancy:TenantAdmin a owl:Class ;
+    rdfs:label "Tenant Admin"@en ;
+    rdfs:comment "Administrator of a tenant."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/tenancy> ;
+    rdfs:subClassOf <https://schema.example.org/se/auth#Principal> .
+
+tenancy:TenantConfiguration a owl:Class ;
+    rdfs:label "Tenant Configuration"@en ;
+    rdfs:comment "Tenant-specific configuration."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/tenancy> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+tenancy:TenantLifecycle a owl:Class ;
+    rdfs:label "Tenant Lifecycle"@en ;
+    rdfs:comment "Tenant lifecycle."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/tenancy> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject>,
+        <https://schema.example.org/se/governance#LifecycleState> .
+
+tenancy:TenantMigration a owl:Class ;
+    rdfs:label "Tenant Migration"@en ;
+    rdfs:comment "Move of a tenant to another region or deployment."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/tenancy> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+tenancy:TenantPlan a owl:Class ;
+    rdfs:label "Tenant Plan"@en ;
+    rdfs:comment "Plan assigned to a tenant."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/tenancy> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+tenancy:TenantQuota a owl:Class ;
+    rdfs:label "Tenant Quota"@en ;
+    rdfs:comment "Limit on resources or records for a tenant."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/tenancy> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+tenancy:TenantRegion a owl:Class ;
+    rdfs:label "Tenant Region"@en ;
+    rdfs:comment "Region where tenant data is stored."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/tenancy> ;
+    rdfs:subClassOf <https://schema.example.org/se/geo#ResidencyZone> .
+

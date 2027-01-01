@@ -1,0 +1,48 @@
+@prefix event: <https://schema.example.org/se/event#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/event#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:approvalDecisionPropertyShape a sh:NodeShape ;
+    rdfs:label "Approval Decision property shape"@en ;
+    rdfs:comment "Checks values of event:approvalDecision. Approved, rejected, or pending."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path event:approvalDecision ] ;
+    sh:targetSubjectsOf event:approvalDecision .
+
+shape:dueDatePropertyShape a sh:NodeShape ;
+    rdfs:label "Due Date property shape"@en ;
+    rdfs:comment "Checks values of event:dueDate. Task due time."@en ;
+    sh:property [ sh:datatype xsd:dateTime ;
+            sh:path event:dueDate ] ;
+    sh:targetSubjectsOf event:dueDate .
+
+shape:dueInPropertyShape a sh:NodeShape ;
+    rdfs:label "Due In property shape"@en ;
+    rdfs:comment "Checks values of event:dueIn. Relative due time."@en ;
+    sh:property [ sh:datatype xsd:duration ;
+            sh:path event:dueIn ] ;
+    sh:targetSubjectsOf event:dueIn .
+
+shape:occurredAtPropertyShape a sh:NodeShape ;
+    rdfs:label "Occurred At property shape"@en ;
+    rdfs:comment "Checks values of event:occurredAt. Occurrence time."@en ;
+    sh:property [ sh:datatype xsd:dateTime ;
+            sh:path event:occurredAt ] ;
+    sh:targetSubjectsOf event:occurredAt .
+
+shape:tenantScopedPropertyShape a sh:NodeShape ;
+    rdfs:label "Tenant Scoped property shape"@en ;
+    rdfs:comment "Checks values of event:tenantScoped. Tenant scope."@en ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:path event:tenantScoped ] ;
+    sh:targetSubjectsOf event:tenantScoped .
+
+shape:triggerSchedulePropertyShape a sh:NodeShape ;
+    rdfs:label "Trigger Schedule property shape"@en ;
+    rdfs:comment "Checks values of event:triggerSchedule. Schedule or cron expression."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path event:triggerSchedule ] ;
+    sh:targetSubjectsOf event:triggerSchedule .
+

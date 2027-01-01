@@ -1,0 +1,160 @@
+@prefix ex: <https://schema.example.org/examples/source#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix source: <https://schema.example.org/se/source#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:ex10_ImageAsset a source:ImageAsset ;
+    rdfs:label "Example Image Asset"@en ;
+    rdfs:comment "Example instance of source:ImageAsset."@en ;
+    source:authorityLevel ex:ex14_SourceAuthority ;
+    source:retrievedAt "2026-01-01T00:00:00+00:00"^^xsd:dateTime ;
+    source:sourceURL "https://example.org/resource"^^xsd:anyURI .
+
+ex:ex11_Repository a source:Repository ;
+    rdfs:label "Example Repository"@en ;
+    rdfs:comment "Example instance of source:Repository."@en ;
+    source:authorityLevel ex:ex14_SourceAuthority ;
+    source:retrievedAt "2026-01-01T00:00:00+00:00"^^xsd:dateTime ;
+    source:sourceURL "https://example.org/resource"^^xsd:anyURI .
+
+ex:ex12_ResearchPaper a source:ResearchPaper ;
+    rdfs:label "Example Research Paper"@en ;
+    rdfs:comment "Example instance of source:ResearchPaper."@en ;
+    source:authorityLevel ex:ex14_SourceAuthority ;
+    source:retrievedAt "2026-01-01T00:00:00+00:00"^^xsd:dateTime ;
+    source:sourceURL "https://example.org/resource"^^xsd:anyURI .
+
+ex:ex15_SourceFile a source:SourceFile ;
+    rdfs:label "Example Source File"@en ;
+    rdfs:comment "Example instance of source:SourceFile."@en ;
+    source:authorityLevel ex:ex14_SourceAuthority ;
+    source:retrievedAt "2026-01-01T00:00:00+00:00"^^xsd:dateTime ;
+    source:sourceURL "https://example.org/resource"^^xsd:anyURI .
+
+ex:ex18_SpecificationDocument a source:SpecificationDocument ;
+    rdfs:label "Example Specification Document"@en ;
+    rdfs:comment "Example instance of source:SpecificationDocument."@en ;
+    source:authorityLevel ex:ex14_SourceAuthority ;
+    source:retrievedAt "2026-01-01T00:00:00+00:00"^^xsd:dateTime ;
+    source:sourceURL "https://example.org/resource"^^xsd:anyURI .
+
+ex:ex20_WebPage a source:WebPage ;
+    rdfs:label "Example Web Page"@en ;
+    rdfs:comment "Example instance of source:WebPage."@en ;
+    source:authorityLevel ex:ex14_SourceAuthority ;
+    source:retrievedAt "2026-01-01T00:00:00+00:00"^^xsd:dateTime ;
+    source:sourceURL "https://example.org/resource"^^xsd:anyURI .
+
+ex:ex21_KnowledgeObject a <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:label "Example Knowledge Object"@en ;
+    rdfs:comment "Example instance of core:KnowledgeObject."@en ;
+    source:hasCitation ex:ex1_Citation ;
+    source:referencesSource ex:ex13_Source .
+
+ex:ex4_Document a source:Document ;
+    rdfs:label "Example Document"@en ;
+    rdfs:comment "Example instance of source:Document."@en ;
+    source:authorityLevel ex:ex14_SourceAuthority ;
+    source:hasSection ex:ex7_DocumentSection ;
+    source:retrievedAt "2026-01-01T00:00:00+00:00"^^xsd:dateTime ;
+    source:sourceURL "https://example.org/resource"^^xsd:anyURI .
+
+ex:ex8_ExtractionActivity a source:ExtractionActivity ;
+    rdfs:label "Example Extraction Activity"@en ;
+    rdfs:comment "Example instance of source:ExtractionActivity."@en ;
+    source:extractionInput ex:ex13_Source ;
+    source:extractionOutput ex:ex9_ExtractionResult .
+
+ex:ex16_SourceReliability a source:SourceReliability ;
+    rdfs:label "Example Source Reliability"@en ;
+    rdfs:comment "Example instance of source:SourceReliability."@en .
+
+ex:ex17_SourceSnapshot a source:SourceSnapshot ;
+    rdfs:label "Example Source Snapshot"@en ;
+    rdfs:comment "Example instance of source:SourceSnapshot."@en ;
+    source:authorityLevel ex:ex14_SourceAuthority ;
+    source:retrievedAt "2026-01-01T00:00:00+00:00"^^xsd:dateTime ;
+    source:sourceURL "https://example.org/resource"^^xsd:anyURI .
+
+ex:ex19_Table a source:Table ;
+    rdfs:label "Example Table"@en ;
+    rdfs:comment "Example instance of source:Table."@en ;
+    source:authorityLevel ex:ex14_SourceAuthority ;
+    source:retrievedAt "2026-01-01T00:00:00+00:00"^^xsd:dateTime ;
+    source:sourceURL "https://example.org/resource"^^xsd:anyURI .
+
+ex:ex1_Citation a source:Citation ;
+    rdfs:label "Example Citation"@en ;
+    rdfs:comment "Example instance of source:Citation."@en .
+
+ex:ex22_Agent a prov:Agent ;
+    rdfs:label "Example Agent"@en ;
+    rdfs:comment "Example instance of prov:Agent."@en .
+
+ex:ex2_CodeFragment a source:CodeFragment ;
+    rdfs:label "Example Code Fragment"@en ;
+    rdfs:comment "Example instance of source:CodeFragment."@en ;
+    source:authorityLevel ex:ex14_SourceAuthority ;
+    source:retrievedAt "2026-01-01T00:00:00+00:00"^^xsd:dateTime ;
+    source:sourceURL "https://example.org/resource"^^xsd:anyURI .
+
+ex:ex3_Diagram a source:Diagram ;
+    rdfs:label "Example Diagram"@en ;
+    rdfs:comment "Example instance of source:Diagram."@en ;
+    source:authorityLevel ex:ex14_SourceAuthority ;
+    source:retrievedAt "2026-01-01T00:00:00+00:00"^^xsd:dateTime ;
+    source:sourceURL "https://example.org/resource"^^xsd:anyURI .
+
+ex:ex5_DocumentBlock a source:DocumentBlock ;
+    rdfs:label "Example Document Block"@en ;
+    rdfs:comment "Example instance of source:DocumentBlock."@en ;
+    source:authorityLevel ex:ex14_SourceAuthority ;
+    source:retrievedAt "2026-01-01T00:00:00+00:00"^^xsd:dateTime ;
+    source:sourceURL "https://example.org/resource"^^xsd:anyURI .
+
+ex:ex6_DocumentParagraph a source:DocumentParagraph ;
+    rdfs:label "Example Document Paragraph"@en ;
+    rdfs:comment "Example instance of source:DocumentParagraph."@en ;
+    source:authorityLevel ex:ex14_SourceAuthority ;
+    source:retrievedAt "2026-01-01T00:00:00+00:00"^^xsd:dateTime ;
+    source:sourceURL "https://example.org/resource"^^xsd:anyURI .
+
+ex:ex7_DocumentSection a source:DocumentSection ;
+    rdfs:label "Example Document Section"@en ;
+    rdfs:comment "Example instance of source:DocumentSection."@en ;
+    source:authorityLevel ex:ex14_SourceAuthority ;
+    source:hasBlock ex:ex5_DocumentBlock ;
+    source:hasParagraph ex:ex6_DocumentParagraph ;
+    source:retrievedAt "2026-01-01T00:00:00+00:00"^^xsd:dateTime ;
+    source:sourceURL "https://example.org/resource"^^xsd:anyURI .
+
+ex:ex9_ExtractionResult a source:ExtractionResult ;
+    rdfs:label "Example Extraction Result"@en ;
+    rdfs:comment "Example instance of source:ExtractionResult."@en ;
+    source:extractedFrom ex:ex13_Source .
+
+ex:ex13_Source a source:Source ;
+    rdfs:label "Example Source"@en ;
+    rdfs:comment "Example instance of source:Source."@en ;
+    source:authorityLevel ex:ex14_SourceAuthority ;
+    source:hasCodeFragment ex:ex2_CodeFragment ;
+    source:hasDiagram ex:ex3_Diagram ;
+    source:hasSnapshot ex:ex17_SourceSnapshot ;
+    source:hasTable ex:ex19_Table ;
+    source:lineEnd 1 ;
+    source:lineStart 1 ;
+    source:pageNumber 1 ;
+    source:publishedAt "2026-01-01T00:00:00+00:00"^^xsd:dateTime ;
+    source:publishedBy ex:ex22_Agent ;
+    source:reliabilityAssessment ex:ex16_SourceReliability ;
+    source:retrievedAt "2026-01-01T00:00:00+00:00"^^xsd:dateTime ;
+    source:sectionLocator "example"^^xsd:string ;
+    source:sourceHash "example"^^xsd:string ;
+    source:sourceURL "https://example.org/resource"^^xsd:anyURI ;
+    source:sourceVersion "example"^^xsd:string .
+
+ex:ex14_SourceAuthority a source:SourceAuthority ;
+    rdfs:label "Example Source Authority"@en ;
+    rdfs:comment "Example instance of source:SourceAuthority."@en .
+

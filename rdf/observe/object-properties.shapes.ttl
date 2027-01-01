@@ -1,0 +1,111 @@
+@prefix observe: <https://schema.example.org/se/observe#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/observe#> .
+
+shape:alertsOnPropertyShape a sh:NodeShape ;
+    rdfs:label "Alerts On property shape"@en ;
+    rdfs:comment "Checks values of observe:alertsOn. Alert condition."@en ;
+    sh:property [ sh:or ( [ sh:class observe:SLI ] [ sh:class <https://schema.example.org/se/bi#Metric> ] [ sh:class observe:SLO ] ) ;
+            sh:path observe:alertsOn ] ;
+    sh:targetSubjectsOf observe:alertsOn .
+
+shape:createsSpanPropertyShape a sh:NodeShape ;
+    rdfs:label "Creates Span property shape"@en ;
+    rdfs:comment "Checks values of observe:createsSpan. Span creation."@en ;
+    sh:property [ sh:class observe:Span ;
+            sh:path observe:createsSpan ] ;
+    sh:targetSubjectsOf observe:createsSpan .
+
+shape:emitsLogPropertyShape a sh:NodeShape ;
+    rdfs:label "Emits Log property shape"@en ;
+    rdfs:comment "Checks values of observe:emitsLog. Log emission."@en ;
+    sh:property [ sh:class observe:LogEvent ;
+            sh:path observe:emitsLog ] ;
+    sh:targetSubjectsOf observe:emitsLog .
+
+shape:errorBudgetRemainingPropertyShape a sh:NodeShape ;
+    rdfs:label "Error Budget Remaining property shape"@en ;
+    rdfs:comment "Checks values of observe:errorBudgetRemaining. `observe:ErrorBudget` → `xsd:decimal`"@en ;
+    sh:property [ sh:nodeKind sh:IRI ;
+            sh:path observe:errorBudgetRemaining ] ;
+    sh:targetSubjectsOf observe:errorBudgetRemaining .
+
+shape:hasErrorBudgetPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Error Budget property shape"@en ;
+    rdfs:comment "Checks values of observe:hasErrorBudget. Error budget."@en ;
+    sh:property [ sh:class observe:ErrorBudget ;
+            sh:path observe:hasErrorBudget ] ;
+    sh:targetSubjectsOf observe:hasErrorBudget .
+
+shape:hasObservabilityContractPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Observability Contract property shape"@en ;
+    rdfs:comment "Checks values of observe:hasObservabilityContract. Contract."@en ;
+    sh:property [ sh:class observe:ObservabilityContract ;
+            sh:path observe:hasObservabilityContract ] ;
+    sh:targetSubjectsOf observe:hasObservabilityContract .
+
+shape:hasSpanPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Span property shape"@en ;
+    rdfs:comment "Checks values of observe:hasSpan. Spans in trace."@en ;
+    sh:property [ sh:class observe:Span ;
+            sh:path observe:hasSpan ] ;
+    sh:targetSubjectsOf observe:hasSpan .
+
+shape:measuresSLOPropertyShape a sh:NodeShape ;
+    rdfs:label "Measures SLO property shape"@en ;
+    rdfs:comment "Checks values of observe:measuresSLO. SLO measurement."@en ;
+    sh:property [ sh:class observe:SLO ;
+            sh:path observe:measuresSLO ] ;
+    sh:targetSubjectsOf observe:measuresSLO .
+
+shape:monitorsPropertyShape a sh:NodeShape ;
+    rdfs:label "Monitors property shape"@en ;
+    rdfs:comment "Checks values of observe:monitors. Monitoring target."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/runtime#RuntimeService> ] [ sh:class <https://schema.example.org/se/core#Artifact> ] ) ;
+            sh:path observe:monitors ] ;
+    sh:targetSubjectsOf observe:monitors .
+
+shape:parentSpanPropertyShape a sh:NodeShape ;
+    rdfs:label "Parent Span property shape"@en ;
+    rdfs:comment "Checks values of observe:parentSpan. Parent span."@en ;
+    sh:property [ sh:class observe:Span ;
+            sh:path observe:parentSpan ] ;
+    sh:targetSubjectsOf observe:parentSpan .
+
+shape:partOfTracePropertyShape a sh:NodeShape ;
+    rdfs:label "Part Of Trace property shape"@en ;
+    rdfs:comment "Checks values of observe:partOfTrace. Trace membership."@en ;
+    sh:property [ sh:class observe:Trace ;
+            sh:path observe:partOfTrace ] ;
+    sh:targetSubjectsOf observe:partOfTrace .
+
+shape:recordsMetricPropertyShape a sh:NodeShape ;
+    rdfs:label "Records Metric property shape"@en ;
+    rdfs:comment "Checks values of observe:recordsMetric. Metric recording."@en ;
+    sh:property [ sh:class observe:MetricSeries ;
+            sh:path observe:recordsMetric ] ;
+    sh:targetSubjectsOf observe:recordsMetric .
+
+shape:recoversThroughPropertyShape a sh:NodeShape ;
+    rdfs:label "Recovers Through property shape"@en ;
+    rdfs:comment "Checks values of observe:recoversThrough. Alias for runtime recovery link."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/runtime#RecoveryAction> ;
+            sh:path observe:recoversThrough ] ;
+    sh:targetSubjectsOf observe:recoversThrough .
+
+shape:sloTargetPropertyShape a sh:NodeShape ;
+    rdfs:label "Slo Target property shape"@en ;
+    rdfs:comment "Checks values of observe:sloTarget. `observe:SLO` → `xsd:decimal`"@en ;
+    sh:property [ sh:nodeKind sh:IRI ;
+            sh:path observe:sloTarget ] ;
+    sh:targetSubjectsOf observe:sloTarget .
+
+shape:usesAttributePropertyShape a sh:NodeShape ;
+    rdfs:label "Uses Attribute property shape"@en ;
+    rdfs:comment "Checks values of observe:usesAttribute. Attribute."@en ;
+    sh:property [ sh:class observe:TelemetryAttribute ;
+            sh:path observe:usesAttribute ] ;
+    sh:targetSubjectsOf observe:usesAttribute .
+

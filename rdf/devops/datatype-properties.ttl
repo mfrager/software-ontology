@@ -1,0 +1,26 @@
+@prefix devops: <https://schema.example.org/se/devops#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+devops:pipelineRunStatus a owl:DatatypeProperty ;
+    rdfs:label "Pipeline Run Status"@en ;
+    rdfs:comment "Queued, running, passed, failed, or canceled."@en ;
+    rdfs:domain devops:PipelineRun ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:range xsd:string .
+
+devops:stageOrder a owl:DatatypeProperty ;
+    rdfs:label "Stage Order"@en ;
+    rdfs:comment "Stage order."@en ;
+    rdfs:domain devops:PipelineStage ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:range xsd:integer .
+
+devops:triggeredBySchedule a owl:DatatypeProperty ;
+    rdfs:label "Triggered By Schedule"@en ;
+    rdfs:comment "Schedule expression."@en ;
+    rdfs:domain devops:PipelineTrigger ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:range xsd:string .
+

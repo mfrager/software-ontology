@@ -1,0 +1,108 @@
+@prefix ex: <https://schema.example.org/examples/experiment#> .
+@prefix experiment: <https://schema.example.org/se/experiment#> .
+@prefix ns1: <https://schema.example.org/se/bi#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:ex13_Rollout a experiment:Rollout ;
+    rdfs:label "Example Rollout"@en ;
+    rdfs:comment "Example instance of experiment:Rollout."@en ;
+    experiment:rolloutPercentage 0.5 ;
+    experiment:targetSegment ex:ex14_TargetSegment .
+
+ex:ex15_ValidConfiguration a experiment:ValidConfiguration ;
+    rdfs:label "Example Valid Configuration"@en ;
+    rdfs:comment "Example instance of experiment:ValidConfiguration."@en .
+
+ex:ex17_Artifact a <https://schema.example.org/se/core#Artifact> ;
+    rdfs:label "Example Artifact"@en ;
+    rdfs:comment "Example instance of core:Artifact."@en ;
+    experiment:hasFeatureModel ex:ex10_FeatureModel .
+
+ex:ex1_Assignment a experiment:Assignment ;
+    rdfs:label "Example Assignment"@en ;
+    rdfs:comment "Example instance of experiment:Assignment."@en ;
+    experiment:assignedSubject ex:ex16_Principal ;
+    experiment:assignedToVariant ex:ex6_ExperimentVariant .
+
+ex:ex2_CanaryRelease a experiment:CanaryRelease ;
+    rdfs:label "Example Canary Release"@en ;
+    rdfs:comment "Example instance of experiment:CanaryRelease."@en ;
+    experiment:promotedFlag ex:ex9_FeatureFlag .
+
+ex:ex4_Experiment a experiment:Experiment ;
+    rdfs:label "Example Experiment"@en ;
+    rdfs:comment "Example instance of experiment:Experiment."@en ;
+    experiment:experimentStatus "example"^^xsd:string ;
+    experiment:exposesVariant ex:ex6_ExperimentVariant ;
+    experiment:guardedBy ex:ex12_GuardrailMetric ;
+    experiment:hasExposure ex:ex7_ExposureRecord ;
+    experiment:measuresExperiment ex:ex5_ExperimentMetric .
+
+ex:ex10_FeatureModel a experiment:FeatureModel ;
+    rdfs:label "Example Feature Model"@en ;
+    rdfs:comment "Example instance of experiment:FeatureModel."@en ;
+    experiment:hasFeatureConstraint ex:ex8_FeatureConstraint .
+
+ex:ex11_FlagRule a experiment:FlagRule ;
+    rdfs:label "Example Flag Rule"@en ;
+    rdfs:comment "Example instance of experiment:FlagRule."@en ;
+    experiment:targetsFlag ex:ex9_FeatureFlag .
+
+ex:ex12_GuardrailMetric a experiment:GuardrailMetric ;
+    rdfs:label "Example Guardrail Metric"@en ;
+    rdfs:comment "Example instance of experiment:GuardrailMetric."@en ;
+    ns1:aggregation ex:ex20_Aggregation ;
+    ns1:hasDefinition ex:ex18_MetricDefinition ;
+    ns1:measures ex:ex19_Attribute .
+
+ex:ex14_TargetSegment a experiment:TargetSegment ;
+    rdfs:label "Example Target Segment"@en ;
+    rdfs:comment "Example instance of experiment:TargetSegment."@en .
+
+ex:ex16_Principal a <https://schema.example.org/se/auth#Principal> ;
+    rdfs:label "Example Principal"@en ;
+    rdfs:comment "Example instance of auth:Principal."@en .
+
+ex:ex3_ConfigurationSpace a experiment:ConfigurationSpace ;
+    rdfs:label "Example Configuration Space"@en ;
+    rdfs:comment "Example instance of experiment:ConfigurationSpace."@en .
+
+ex:ex5_ExperimentMetric a experiment:ExperimentMetric ;
+    rdfs:label "Example Experiment Metric"@en ;
+    rdfs:comment "Example instance of experiment:ExperimentMetric."@en ;
+    ns1:aggregation ex:ex20_Aggregation ;
+    ns1:hasDefinition ex:ex18_MetricDefinition ;
+    ns1:measures ex:ex19_Attribute .
+
+ex:ex7_ExposureRecord a experiment:ExposureRecord ;
+    rdfs:label "Example Exposure Record"@en ;
+    rdfs:comment "Example instance of experiment:ExposureRecord."@en .
+
+ex:ex8_FeatureConstraint a experiment:FeatureConstraint ;
+    rdfs:label "Example Feature Constraint"@en ;
+    rdfs:comment "Example instance of experiment:FeatureConstraint."@en ;
+    experiment:constrainsFeature ex:ex9_FeatureFlag .
+
+ex:ex18_MetricDefinition a ns1:MetricDefinition ;
+    rdfs:label "Example Metric Definition"@en ;
+    rdfs:comment "Example instance of bi:MetricDefinition."@en .
+
+ex:ex19_Attribute a <https://schema.example.org/se/data#Attribute> ;
+    rdfs:label "Example Attribute"@en ;
+    rdfs:comment "Example instance of data:Attribute."@en .
+
+ex:ex20_Aggregation a ns1:Aggregation ;
+    rdfs:label "Example Aggregation"@en ;
+    rdfs:comment "Example instance of bi:Aggregation."@en .
+
+ex:ex6_ExperimentVariant a experiment:ExperimentVariant ;
+    rdfs:label "Example Experiment Variant"@en ;
+    rdfs:comment "Example instance of experiment:ExperimentVariant."@en .
+
+ex:ex9_FeatureFlag a experiment:FeatureFlag ;
+    rdfs:label "Example Feature Flag"@en ;
+    rdfs:comment "Example instance of experiment:FeatureFlag."@en ;
+    experiment:hasRule ex:ex11_FlagRule ;
+    experiment:validInConfiguration ex:ex3_ConfigurationSpace .
+

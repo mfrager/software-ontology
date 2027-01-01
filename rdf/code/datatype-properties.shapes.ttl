@@ -1,0 +1,83 @@
+@prefix code: <https://schema.example.org/se/code#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/code#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:codeHashPropertyShape a sh:NodeShape ;
+    rdfs:label "Code Hash property shape"@en ;
+    rdfs:comment "Checks values of code:codeHash. Content hash."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path code:codeHash ] ;
+    sh:targetSubjectsOf code:codeHash .
+
+shape:complexityPropertyShape a sh:NodeShape ;
+    rdfs:label "Complexity property shape"@en ;
+    rdfs:comment "Checks values of code:complexity. Cyclomatic or other complexity."@en ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:path code:complexity ] ;
+    sh:targetSubjectsOf code:complexity .
+
+shape:deprecatedPropertyShape a sh:NodeShape ;
+    rdfs:label "Deprecated property shape"@en ;
+    rdfs:comment "Checks values of code:deprecated. Deprecated flag."@en ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:path code:deprecated ] ;
+    sh:targetSubjectsOf code:deprecated .
+
+shape:generatedPropertyShape a sh:NodeShape ;
+    rdfs:label "Generated property shape"@en ;
+    rdfs:comment "Checks values of code:generated. Generated flag."@en ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:path code:generated ] ;
+    sh:targetSubjectsOf code:generated .
+
+shape:hasFilePathPropertyShape a sh:NodeShape ;
+    rdfs:label "Has File Path property shape"@en ;
+    rdfs:comment "Checks values of code:hasFilePath. File path."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path code:hasFilePath ] ;
+    sh:targetSubjectsOf code:hasFilePath .
+
+shape:hasSymbolNamePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Symbol Name property shape"@en ;
+    rdfs:comment "Checks values of code:hasSymbolName. Symbol name."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path code:hasSymbolName ] ;
+    sh:targetSubjectsOf code:hasSymbolName .
+
+shape:qualifiedNamePropertyShape a sh:NodeShape ;
+    rdfs:label "Qualified Name property shape"@en ;
+    rdfs:comment "Checks values of code:qualifiedName. Fully qualified name."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path code:qualifiedName ] ;
+    sh:targetSubjectsOf code:qualifiedName .
+
+shape:signaturePropertyShape a sh:NodeShape ;
+    rdfs:label "Signature property shape"@en ;
+    rdfs:comment "Checks values of code:signature. Signature."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path code:signature ] ;
+    sh:targetSubjectsOf code:signature .
+
+shape:sourceRangePropertyShape a sh:NodeShape ;
+    rdfs:label "Source Range property shape"@en ;
+    rdfs:comment "Checks values of code:sourceRange. Line or character range."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path code:sourceRange ] ;
+    sh:targetSubjectsOf code:sourceRange .
+
+shape:testCoveragePropertyShape a sh:NodeShape ;
+    rdfs:label "Test Coverage property shape"@en ;
+    rdfs:comment "Checks values of code:testCoverage. Coverage percentage."@en ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:path code:testCoverage ] ;
+    sh:targetSubjectsOf code:testCoverage .
+
+shape:visibilityPropertyShape a sh:NodeShape ;
+    rdfs:label "Visibility property shape"@en ;
+    rdfs:comment "Checks values of code:visibility. Visibility (`public`, `private`, `protected`, `internal`)."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path code:visibility ] ;
+    sh:targetSubjectsOf code:visibility .
+

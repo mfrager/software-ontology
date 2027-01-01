@@ -1,0 +1,132 @@
+@prefix interaction: <https://schema.example.org/se/interaction#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/interaction#> .
+
+shape:hasActionPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Action property shape"@en ;
+    rdfs:comment "Checks values of interaction:hasAction. Action."@en ;
+    sh:property [ sh:or ( [ sh:class interaction:ActionSequence ] [ sh:class interaction:UserAction ] [ sh:class <https://schema.example.org/se/core#KnowledgeObject> ] ) ;
+            sh:path interaction:hasAction ] ;
+    sh:targetSubjectsOf interaction:hasAction .
+
+shape:hasAnimationPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Animation property shape"@en ;
+    rdfs:comment "Checks values of interaction:hasAnimation. Animation."@en ;
+    sh:property [ sh:class interaction:Animation ;
+            sh:path interaction:hasAnimation ] ;
+    sh:targetSubjectsOf interaction:hasAnimation .
+
+shape:hasErrorBehaviorPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Error Behavior property shape"@en ;
+    rdfs:comment "Checks values of interaction:hasErrorBehavior. Error behavior."@en ;
+    sh:property [ sh:class interaction:ErrorRecovery ;
+            sh:path interaction:hasErrorBehavior ] ;
+    sh:targetSubjectsOf interaction:hasErrorBehavior .
+
+shape:hasFeedbackPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Feedback property shape"@en ;
+    rdfs:comment "Checks values of interaction:hasFeedback. Feedback."@en ;
+    sh:property [ sh:class interaction:Feedback ;
+            sh:path interaction:hasFeedback ] ;
+    sh:targetSubjectsOf interaction:hasFeedback .
+
+shape:hasFocusTransitionPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Focus Transition property shape"@en ;
+    rdfs:comment "Checks values of interaction:hasFocusTransition. Focus change."@en ;
+    sh:property [ sh:class interaction:FocusTransition ;
+            sh:path interaction:hasFocusTransition ] ;
+    sh:targetSubjectsOf interaction:hasFocusTransition .
+
+shape:hasGuardPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Guard property shape"@en ;
+    rdfs:comment "Checks values of interaction:hasGuard. Guard condition."@en ;
+    sh:property [ sh:class interaction:Guard ;
+            sh:path interaction:hasGuard ] ;
+    sh:targetSubjectsOf interaction:hasGuard .
+
+shape:hasInitialStatePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Initial State property shape"@en ;
+    rdfs:comment "Checks values of interaction:hasInitialState. Initial state."@en ;
+    sh:property [ sh:class interaction:State ;
+            sh:path interaction:hasInitialState ] ;
+    sh:targetSubjectsOf interaction:hasInitialState .
+
+shape:hasKeyboardBindingPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Keyboard Binding property shape"@en ;
+    rdfs:comment "Checks values of interaction:hasKeyboardBinding. Keyboard binding."@en ;
+    sh:property [ sh:class interaction:KeyboardBinding ;
+            sh:path interaction:hasKeyboardBinding ] ;
+    sh:targetSubjectsOf interaction:hasKeyboardBinding .
+
+shape:hasPreconditionPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Precondition property shape"@en ;
+    rdfs:comment "Checks values of interaction:hasPrecondition. Precondition."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#Constraint> ;
+            sh:path interaction:hasPrecondition ] ;
+    sh:targetSubjectsOf interaction:hasPrecondition .
+
+shape:hasSideEffectPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Side Effect property shape"@en ;
+    rdfs:comment "Checks values of interaction:hasSideEffect. Side effect."@en ;
+    sh:property [ sh:class interaction:SideEffect ;
+            sh:path interaction:hasSideEffect ] ;
+    sh:targetSubjectsOf interaction:hasSideEffect .
+
+shape:hasStatePropertyShape a sh:NodeShape ;
+    rdfs:label "Has State property shape"@en ;
+    rdfs:comment "Checks values of interaction:hasState. State membership."@en ;
+    sh:property [ sh:class interaction:State ;
+            sh:path interaction:hasState ] ;
+    sh:targetSubjectsOf interaction:hasState .
+
+shape:hasTransitionPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Transition property shape"@en ;
+    rdfs:comment "Checks values of interaction:hasTransition. Transition membership."@en ;
+    sh:property [ sh:class interaction:Transition ;
+            sh:path interaction:hasTransition ] ;
+    sh:targetSubjectsOf interaction:hasTransition .
+
+shape:hasTriggerPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Trigger property shape"@en ;
+    rdfs:comment "Checks values of interaction:hasTrigger. Trigger."@en ;
+    sh:property [ sh:or ( [ sh:class interaction:Trigger ] [ sh:class interaction:UserAction ] ) ;
+            sh:path interaction:hasTrigger ] ;
+    sh:targetSubjectsOf interaction:hasTrigger .
+
+shape:hasUndoBehaviorPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Undo Behavior property shape"@en ;
+    rdfs:comment "Checks values of interaction:hasUndoBehavior. Undo behavior."@en ;
+    sh:property [ sh:class interaction:UndoOperation ;
+            sh:path interaction:hasUndoBehavior ] ;
+    sh:targetSubjectsOf interaction:hasUndoBehavior .
+
+shape:hasVisualTreatmentPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Visual Treatment property shape"@en ;
+    rdfs:comment "Checks values of interaction:hasVisualTreatment. Visual treatment."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/design#ComponentStyle> ] [ sh:class <https://schema.example.org/se/design#DesignToken> ] ) ;
+            sh:path interaction:hasVisualTreatment ] ;
+    sh:targetSubjectsOf interaction:hasVisualTreatment .
+
+shape:sourceStatePropertyShape a sh:NodeShape ;
+    rdfs:label "Source State property shape"@en ;
+    rdfs:comment "Checks values of interaction:sourceState. Source state."@en ;
+    sh:property [ sh:class interaction:State ;
+            sh:path interaction:sourceState ] ;
+    sh:targetSubjectsOf interaction:sourceState .
+
+shape:targetStatePropertyShape a sh:NodeShape ;
+    rdfs:label "Target State property shape"@en ;
+    rdfs:comment "Checks values of interaction:targetState. Destination state."@en ;
+    sh:property [ sh:class interaction:State ;
+            sh:path interaction:targetState ] ;
+    sh:targetSubjectsOf interaction:targetState .
+
+shape:usesOptimisticOperationPropertyShape a sh:NodeShape ;
+    rdfs:label "Uses Optimistic Operation property shape"@en ;
+    rdfs:comment "Checks values of interaction:usesOptimisticOperation. Optimistic behavior."@en ;
+    sh:property [ sh:class interaction:OptimisticOperation ;
+            sh:path interaction:usesOptimisticOperation ] ;
+    sh:targetSubjectsOf interaction:usesOptimisticOperation .
+

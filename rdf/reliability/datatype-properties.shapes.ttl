@@ -1,0 +1,13 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix reliability: <https://schema.example.org/se/reliability#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/reliability#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:retryLimitPropertyShape a sh:NodeShape ;
+    rdfs:label "Retry Limit property shape"@en ;
+    rdfs:comment "Checks values of reliability:retryLimit. Maximum retries."@en ;
+    sh:property [ sh:datatype xsd:integer ;
+            sh:path reliability:retryLimit ] ;
+    sh:targetSubjectsOf reliability:retryLimit .
+

@@ -1,0 +1,45 @@
+@prefix file: <https://schema.example.org/se/file#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+file:contentHash a owl:DatatypeProperty ;
+    rdfs:label "Content Hash"@en ;
+    rdfs:comment "Content hash."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first file:FileObject ;
+            rdf:rest ( file:Blob ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/file> ;
+    rdfs:range xsd:string .
+
+file:fileName a owl:DatatypeProperty ;
+    rdfs:label "File Name"@en ;
+    rdfs:comment "Original file name."@en ;
+    rdfs:domain file:FileObject ;
+    rdfs:isDefinedBy <https://schema.example.org/se/file> ;
+    rdfs:range xsd:string .
+
+file:fileSize a owl:DatatypeProperty ;
+    rdfs:label "File Size"@en ;
+    rdfs:comment "Size in bytes."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first file:FileObject ;
+            rdf:rest ( file:Blob ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/file> ;
+    rdfs:range xsd:integer .
+
+file:mimeType a owl:DatatypeProperty ;
+    rdfs:label "Mime Type"@en ;
+    rdfs:comment "MIME type."@en ;
+    rdfs:domain file:FileObject ;
+    rdfs:isDefinedBy <https://schema.example.org/se/file> ;
+    rdfs:range xsd:string .
+
+file:scanResult a owl:DatatypeProperty ;
+    rdfs:label "Scan Result"@en ;
+    rdfs:comment "Clean, infected, or unknown."@en ;
+    rdfs:domain file:MalwareScan ;
+    rdfs:isDefinedBy <https://schema.example.org/se/file> ;
+    rdfs:range xsd:string .
+

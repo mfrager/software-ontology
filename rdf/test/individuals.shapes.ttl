@@ -1,0 +1,17 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/test#> .
+@prefix test: <https://schema.example.org/se/test#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:CoverageKindIndividualShape a sh:NodeShape ;
+    rdfs:label "Coverage Kind individual shape"@en ;
+    rdfs:comment "Checks label and description on test:CoverageKind individuals."@en ;
+    sh:property [ sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass test:CoverageKind .
+

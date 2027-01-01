@@ -1,0 +1,20 @@
+@prefix ops: <https://schema.example.org/se/ops#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ops:knownErrorWorkaround a owl:DatatypeProperty ;
+    rdfs:label "Known Error Workaround"@en ;
+    rdfs:comment "Workaround."@en ;
+    rdfs:domain ops:KnownError ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:range rdf:langString .
+
+ops:timelineTime a owl:DatatypeProperty ;
+    rdfs:label "Timeline Time"@en ;
+    rdfs:comment "Entry time."@en ;
+    rdfs:domain ops:IncidentTimelineEntry ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ops> ;
+    rdfs:range xsd:dateTime .
+

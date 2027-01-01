@@ -1,0 +1,122 @@
+@prefix observe: <https://schema.example.org/se/observe#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+observe:alertsOn a owl:ObjectProperty ;
+    rdfs:label "Alerts On"@en ;
+    rdfs:comment "Alert condition."@en ;
+    rdfs:domain observe:Alert ;
+    rdfs:isDefinedBy <https://schema.example.org/se/observe> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first observe:SLI ;
+            rdf:rest ( <https://schema.example.org/se/bi#Metric> observe:SLO ) ] .
+
+observe:createsSpan a owl:ObjectProperty ;
+    rdfs:label "Creates Span"@en ;
+    rdfs:comment "Span creation."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/runtime#RuntimeService> ;
+            rdf:rest ( <https://schema.example.org/se/code#Function> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/observe> ;
+    rdfs:range observe:Span .
+
+observe:emitsLog a owl:ObjectProperty ;
+    rdfs:label "Emits Log"@en ;
+    rdfs:comment "Log emission."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/runtime#RuntimeService> ;
+            rdf:rest ( <https://schema.example.org/se/core#Artifact> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/observe> ;
+    rdfs:range observe:LogEvent .
+
+observe:errorBudgetRemaining a owl:ObjectProperty ;
+    rdfs:label "Error Budget Remaining"@en ;
+    rdfs:comment "`observe:ErrorBudget` → `xsd:decimal`"@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/observe> .
+
+observe:hasErrorBudget a owl:ObjectProperty ;
+    rdfs:label "Has Error Budget"@en ;
+    rdfs:comment "Error budget."@en ;
+    rdfs:domain observe:SLO ;
+    rdfs:isDefinedBy <https://schema.example.org/se/observe> ;
+    rdfs:range observe:ErrorBudget .
+
+observe:hasObservabilityContract a owl:ObjectProperty ;
+    rdfs:label "Has Observability Contract"@en ;
+    rdfs:comment "Contract."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/core#Artifact> ;
+            rdf:rest ( <https://schema.example.org/se/runtime#RuntimeService> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/observe> ;
+    rdfs:range observe:ObservabilityContract .
+
+observe:hasSpan a owl:ObjectProperty ;
+    rdfs:label "Has Span"@en ;
+    rdfs:comment "Spans in trace."@en ;
+    rdfs:domain observe:Trace ;
+    rdfs:isDefinedBy <https://schema.example.org/se/observe> ;
+    rdfs:range observe:Span .
+
+observe:measuresSLO a owl:ObjectProperty ;
+    rdfs:label "Measures SLO"@en ;
+    rdfs:comment "SLO measurement."@en ;
+    rdfs:domain observe:SLI ;
+    rdfs:isDefinedBy <https://schema.example.org/se/observe> ;
+    rdfs:range observe:SLO .
+
+observe:monitors a owl:ObjectProperty ;
+    rdfs:label "Monitors"@en ;
+    rdfs:comment "Monitoring target."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first observe:OperationalDashboard ;
+            rdf:rest ( observe:Alert observe:SLO ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/observe> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/runtime#RuntimeService> ;
+            rdf:rest ( <https://schema.example.org/se/core#Artifact> ) ] .
+
+observe:parentSpan a owl:ObjectProperty ;
+    rdfs:label "Parent Span"@en ;
+    rdfs:comment "Parent span."@en ;
+    rdfs:domain observe:Span ;
+    rdfs:isDefinedBy <https://schema.example.org/se/observe> ;
+    rdfs:range observe:Span .
+
+observe:partOfTrace a owl:ObjectProperty ;
+    rdfs:label "Part Of Trace"@en ;
+    rdfs:comment "Trace membership."@en ;
+    rdfs:domain observe:Span ;
+    rdfs:isDefinedBy <https://schema.example.org/se/observe> ;
+    rdfs:range observe:Trace .
+
+observe:recordsMetric a owl:ObjectProperty ;
+    rdfs:label "Records Metric"@en ;
+    rdfs:comment "Metric recording."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/runtime#RuntimeService> ;
+            rdf:rest ( <https://schema.example.org/se/core#Artifact> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/observe> ;
+    rdfs:range observe:MetricSeries .
+
+observe:recoversThrough a owl:ObjectProperty ;
+    rdfs:label "Recovers Through"@en ;
+    rdfs:comment "Alias for runtime recovery link."@en ;
+    rdfs:domain <https://schema.example.org/se/runtime#OperationalIncident> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/observe> ;
+    rdfs:range <https://schema.example.org/se/runtime#RecoveryAction> .
+
+observe:sloTarget a owl:ObjectProperty ;
+    rdfs:label "Slo Target"@en ;
+    rdfs:comment "`observe:SLO` → `xsd:decimal`"@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/observe> .
+
+observe:usesAttribute a owl:ObjectProperty ;
+    rdfs:label "Uses Attribute"@en ;
+    rdfs:comment "Attribute."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first observe:Span ;
+            rdf:rest ( observe:LogEvent observe:MetricSeries ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/observe> ;
+    rdfs:range observe:TelemetryAttribute .
+

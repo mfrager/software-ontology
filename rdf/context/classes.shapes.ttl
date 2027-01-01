@@ -1,0 +1,417 @@
+@prefix context: <https://schema.example.org/se/context#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/context#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:CompactionOperationShape a sh:NodeShape ;
+    rdfs:label "Compaction Operation class shape"@en ;
+    rdfs:comment "Checks label and description on context:CompactionOperation instances."@en ;
+    sh:property [ sh:message "Every context:CompactionOperation instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every context:CompactionOperation instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass context:CompactionOperation .
+
+shape:ContextAssemblyShape a sh:NodeShape ;
+    rdfs:label "Context Assembly class shape"@en ;
+    rdfs:comment "Checks label and description on context:ContextAssembly instances."@en ;
+    sh:property [ sh:message "Every context:ContextAssembly instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every context:ContextAssembly instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass context:ContextAssembly .
+
+shape:ContextBudgetShape a sh:NodeShape ;
+    rdfs:label "Context Budget class shape"@en ;
+    rdfs:comment "Checks label and description on context:ContextBudget instances."@en ;
+    sh:property [ sh:message "Every context:ContextBudget instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every context:ContextBudget instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass context:ContextBudget .
+
+shape:ContextCandidateShape a sh:NodeShape ;
+    rdfs:label "Context Candidate class shape"@en ;
+    rdfs:comment "Checks label and description on context:ContextCandidate instances."@en ;
+    sh:property [ sh:message "Every context:ContextCandidate instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every context:ContextCandidate instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass context:ContextCandidate .
+
+shape:ContextEnvironmentShape a sh:NodeShape ;
+    rdfs:label "Context Environment class shape"@en ;
+    rdfs:comment "Checks label and description on context:ContextEnvironment instances."@en ;
+    sh:property [ sh:message "Every context:ContextEnvironment instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every context:ContextEnvironment instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass context:ContextEnvironment .
+
+shape:ContextExpansionRequestShape a sh:NodeShape ;
+    rdfs:label "Context Expansion Request class shape"@en ;
+    rdfs:comment "Checks label and description on context:ContextExpansionRequest instances."@en ;
+    sh:property [ sh:message "Every context:ContextExpansionRequest instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every context:ContextExpansionRequest instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass context:ContextExpansionRequest .
+
+shape:ContextFragmentShape a sh:NodeShape ;
+    rdfs:label "Context Fragment class shape"@en ;
+    rdfs:comment "Checks label and description on context:ContextFragment instances."@en ;
+    sh:property [ sh:message "Every context:ContextFragment instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every context:ContextFragment instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass context:ContextFragment .
+
+shape:ContextInvalidationShape a sh:NodeShape ;
+    rdfs:label "Context Invalidation class shape"@en ;
+    rdfs:comment "Checks label and description on context:ContextInvalidation instances."@en ;
+    sh:property [ sh:message "Every context:ContextInvalidation instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every context:ContextInvalidation instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass context:ContextInvalidation .
+
+shape:ContextPackageShape a sh:NodeShape ;
+    rdfs:label "Context Package class shape"@en ;
+    rdfs:comment "Checks label and description on context:ContextPackage instances."@en ;
+    sh:property [ sh:message "Every context:ContextPackage instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every context:ContextPackage instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass context:ContextPackage .
+
+shape:ContextPartitionShape a sh:NodeShape ;
+    rdfs:label "Context Partition class shape"@en ;
+    rdfs:comment "Checks label and description on context:ContextPartition instances."@en ;
+    sh:property [ sh:message "Every context:ContextPartition instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every context:ContextPartition instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass context:ContextPartition .
+
+shape:ContextPolicyShape a sh:NodeShape ;
+    rdfs:label "Context Policy class shape"@en ;
+    rdfs:comment "Checks label and description on context:ContextPolicy instances."@en ;
+    sh:property [ sh:message "Every context:ContextPolicy instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every context:ContextPolicy instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass context:ContextPolicy .
+
+shape:ContextRefreshShape a sh:NodeShape ;
+    rdfs:label "Context Refresh class shape"@en ;
+    rdfs:comment "Checks label and description on context:ContextRefresh instances."@en ;
+    sh:property [ sh:message "Every context:ContextRefresh instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every context:ContextRefresh instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass context:ContextRefresh .
+
+shape:ContextRequirementShape a sh:NodeShape ;
+    rdfs:label "Context Requirement class shape"@en ;
+    rdfs:comment "Checks label and description on context:ContextRequirement instances."@en ;
+    sh:property [ sh:message "Every context:ContextRequirement instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every context:ContextRequirement instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass context:ContextRequirement .
+
+shape:ContextRetrievalTraceShape a sh:NodeShape ;
+    rdfs:label "Context Retrieval Trace class shape"@en ;
+    rdfs:comment "Checks label and description on context:ContextRetrievalTrace instances."@en ;
+    sh:property [ sh:message "Every context:ContextRetrievalTrace instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every context:ContextRetrievalTrace instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass context:ContextRetrievalTrace .
+
+shape:ContextSelectionShape a sh:NodeShape ;
+    rdfs:label "Context Selection class shape"@en ;
+    rdfs:comment "Checks label and description on context:ContextSelection instances."@en ;
+    sh:property [ sh:message "Every context:ContextSelection instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every context:ContextSelection instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass context:ContextSelection .
+
+shape:ContextSnapshotShape a sh:NodeShape ;
+    rdfs:label "Context Snapshot class shape"@en ;
+    rdfs:comment "Checks label and description on context:ContextSnapshot instances."@en ;
+    sh:property [ sh:message "Every context:ContextSnapshot instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every context:ContextSnapshot instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass context:ContextSnapshot .
+
+shape:ContextSourceShape a sh:NodeShape ;
+    rdfs:label "Context Source class shape"@en ;
+    rdfs:comment "Checks label and description on context:ContextSource instances."@en ;
+    sh:property [ sh:message "Every context:ContextSource instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every context:ContextSource instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass context:ContextSource .
+
+shape:ContextSufficiencyAssessmentShape a sh:NodeShape ;
+    rdfs:label "Context Sufficiency Assessment class shape"@en ;
+    rdfs:comment "Checks label and description on context:ContextSufficiencyAssessment instances."@en ;
+    sh:property [ sh:message "Every context:ContextSufficiencyAssessment instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every context:ContextSufficiencyAssessment instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass context:ContextSufficiencyAssessment .
+
+shape:ContextViewShape a sh:NodeShape ;
+    rdfs:label "Context View class shape"@en ;
+    rdfs:comment "Checks label and description on context:ContextView instances."@en ;
+    sh:property [ sh:message "Every context:ContextView instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every context:ContextView instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass context:ContextView .
+
+shape:EvidenceBundleShape a sh:NodeShape ;
+    rdfs:label "Evidence Bundle class shape"@en ;
+    rdfs:comment "Checks label and description on context:EvidenceBundle instances."@en ;
+    sh:property [ sh:message "Every context:EvidenceBundle instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every context:EvidenceBundle instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass context:EvidenceBundle .
+
+shape:InvestigationNodeShape a sh:NodeShape ;
+    rdfs:label "Investigation Node class shape"@en ;
+    rdfs:comment "Checks label and description on context:InvestigationNode instances."@en ;
+    sh:property [ sh:message "Every context:InvestigationNode instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every context:InvestigationNode instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass context:InvestigationNode .
+
+shape:InvestigationResultShape a sh:NodeShape ;
+    rdfs:label "Investigation Result class shape"@en ;
+    rdfs:comment "Checks label and description on context:InvestigationResult instances."@en ;
+    sh:property [ sh:message "Every context:InvestigationResult instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every context:InvestigationResult instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass context:InvestigationResult .
+
+shape:RecursiveInvestigationShape a sh:NodeShape ;
+    rdfs:label "Recursive Investigation class shape"@en ;
+    rdfs:comment "Checks label and description on context:RecursiveInvestigation instances."@en ;
+    sh:property [ sh:message "Every context:RecursiveInvestigation instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every context:RecursiveInvestigation instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass context:RecursiveInvestigation .
+
+shape:RetrievalStepShape a sh:NodeShape ;
+    rdfs:label "Retrieval Step class shape"@en ;
+    rdfs:comment "Checks label and description on context:RetrievalStep instances."@en ;
+    sh:property [ sh:message "Every context:RetrievalStep instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every context:RetrievalStep instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass context:RetrievalStep .
+
+shape:SpecContextPackageShape a sh:NodeShape ;
+    rdfs:label "ContextPackageShape"@en ;
+    rdfs:comment "Specification shape for context:ContextPackage."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#Version> ;
+            sh:message "context:ContextPackage requires context:sourceVersions."@en ;
+            sh:minCount 1 ;
+            sh:path context:sourceVersions ],
+        [ sh:datatype xsd:integer ;
+            sh:message "context:ContextPackage requires context:tokenBudget."@en ;
+            sh:minCount 1 ;
+            sh:path context:tokenBudget ],
+        [ sh:class <https://schema.example.org/se/agent#Role> ;
+            sh:message "context:ContextPackage requires context:targetRole."@en ;
+            sh:minCount 1 ;
+            sh:path context:targetRole ],
+        [ sh:datatype xsd:dateTime ;
+            sh:message "context:ContextPackage requires context:expiresAt."@en ;
+            sh:minCount 1 ;
+            sh:path context:expiresAt ] ;
+    sh:targetClass context:ContextPackage .
+
+shape:SubquestionShape a sh:NodeShape ;
+    rdfs:label "Subquestion class shape"@en ;
+    rdfs:comment "Checks label and description on context:Subquestion instances."@en ;
+    sh:property [ sh:message "Every context:Subquestion instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every context:Subquestion instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass context:Subquestion .
+
+shape:TokenAccountingRecordShape a sh:NodeShape ;
+    rdfs:label "Token Accounting Record class shape"@en ;
+    rdfs:comment "Checks label and description on context:TokenAccountingRecord instances."@en ;
+    sh:property [ sh:message "Every context:TokenAccountingRecord instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every context:TokenAccountingRecord instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass context:TokenAccountingRecord .
+
+shape:TranscriptCheckpointShape a sh:NodeShape ;
+    rdfs:label "Transcript Checkpoint class shape"@en ;
+    rdfs:comment "Checks label and description on context:TranscriptCheckpoint instances."@en ;
+    sh:property [ sh:message "Every context:TranscriptCheckpoint instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every context:TranscriptCheckpoint instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass context:TranscriptCheckpoint .
+
+shape:TranscriptMessageShape a sh:NodeShape ;
+    rdfs:label "Transcript Message class shape"@en ;
+    rdfs:comment "Checks label and description on context:TranscriptMessage instances."@en ;
+    sh:property [ sh:message "Every context:TranscriptMessage instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every context:TranscriptMessage instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass context:TranscriptMessage .
+
+shape:TranscriptMutationShape a sh:NodeShape ;
+    rdfs:label "Transcript Mutation class shape"@en ;
+    rdfs:comment "Checks label and description on context:TranscriptMutation instances."@en ;
+    sh:property [ sh:message "Every context:TranscriptMutation instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every context:TranscriptMutation instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass context:TranscriptMutation .
+
+shape:TranscriptShape a sh:NodeShape ;
+    rdfs:label "Transcript class shape"@en ;
+    rdfs:comment "Checks label and description on context:Transcript instances."@en ;
+    sh:property [ sh:message "Every context:Transcript instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every context:Transcript instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass context:Transcript .
+

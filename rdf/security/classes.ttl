@@ -1,0 +1,294 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix security: <https://schema.example.org/se/security#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+security:ArtifactAttestation a owl:Class ;
+    rdfs:label "Artifact Attestation"@en ;
+    rdfs:comment "Attestation about a built artifact."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+security:AttackSurface a owl:Class ;
+    rdfs:label "Attack Surface"@en ;
+    rdfs:comment "Exposed surface for attack."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+security:AttackTree a owl:Class ;
+    rdfs:label "Attack Tree"@en ;
+    rdfs:comment "Tree of attack goals and steps."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+security:AttackTreeNode a owl:Class ;
+    rdfs:label "Attack Tree Node"@en ;
+    rdfs:comment "Node in an attack tree."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+security:BuildEnvironment a owl:Class ;
+    rdfs:label "Build Environment"@en ;
+    rdfs:comment "Environment of a build."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:subClassOf <https://schema.example.org/se/deploy#Environment> .
+
+security:BuildProvenance a owl:Class ;
+    rdfs:label "Build Provenance"@en ;
+    rdfs:comment "Build origin record."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:subClassOf <https://schema.example.org/se/provenance#ProvenanceRecord> .
+
+security:CertificateAuthority a owl:Class ;
+    rdfs:label "Certificate Authority"@en ;
+    rdfs:comment "Authority that issues certificates."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+security:CipherSuite a owl:Class ;
+    rdfs:label "Cipher Suite"@en ;
+    rdfs:comment "Set of cryptographic algorithms."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+security:ComplianceMapping a owl:Class ;
+    rdfs:label "Compliance Mapping"@en ;
+    rdfs:comment "Mapping to ASVS, SSDF, or other standard."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+security:ControlFamily a owl:Class ;
+    rdfs:label "Control Family"@en ;
+    rdfs:comment "Control family category."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:subClassOf skos:Concept .
+
+security:CryptographicKey a owl:Class ;
+    rdfs:label "Cryptographic Key"@en ;
+    rdfs:comment "Key used for encryption, signing, or authentication."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+security:DependencyRisk a owl:Class ;
+    rdfs:label "Dependency Risk"@en ;
+    rdfs:comment "Risk from a dependency."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:subClassOf security:Risk .
+
+security:DependencyUpdate a owl:Class ;
+    rdfs:label "Dependency Update"@en ;
+    rdfs:comment "Update to a dependency."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+security:Incident a owl:Class ;
+    rdfs:label "Incident"@en ;
+    rdfs:comment "Security incident."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+security:KeyManagementSystem a owl:Class ;
+    rdfs:label "Key Management System"@en ;
+    rdfs:comment "System that manages keys."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+security:KeyRotationPolicy a owl:Class ;
+    rdfs:label "Key Rotation Policy"@en ;
+    rdfs:comment "Rule for key rotation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+security:KnownVulnerability a owl:Class ;
+    rdfs:label "Known Vulnerability"@en ;
+    rdfs:comment "Published vulnerability."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:subClassOf security:Vulnerability .
+
+security:LicenseObligation a owl:Class ;
+    rdfs:label "License Obligation"@en ;
+    rdfs:comment "License obligation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:subClassOf <https://schema.example.org/se/license#LicenseObligation> .
+
+security:Mitigation a owl:Class ;
+    rdfs:label "Mitigation"@en ;
+    rdfs:comment "Action reducing risk."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+security:OpenSourceLicense a owl:Class ;
+    rdfs:label "Open Source License"@en ;
+    rdfs:comment "Open-source license."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:subClassOf <https://schema.example.org/se/license#License> .
+
+security:Patch a owl:Class ;
+    rdfs:label "Patch"@en ;
+    rdfs:comment "Security or bug fix patch."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+security:RedTeamFinding a owl:Class ;
+    rdfs:label "Red Team Finding"@en ;
+    rdfs:comment "Finding from a red-team exercise."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:subClassOf security:SecurityFinding .
+
+security:RedTeamTest a owl:Class ;
+    rdfs:label "Red Team Test"@en ;
+    rdfs:comment "Red-team exercise."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:subClassOf <https://schema.example.org/se/test#SecurityTest> .
+
+security:ReleaseArtifact a owl:Class ;
+    rdfs:label "Release Artifact"@en ;
+    rdfs:comment "Released artifact."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:subClassOf <https://schema.example.org/se/deploy#ReleaseArtifact> .
+
+security:Remediation a owl:Class ;
+    rdfs:label "Remediation"@en ;
+    rdfs:comment "Fix or corrective action."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+security:SLSACompliance a owl:Class ;
+    rdfs:label "SLSACompliance"@en ;
+    rdfs:comment "Supply-chain security level statement."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+security:SecurityAdvisory a owl:Class ;
+    rdfs:label "Security Advisory"@en ;
+    rdfs:comment "Published security notice."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+security:SecurityAssumption a owl:Class ;
+    rdfs:label "Security Assumption"@en ;
+    rdfs:comment "Trust or security assumption."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+security:SecurityContext a owl:Class ;
+    rdfs:label "Security Context"@en ;
+    rdfs:comment "Trust and identity context of a connection or request."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+security:SecurityControl a owl:Class ;
+    rdfs:label "Security Control"@en ;
+    rdfs:comment "Safeguard or countermeasure."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+security:SecurityPolicy a owl:Class ;
+    rdfs:label "Security Policy"@en ;
+    rdfs:comment "Security policy; alias in auth module."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:subClassOf <https://schema.example.org/se/auth#Policy> .
+
+security:SecurityRequirement a owl:Class ;
+    rdfs:label "Security Requirement"@en ;
+    rdfs:comment "Security obligation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:subClassOf <https://schema.example.org/se/requirement#SecurityRequirement> .
+
+security:SecurityReview a owl:Class ;
+    rdfs:label "Security Review"@en ;
+    rdfs:comment "Security review activity/record."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+security:SecurityTest a owl:Class ;
+    rdfs:label "Security Test"@en ;
+    rdfs:comment "Security test."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:subClassOf <https://schema.example.org/se/test#SecurityTest> .
+
+security:SigningIdentity a owl:Class ;
+    rdfs:label "Signing Identity"@en ;
+    rdfs:comment "Identity used to sign."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+security:SoftwareBillOfMaterials a owl:Class ;
+    rdfs:label "Software Bill Of Materials"@en ;
+    rdfs:comment "SBOM for an artifact or release."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+security:StrideCategory a owl:Class ;
+    rdfs:label "Stride Category"@en ;
+    rdfs:comment "STRIDE threat category."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:subClassOf skos:Concept .
+
+security:ThirdPartyComponent a owl:Class ;
+    rdfs:label "Third Party Component"@en ;
+    rdfs:comment "External component."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact>,
+        <https://schema.example.org/se/technology#Package> .
+
+security:Threat a owl:Class ;
+    rdfs:label "Threat"@en ;
+    rdfs:comment "Potential adverse action or event."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+security:ThreatActor a owl:Class ;
+    rdfs:label "Threat Actor"@en ;
+    rdfs:comment "Actor capable of a threat."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+security:ThreatModel a owl:Class ;
+    rdfs:label "Threat Model"@en ;
+    rdfs:comment "Structured threat analysis."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+security:TransparencyLogEntry a owl:Class ;
+    rdfs:label "Transparency Log Entry"@en ;
+    rdfs:comment "Entry in a transparency log."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+security:TrustBoundary a owl:Class ;
+    rdfs:label "Trust Boundary"@en ;
+    rdfs:comment "Edge between trust levels."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:subClassOf <https://schema.example.org/se/architecture#TrustBoundary> .
+
+security:VEXStatement a owl:Class ;
+    rdfs:label "VEXStatement"@en ;
+    rdfs:comment "Vulnerability Exploitability eXchange statement."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+security:VulnerabilityAssessment a owl:Class ;
+    rdfs:label "Vulnerability Assessment"@en ;
+    rdfs:comment "Assessment of vulnerability exposure."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+security:Risk a owl:Class ;
+    rdfs:label "Risk"@en ;
+    rdfs:comment "Likelihood and impact of harm."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+security:SecurityFinding a owl:Class ;
+    rdfs:label "Security Finding"@en ;
+    rdfs:comment "Discovered security issue."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+security:Vulnerability a owl:Class ;
+    rdfs:label "Vulnerability"@en ;
+    rdfs:comment "Weakness that can be exploited."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+

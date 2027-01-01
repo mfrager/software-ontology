@@ -1,0 +1,110 @@
+@prefix provenance: <https://schema.example.org/se/provenance#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/provenance#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:ClaimContextShape a sh:NodeShape ;
+    rdfs:label "Claim Context class shape"@en ;
+    rdfs:comment "Checks label and description on provenance:ClaimContext instances."@en ;
+    sh:property [ sh:message "Every provenance:ClaimContext instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every provenance:ClaimContext instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass provenance:ClaimContext .
+
+shape:DerivationRecordShape a sh:NodeShape ;
+    rdfs:label "Derivation Record class shape"@en ;
+    rdfs:comment "Checks label and description on provenance:DerivationRecord instances."@en ;
+    sh:property [ sh:message "Every provenance:DerivationRecord instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every provenance:DerivationRecord instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass provenance:DerivationRecord .
+
+shape:EngineeringActivityShape a sh:NodeShape ;
+    rdfs:label "Engineering Activity class shape"@en ;
+    rdfs:comment "Checks label and description on provenance:EngineeringActivity instances."@en ;
+    sh:property [ sh:message "Every provenance:EngineeringActivity instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every provenance:EngineeringActivity instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass provenance:EngineeringActivity .
+
+shape:EvidenceShape a sh:NodeShape ;
+    rdfs:label "Evidence class shape"@en ;
+    rdfs:comment "Checks label and description on provenance:Evidence instances."@en ;
+    sh:property [ sh:message "Every provenance:Evidence instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every provenance:Evidence instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass provenance:Evidence .
+
+shape:KnowledgeSourceShape a sh:NodeShape ;
+    rdfs:label "Knowledge Source class shape"@en ;
+    rdfs:comment "Checks label and description on provenance:KnowledgeSource instances."@en ;
+    sh:property [ sh:message "Every provenance:KnowledgeSource instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every provenance:KnowledgeSource instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass provenance:KnowledgeSource .
+
+shape:ProvenanceRecordShape a sh:NodeShape ;
+    rdfs:label "Provenance Record class shape"@en ;
+    rdfs:comment "Checks label and description on provenance:ProvenanceRecord instances."@en ;
+    sh:property [ sh:message "Every provenance:ProvenanceRecord instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every provenance:ProvenanceRecord instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass provenance:ProvenanceRecord .
+
+shape:SourceSnapshotShape a sh:NodeShape ;
+    rdfs:label "Source Snapshot class shape"@en ;
+    rdfs:comment "Checks label and description on provenance:SourceSnapshot instances."@en ;
+    sh:property [ sh:message "Every provenance:SourceSnapshot instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every provenance:SourceSnapshot instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass provenance:SourceSnapshot .
+
+shape:StatementAnnotationShape a sh:NodeShape ;
+    rdfs:label "Statement Annotation class shape"@en ;
+    rdfs:comment "Checks label and description on provenance:StatementAnnotation instances."@en ;
+    sh:property [ sh:message "Every provenance:StatementAnnotation instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every provenance:StatementAnnotation instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass provenance:StatementAnnotation .
+

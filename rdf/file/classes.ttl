@@ -1,0 +1,64 @@
+@prefix file: <https://schema.example.org/se/file#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+file:Blob a owl:Class ;
+    rdfs:label "Blob"@en ;
+    rdfs:comment "Raw binary or object storage body."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/file> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+file:FilePermission a owl:Class ;
+    rdfs:label "File Permission"@en ;
+    rdfs:comment "Access policy for a file or location."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/file> ;
+    rdfs:subClassOf <https://schema.example.org/se/auth#Policy> .
+
+file:FileVersion a owl:Class ;
+    rdfs:label "File Version"@en ;
+    rdfs:comment "Version of a file."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/file> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Version> .
+
+file:MalwareScan a owl:Class ;
+    rdfs:label "Malware Scan"@en ;
+    rdfs:comment "Security scan of a file."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/file> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+file:MediaAsset a owl:Class ;
+    rdfs:label "Media Asset"@en ;
+    rdfs:comment "Image, audio, video, or document asset."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/file> ;
+    rdfs:subClassOf file:FileObject .
+
+file:StorageLocation a owl:Class ;
+    rdfs:label "Storage Location"@en ;
+    rdfs:comment "Storage bucket, path, or object key."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/file> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+file:Thumbnail a owl:Class ;
+    rdfs:label "Thumbnail"@en ;
+    rdfs:comment "Small preview image."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/file> ;
+    rdfs:subClassOf file:Rendition .
+
+file:UploadSession a owl:Class ;
+    rdfs:label "Upload Session"@en ;
+    rdfs:comment "Resumable upload operation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/file> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+file:FileObject a owl:Class ;
+    rdfs:label "File Object"@en ;
+    rdfs:comment "A stored file or file record."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/file> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+file:Rendition a owl:Class ;
+    rdfs:label "Rendition"@en ;
+    rdfs:comment "Derived version of a media asset."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/file> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+

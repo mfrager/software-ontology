@@ -1,0 +1,70 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/source#> .
+@prefix source: <https://schema.example.org/se/source#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:lineEndPropertyShape a sh:NodeShape ;
+    rdfs:label "Line End property shape"@en ;
+    rdfs:comment "Checks values of source:lineEnd. End line."@en ;
+    sh:property [ sh:datatype xsd:integer ;
+            sh:path source:lineEnd ] ;
+    sh:targetSubjectsOf source:lineEnd .
+
+shape:lineStartPropertyShape a sh:NodeShape ;
+    rdfs:label "Line Start property shape"@en ;
+    rdfs:comment "Checks values of source:lineStart. Start line."@en ;
+    sh:property [ sh:datatype xsd:integer ;
+            sh:path source:lineStart ] ;
+    sh:targetSubjectsOf source:lineStart .
+
+shape:pageNumberPropertyShape a sh:NodeShape ;
+    rdfs:label "Page Number property shape"@en ;
+    rdfs:comment "Checks values of source:pageNumber. Page number."@en ;
+    sh:property [ sh:datatype xsd:integer ;
+            sh:path source:pageNumber ] ;
+    sh:targetSubjectsOf source:pageNumber .
+
+shape:publishedAtPropertyShape a sh:NodeShape ;
+    rdfs:label "Published At property shape"@en ;
+    rdfs:comment "Checks values of source:publishedAt. Publication date."@en ;
+    sh:property [ sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:date ] ) ;
+            sh:path source:publishedAt ] ;
+    sh:targetSubjectsOf source:publishedAt .
+
+shape:retrievedAtPropertyShape a sh:NodeShape ;
+    rdfs:label "Retrieved At property shape"@en ;
+    rdfs:comment "Checks values of source:retrievedAt. Retrieval date."@en ;
+    sh:property [ sh:datatype xsd:dateTime ;
+            sh:path source:retrievedAt ] ;
+    sh:targetSubjectsOf source:retrievedAt .
+
+shape:sectionLocatorPropertyShape a sh:NodeShape ;
+    rdfs:label "Section Locator property shape"@en ;
+    rdfs:comment "Checks values of source:sectionLocator. Section identifier."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path source:sectionLocator ] ;
+    sh:targetSubjectsOf source:sectionLocator .
+
+shape:sourceHashPropertyShape a sh:NodeShape ;
+    rdfs:label "Source Hash property shape"@en ;
+    rdfs:comment "Checks values of source:sourceHash. Content hash."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path source:sourceHash ] ;
+    sh:targetSubjectsOf source:sourceHash .
+
+shape:sourceURLPropertyShape a sh:NodeShape ;
+    rdfs:label "Source URL property shape"@en ;
+    rdfs:comment "Checks values of source:sourceURL. Locator."@en ;
+    sh:property [ sh:datatype xsd:anyURI ;
+            sh:path source:sourceURL ] ;
+    sh:targetSubjectsOf source:sourceURL .
+
+shape:sourceVersionPropertyShape a sh:NodeShape ;
+    rdfs:label "Source Version property shape"@en ;
+    rdfs:comment "Checks values of source:sourceVersion. Version of the source."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path source:sourceVersion ] ;
+    sh:targetSubjectsOf source:sourceVersion .
+

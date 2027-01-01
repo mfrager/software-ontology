@@ -1,0 +1,90 @@
+@prefix extensibility: <https://schema.example.org/se/extensibility#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/extensibility#> .
+
+shape:addsCustomFieldPropertyShape a sh:NodeShape ;
+    rdfs:label "Adds Custom Field property shape"@en ;
+    rdfs:comment "Checks values of extensibility:addsCustomField. Custom field."@en ;
+    sh:property [ sh:class extensibility:CustomField ;
+            sh:path extensibility:addsCustomField ] ;
+    sh:targetSubjectsOf extensibility:addsCustomField .
+
+shape:attachesToPropertyShape a sh:NodeShape ;
+    rdfs:label "Attaches To property shape"@en ;
+    rdfs:comment "Checks values of extensibility:attachesTo. Target extension point."@en ;
+    sh:property [ sh:class extensibility:ExtensionPoint ;
+            sh:path extensibility:attachesTo ] ;
+    sh:targetSubjectsOf extensibility:attachesTo .
+
+shape:definesCustomObjectPropertyShape a sh:NodeShape ;
+    rdfs:label "Defines Custom Object property shape"@en ;
+    rdfs:comment "Checks values of extensibility:definesCustomObject. Custom object."@en ;
+    sh:property [ sh:class extensibility:CustomObject ;
+            sh:path extensibility:definesCustomObject ] ;
+    sh:targetSubjectsOf extensibility:definesCustomObject .
+
+shape:definesHookPropertyShape a sh:NodeShape ;
+    rdfs:label "Defines Hook property shape"@en ;
+    rdfs:comment "Checks values of extensibility:definesHook. Hook."@en ;
+    sh:property [ sh:class extensibility:Hook ;
+            sh:path extensibility:definesHook ] ;
+    sh:targetSubjectsOf extensibility:definesHook .
+
+shape:hasExtensionPointPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Extension Point property shape"@en ;
+    rdfs:comment "Checks values of extensibility:hasExtensionPoint. Extension point."@en ;
+    sh:property [ sh:class extensibility:ExtensionPoint ;
+            sh:path extensibility:hasExtensionPoint ] ;
+    sh:targetSubjectsOf extensibility:hasExtensionPoint .
+
+shape:hasListingPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Listing property shape"@en ;
+    rdfs:comment "Checks values of extensibility:hasListing. Marketplace listing."@en ;
+    sh:property [ sh:class extensibility:MarketplaceListing ;
+            sh:path extensibility:hasListing ] ;
+    sh:targetSubjectsOf extensibility:hasListing .
+
+shape:hasPackageSignaturePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Package Signature property shape"@en ;
+    rdfs:comment "Checks values of extensibility:hasPackageSignature. Signature."@en ;
+    sh:property [ sh:class extensibility:PackageSignature ;
+            sh:path extensibility:hasPackageSignature ] ;
+    sh:targetSubjectsOf extensibility:hasPackageSignature .
+
+shape:hasPluginManifestPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Plugin Manifest property shape"@en ;
+    rdfs:comment "Checks values of extensibility:hasPluginManifest. Manifest."@en ;
+    sh:property [ sh:class extensibility:PluginManifest ;
+            sh:path extensibility:hasPluginManifest ] ;
+    sh:targetSubjectsOf extensibility:hasPluginManifest .
+
+shape:hasPluginPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Plugin property shape"@en ;
+    rdfs:comment "Checks values of extensibility:hasPlugin. Plugin."@en ;
+    sh:property [ sh:class extensibility:Plugin ;
+            sh:path extensibility:hasPlugin ] ;
+    sh:targetSubjectsOf extensibility:hasPlugin .
+
+shape:hasSandboxPolicyPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Sandbox Policy property shape"@en ;
+    rdfs:comment "Checks values of extensibility:hasSandboxPolicy. Sandbox policy."@en ;
+    sh:property [ sh:class extensibility:SandboxPolicy ;
+            sh:path extensibility:hasSandboxPolicy ] ;
+    sh:targetSubjectsOf extensibility:hasSandboxPolicy .
+
+shape:requiresPermissionPropertyShape a sh:NodeShape ;
+    rdfs:label "Requires Permission property shape"@en ;
+    rdfs:comment "Checks values of extensibility:requiresPermission. Required permission."@en ;
+    sh:property [ sh:or ( [ sh:class extensibility:ExtensionPermission ] [ sh:class <https://schema.example.org/se/auth#Permission> ] ) ;
+            sh:path extensibility:requiresPermission ] ;
+    sh:targetSubjectsOf extensibility:requiresPermission .
+
+shape:runsScriptPropertyShape a sh:NodeShape ;
+    rdfs:label "Runs Script property shape"@en ;
+    rdfs:comment "Checks values of extensibility:runsScript. Extension script."@en ;
+    sh:property [ sh:class extensibility:ExtensionScript ;
+            sh:path extensibility:runsScript ] ;
+    sh:targetSubjectsOf extensibility:runsScript .
+

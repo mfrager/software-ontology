@@ -1,0 +1,18 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://schema.example.org/se/event> a owl:Ontology ;
+    rdfs:label "Events and workflow"@en ;
+    dct:description "Model business events separately from UI, activity records, notifications, subscriptions, and executable workflows."@en ;
+    dct:title "Events and workflow"@en ;
+    rdfs:comment "Model business events separately from UI, activity records, notifications, subscriptions, and executable workflows."@en ;
+    owl:imports <https://schema.example.org/se/auth>,
+        <https://schema.example.org/se/bi>,
+        <https://schema.example.org/se/contract>,
+        <https://schema.example.org/se/core>,
+        <https://schema.example.org/se/data>,
+        <https://schema.example.org/se/domain> ;
+    owl:versionIRI <https://schema.example.org/se/event/1.0.0> ;
+    owl:versionInfo "1.0.0" .
+

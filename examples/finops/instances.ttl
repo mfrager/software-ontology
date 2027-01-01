@@ -1,0 +1,88 @@
+@prefix ex: <https://schema.example.org/examples/finops#> .
+@prefix finops: <https://schema.example.org/se/finops#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+ex:ex13_KnowledgeObject a <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:label "Example Knowledge Object"@en ;
+    rdfs:comment "Example instance of core:KnowledgeObject."@en ;
+    finops:costTag ex:ex8_CostTag .
+
+ex:ex14_Deployment a <https://schema.example.org/se/deploy#Deployment> ;
+    rdfs:label "Example Deployment"@en ;
+    rdfs:comment "Example instance of deploy:Deployment."@en ;
+    finops:hasCostAllocation ex:ex3_CostAllocation .
+
+ex:ex15_Team a <https://schema.example.org/se/delivery#Team> ;
+    rdfs:label "Example Team"@en ;
+    rdfs:comment "Example instance of delivery:Team."@en ;
+    finops:hasCostCenter ex:ex5_CostCenter .
+
+ex:ex16_System a <https://schema.example.org/se/architecture#System> ;
+    rdfs:label "Example System"@en ;
+    rdfs:comment "Example instance of architecture:System."@en ;
+    finops:hasCostModel ex:ex7_CostModel .
+
+ex:ex17_Product a <https://schema.example.org/se/commerce#Product> ;
+    rdfs:label "Example Product"@en ;
+    rdfs:comment "Example instance of commerce:Product."@en ;
+    finops:hasUnitEconomics ex:ex11_UnitEconomics .
+
+ex:ex2_Chargeback a finops:Chargeback ;
+    rdfs:label "Example Chargeback"@en ;
+    rdfs:comment "Example instance of finops:Chargeback."@en ;
+    finops:computedChargeback ex:ex3_CostAllocation .
+
+ex:ex10_ShowbackReport a finops:ShowbackReport ;
+    rdfs:label "Example Showback Report"@en ;
+    rdfs:comment "Example instance of finops:ShowbackReport."@en .
+
+ex:ex11_UnitEconomics a finops:UnitEconomics ;
+    rdfs:label "Example Unit Economics"@en ;
+    rdfs:comment "Example instance of finops:UnitEconomics."@en ;
+    finops:unitCost ex:ex12_MoneyAmount .
+
+ex:ex1_Budget a finops:Budget ;
+    rdfs:label "Example Budget"@en ;
+    rdfs:comment "Example instance of finops:Budget."@en ;
+    finops:budgetLimit ex:ex12_MoneyAmount ;
+    finops:hasCostForecast ex:ex6_CostForecast .
+
+ex:ex4_CostAnomaly a finops:CostAnomaly ;
+    rdfs:label "Example Cost Anomaly"@en ;
+    rdfs:comment "Example instance of finops:CostAnomaly."@en .
+
+ex:ex6_CostForecast a finops:CostForecast ;
+    rdfs:label "Example Cost Forecast"@en ;
+    rdfs:comment "Example instance of finops:CostForecast."@en ;
+    finops:forecastAmount ex:ex12_MoneyAmount .
+
+ex:ex7_CostModel a finops:CostModel ;
+    rdfs:label "Example Cost Model"@en ;
+    rdfs:comment "Example instance of finops:CostModel."@en ;
+    finops:hasCostAnomaly ex:ex4_CostAnomaly ;
+    finops:hasResourcePrice ex:ex9_ResourcePrice .
+
+ex:ex8_CostTag a finops:CostTag ;
+    rdfs:label "Example Cost Tag"@en ;
+    rdfs:comment "Example instance of finops:CostTag."@en .
+
+ex:ex9_ResourcePrice a finops:ResourcePrice ;
+    rdfs:label "Example Resource Price"@en ;
+    rdfs:comment "Example instance of finops:ResourcePrice."@en ;
+    finops:pricePerUnit ex:ex12_MoneyAmount .
+
+ex:ex3_CostAllocation a finops:CostAllocation ;
+    rdfs:label "Example Cost Allocation"@en ;
+    rdfs:comment "Example instance of finops:CostAllocation."@en ;
+    finops:allocatesCostTo ex:ex5_CostCenter .
+
+ex:ex5_CostCenter a finops:CostCenter ;
+    rdfs:label "Example Cost Center"@en ;
+    rdfs:comment "Example instance of finops:CostCenter."@en ;
+    finops:hasBudget ex:ex1_Budget ;
+    finops:hasShowbackReport ex:ex10_ShowbackReport .
+
+ex:ex12_MoneyAmount a <https://schema.example.org/se/measure#MoneyAmount> ;
+    rdfs:label "Example Money Amount"@en ;
+    rdfs:comment "Example instance of measure:MoneyAmount."@en .
+

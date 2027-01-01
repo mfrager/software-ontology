@@ -1,0 +1,14 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://schema.example.org/se/meta> a owl:Ontology ;
+    rdfs:label "Meta-ontology and alignment"@en ;
+    dct:description "Let the library describe its own modules, terms, mappings, deprecations, proposals, releases, and validation shapes as graph data."@en ;
+    dct:title "Meta-ontology and alignment"@en ;
+    rdfs:comment "Let the library describe its own modules, terms, mappings, deprecations, proposals, releases, and validation shapes as graph data."@en ;
+    owl:imports <https://schema.example.org/se/core>,
+        <https://schema.example.org/se/governance> ;
+    owl:versionIRI <https://schema.example.org/se/meta/1.0.0> ;
+    owl:versionInfo "1.0.0" .
+

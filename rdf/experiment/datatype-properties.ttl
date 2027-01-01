@@ -1,0 +1,22 @@
+@prefix experiment: <https://schema.example.org/se/experiment#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+experiment:experimentStatus a owl:DatatypeProperty ;
+    rdfs:label "Experiment Status"@en ;
+    rdfs:comment "Draft, running, stopped, or concluded."@en ;
+    rdfs:domain experiment:Experiment ;
+    rdfs:isDefinedBy <https://schema.example.org/se/experiment> ;
+    rdfs:range xsd:string .
+
+experiment:rolloutPercentage a owl:DatatypeProperty ;
+    rdfs:label "Rollout Percentage"@en ;
+    rdfs:comment "Percentage enabled."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first experiment:Rollout ;
+            rdf:rest ( experiment:FlagRule ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/experiment> ;
+    rdfs:range xsd:decimal .
+

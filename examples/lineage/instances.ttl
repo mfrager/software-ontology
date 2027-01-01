@@ -1,0 +1,121 @@
+@prefix ex: <https://schema.example.org/examples/lineage#> .
+@prefix lineage: <https://schema.example.org/se/lineage#> .
+@prefix ns1: <https://schema.example.org/se/bi#> .
+@prefix ns2: <https://schema.example.org/se/data#> .
+@prefix ns3: <https://schema.example.org/se/core#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:ex11_DataQualityIssue a lineage:DataQualityIssue ;
+    rdfs:label "Example Data Quality Issue"@en ;
+    rdfs:comment "Example instance of lineage:DataQualityIssue."@en ;
+    lineage:affectsMetric ex:ex17_Metric .
+
+ex:ex15_DataUniqueness a lineage:DataUniqueness ;
+    rdfs:label "Example Data Uniqueness"@en ;
+    rdfs:comment "Example instance of lineage:DataUniqueness."@en .
+
+ex:ex16_DataValidity a lineage:DataValidity ;
+    rdfs:label "Example Data Validity"@en ;
+    rdfs:comment "Example instance of lineage:DataValidity."@en .
+
+ex:ex1_DataAccuracy a lineage:DataAccuracy ;
+    rdfs:label "Example Data Accuracy"@en ;
+    rdfs:comment "Example instance of lineage:DataAccuracy."@en .
+
+ex:ex3_DataCompleteness a lineage:DataCompleteness ;
+    rdfs:label "Example Data Completeness"@en ;
+    rdfs:comment "Example instance of lineage:DataCompleteness."@en .
+
+ex:ex4_DataConsistency a lineage:DataConsistency ;
+    rdfs:label "Example Data Consistency"@en ;
+    rdfs:comment "Example instance of lineage:DataConsistency."@en .
+
+ex:ex5_DataDependency a lineage:DataDependency ;
+    rdfs:label "Example Data Dependency"@en ;
+    rdfs:comment "Example instance of lineage:DataDependency."@en .
+
+ex:ex6_DataFreshness a lineage:DataFreshness ;
+    rdfs:label "Example Data Freshness"@en ;
+    rdfs:comment "Example instance of lineage:DataFreshness."@en .
+
+ex:ex7_DataLineage a lineage:DataLineage ;
+    rdfs:label "Example Data Lineage"@en ;
+    rdfs:comment "Example instance of lineage:DataLineage."@en ;
+    lineage:hasLineageNode ex:ex8_DataLineageNode .
+
+ex:ex10_DataQualityDimension a lineage:DataQualityDimension ;
+    rdfs:label "Example Data Quality Dimension"@en ;
+    rdfs:comment "Example instance of lineage:DataQualityDimension."@en .
+
+ex:ex12_DataQualityMetric a lineage:DataQualityMetric ;
+    rdfs:label "Example Data Quality Metric"@en ;
+    rdfs:comment "Example instance of lineage:DataQualityMetric."@en ;
+    lineage:hasAssessment ex:ex9_DataQualityAssessment ;
+    lineage:qualityDimension ex:ex10_DataQualityDimension .
+
+ex:ex14_DataTransformation a lineage:DataTransformation ;
+    rdfs:label "Example Data Transformation"@en ;
+    rdfs:comment "Example instance of lineage:DataTransformation."@en ;
+    lineage:hasTarget ex:ex20_Table .
+
+ex:ex17_Metric a ns1:Metric ;
+    rdfs:label "Example Metric"@en ;
+    rdfs:comment "Example instance of bi:Metric."@en ;
+    ns1:aggregation ex:ex23_Aggregation ;
+    ns1:hasDefinition ex:ex21_MetricDefinition ;
+    ns1:measures ex:ex22_Attribute .
+
+ex:ex18_KnowledgeObject a ns3:KnowledgeObject ;
+    rdfs:label "Example Knowledge Object"@en ;
+    rdfs:comment "Example instance of core:KnowledgeObject."@en ;
+    lineage:dependsOnData ex:ex18_KnowledgeObject ;
+    lineage:derivedFromData ex:ex19_Entity ;
+    lineage:measuredBy ex:ex12_DataQualityMetric .
+
+ex:ex19_Entity a ns2:Entity ;
+    rdfs:label "Example Entity"@en ;
+    rdfs:comment "Example instance of data:Entity."@en ;
+    ns3:name "example"^^xsd:string ;
+    ns2:hasAttribute ex:ex22_Attribute ;
+    lineage:hasQualityRule ex:ex13_DataQualityRule ;
+    lineage:validatedBy ex:ex13_DataQualityRule .
+
+ex:ex21_MetricDefinition a ns1:MetricDefinition ;
+    rdfs:label "Example Metric Definition"@en ;
+    rdfs:comment "Example instance of bi:MetricDefinition."@en .
+
+ex:ex23_Aggregation a ns1:Aggregation ;
+    rdfs:label "Example Aggregation"@en ;
+    rdfs:comment "Example instance of bi:Aggregation."@en .
+
+ex:ex2_DataAnomaly a lineage:DataAnomaly ;
+    rdfs:label "Example Data Anomaly"@en ;
+    rdfs:comment "Example instance of lineage:DataAnomaly."@en .
+
+ex:ex8_DataLineageNode a lineage:DataLineageNode ;
+    rdfs:label "Example Data Lineage Node"@en ;
+    rdfs:comment "Example instance of lineage:DataLineageNode."@en ;
+    lineage:freshness "PT1H"^^xsd:duration ;
+    lineage:hasSource ex:ex20_Table ;
+    lineage:transformedBy ex:ex14_DataTransformation .
+
+ex:ex9_DataQualityAssessment a lineage:DataQualityAssessment ;
+    rdfs:label "Example Data Quality Assessment"@en ;
+    rdfs:comment "Example instance of lineage:DataQualityAssessment."@en ;
+    lineage:containsAnomaly ex:ex2_DataAnomaly ;
+    lineage:measuredValue 0.5 .
+
+ex:ex13_DataQualityRule a lineage:DataQualityRule ;
+    rdfs:label "Example Data Quality Rule"@en ;
+    rdfs:comment "Example instance of lineage:DataQualityRule."@en ;
+    lineage:qualityThreshold 0.5 .
+
+ex:ex20_Table a ns2:Table ;
+    rdfs:label "Example Table"@en ;
+    rdfs:comment "Example instance of data:Table."@en .
+
+ex:ex22_Attribute a ns2:Attribute ;
+    rdfs:label "Example Attribute"@en ;
+    rdfs:comment "Example instance of data:Attribute."@en .
+

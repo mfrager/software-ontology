@@ -1,0 +1,350 @@
+@prefix ex: <https://schema.example.org/examples/test#> .
+@prefix ns1: <https://schema.example.org/se/requirement#> .
+@prefix ns2: <https://schema.example.org/se/auth#> .
+@prefix ns3: <https://schema.example.org/se/interaction#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix test: <https://schema.example.org/se/test#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:ex11_FuzzTest a test:FuzzTest ;
+    rdfs:label "Example Fuzz Test"@en ;
+    rdfs:comment "Example instance of test:FuzzTest."@en .
+
+ex:ex12_IntegrationTest a test:IntegrationTest ;
+    rdfs:label "Example Integration Test"@en ;
+    rdfs:comment "Example instance of test:IntegrationTest."@en .
+
+ex:ex13_InteractionReplay a test:InteractionReplay ;
+    rdfs:label "Example Interaction Replay"@en ;
+    rdfs:comment "Example instance of test:InteractionReplay."@en ;
+    test:replaysInteraction ex:ex58_InteractionPattern .
+
+ex:ex15_MigrationTest a test:MigrationTest ;
+    rdfs:label "Example Migration Test"@en ;
+    rdfs:comment "Example instance of test:MigrationTest."@en .
+
+ex:ex16_Mock a test:Mock ;
+    rdfs:label "Example Mock"@en ;
+    rdfs:comment "Example instance of test:Mock."@en .
+
+ex:ex17_MutationTest a test:MutationTest ;
+    rdfs:label "Example Mutation Test"@en ;
+    rdfs:comment "Example instance of test:MutationTest."@en .
+
+ex:ex18_PerformanceTest a test:PerformanceTest ;
+    rdfs:label "Example Performance Test"@en ;
+    rdfs:comment "Example instance of test:PerformanceTest."@en .
+
+ex:ex19_PropertyBasedTest a test:PropertyBasedTest ;
+    rdfs:label "Example Property Based Test"@en ;
+    rdfs:comment "Example instance of test:PropertyBasedTest."@en ;
+    test:generatedByProperty ex:ex20_PropertyGenerator .
+
+ex:ex1_AccessibilityTest a test:AccessibilityTest ;
+    rdfs:label "Example Accessibility Test"@en ;
+    rdfs:comment "Example instance of test:AccessibilityTest."@en .
+
+ex:ex22_RecoveryTest a test:RecoveryTest ;
+    rdfs:label "Example Recovery Test"@en ;
+    rdfs:comment "Example instance of test:RecoveryTest."@en .
+
+ex:ex25_ResponsiveTest a test:ResponsiveTest ;
+    rdfs:label "Example Responsive Test"@en ;
+    rdfs:comment "Example instance of test:ResponsiveTest."@en .
+
+ex:ex27_SecurityTest a test:SecurityTest ;
+    rdfs:label "Example Security Test"@en ;
+    rdfs:comment "Example instance of test:SecurityTest."@en .
+
+ex:ex28_SimulationRun a test:SimulationRun ;
+    rdfs:label "Example Simulation Run"@en ;
+    rdfs:comment "Example instance of test:SimulationRun."@en ;
+    test:simulationOf ex:ex57_Artifact .
+
+ex:ex29_Spy a test:Spy ;
+    rdfs:label "Example Spy"@en ;
+    rdfs:comment "Example instance of test:Spy."@en .
+
+ex:ex30_Stub a test:Stub ;
+    rdfs:label "Example Stub"@en ;
+    rdfs:comment "Example instance of test:Stub."@en .
+
+ex:ex31_Test a test:Test ;
+    rdfs:label "Example Test"@en ;
+    rdfs:comment "Example instance of test:Test."@en ;
+    test:testsArtifact ex:ex57_Artifact ;
+    test:testsContract ex:ex59_Contract ;
+    test:testsInvariant ex:ex60_Invariant ;
+    test:testsRequirement ex:ex62_Requirement .
+
+ex:ex38_TestImpactAnalysis a test:TestImpactAnalysis ;
+    rdfs:label "Example Test Impact Analysis"@en ;
+    rdfs:comment "Example instance of test:TestImpactAnalysis."@en ;
+    test:impactAnalyzes ex:ex57_Artifact ;
+    test:impactedTest ex:ex32_TestCase .
+
+ex:ex3_ColorViolation a test:ColorViolation ;
+    rdfs:label "Example Color Violation"@en ;
+    rdfs:comment "Example instance of test:ColorViolation."@en .
+
+ex:ex41_TestRun a test:TestRun ;
+    rdfs:label "Example Test Run"@en ;
+    rdfs:comment "Example instance of test:TestRun."@en ;
+    test:environment ex:ex36_TestEnvironment ;
+    test:executionDuration "PT1H"^^xsd:duration ;
+    test:hasResult ex:ex40_TestResult ;
+    test:testImplementationVersion ex:ex52_Version ;
+    test:timestamp "2026-01-01T00:00:00+00:00"^^xsd:dateTime .
+
+ex:ex44_TestSuite a test:TestSuite ;
+    rdfs:label "Example Test Suite"@en ;
+    rdfs:comment "Example instance of test:TestSuite."@en ;
+    test:containsTest ex:ex32_TestCase ;
+    test:hasSelectionRule ex:ex42_TestSelectionRule ;
+    test:includesTest ex:ex32_TestCase .
+
+ex:ex46_TypographyViolation a test:TypographyViolation ;
+    rdfs:label "Example Typography Violation"@en ;
+    rdfs:comment "Example instance of test:TypographyViolation."@en .
+
+ex:ex4_ConcurrencyTest a test:ConcurrencyTest ;
+    rdfs:label "Example Concurrency Test"@en ;
+    rdfs:comment "Example instance of test:ConcurrencyTest."@en .
+
+ex:ex50_VisualRegressionTest a test:VisualRegressionTest ;
+    rdfs:label "Example Visual Regression Test"@en ;
+    rdfs:comment "Example instance of test:VisualRegressionTest."@en ;
+    test:hasViolation ex:ex14_LayoutViolation .
+
+ex:ex51_VisualSnapshot a test:VisualSnapshot ;
+    rdfs:label "Example Visual Snapshot"@en ;
+    rdfs:comment "Example instance of test:VisualSnapshot."@en ;
+    test:comparedToReference ex:ex23_ReferenceImage ;
+    test:hasVisualDifference ex:ex49_VisualDifference ;
+    test:snapshotOf ex:ex24_RenderedPage .
+
+ex:ex5_ContractTest a test:ContractTest ;
+    rdfs:label "Example Contract Test"@en ;
+    rdfs:comment "Example instance of test:ContractTest."@en .
+
+ex:ex7_EndToEndTest a test:EndToEndTest ;
+    rdfs:label "Example End To End Test"@en ;
+    rdfs:comment "Example instance of test:EndToEndTest."@en .
+
+ex:ex8_EvidenceRecord a test:EvidenceRecord ;
+    rdfs:label "Example Evidence Record"@en ;
+    rdfs:comment "Example instance of test:EvidenceRecord."@en ;
+    test:actualOutcome "Example text"@en ;
+    test:artifactVersion ex:ex52_Version ;
+    test:testedConfiguration ex:ex45_TestedConfiguration ;
+    test:timestamp "2026-01-01T00:00:00+00:00"^^xsd:dateTime .
+
+ex:ex9_Fake a test:Fake ;
+    rdfs:label "Example Fake"@en ;
+    rdfs:comment "Example instance of test:Fake."@en .
+
+ex:ex10_FlakyTestRecord a test:FlakyTestRecord ;
+    rdfs:label "Example Flaky Test Record"@en ;
+    rdfs:comment "Example instance of test:FlakyTestRecord."@en ;
+    test:flakyRate 0.5 .
+
+ex:ex14_LayoutViolation a test:LayoutViolation ;
+    rdfs:label "Example Layout Violation"@en ;
+    rdfs:comment "Example instance of test:LayoutViolation."@en .
+
+ex:ex20_PropertyGenerator a test:PropertyGenerator ;
+    rdfs:label "Example Property Generator"@en ;
+    rdfs:comment "Example instance of test:PropertyGenerator."@en .
+
+ex:ex21_QuarantineRule a test:QuarantineRule ;
+    rdfs:label "Example Quarantine Rule"@en ;
+    rdfs:comment "Example instance of test:QuarantineRule."@en .
+
+ex:ex23_ReferenceImage a test:ReferenceImage ;
+    rdfs:label "Example Reference Image"@en ;
+    rdfs:comment "Example instance of test:ReferenceImage."@en .
+
+ex:ex24_RenderedPage a test:RenderedPage ;
+    rdfs:label "Example Rendered Page"@en ;
+    rdfs:comment "Example instance of test:RenderedPage."@en .
+
+ex:ex26_ResultStatus a test:ResultStatus ;
+    rdfs:label "Example Result Status"@en ;
+    rdfs:comment "Example instance of test:ResultStatus."@en .
+
+ex:ex2_Assertion a test:Assertion ;
+    rdfs:label "Example Assertion"@en ;
+    rdfs:comment "Example instance of test:Assertion."@en .
+
+ex:ex33_TestCoverage a test:TestCoverage ;
+    rdfs:label "Example Test Coverage"@en ;
+    rdfs:comment "Example instance of test:TestCoverage."@en ;
+    test:coverage ex:ex33_TestCoverage ;
+    test:coverageTarget ex:ex53_Symbol ;
+    test:coverageValue 0.5 ;
+    test:hasCoverageKind ex:ex6_CoverageKind .
+
+ex:ex34_TestData a test:TestData ;
+    rdfs:label "Example Test Data"@en ;
+    rdfs:comment "Example instance of test:TestData."@en .
+
+ex:ex35_TestDouble a test:TestDouble ;
+    rdfs:label "Example Test Double"@en ;
+    rdfs:comment "Example instance of test:TestDouble."@en ;
+    test:doubleFor ex:ex54_Interface ;
+    test:doubleKind ex:ex55_Concept .
+
+ex:ex36_TestEnvironment a test:TestEnvironment ;
+    rdfs:label "Example Test Environment"@en ;
+    rdfs:comment "Example instance of test:TestEnvironment."@en .
+
+ex:ex37_TestFixture a test:TestFixture ;
+    rdfs:label "Example Test Fixture"@en ;
+    rdfs:comment "Example instance of test:TestFixture."@en .
+
+ex:ex39_TestOracle a test:TestOracle ;
+    rdfs:label "Example Test Oracle"@en ;
+    rdfs:comment "Example instance of test:TestOracle."@en .
+
+ex:ex40_TestResult a test:TestResult ;
+    rdfs:label "Example Test Result"@en ;
+    rdfs:comment "Example instance of test:TestResult."@en ;
+    test:evidence ex:ex47_VerificationEvidence ;
+    test:failed true ;
+    test:hasActualResult "example"^^xsd:string ;
+    test:passed true ;
+    test:resultOf ex:ex32_TestCase ;
+    test:resultStatus ex:ex26_ResultStatus ;
+    test:skipped true .
+
+ex:ex42_TestSelectionRule a test:TestSelectionRule ;
+    rdfs:label "Example Test Selection Rule"@en ;
+    rdfs:comment "Example instance of test:TestSelectionRule."@en ;
+    test:selectsTest ex:ex32_TestCase .
+
+ex:ex43_TestSpecification a test:TestSpecification ;
+    rdfs:label "Example Test Specification"@en ;
+    rdfs:comment "Example instance of test:TestSpecification."@en .
+
+ex:ex48_VerificationMethod a test:VerificationMethod ;
+    rdfs:label "Example Verification Method"@en ;
+    rdfs:comment "Example instance of test:VerificationMethod."@en .
+
+ex:ex49_VisualDifference a test:VisualDifference ;
+    rdfs:label "Example Visual Difference"@en ;
+    rdfs:comment "Example instance of test:VisualDifference."@en .
+
+ex:ex53_Symbol a <https://schema.example.org/se/code#Symbol> ;
+    rdfs:label "Example Symbol"@en ;
+    rdfs:comment "Example instance of code:Symbol."@en .
+
+ex:ex54_Interface a <https://schema.example.org/se/core#Interface> ;
+    rdfs:label "Example Interface"@en ;
+    rdfs:comment "Example instance of core:Interface."@en .
+
+ex:ex55_Concept a skos:Concept ;
+    rdfs:label "Example Concept"@en ;
+    rdfs:comment "Example instance of skos:Concept."@en .
+
+ex:ex56_KnowledgeObject a <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:label "Example Knowledge Object"@en ;
+    rdfs:comment "Example instance of core:KnowledgeObject."@en ;
+    test:verifiedBy ex:ex47_VerificationEvidence .
+
+ex:ex59_Contract a <https://schema.example.org/se/core#Contract> ;
+    rdfs:label "Example Contract"@en ;
+    rdfs:comment "Example instance of core:Contract."@en .
+
+ex:ex61_Policy a ns2:Policy ;
+    rdfs:label "Example Policy"@en ;
+    rdfs:comment "Example instance of auth:Policy."@en ;
+    ns2:appliesTo ex:ex65_Resource ;
+    ns2:requiresCondition ex:ex67_Condition ;
+    ns2:requiresPermission ex:ex66_Permission .
+
+ex:ex62_Requirement a ns1:Requirement ;
+    rdfs:label "Example Requirement"@en ;
+    rdfs:comment "Example instance of requirement:Requirement."@en ;
+    ns1:hasAcceptanceCriterion ex:ex68_AcceptanceCriterion ;
+    ns1:verificationMethod ex:ex48_VerificationMethod .
+
+ex:ex64_Transition a ns3:Transition ;
+    rdfs:label "Example Transition"@en ;
+    rdfs:comment "Example instance of interaction:Transition."@en .
+
+ex:ex65_Resource a ns2:Resource ;
+    rdfs:label "Example Resource"@en ;
+    rdfs:comment "Example instance of auth:Resource."@en .
+
+ex:ex66_Permission a ns2:Permission ;
+    rdfs:label "Example Permission"@en ;
+    rdfs:comment "Example instance of auth:Permission."@en .
+
+ex:ex67_Condition a ns2:Condition ;
+    rdfs:label "Example Condition"@en ;
+    rdfs:comment "Example instance of auth:Condition."@en .
+
+ex:ex68_AcceptanceCriterion a ns1:AcceptanceCriterion ;
+    rdfs:label "Example Acceptance Criterion"@en ;
+    rdfs:comment "Example instance of requirement:AcceptanceCriterion."@en .
+
+ex:ex6_CoverageKind a test:CoverageKind ;
+    rdfs:label "Example Coverage Kind"@en ;
+    rdfs:comment "Example instance of test:CoverageKind."@en .
+
+ex:ex45_TestedConfiguration a test:TestedConfiguration ;
+    rdfs:label "Example Tested Configuration"@en ;
+    rdfs:comment "Example instance of test:TestedConfiguration."@en .
+
+ex:ex47_VerificationEvidence a test:VerificationEvidence ;
+    rdfs:label "Example Verification Evidence"@en ;
+    rdfs:comment "Example instance of test:VerificationEvidence."@en ;
+    test:actualOutcome "Example text"@en ;
+    test:artifactVersion ex:ex52_Version ;
+    test:evidenceFor ex:ex56_KnowledgeObject ;
+    test:expectedBehavior "Example text"@en ;
+    test:inputCondition "Example text"@en ;
+    test:knownLimitation "Example text"@en ;
+    test:testedConfiguration ex:ex45_TestedConfiguration ;
+    test:timestamp "2026-01-01T00:00:00+00:00"^^xsd:dateTime .
+
+ex:ex58_InteractionPattern a ns3:InteractionPattern ;
+    rdfs:label "Example Interaction Pattern"@en ;
+    rdfs:comment "Example instance of interaction:InteractionPattern."@en ;
+    ns3:hasInitialState ex:ex63_State ;
+    ns3:hasState ex:ex63_State ;
+    ns3:hasTransition ex:ex64_Transition .
+
+ex:ex60_Invariant a <https://schema.example.org/se/core#Invariant> ;
+    rdfs:label "Example Invariant"@en ;
+    rdfs:comment "Example instance of core:Invariant."@en .
+
+ex:ex63_State a ns3:State ;
+    rdfs:label "Example State"@en ;
+    rdfs:comment "Example instance of interaction:State."@en .
+
+ex:ex52_Version a <https://schema.example.org/se/core#Version> ;
+    rdfs:label "Example Version"@en ;
+    rdfs:comment "Example instance of core:Version."@en .
+
+ex:ex57_Artifact a <https://schema.example.org/se/core#Artifact> ;
+    rdfs:label "Example Artifact"@en ;
+    rdfs:comment "Example instance of core:Artifact."@en .
+
+ex:ex32_TestCase a test:TestCase ;
+    rdfs:label "Example Test Case"@en ;
+    rdfs:comment "Example instance of test:TestCase."@en ;
+    test:hasAssertion ex:ex2_Assertion ;
+    test:hasExpectedResult "example"^^xsd:string ;
+    test:hasFlakyRecord ex:ex10_FlakyTestRecord ;
+    test:oracle ex:ex39_TestOracle ;
+    test:quarantinedBy ex:ex21_QuarantineRule ;
+    test:testsInteraction ex:ex58_InteractionPattern ;
+    test:testsPolicy ex:ex61_Policy ;
+    test:testsProperty ex:ex60_Invariant ;
+    test:usesData ex:ex34_TestData ;
+    test:usesFixture ex:ex37_TestFixture ;
+    test:usesTestDouble ex:ex35_TestDouble ;
+    test:verifiesTest ex:ex43_TestSpecification .
+

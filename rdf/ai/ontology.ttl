@@ -1,0 +1,20 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://schema.example.org/se/ai> a owl:Ontology ;
+    rdfs:label "AI and model engineering"@en ;
+    dct:description "Model model-backed features, prompts, inference, evaluation, and AI safety in the library."@en ;
+    dct:title "AI and model engineering"@en ;
+    rdfs:comment "Model model-backed features, prompts, inference, evaluation, and AI safety in the library."@en ;
+    owl:imports <https://schema.example.org/se/agent>,
+        <https://schema.example.org/se/context>,
+        <https://schema.example.org/se/core>,
+        <https://schema.example.org/se/documentation>,
+        <https://schema.example.org/se/evolution>,
+        <https://schema.example.org/se/quality>,
+        <https://schema.example.org/se/source>,
+        <https://schema.example.org/se/test> ;
+    owl:versionIRI <https://schema.example.org/se/ai/1.0.0> ;
+    owl:versionInfo "1.0.0" .
+

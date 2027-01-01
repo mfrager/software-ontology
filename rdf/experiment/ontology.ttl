@@ -1,0 +1,16 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://schema.example.org/se/experiment> a owl:Ontology ;
+    rdfs:label "Experimentation and variability"@en ;
+    dct:description "Model feature flags, rollouts, experiments, and product-line variability."@en ;
+    dct:title "Experimentation and variability"@en ;
+    rdfs:comment "Model feature flags, rollouts, experiments, and product-line variability."@en ;
+    owl:imports <https://schema.example.org/se/auth>,
+        <https://schema.example.org/se/bi>,
+        <https://schema.example.org/se/core>,
+        <https://schema.example.org/se/tenancy> ;
+    owl:versionIRI <https://schema.example.org/se/experiment/1.0.0> ;
+    owl:versionInfo "1.0.0" .
+

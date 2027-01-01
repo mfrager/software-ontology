@@ -1,0 +1,13 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/tenancy#> .
+@prefix tenancy: <https://schema.example.org/se/tenancy#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:quotaLimitPropertyShape a sh:NodeShape ;
+    rdfs:label "Quota Limit property shape"@en ;
+    rdfs:comment "Checks values of tenancy:quotaLimit. Quota value."@en ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:path tenancy:quotaLimit ] ;
+    sh:targetSubjectsOf tenancy:quotaLimit .
+

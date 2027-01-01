@@ -1,0 +1,151 @@
+@prefix domain: <https://schema.example.org/se/domain#> .
+@prefix ex: <https://schema.example.org/examples/domain#> .
+@prefix ns1: <https://schema.example.org/se/bi#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+ex:ex10_BusinessMetric a domain:BusinessMetric ;
+    rdfs:label "Example Business Metric"@en ;
+    rdfs:comment "Example instance of domain:BusinessMetric."@en .
+
+ex:ex12_BusinessObjective a domain:BusinessObjective ;
+    rdfs:label "Example Business Objective"@en ;
+    rdfs:comment "Example instance of domain:BusinessObjective."@en ;
+    domain:measuredBy ex:ex28_Metric .
+
+ex:ex14_BusinessPolicy a domain:BusinessPolicy ;
+    rdfs:label "Example Business Policy"@en ;
+    rdfs:comment "Example instance of domain:BusinessPolicy."@en ;
+    domain:governs ex:ex26_KnowledgeObject .
+
+ex:ex16_BusinessRelationship a domain:BusinessRelationship ;
+    rdfs:label "Example Business Relationship"@en ;
+    rdfs:comment "Example instance of domain:BusinessRelationship."@en .
+
+ex:ex17_BusinessRole a domain:BusinessRole ;
+    rdfs:label "Example Business Role"@en ;
+    rdfs:comment "Example instance of domain:BusinessRole."@en .
+
+ex:ex18_BusinessRule a domain:BusinessRule ;
+    rdfs:label "Example Business Rule"@en ;
+    rdfs:comment "Example instance of domain:BusinessRule."@en .
+
+ex:ex19_BusinessScenario a domain:BusinessScenario ;
+    rdfs:label "Example Business Scenario"@en ;
+    rdfs:comment "Example instance of domain:BusinessScenario."@en .
+
+ex:ex1_BusinessActor a domain:BusinessActor ;
+    rdfs:label "Example Business Actor"@en ;
+    rdfs:comment "Example instance of domain:BusinessActor."@en ;
+    domain:participatesInProcess ex:ex15_BusinessProcess .
+
+ex:ex21_BusinessTerm a domain:BusinessTerm ;
+    rdfs:label "Example Business Term"@en ;
+    rdfs:comment "Example instance of domain:BusinessTerm."@en .
+
+ex:ex22_BusinessTransaction a domain:BusinessTransaction ;
+    rdfs:label "Example Business Transaction"@en ;
+    rdfs:comment "Example instance of domain:BusinessTransaction."@en .
+
+ex:ex23_BusinessTransition a domain:BusinessTransition ;
+    rdfs:label "Example Business Transition"@en ;
+    rdfs:comment "Example instance of domain:BusinessTransition."@en .
+
+ex:ex24_Stakeholder a domain:Stakeholder ;
+    rdfs:label "Example Stakeholder"@en ;
+    rdfs:comment "Example instance of domain:Stakeholder."@en .
+
+ex:ex29_Artifact a <https://schema.example.org/se/core#Artifact> ;
+    rdfs:label "Example Artifact"@en ;
+    rdfs:comment "Example instance of core:Artifact."@en ;
+    domain:realizesCapability ex:ex2_BusinessCapability .
+
+ex:ex3_BusinessDomain a domain:BusinessDomain ;
+    rdfs:label "Example Business Domain"@en ;
+    rdfs:comment "Example instance of domain:BusinessDomain."@en ;
+    domain:containsCapability ex:ex2_BusinessCapability ;
+    domain:containsDomain ex:ex25_Subdomain .
+
+ex:ex5_BusinessEvent a domain:BusinessEvent ;
+    rdfs:label "Example Business Event"@en ;
+    rdfs:comment "Example instance of domain:BusinessEvent."@en ;
+    domain:changesStateOf ex:ex4_BusinessEntity ;
+    domain:triggers ex:ex15_BusinessProcess .
+
+ex:ex6_BusinessException a domain:BusinessException ;
+    rdfs:label "Example Business Exception"@en ;
+    rdfs:comment "Example instance of domain:BusinessException."@en .
+
+ex:ex7_BusinessFunction a domain:BusinessFunction ;
+    rdfs:label "Example Business Function"@en ;
+    rdfs:comment "Example instance of domain:BusinessFunction."@en .
+
+ex:ex8_BusinessInvariant a domain:BusinessInvariant ;
+    rdfs:label "Example Business Invariant"@en ;
+    rdfs:comment "Example instance of domain:BusinessInvariant."@en .
+
+ex:ex11_BusinessObject a domain:BusinessObject ;
+    rdfs:label "Example Business Object"@en ;
+    rdfs:comment "Example instance of domain:BusinessObject."@en .
+
+ex:ex13_BusinessOutcome a domain:BusinessOutcome ;
+    rdfs:label "Example Business Outcome"@en ;
+    rdfs:comment "Example instance of domain:BusinessOutcome."@en .
+
+ex:ex20_BusinessState a domain:BusinessState ;
+    rdfs:label "Example Business State"@en ;
+    rdfs:comment "Example instance of domain:BusinessState."@en .
+
+ex:ex25_Subdomain a domain:Subdomain ;
+    rdfs:label "Example Subdomain"@en ;
+    rdfs:comment "Example instance of domain:Subdomain."@en .
+
+ex:ex26_KnowledgeObject a <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:label "Example Knowledge Object"@en ;
+    rdfs:comment "Example instance of core:KnowledgeObject."@en .
+
+ex:ex27_Transition a <https://schema.example.org/se/data#Transition> ;
+    rdfs:label "Example Transition"@en ;
+    rdfs:comment "Example instance of data:Transition."@en .
+
+ex:ex28_Metric a ns1:Metric ;
+    rdfs:label "Example Metric"@en ;
+    rdfs:comment "Example instance of bi:Metric."@en ;
+    ns1:aggregation ex:ex32_Aggregation ;
+    ns1:hasDefinition ex:ex30_MetricDefinition ;
+    ns1:measures ex:ex31_Attribute .
+
+ex:ex30_MetricDefinition a ns1:MetricDefinition ;
+    rdfs:label "Example Metric Definition"@en ;
+    rdfs:comment "Example instance of bi:MetricDefinition."@en .
+
+ex:ex31_Attribute a <https://schema.example.org/se/data#Attribute> ;
+    rdfs:label "Example Attribute"@en ;
+    rdfs:comment "Example instance of data:Attribute."@en .
+
+ex:ex32_Aggregation a ns1:Aggregation ;
+    rdfs:label "Example Aggregation"@en ;
+    rdfs:comment "Example instance of bi:Aggregation."@en .
+
+ex:ex4_BusinessEntity a domain:BusinessEntity ;
+    rdfs:label "Example Business Entity"@en ;
+    rdfs:comment "Example instance of domain:BusinessEntity."@en ;
+    domain:hasLifecycle ex:ex9_BusinessLifecycle ;
+    domain:ownsBusinessObject ex:ex11_BusinessObject .
+
+ex:ex9_BusinessLifecycle a domain:BusinessLifecycle ;
+    rdfs:label "Example Business Lifecycle"@en ;
+    rdfs:comment "Example instance of domain:BusinessLifecycle."@en ;
+    domain:hasState ex:ex20_BusinessState ;
+    domain:hasTransition ex:ex27_Transition .
+
+ex:ex15_BusinessProcess a domain:BusinessProcess ;
+    rdfs:label "Example Business Process"@en ;
+    rdfs:comment "Example instance of domain:BusinessProcess."@en ;
+    domain:producesOutcome ex:ex13_BusinessOutcome .
+
+ex:ex2_BusinessCapability a domain:BusinessCapability ;
+    rdfs:label "Example Business Capability"@en ;
+    rdfs:comment "Example instance of domain:BusinessCapability."@en ;
+    domain:dependsOnCapability ex:ex2_BusinessCapability ;
+    domain:supportsProcess ex:ex15_BusinessProcess .
+

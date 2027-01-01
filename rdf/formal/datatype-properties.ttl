@@ -1,0 +1,19 @@
+@prefix formal: <https://schema.example.org/se/formal#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+formal:isLivenessProperty a owl:DatatypeProperty ;
+    rdfs:label "Is Liveness Property"@en ;
+    rdfs:comment "Liveness flag."@en ;
+    rdfs:domain formal:TemporalProperty ;
+    rdfs:isDefinedBy <https://schema.example.org/se/formal> ;
+    rdfs:range xsd:boolean .
+
+formal:isSafetyProperty a owl:DatatypeProperty ;
+    rdfs:label "Is Safety Property"@en ;
+    rdfs:comment "Safety flag."@en ;
+    rdfs:domain formal:TemporalProperty ;
+    rdfs:isDefinedBy <https://schema.example.org/se/formal> ;
+    rdfs:range xsd:boolean .
+

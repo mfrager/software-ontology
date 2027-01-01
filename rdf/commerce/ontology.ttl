@@ -1,0 +1,17 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://schema.example.org/se/commerce> a owl:Ontology ;
+    rdfs:label "Commerce and entitlements"@en ;
+    dct:description "Model products, plans, prices, subscriptions, entitlements, metering, invoices, payments, refunds, and tax rules."@en ;
+    dct:title "Commerce and entitlements"@en ;
+    rdfs:comment "Model products, plans, prices, subscriptions, entitlements, metering, invoices, payments, refunds, and tax rules."@en ;
+    owl:imports <https://schema.example.org/se/auth>,
+        <https://schema.example.org/se/core>,
+        <https://schema.example.org/se/experiment>,
+        <https://schema.example.org/se/measure>,
+        <https://schema.example.org/se/tenancy> ;
+    owl:versionIRI <https://schema.example.org/se/commerce/1.0.0> ;
+    owl:versionInfo "1.0.0" .
+

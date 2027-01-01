@@ -1,0 +1,69 @@
+@prefix performance: <https://schema.example.org/se/performance#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/performance#> .
+
+shape:hasBaselinePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Baseline property shape"@en ;
+    rdfs:comment "Checks values of performance:hasBaseline. Baseline."@en ;
+    sh:property [ sh:class performance:PerformanceBaseline ;
+            sh:path performance:hasBaseline ] ;
+    sh:targetSubjectsOf performance:hasBaseline .
+
+shape:hasCapacityPlanPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Capacity Plan property shape"@en ;
+    rdfs:comment "Checks values of performance:hasCapacityPlan. Capacity plan."@en ;
+    sh:property [ sh:class performance:CapacityPlan ;
+            sh:path performance:hasCapacityPlan ] ;
+    sh:targetSubjectsOf performance:hasCapacityPlan .
+
+shape:hasResourceUtilizationPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Resource Utilization property shape"@en ;
+    rdfs:comment "Checks values of performance:hasResourceUtilization. Resource utilization."@en ;
+    sh:property [ sh:class performance:ResourceUtilization ;
+            sh:path performance:hasResourceUtilization ] ;
+    sh:targetSubjectsOf performance:hasResourceUtilization .
+
+shape:hasWorkloadModelPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Workload Model property shape"@en ;
+    rdfs:comment "Checks values of performance:hasWorkloadModel. Workload model."@en ;
+    sh:property [ sh:class performance:WorkloadModel ;
+            sh:path performance:hasWorkloadModel ] ;
+    sh:targetSubjectsOf performance:hasWorkloadModel .
+
+shape:identifiedBottleneckPropertyShape a sh:NodeShape ;
+    rdfs:label "Identified Bottleneck property shape"@en ;
+    rdfs:comment "Checks values of performance:identifiedBottleneck. Bottleneck."@en ;
+    sh:property [ sh:class performance:Bottleneck ;
+            sh:path performance:identifiedBottleneck ] ;
+    sh:targetSubjectsOf performance:identifiedBottleneck .
+
+shape:measuredByBenchmarkPropertyShape a sh:NodeShape ;
+    rdfs:label "Measured By Benchmark property shape"@en ;
+    rdfs:comment "Checks values of performance:measuredByBenchmark. Benchmark."@en ;
+    sh:property [ sh:class performance:Benchmark ;
+            sh:path performance:measuredByBenchmark ] ;
+    sh:targetSubjectsOf performance:measuredByBenchmark .
+
+shape:modelsWorkloadPropertyShape a sh:NodeShape ;
+    rdfs:label "Models Workload property shape"@en ;
+    rdfs:comment "Checks values of performance:modelsWorkload. Modeled workload."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/requirement#Requirement> ] [ sh:class <https://schema.example.org/se/architecture#System> ] ) ;
+            sh:path performance:modelsWorkload ] ;
+    sh:targetSubjectsOf performance:modelsWorkload .
+
+shape:setsBudgetPropertyShape a sh:NodeShape ;
+    rdfs:label "Sets Budget property shape"@en ;
+    rdfs:comment "Checks values of performance:setsBudget. Target operation."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/api#Operation> ] [ sh:class <https://schema.example.org/se/ui#View> ] [ sh:class <https://schema.example.org/se/runtime#RuntimeService> ] ) ;
+            sh:path performance:setsBudget ] ;
+    sh:targetSubjectsOf performance:setsBudget .
+
+shape:utilizationResourcePropertyShape a sh:NodeShape ;
+    rdfs:label "Utilization Resource property shape"@en ;
+    rdfs:comment "Checks values of performance:utilizationResource. Resource measured."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/deploy#InfrastructureResource> ] [ sh:class <https://schema.example.org/se/core#Capability> ] ) ;
+            sh:path performance:utilizationResource ] ;
+    sh:targetSubjectsOf performance:utilizationResource .
+

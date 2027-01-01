@@ -1,0 +1,105 @@
+@prefix form: <https://schema.example.org/se/form#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+form:fieldFor a owl:ObjectProperty ;
+    rdfs:label "Field For"@en ;
+    rdfs:comment "Bound data field."@en ;
+    rdfs:domain form:FormField ;
+    rdfs:isDefinedBy <https://schema.example.org/se/form> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/data#Attribute> ;
+            rdf:rest ( <https://schema.example.org/se/contract#SchemaProperty> <https://schema.example.org/se/core#Parameter> ) ] .
+
+form:hasAttachment a owl:ObjectProperty ;
+    rdfs:label "Has Attachment"@en ;
+    rdfs:comment "Attachment."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first form:Submission ;
+            rdf:rest ( form:FormDraft ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/form> ;
+    rdfs:range form:Attachment .
+
+form:hasConditionalVisibility a owl:ObjectProperty ;
+    rdfs:label "Has Conditional Visibility"@en ;
+    rdfs:comment "Visibility rule."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first form:FormField ;
+            rdf:rest ( form:FormSection ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/form> ;
+    rdfs:range form:ConditionalVisibility .
+
+form:hasDraft a owl:ObjectProperty ;
+    rdfs:label "Has Draft"@en ;
+    rdfs:comment "Draft."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first form:FormDefinition ;
+            rdf:rest ( <https://schema.example.org/se/auth#Principal> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/form> ;
+    rdfs:range form:FormDraft .
+
+form:hasField a owl:ObjectProperty ;
+    rdfs:label "Has Field"@en ;
+    rdfs:comment "Form field."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first form:FormDefinition ;
+            rdf:rest ( form:FormSection ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/form> ;
+    rdfs:range form:FormField .
+
+form:hasFormVersion a owl:ObjectProperty ;
+    rdfs:label "Has Form Version"@en ;
+    rdfs:comment "Version."@en ;
+    rdfs:domain form:FormDefinition ;
+    rdfs:isDefinedBy <https://schema.example.org/se/form> ;
+    rdfs:range form:FormVersion .
+
+form:hasSection a owl:ObjectProperty ;
+    rdfs:label "Has Section"@en ;
+    rdfs:comment "Form section."@en ;
+    rdfs:domain form:FormDefinition ;
+    rdfs:isDefinedBy <https://schema.example.org/se/form> ;
+    rdfs:range form:FormSection .
+
+form:hasValidation a owl:ObjectProperty ;
+    rdfs:label "Has Validation"@en ;
+    rdfs:comment "Field validation."@en ;
+    rdfs:domain form:FormField ;
+    rdfs:isDefinedBy <https://schema.example.org/se/form> ;
+    rdfs:range form:FieldValidation .
+
+form:submissionData a owl:ObjectProperty ;
+    rdfs:label "Submission Data"@en ;
+    rdfs:comment "Submitted data."@en ;
+    rdfs:domain form:Submission ;
+    rdfs:isDefinedBy <https://schema.example.org/se/form> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/data#Entity> ;
+            rdf:rest ( <https://schema.example.org/se/data#DataTransferObject> ) ] .
+
+form:submittedBy a owl:ObjectProperty ;
+    rdfs:label "Submitted By"@en ;
+    rdfs:comment "Submitter."@en ;
+    rdfs:domain form:Submission ;
+    rdfs:isDefinedBy <https://schema.example.org/se/form> ;
+    rdfs:range <https://schema.example.org/se/auth#Principal> .
+
+form:submittedForm a owl:ObjectProperty ;
+    rdfs:label "Submitted Form"@en ;
+    rdfs:comment "Submitted form."@en ;
+    rdfs:domain form:Submission ;
+    rdfs:isDefinedBy <https://schema.example.org/se/form> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first form:FormDefinition ;
+            rdf:rest ( form:FormVersion ) ] .
+
+form:visibilityCondition a owl:ObjectProperty ;
+    rdfs:label "Visibility Condition"@en ;
+    rdfs:comment "Condition."@en ;
+    rdfs:domain form:ConditionalVisibility ;
+    rdfs:isDefinedBy <https://schema.example.org/se/form> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/core#Constraint> ;
+            rdf:rest ( <https://schema.example.org/se/interaction#Guard> ) ] .
+

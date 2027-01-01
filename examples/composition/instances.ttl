@@ -1,0 +1,208 @@
+@prefix composition: <https://schema.example.org/se/composition#> .
+@prefix ex: <https://schema.example.org/examples/composition#> .
+@prefix ns1: <https://schema.example.org/se/contract#> .
+@prefix ns2: <https://schema.example.org/se/test#> .
+@prefix ns3: <https://schema.example.org/se/core#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:ex10_CompositionInstance a composition:CompositionInstance ;
+    rdfs:label "Example Composition Instance"@en ;
+    rdfs:comment "Example instance of composition:CompositionInstance."@en ;
+    ns3:verifiedBy ex:ex37_VerificationEvidence .
+
+ex:ex11_CompositionPlan a composition:CompositionPlan ;
+    rdfs:label "Example Composition Plan"@en ;
+    rdfs:comment "Example instance of composition:CompositionPlan."@en .
+
+ex:ex12_CompositionRecipe a composition:CompositionRecipe ;
+    rdfs:label "Example Composition Recipe"@en ;
+    rdfs:comment "Example instance of composition:CompositionRecipe."@en ;
+    composition:hasAlternative ex:ex27_KnowledgeObject ;
+    composition:hasRecipeStep ex:ex14_CompositionStep ;
+    composition:hasSlot ex:ex13_CompositionSlot ;
+    composition:producesArtifact ex:ex24_Artifact ;
+    composition:requiresArtifact ex:ex24_Artifact ;
+    composition:requiresVerification ex:ex31_TestSuite .
+
+ex:ex16_ConfigurationBinding a composition:ConfigurationBinding ;
+    rdfs:label "Example Configuration Binding"@en ;
+    rdfs:comment "Example instance of composition:ConfigurationBinding."@en .
+
+ex:ex18_Dependency a composition:Dependency ;
+    rdfs:label "Example Dependency"@en ;
+    rdfs:comment "Example instance of composition:Dependency."@en .
+
+ex:ex19_DependencyConstraint a composition:DependencyConstraint ;
+    rdfs:label "Example Dependency Constraint"@en ;
+    rdfs:comment "Example instance of composition:DependencyConstraint."@en .
+
+ex:ex20_InputPort a composition:InputPort ;
+    rdfs:label "Example Input Port"@en ;
+    rdfs:comment "Example instance of composition:InputPort."@en .
+
+ex:ex21_OutputPort a composition:OutputPort ;
+    rdfs:label "Example Output Port"@en ;
+    rdfs:comment "Example instance of composition:OutputPort."@en .
+
+ex:ex22_ResolutionStrategy a composition:ResolutionStrategy ;
+    rdfs:label "Example Resolution Strategy"@en ;
+    rdfs:comment "Example instance of composition:ResolutionStrategy."@en .
+
+ex:ex23_Substitution a composition:Substitution ;
+    rdfs:label "Example Substitution"@en ;
+    rdfs:comment "Example instance of composition:Substitution."@en ;
+    composition:substitutes ex:ex24_Artifact .
+
+ex:ex2_AlternativeImplementation a composition:AlternativeImplementation ;
+    rdfs:label "Example Alternative Implementation"@en ;
+    rdfs:comment "Example instance of composition:AlternativeImplementation."@en .
+
+ex:ex32_Dependency a ns3:Dependency ;
+    rdfs:label "Example Dependency"@en ;
+    rdfs:comment "Example instance of core:Dependency."@en ;
+    composition:resolvedBy ex:ex24_Artifact .
+
+ex:ex4_CapabilityRequirement a composition:CapabilityRequirement ;
+    rdfs:label "Example Capability Requirement"@en ;
+    rdfs:comment "Example instance of composition:CapabilityRequirement."@en .
+
+ex:ex5_CompatibilityAssessment a composition:CompatibilityAssessment ;
+    rdfs:label "Example Compatibility Assessment"@en ;
+    rdfs:comment "Example instance of composition:CompatibilityAssessment."@en .
+
+ex:ex6_CompatibilityRule a composition:CompatibilityRule ;
+    rdfs:label "Example Compatibility Rule"@en ;
+    rdfs:comment "Example instance of composition:CompatibilityRule."@en .
+
+ex:ex7_Composition a composition:Composition ;
+    rdfs:label "Example Composition"@en ;
+    rdfs:comment "Example instance of composition:Composition."@en ;
+    composition:conflictsWith ex:ex8_CompositionConflict ;
+    composition:hasBinding ex:ex3_Binding ;
+    composition:hasConnection ex:ex17_Connection ;
+    composition:hasValidation ex:ex15_CompositionValidation .
+
+ex:ex9_CompositionConstraint a composition:CompositionConstraint ;
+    rdfs:label "Example Composition Constraint"@en ;
+    rdfs:comment "Example instance of composition:CompositionConstraint."@en .
+
+ex:ex15_CompositionValidation a composition:CompositionValidation ;
+    rdfs:label "Example Composition Validation"@en ;
+    rdfs:comment "Example instance of composition:CompositionValidation."@en .
+
+ex:ex17_Connection a composition:Connection ;
+    rdfs:label "Example Connection"@en ;
+    rdfs:comment "Example instance of composition:Connection."@en ;
+    composition:adapter ex:ex1_Adapter ;
+    composition:dataContract ex:ex25_DataContract ;
+    composition:errorPolicy ex:ex26_RetryPolicy ;
+    composition:protocol ex:ex29_Protocol ;
+    composition:securityContext ex:ex33_SecurityContext ;
+    composition:sourceComponent ex:ex24_Artifact ;
+    composition:sourcePort ex:ex34_Port ;
+    composition:targetComponent ex:ex24_Artifact ;
+    composition:targetPort ex:ex34_Port ;
+    composition:transformation ex:ex35_DataTransformation ;
+    composition:versionConstraint ex:ex36_DependencyConstraint .
+
+ex:ex1_Adapter a composition:Adapter ;
+    rdfs:label "Example Adapter"@en ;
+    rdfs:comment "Example instance of composition:Adapter."@en .
+
+ex:ex25_DataContract a ns1:DataContract ;
+    rdfs:label "Example Data Contract"@en ;
+    rdfs:comment "Example instance of contract:DataContract."@en ;
+    ns1:contractVersion ex:ex40_Version ;
+    ns1:inputPort ex:ex38_InputPort ;
+    ns1:outputPort ex:ex39_OutputPort .
+
+ex:ex26_RetryPolicy a <https://schema.example.org/se/event#RetryPolicy> ;
+    rdfs:label "Example Retry Policy"@en ;
+    rdfs:comment "Example instance of event:RetryPolicy."@en .
+
+ex:ex27_KnowledgeObject a ns3:KnowledgeObject ;
+    rdfs:label "Example Knowledge Object"@en ;
+    rdfs:comment "Example instance of core:KnowledgeObject."@en ;
+    composition:requiresCapability ex:ex30_Capability .
+
+ex:ex28_Constraint a ns3:Constraint ;
+    rdfs:label "Example Constraint"@en ;
+    rdfs:comment "Example instance of core:Constraint."@en .
+
+ex:ex29_Protocol a ns1:Protocol ;
+    rdfs:label "Example Protocol"@en ;
+    rdfs:comment "Example instance of contract:Protocol."@en .
+
+ex:ex30_Capability a ns3:Capability ;
+    rdfs:label "Example Capability"@en ;
+    rdfs:comment "Example instance of core:Capability."@en .
+
+ex:ex31_TestSuite a ns2:TestSuite ;
+    rdfs:label "Example Test Suite"@en ;
+    rdfs:comment "Example instance of test:TestSuite."@en .
+
+ex:ex33_SecurityContext a <https://schema.example.org/se/security#SecurityContext> ;
+    rdfs:label "Example Security Context"@en ;
+    rdfs:comment "Example instance of security:SecurityContext."@en .
+
+ex:ex35_DataTransformation a <https://schema.example.org/se/lineage#DataTransformation> ;
+    rdfs:label "Example Data Transformation"@en ;
+    rdfs:comment "Example instance of lineage:DataTransformation."@en .
+
+ex:ex36_DependencyConstraint a ns1:DependencyConstraint ;
+    rdfs:label "Example Dependency Constraint"@en ;
+    rdfs:comment "Example instance of contract:DependencyConstraint."@en .
+
+ex:ex37_VerificationEvidence a ns2:VerificationEvidence ;
+    rdfs:label "Example Verification Evidence"@en ;
+    rdfs:comment "Example instance of test:VerificationEvidence."@en ;
+    ns2:actualOutcome "Example text"@en ;
+    ns2:artifactVersion ex:ex40_Version ;
+    ns2:testedConfiguration ex:ex41_TestedConfiguration ;
+    ns2:timestamp "2026-01-01T00:00:00+00:00"^^xsd:dateTime .
+
+ex:ex38_InputPort a ns1:InputPort ;
+    rdfs:label "Example Input Port"@en ;
+    rdfs:comment "Example instance of contract:InputPort."@en .
+
+ex:ex39_OutputPort a ns1:OutputPort ;
+    rdfs:label "Example Output Port"@en ;
+    rdfs:comment "Example instance of contract:OutputPort."@en .
+
+ex:ex3_Binding a composition:Binding ;
+    rdfs:label "Example Binding"@en ;
+    rdfs:comment "Example instance of composition:Binding."@en .
+
+ex:ex41_TestedConfiguration a ns2:TestedConfiguration ;
+    rdfs:label "Example Tested Configuration"@en ;
+    rdfs:comment "Example instance of test:TestedConfiguration."@en .
+
+ex:ex8_CompositionConflict a composition:CompositionConflict ;
+    rdfs:label "Example Composition Conflict"@en ;
+    rdfs:comment "Example instance of composition:CompositionConflict."@en .
+
+ex:ex13_CompositionSlot a composition:CompositionSlot ;
+    rdfs:label "Example Composition Slot"@en ;
+    rdfs:comment "Example instance of composition:CompositionSlot."@en .
+
+ex:ex14_CompositionStep a composition:CompositionStep ;
+    rdfs:label "Example Composition Step"@en ;
+    rdfs:comment "Example instance of composition:CompositionStep."@en ;
+    composition:hasStepConstraint ex:ex28_Constraint ;
+    composition:stepDependsOn ex:ex14_CompositionStep .
+
+ex:ex34_Port a ns3:Port ;
+    rdfs:label "Example Port"@en ;
+    rdfs:comment "Example instance of core:Port."@en .
+
+ex:ex40_Version a ns3:Version ;
+    rdfs:label "Example Version"@en ;
+    rdfs:comment "Example instance of core:Version."@en .
+
+ex:ex24_Artifact a ns3:Artifact ;
+    rdfs:label "Example Artifact"@en ;
+    rdfs:comment "Example instance of core:Artifact."@en ;
+    composition:alternativeTo ex:ex24_Artifact ;
+    composition:fillsSlot ex:ex13_CompositionSlot .
+

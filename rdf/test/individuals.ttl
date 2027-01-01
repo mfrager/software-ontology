@@ -1,0 +1,34 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix test: <https://schema.example.org/se/test#> .
+
+test:BranchCoverage a owl:NamedIndividual,
+        test:CoverageKind ;
+    rdfs:label "Branch Coverage"@en ;
+    rdfs:comment "Test coverage kind: Branch Coverage."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/test> .
+
+test:LineCoverage a owl:NamedIndividual,
+        test:CoverageKind ;
+    rdfs:label "Line Coverage"@en ;
+    rdfs:comment "Test coverage kind: Line Coverage."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/test> .
+
+test:MCDCCoverage a owl:NamedIndividual,
+        test:CoverageKind ;
+    rdfs:label "MCDCCoverage"@en ;
+    rdfs:comment "Test coverage kind: MCDCCoverage."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/test> .
+
+test:MutationCoverage a owl:NamedIndividual,
+        test:CoverageKind ;
+    rdfs:label "Mutation Coverage"@en ;
+    rdfs:comment "Test coverage kind: Mutation Coverage."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/test> .
+
+test:PathCoverage a owl:NamedIndividual,
+        test:CoverageKind ;
+    rdfs:label "Path Coverage"@en ;
+    rdfs:comment "Test coverage kind: Path Coverage."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/test> .
+

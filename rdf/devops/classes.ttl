@@ -1,0 +1,203 @@
+@prefix devops: <https://schema.example.org/se/devops#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+devops:ArtifactPromotion a owl:Class ;
+    rdfs:label "Artifact Promotion"@en ;
+    rdfs:comment "Promotion record for a build artifact."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+devops:Build a owl:Class ;
+    rdfs:label "Build"@en ;
+    rdfs:comment "Build operation or result."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+devops:BuildArtifact a owl:Class ;
+    rdfs:label "Build Artifact"@en ;
+    rdfs:comment "Artifact produced by a build."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:subClassOf <https://schema.example.org/se/deploy#ReleaseArtifact> .
+
+devops:BuildCache a owl:Class ;
+    rdfs:label "Build Cache"@en ;
+    rdfs:comment "Cached build inputs or outputs."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+devops:BuildEnvironment a owl:Class ;
+    rdfs:label "Build Environment"@en ;
+    rdfs:comment "Environment where a build runs."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:subClassOf <https://schema.example.org/se/deploy#Environment> .
+
+devops:BuildRunner a owl:Class ;
+    rdfs:label "Build Runner"@en ;
+    rdfs:comment "Agent or runner that executes jobs."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+devops:ChangeRequest a owl:Class ;
+    rdfs:label "Change Request"@en ;
+    rdfs:comment "Request to change code, configuration, or infrastructure."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+devops:CommitStatus a owl:Class ;
+    rdfs:label "Commit Status"@en ;
+    rdfs:comment "Status of a check on a commit or pull request."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+devops:ConfigAsCode a owl:Class ;
+    rdfs:label "Config As Code"@en ;
+    rdfs:comment "System or deployment configuration stored as code."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Specification> .
+
+devops:DeploymentStage a owl:Class ;
+    rdfs:label "Deployment Stage"@en ;
+    rdfs:comment "Stage that deploys or promotes."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:subClassOf devops:PipelineStage .
+
+devops:DriftDetection a owl:Class ;
+    rdfs:label "Drift Detection"@en ;
+    rdfs:comment "Check for difference between desired and actual state."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+devops:DriftFinding a owl:Class ;
+    rdfs:label "Drift Finding"@en ;
+    rdfs:comment "Difference found by drift detection."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+devops:EnvironmentPromotion a owl:Class ;
+    rdfs:label "Environment Promotion"@en ;
+    rdfs:comment "Promotion of an artifact between environments."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+devops:GitOpsSync a owl:Class ;
+    rdfs:label "Git Ops Sync"@en ;
+    rdfs:comment "Synchronization of desired state from Git."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+devops:IaCModule a owl:Class ;
+    rdfs:label "Ia CModule"@en ;
+    rdfs:comment "Reusable infrastructure-as-code module."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Template> .
+
+devops:IaCPlan a owl:Class ;
+    rdfs:label "Ia CPlan"@en ;
+    rdfs:comment "Planned infrastructure changes."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Specification> .
+
+devops:IaCStack a owl:Class ;
+    rdfs:label "Ia CStack"@en ;
+    rdfs:comment "Deployed set of managed resources."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+devops:IaCState a owl:Class ;
+    rdfs:label "Ia CState"@en ;
+    rdfs:comment "Recorded state of managed infrastructure."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+devops:IaCTemplate a owl:Class ;
+    rdfs:label "Ia CTemplate"@en ;
+    rdfs:comment "Infrastructure template for a stack."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Template> .
+
+devops:Pipeline a owl:Class ;
+    rdfs:label "Pipeline"@en ;
+    rdfs:comment "Automated build, test, and delivery pipeline."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Specification> .
+
+devops:PipelineJob a owl:Class ;
+    rdfs:label "Pipeline Job"@en ;
+    rdfs:comment "Unit of work in a stage."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+devops:PipelinePolicy a owl:Class ;
+    rdfs:label "Pipeline Policy"@en ;
+    rdfs:comment "Rule applied to pipeline runs."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+devops:PipelineRun a owl:Class ;
+    rdfs:label "Pipeline Run"@en ;
+    rdfs:comment "Execution of a pipeline."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject>,
+        <https://schema.example.org/se/test#TestRun> .
+
+devops:PipelineStep a owl:Class ;
+    rdfs:label "Pipeline Step"@en ;
+    rdfs:comment "Command or action in a job."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+devops:PipelineTrigger a owl:Class ;
+    rdfs:label "Pipeline Trigger"@en ;
+    rdfs:comment "Trigger that starts a pipeline."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+devops:PipelineVariable a owl:Class ;
+    rdfs:label "Pipeline Variable"@en ;
+    rdfs:comment "Pipeline input or environment value."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Parameter> .
+
+devops:QualityGate a owl:Class ;
+    rdfs:label "Quality Gate"@en ;
+    rdfs:comment "Condition that must pass before progress."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+devops:ReleaseTrain a owl:Class ;
+    rdfs:label "Release Train"@en ;
+    rdfs:comment "Scheduled set of releases."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+devops:RollbackAction a owl:Class ;
+    rdfs:label "Rollback Action"@en ;
+    rdfs:comment "Action that reverses a deployment or change."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+devops:SecretReference a owl:Class ;
+    rdfs:label "Secret Reference"@en ;
+    rdfs:comment "Reference to a secret, not the secret value."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+devops:SourceCheckout a owl:Class ;
+    rdfs:label "Source Checkout"@en ;
+    rdfs:comment "Checkout of source revision for a run."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+devops:TestStage a owl:Class ;
+    rdfs:label "Test Stage"@en ;
+    rdfs:comment "Stage that runs tests."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:subClassOf devops:PipelineStage .
+
+devops:PipelineStage a owl:Class ;
+    rdfs:label "Pipeline Stage"@en ;
+    rdfs:comment "Ordered group of jobs in a pipeline."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+

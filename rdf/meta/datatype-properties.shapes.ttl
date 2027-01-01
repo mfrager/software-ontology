@@ -1,0 +1,27 @@
+@prefix meta: <https://schema.example.org/se/meta#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/meta#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:mappingExpressionPropertyShape a sh:NodeShape ;
+    rdfs:label "Mapping Expression property shape"@en ;
+    rdfs:comment "Checks values of meta:mappingExpression. Mapping rule expression."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path meta:mappingExpression ] ;
+    sh:targetSubjectsOf meta:mappingExpression .
+
+shape:termIRIPropertyShape a sh:NodeShape ;
+    rdfs:label "Term IRI property shape"@en ;
+    rdfs:comment "Checks values of meta:termIRI. Term IRI."@en ;
+    sh:property [ sh:datatype xsd:anyURI ;
+            sh:path meta:termIRI ] ;
+    sh:targetSubjectsOf meta:termIRI .
+
+shape:termKindPropertyShape a sh:NodeShape ;
+    rdfs:label "Term Kind property shape"@en ;
+    rdfs:comment "Checks values of meta:termKind. Class, object property, datatype property, or individual."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path meta:termKind ] ;
+    sh:targetSubjectsOf meta:termKind .
+

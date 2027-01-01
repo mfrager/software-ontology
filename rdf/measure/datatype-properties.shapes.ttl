@@ -1,0 +1,34 @@
+@prefix measure: <https://schema.example.org/se/measure#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/measure#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:conversionFactorPropertyShape a sh:NodeShape ;
+    rdfs:label "Conversion Factor property shape"@en ;
+    rdfs:comment "Checks values of measure:conversionFactor. Factor or formula."@en ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:path measure:conversionFactor ] ;
+    sh:targetSubjectsOf measure:conversionFactor .
+
+shape:exchangeRateValuePropertyShape a sh:NodeShape ;
+    rdfs:label "Exchange Rate Value property shape"@en ;
+    rdfs:comment "Checks values of measure:exchangeRateValue. Rate value."@en ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:path measure:exchangeRateValue ] ;
+    sh:targetSubjectsOf measure:exchangeRateValue .
+
+shape:numericValuePropertyShape a sh:NodeShape ;
+    rdfs:label "Numeric Value property shape"@en ;
+    rdfs:comment "Checks values of measure:numericValue. Numeric value."@en ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:path measure:numericValue ] ;
+    sh:targetSubjectsOf measure:numericValue .
+
+shape:roundingModePropertyShape a sh:NodeShape ;
+    rdfs:label "Rounding Mode property shape"@en ;
+    rdfs:comment "Checks values of measure:roundingMode. Half-up, half-even, floor, or ceil."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path measure:roundingMode ] ;
+    sh:targetSubjectsOf measure:roundingMode .
+

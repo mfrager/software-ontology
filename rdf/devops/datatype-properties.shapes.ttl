@@ -1,0 +1,27 @@
+@prefix devops: <https://schema.example.org/se/devops#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/devops#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:pipelineRunStatusPropertyShape a sh:NodeShape ;
+    rdfs:label "Pipeline Run Status property shape"@en ;
+    rdfs:comment "Checks values of devops:pipelineRunStatus. Queued, running, passed, failed, or canceled."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path devops:pipelineRunStatus ] ;
+    sh:targetSubjectsOf devops:pipelineRunStatus .
+
+shape:stageOrderPropertyShape a sh:NodeShape ;
+    rdfs:label "Stage Order property shape"@en ;
+    rdfs:comment "Checks values of devops:stageOrder. Stage order."@en ;
+    sh:property [ sh:datatype xsd:integer ;
+            sh:path devops:stageOrder ] ;
+    sh:targetSubjectsOf devops:stageOrder .
+
+shape:triggeredBySchedulePropertyShape a sh:NodeShape ;
+    rdfs:label "Triggered By Schedule property shape"@en ;
+    rdfs:comment "Checks values of devops:triggeredBySchedule. Schedule expression."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path devops:triggeredBySchedule ] ;
+    sh:targetSubjectsOf devops:triggeredBySchedule .
+

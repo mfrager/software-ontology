@@ -1,0 +1,297 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix security: <https://schema.example.org/se/security#> .
+
+security:attests a owl:ObjectProperty ;
+    rdfs:label "Attests"@en ;
+    rdfs:comment "Attested artifact."@en ;
+    rdfs:domain security:ArtifactAttestation ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:range <https://schema.example.org/se/deploy#ReleaseArtifact> .
+
+security:dependsOnComponent a owl:ObjectProperty ;
+    rdfs:label "Depends On Component"@en ;
+    rdfs:comment "Supply-chain dependency."@en ;
+    rdfs:domain <https://schema.example.org/se/core#Artifact> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:range security:ThirdPartyComponent .
+
+security:exploits a owl:ObjectProperty ;
+    rdfs:label "Exploits"@en ;
+    rdfs:comment "Exploitation."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first security:ThreatActor ;
+            rdf:rest ( security:Threat ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:range security:Vulnerability .
+
+security:hasAssessment a owl:ObjectProperty ;
+    rdfs:label "Has Assessment"@en ;
+    rdfs:comment "Assessment."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first security:Vulnerability ;
+            rdf:rest ( <https://schema.example.org/se/core#Artifact> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:range security:VulnerabilityAssessment .
+
+security:hasAttackStep a owl:ObjectProperty ;
+    rdfs:label "Has Attack Step"@en ;
+    rdfs:comment "Child step."@en ;
+    rdfs:domain security:AttackTreeNode ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:range security:AttackTreeNode .
+
+security:hasAttackTree a owl:ObjectProperty ;
+    rdfs:label "Has Attack Tree"@en ;
+    rdfs:comment "Attack tree."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first security:ThreatModel ;
+            rdf:rest ( security:Threat ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:range security:AttackTree .
+
+security:hasControl a owl:ObjectProperty ;
+    rdfs:label "Has Control"@en ;
+    rdfs:comment "Applied control."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/architecture#System> ;
+            rdf:rest ( <https://schema.example.org/se/core#Artifact> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:range security:SecurityControl .
+
+security:hasFinding a owl:ObjectProperty ;
+    rdfs:label "Has Finding"@en ;
+    rdfs:comment "Finding."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first security:SecurityReview ;
+            rdf:rest ( <https://schema.example.org/se/test#SecurityTest> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:range security:SecurityFinding .
+
+security:hasRedTeamTest a owl:ObjectProperty ;
+    rdfs:label "Has Red Team Test"@en ;
+    rdfs:comment "Red-team test."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first security:ThreatModel ;
+            rdf:rest ( <https://schema.example.org/se/architecture#System> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:range security:RedTeamTest .
+
+security:hasRisk a owl:ObjectProperty ;
+    rdfs:label "Has Risk"@en ;
+    rdfs:comment "Associated risk."@en ;
+    rdfs:domain <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:range security:Risk .
+
+security:hasRotationPolicy a owl:ObjectProperty ;
+    rdfs:label "Has Rotation Policy"@en ;
+    rdfs:comment "Rotation policy."@en ;
+    rdfs:domain security:CryptographicKey ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:range security:KeyRotationPolicy .
+
+security:hasSBOM a owl:ObjectProperty ;
+    rdfs:label "Has SBOM"@en ;
+    rdfs:comment "SBOM link."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/deploy#ReleaseArtifact> ;
+            rdf:rest ( <https://schema.example.org/se/core#Artifact> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:range security:SoftwareBillOfMaterials .
+
+security:hasSLSACompliance a owl:ObjectProperty ;
+    rdfs:label "Has SLSACompliance"@en ;
+    rdfs:comment "Supply-chain level."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/deploy#ReleaseArtifact> ;
+            rdf:rest ( <https://schema.example.org/se/core#Artifact> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:range security:SLSACompliance .
+
+security:hasThreatModel a owl:ObjectProperty ;
+    rdfs:label "Has Threat Model"@en ;
+    rdfs:comment "Threat model."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/architecture#System> ;
+            rdf:rest ( <https://schema.example.org/se/core#Artifact> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:range security:ThreatModel .
+
+security:hasTransparencyLogEntry a owl:ObjectProperty ;
+    rdfs:label "Has Transparency Log Entry"@en ;
+    rdfs:comment "Transparency log entry."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/deploy#ReleaseArtifact> ;
+            rdf:rest ( security:ArtifactAttestation ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:range security:TransparencyLogEntry .
+
+security:hasVEXStatement a owl:ObjectProperty ;
+    rdfs:label "Has VEXStatement"@en ;
+    rdfs:comment "VEX statement."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first security:KnownVulnerability ;
+            rdf:rest ( <https://schema.example.org/se/deploy#ReleaseArtifact> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:range security:VEXStatement .
+
+security:hasVulnerability a owl:ObjectProperty ;
+    rdfs:label "Has Vulnerability"@en ;
+    rdfs:comment "Known vulnerability."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first security:ThirdPartyComponent ;
+            rdf:rest ( <https://schema.example.org/se/deploy#ReleaseArtifact> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:range security:KnownVulnerability .
+
+security:includesComponent a owl:ObjectProperty ;
+    rdfs:label "Includes Component"@en ;
+    rdfs:comment "Component inventory entry."@en ;
+    rdfs:domain security:SoftwareBillOfMaterials ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:range security:ThirdPartyComponent .
+
+security:issuedByCA a owl:ObjectProperty ;
+    rdfs:label "Issued By CA"@en ;
+    rdfs:comment "Issuing authority."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/deploy#Certificate> ;
+            rdf:rest ( security:CryptographicKey ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:range security:CertificateAuthority .
+
+security:keyProtects a owl:ObjectProperty ;
+    rdfs:label "Key Protects"@en ;
+    rdfs:comment "Protected object."@en ;
+    rdfs:domain security:CryptographicKey ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/core#KnowledgeObject> ;
+            rdf:rest ( <https://schema.example.org/se/data#Entity> ) ] .
+
+security:managedByKMS a owl:ObjectProperty ;
+    rdfs:label "Managed By KMS"@en ;
+    rdfs:comment "Key management system."@en ;
+    rdfs:domain security:CryptographicKey ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:range security:KeyManagementSystem .
+
+security:mapsToStandard a owl:ObjectProperty ;
+    rdfs:label "Maps To Standard"@en ;
+    rdfs:comment "Mapping to ASVS/SSDF."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first security:SecurityControl ;
+            rdf:rest ( security:SecurityRequirement ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:range security:ComplianceMapping .
+
+security:mitigates a owl:ObjectProperty ;
+    rdfs:label "Mitigates"@en ;
+    rdfs:comment "Mitigation."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first security:SecurityControl ;
+            rdf:rest ( security:Mitigation ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first security:Risk ;
+            rdf:rest ( security:Threat security:Vulnerability ) ] .
+
+security:producesRedTeamFinding a owl:ObjectProperty ;
+    rdfs:label "Produces Red Team Finding"@en ;
+    rdfs:comment "Finding."@en ;
+    rdfs:domain security:RedTeamTest ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:range security:RedTeamFinding .
+
+security:protectedByBoundary a owl:ObjectProperty ;
+    rdfs:label "Protected By Boundary"@en ;
+    rdfs:comment "Boundary."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/architecture#System> ;
+            rdf:rest ( security:SecurityControl ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:range security:TrustBoundary .
+
+security:protects a owl:ObjectProperty ;
+    rdfs:label "Protects"@en ;
+    rdfs:comment "Protection target."@en ;
+    rdfs:domain security:SecurityControl ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/core#Artifact> ;
+            rdf:rest ( <https://schema.example.org/se/data#Entity> <https://schema.example.org/se/auth#Resource> ) ] .
+
+security:redTeamTargets a owl:ObjectProperty ;
+    rdfs:label "Red Team Targets"@en ;
+    rdfs:comment "Target."@en ;
+    rdfs:domain security:RedTeamTest ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/architecture#System> ;
+            rdf:rest ( <https://schema.example.org/se/core#Artifact> ) ] .
+
+security:remediatedBy a owl:ObjectProperty ;
+    rdfs:label "Remediated By"@en ;
+    rdfs:comment "Remediation."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first security:SecurityFinding ;
+            rdf:rest ( security:Incident ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first security:Remediation ;
+            rdf:rest ( security:Patch ) ] .
+
+security:rootAttackGoal a owl:ObjectProperty ;
+    rdfs:label "Root Attack Goal"@en ;
+    rdfs:comment "Root node."@en ;
+    rdfs:domain security:AttackTree ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:range security:AttackTreeNode .
+
+security:signedBy a owl:ObjectProperty ;
+    rdfs:label "Signed By"@en ;
+    rdfs:comment "Signature identity."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/deploy#ReleaseArtifact> ;
+            rdf:rest ( security:ArtifactAttestation ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:range security:SigningIdentity .
+
+security:threatens a owl:ObjectProperty ;
+    rdfs:label "Threatens"@en ;
+    rdfs:comment "Target of threat."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first security:Threat ;
+            rdf:rest ( security:ThreatActor ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:range <https://schema.example.org/se/core#KnowledgeObject> .
+
+security:usesCipherSuite a owl:ObjectProperty ;
+    rdfs:label "Uses Cipher Suite"@en ;
+    rdfs:comment "Cipher suite."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/core#Artifact> ;
+            rdf:rest ( <https://schema.example.org/se/api#API> <https://schema.example.org/se/deploy#Gateway> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:range security:CipherSuite .
+
+security:usesSecurityContext a owl:ObjectProperty ;
+    rdfs:label "Uses Security Context"@en ;
+    rdfs:comment "Context."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/composition#Connection> ;
+            rdf:rest ( <https://schema.example.org/se/api#Endpoint> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:range security:SecurityContext .
+
+security:usesStrideCategory a owl:ObjectProperty ;
+    rdfs:label "Uses Stride Category"@en ;
+    rdfs:comment "STRIDE category."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first security:Threat ;
+            rdf:rest ( security:AttackTreeNode ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> ;
+    rdfs:range security:StrideCategory .
+

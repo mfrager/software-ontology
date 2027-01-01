@@ -1,0 +1,77 @@
+@prefix composition: <https://schema.example.org/se/composition#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+composition:AccessibilityCompatibility a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Accessibility Compatibility"@en ;
+    rdfs:comment "UI interaction compatibility"@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/composition> .
+
+composition:ConcurrencyCompatibility a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Concurrency Compatibility"@en ;
+    rdfs:comment "Threading and async behavior"@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/composition> .
+
+composition:DataCompatibility a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Data Compatibility"@en ;
+    rdfs:comment "Type, cardinality, semantics"@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/composition> .
+
+composition:FailureCompatibility a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Failure Compatibility"@en ;
+    rdfs:comment "Error, retry, and failure behavior"@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/composition> .
+
+composition:InterfaceCompatibility a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Interface Compatibility"@en ;
+    rdfs:comment "Method and schema compatibility"@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/composition> .
+
+composition:LifecycleCompatibility a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Lifecycle Compatibility"@en ;
+    rdfs:comment "Initialization and shutdown"@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/composition> .
+
+composition:ObservabilityCompatibility a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Observability Compatibility"@en ;
+    rdfs:comment "Trace and metric propagation"@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/composition> .
+
+composition:PerformanceCompatibility a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Performance Compatibility"@en ;
+    rdfs:comment "Latency and throughput"@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/composition> .
+
+composition:RuntimeCompatibility a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Runtime Compatibility"@en ;
+    rdfs:comment "Runtime and platform"@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/composition> .
+
+composition:SecurityCompatibility a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Security Compatibility"@en ;
+    rdfs:comment "Trust boundaries and authorization"@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/composition> .
+
+composition:TransactionCompatibility a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Transaction Compatibility"@en ;
+    rdfs:comment "Transaction boundaries"@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/composition> .
+
+composition:VersionCompatibility a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Version Compatibility"@en ;
+    rdfs:comment "Dependency version ranges"@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/composition> .
+

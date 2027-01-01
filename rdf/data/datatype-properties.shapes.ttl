@@ -1,0 +1,210 @@
+@prefix data: <https://schema.example.org/se/data#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/data#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:auditEnabledPropertyShape a sh:NodeShape ;
+    rdfs:label "Audit Enabled property shape"@en ;
+    rdfs:comment "Checks values of data:auditEnabled. Audit history enabled flag."@en ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:path data:auditEnabled ] ;
+    sh:targetSubjectsOf data:auditEnabled .
+
+shape:columnNamePropertyShape a sh:NodeShape ;
+    rdfs:label "Column Name property shape"@en ;
+    rdfs:comment "Checks values of data:columnName. Column name."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path data:columnName ] ;
+    sh:targetSubjectsOf data:columnName .
+
+shape:columnTypePropertyShape a sh:NodeShape ;
+    rdfs:label "Column Type property shape"@en ;
+    rdfs:comment "Checks values of data:columnType. Column data type."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path data:columnType ] ;
+    sh:targetSubjectsOf data:columnType .
+
+shape:containsPIIPropertyShape a sh:NodeShape ;
+    rdfs:label "Contains PII property shape"@en ;
+    rdfs:comment "Checks values of data:containsPII. Indicates that data contains personal information."@en ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:path data:containsPII ] ;
+    sh:targetSubjectsOf data:containsPII .
+
+shape:defaultValuePropertyShape a sh:NodeShape ;
+    rdfs:label "Default Value property shape"@en ;
+    rdfs:comment "Checks values of data:defaultValue. Default value; distinct from `core:defaultValue` for parameters."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path data:defaultValue ] ;
+    sh:targetSubjectsOf data:defaultValue .
+
+shape:effectiveDatePropertyShape a sh:NodeShape ;
+    rdfs:label "Effective Date property shape"@en ;
+    rdfs:comment "Checks values of data:effectiveDate. Start of validity."@en ;
+    sh:property [ sh:datatype xsd:dateTime ;
+            sh:path data:effectiveDate ] ;
+    sh:targetSubjectsOf data:effectiveDate .
+
+shape:encryptionAtRestRequiredPropertyShape a sh:NodeShape ;
+    rdfs:label "Encryption At Rest Required property shape"@en ;
+    rdfs:comment "Checks values of data:encryptionAtRestRequired. Encryption at rest requirement."@en ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:path data:encryptionAtRestRequired ] ;
+    sh:targetSubjectsOf data:encryptionAtRestRequired .
+
+shape:encryptionInTransitRequiredPropertyShape a sh:NodeShape ;
+    rdfs:label "Encryption In Transit Required property shape"@en ;
+    rdfs:comment "Checks values of data:encryptionInTransitRequired. Encryption in transit requirement."@en ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:path data:encryptionInTransitRequired ] ;
+    sh:targetSubjectsOf data:encryptionInTransitRequired .
+
+shape:expirationDatePropertyShape a sh:NodeShape ;
+    rdfs:label "Expiration Date property shape"@en ;
+    rdfs:comment "Checks values of data:expirationDate. End of validity."@en ;
+    sh:property [ sh:datatype xsd:dateTime ;
+            sh:path data:expirationDate ] ;
+    sh:targetSubjectsOf data:expirationDate .
+
+shape:generatedValuePropertyShape a sh:NodeShape ;
+    rdfs:label "Generated Value property shape"@en ;
+    rdfs:comment "Checks values of data:generatedValue. Generated or computed expression."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path data:generatedValue ] ;
+    sh:targetSubjectsOf data:generatedValue .
+
+shape:indexMethodPropertyShape a sh:NodeShape ;
+    rdfs:label "Index Method property shape"@en ;
+    rdfs:comment "Checks values of data:indexMethod. Index method."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path data:indexMethod ] ;
+    sh:targetSubjectsOf data:indexMethod .
+
+shape:indexPredicatePropertyShape a sh:NodeShape ;
+    rdfs:label "Index Predicate property shape"@en ;
+    rdfs:comment "Checks values of data:indexPredicate. Partial index predicate."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path data:indexPredicate ] ;
+    sh:targetSubjectsOf data:indexPredicate .
+
+shape:keyOrderPropertyShape a sh:NodeShape ;
+    rdfs:label "Key Order property shape"@en ;
+    rdfs:comment "Checks values of data:keyOrder. Key column order."@en ;
+    sh:property [ sh:datatype xsd:integer ;
+            sh:path data:keyOrder ] ;
+    sh:targetSubjectsOf data:keyOrder .
+
+shape:mappingExpressionPropertyShape a sh:NodeShape ;
+    rdfs:label "Mapping Expression property shape"@en ;
+    rdfs:comment "Checks values of data:mappingExpression. Mapping expression."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path data:mappingExpression ] ;
+    sh:targetSubjectsOf data:mappingExpression .
+
+shape:migrationCompatiblePropertyShape a sh:NodeShape ;
+    rdfs:label "Migration Compatible property shape"@en ;
+    rdfs:comment "Checks values of data:migrationCompatible. Compatibility flag."@en ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:path data:migrationCompatible ] ;
+    sh:targetSubjectsOf data:migrationCompatible .
+
+shape:mutablePropertyShape a sh:NodeShape ;
+    rdfs:label "Mutable property shape"@en ;
+    rdfs:comment "Checks values of data:mutable. Whether relation can change."@en ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:path data:mutable ] ;
+    sh:targetSubjectsOf data:mutable .
+
+shape:nullablePropertyShape a sh:NodeShape ;
+    rdfs:label "Nullable property shape"@en ;
+    rdfs:comment "Checks values of data:nullable. Nullable flag."@en ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:path data:nullable ] ;
+    sh:targetSubjectsOf data:nullable .
+
+shape:onDeleteActionPropertyShape a sh:NodeShape ;
+    rdfs:label "On Delete Action property shape"@en ;
+    rdfs:comment "Checks values of data:onDeleteAction. Delete behavior."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path data:onDeleteAction ] ;
+    sh:targetSubjectsOf data:onDeleteAction .
+
+shape:onUpdateActionPropertyShape a sh:NodeShape ;
+    rdfs:label "On Update Action property shape"@en ;
+    rdfs:comment "Checks values of data:onUpdateAction. Update behavior."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path data:onUpdateAction ] ;
+    sh:targetSubjectsOf data:onUpdateAction .
+
+shape:optionalityPropertyShape a sh:NodeShape ;
+    rdfs:label "Optionality property shape"@en ;
+    rdfs:comment "Checks values of data:optionality. Optional relation."@en ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:path data:optionality ] ;
+    sh:targetSubjectsOf data:optionality .
+
+shape:referentialBehaviorPropertyShape a sh:NodeShape ;
+    rdfs:label "Referential Behavior property shape"@en ;
+    rdfs:comment "Checks values of data:referentialBehavior. Referential action."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path data:referentialBehavior ] ;
+    sh:targetSubjectsOf data:referentialBehavior .
+
+shape:retentionPeriodPropertyShape a sh:NodeShape ;
+    rdfs:label "Retention Period property shape"@en ;
+    rdfs:comment "Checks values of data:retentionPeriod. Retention period for data."@en ;
+    sh:property [ sh:datatype xsd:duration ;
+            sh:path data:retentionPeriod ] ;
+    sh:targetSubjectsOf data:retentionPeriod .
+
+shape:snapshotTimePropertyShape a sh:NodeShape ;
+    rdfs:label "Snapshot Time property shape"@en ;
+    rdfs:comment "Checks values of data:snapshotTime. Time represented by a snapshot."@en ;
+    sh:property [ sh:datatype xsd:dateTime ;
+            sh:path data:snapshotTime ] ;
+    sh:targetSubjectsOf data:snapshotTime .
+
+shape:softDeletePropertyShape a sh:NodeShape ;
+    rdfs:label "Soft Delete property shape"@en ;
+    rdfs:comment "Checks values of data:softDelete. Soft-delete support."@en ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:path data:softDelete ] ;
+    sh:targetSubjectsOf data:softDelete .
+
+shape:temporalPropertyShape a sh:NodeShape ;
+    rdfs:label "Temporal property shape"@en ;
+    rdfs:comment "Checks values of data:temporal. Temporal flag."@en ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:path data:temporal ] ;
+    sh:targetSubjectsOf data:temporal .
+
+shape:temporalStrategyPropertyShape a sh:NodeShape ;
+    rdfs:label "Temporal Strategy property shape"@en ;
+    rdfs:comment "Checks values of data:temporalStrategy. Temporal strategy."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path data:temporalStrategy ] ;
+    sh:targetSubjectsOf data:temporalStrategy .
+
+shape:tenantScopedPropertyShape a sh:NodeShape ;
+    rdfs:label "Tenant Scoped property shape"@en ;
+    rdfs:comment "Checks values of data:tenantScoped. Tenant-scoped flag."@en ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:path data:tenantScoped ] ;
+    sh:targetSubjectsOf data:tenantScoped .
+
+shape:transactionIsolationPropertyShape a sh:NodeShape ;
+    rdfs:label "Transaction Isolation property shape"@en ;
+    rdfs:comment "Checks values of data:transactionIsolation. Transaction isolation level."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path data:transactionIsolation ] ;
+    sh:targetSubjectsOf data:transactionIsolation .
+
+shape:transitionSideEffectPropertyShape a sh:NodeShape ;
+    rdfs:label "Transition Side Effect property shape"@en ;
+    rdfs:comment "Checks values of data:transitionSideEffect. Side effect description."@en ;
+    sh:property [ sh:datatype rdf:langString ;
+            sh:path data:transitionSideEffect ] ;
+    sh:targetSubjectsOf data:transitionSideEffect .
+

@@ -1,0 +1,27 @@
+@prefix identity: <https://schema.example.org/se/identity#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/identity#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:authEventTimePropertyShape a sh:NodeShape ;
+    rdfs:label "Auth Event Time property shape"@en ;
+    rdfs:comment "Checks values of identity:authEventTime. Event time."@en ;
+    sh:property [ sh:datatype xsd:dateTime ;
+            sh:path identity:authEventTime ] ;
+    sh:targetSubjectsOf identity:authEventTime .
+
+shape:authResultPropertyShape a sh:NodeShape ;
+    rdfs:label "Auth Result property shape"@en ;
+    rdfs:comment "Checks values of identity:authResult. Success or failure."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path identity:authResult ] ;
+    sh:targetSubjectsOf identity:authResult .
+
+shape:sessionExpiresAtPropertyShape a sh:NodeShape ;
+    rdfs:label "Session Expires At property shape"@en ;
+    rdfs:comment "Checks values of identity:sessionExpiresAt. Expiry time."@en ;
+    sh:property [ sh:datatype xsd:dateTime ;
+            sh:path identity:sessionExpiresAt ] ;
+    sh:targetSubjectsOf identity:sessionExpiresAt .
+

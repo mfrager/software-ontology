@@ -1,0 +1,994 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/ui#> .
+@prefix ui: <https://schema.example.org/se/ui#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:ActivityViewShape a sh:NodeShape ;
+    rdfs:label "Activity View class shape"@en ;
+    rdfs:comment "Checks label and description on ui:ActivityView instances."@en ;
+    sh:property [ sh:message "Every ui:ActivityView instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every ui:ActivityView instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass ui:ActivityView .
+
+shape:AdaptiveLayoutShape a sh:NodeShape ;
+    rdfs:label "Adaptive Layout class shape"@en ;
+    rdfs:comment "Checks label and description on ui:AdaptiveLayout instances."@en ;
+    sh:property [ sh:message "Every ui:AdaptiveLayout instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every ui:AdaptiveLayout instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass ui:AdaptiveLayout .
+
+shape:AlignmentShape a sh:NodeShape ;
+    rdfs:label "Alignment class shape"@en ;
+    rdfs:comment "Checks label and description on ui:Alignment instances."@en ;
+    sh:property [ sh:message "Every ui:Alignment instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every ui:Alignment instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass ui:Alignment .
+
+shape:AnalyticalComponentShape a sh:NodeShape ;
+    rdfs:label "Analytical Component class shape"@en ;
+    rdfs:comment "Checks label and description on ui:AnalyticalComponent instances."@en ;
+    sh:property [ sh:message "Every ui:AnalyticalComponent instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every ui:AnalyticalComponent instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass ui:AnalyticalComponent .
+
+shape:ApplicationAreaShape a sh:NodeShape ;
+    rdfs:label "Application Area class shape"@en ;
+    rdfs:comment "Checks label and description on ui:ApplicationArea instances."@en ;
+    sh:property [ sh:message "Every ui:ApplicationArea instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every ui:ApplicationArea instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass ui:ApplicationArea .
+
+shape:AspectRatioRuleShape a sh:NodeShape ;
+    rdfs:label "Aspect Ratio Rule class shape"@en ;
+    rdfs:comment "Checks label and description on ui:AspectRatioRule instances."@en ;
+    sh:property [ sh:message "Every ui:AspectRatioRule instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every ui:AspectRatioRule instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass ui:AspectRatioRule .
+
+shape:BoardViewShape a sh:NodeShape ;
+    rdfs:label "Board View class shape"@en ;
+    rdfs:comment "Checks label and description on ui:BoardView instances."@en ;
+    sh:property [ sh:message "Every ui:BoardView instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every ui:BoardView instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass ui:BoardView .
+
+shape:BreakpointLayoutShape a sh:NodeShape ;
+    rdfs:label "Breakpoint Layout class shape"@en ;
+    rdfs:comment "Checks label and description on ui:BreakpointLayout instances."@en ;
+    sh:property [ sh:message "Every ui:BreakpointLayout instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every ui:BreakpointLayout instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass ui:BreakpointLayout .
+
+shape:BreakpointShape a sh:NodeShape ;
+    rdfs:label "Breakpoint class shape"@en ;
+    rdfs:comment "Checks label and description on ui:Breakpoint instances."@en ;
+    sh:property [ sh:message "Every ui:Breakpoint instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every ui:Breakpoint instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass ui:Breakpoint .
+
+shape:CalendarViewShape a sh:NodeShape ;
+    rdfs:label "Calendar View class shape"@en ;
+    rdfs:comment "Checks label and description on ui:CalendarView instances."@en ;
+    sh:property [ sh:message "Every ui:CalendarView instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every ui:CalendarView instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass ui:CalendarView .
+
+shape:CollectionComponentShape a sh:NodeShape ;
+    rdfs:label "Collection Component class shape"@en ;
+    rdfs:comment "Checks label and description on ui:CollectionComponent instances."@en ;
+    sh:property [ sh:message "Every ui:CollectionComponent instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every ui:CollectionComponent instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass ui:CollectionComponent .
+
+shape:CollectionViewShape a sh:NodeShape ;
+    rdfs:label "Collection View class shape"@en ;
+    rdfs:comment "Checks label and description on ui:CollectionView instances."@en ;
+    sh:property [ sh:message "Every ui:CollectionView instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every ui:CollectionView instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass ui:CollectionView .
+
+shape:ColumnModelShape a sh:NodeShape ;
+    rdfs:label "Column Model class shape"@en ;
+    rdfs:comment "Checks label and description on ui:ColumnModel instances."@en ;
+    sh:property [ sh:message "Every ui:ColumnModel instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every ui:ColumnModel instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass ui:ColumnModel .
+
+shape:ComponentEventShape a sh:NodeShape ;
+    rdfs:label "Component Event class shape"@en ;
+    rdfs:comment "Checks label and description on ui:ComponentEvent instances."@en ;
+    sh:property [ sh:message "Every ui:ComponentEvent instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every ui:ComponentEvent instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass ui:ComponentEvent .
+
+shape:ComponentShape a sh:NodeShape ;
+    rdfs:label "Component class shape"@en ;
+    rdfs:comment "Checks label and description on ui:Component instances."@en ;
+    sh:property [ sh:message "Every ui:Component instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every ui:Component instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass ui:Component .
+
+shape:ContainerShape a sh:NodeShape ;
+    rdfs:label "Container class shape"@en ;
+    rdfs:comment "Checks label and description on ui:Container instances."@en ;
+    sh:property [ sh:message "Every ui:Container instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every ui:Container instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass ui:Container .
+
+shape:ContextualActionShape a sh:NodeShape ;
+    rdfs:label "Contextual Action class shape"@en ;
+    rdfs:comment "Checks label and description on ui:ContextualAction instances."@en ;
+    sh:property [ sh:message "Every ui:ContextualAction instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every ui:ContextualAction instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass ui:ContextualAction .
+
+shape:DashboardViewShape a sh:NodeShape ;
+    rdfs:label "Dashboard View class shape"@en ;
+    rdfs:comment "Checks label and description on ui:DashboardView instances."@en ;
+    sh:property [ sh:message "Every ui:DashboardView instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every ui:DashboardView instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass ui:DashboardView .
+
+shape:DataBindingShape a sh:NodeShape ;
+    rdfs:label "Data Binding class shape"@en ;
+    rdfs:comment "Checks label and description on ui:DataBinding instances."@en ;
+    sh:property [ sh:message "Every ui:DataBinding instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every ui:DataBinding instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass ui:DataBinding .
+
+shape:DetailComponentShape a sh:NodeShape ;
+    rdfs:label "Detail Component class shape"@en ;
+    rdfs:comment "Checks label and description on ui:DetailComponent instances."@en ;
+    sh:property [ sh:message "Every ui:DetailComponent instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every ui:DetailComponent instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass ui:DetailComponent .
+
+shape:DetailViewShape a sh:NodeShape ;
+    rdfs:label "Detail View class shape"@en ;
+    rdfs:comment "Checks label and description on ui:DetailView instances."@en ;
+    sh:property [ sh:message "Every ui:DetailView instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every ui:DetailView instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass ui:DetailView .
+
+shape:EmptyStateContractShape a sh:NodeShape ;
+    rdfs:label "Empty State Contract class shape"@en ;
+    rdfs:comment "Checks label and description on ui:EmptyStateContract instances."@en ;
+    sh:property [ sh:message "Every ui:EmptyStateContract instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every ui:EmptyStateContract instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass ui:EmptyStateContract .
+
+shape:ErrorStateContractShape a sh:NodeShape ;
+    rdfs:label "Error State Contract class shape"@en ;
+    rdfs:comment "Checks label and description on ui:ErrorStateContract instances."@en ;
+    sh:property [ sh:message "Every ui:ErrorStateContract instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every ui:ErrorStateContract instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass ui:ErrorStateContract .
+
+shape:FlexLayoutShape a sh:NodeShape ;
+    rdfs:label "Flex Layout class shape"@en ;
+    rdfs:comment "Checks label and description on ui:FlexLayout instances."@en ;
+    sh:property [ sh:message "Every ui:FlexLayout instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every ui:FlexLayout instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass ui:FlexLayout .
+
+shape:GraphViewShape a sh:NodeShape ;
+    rdfs:label "Graph View class shape"@en ;
+    rdfs:comment "Checks label and description on ui:GraphView instances."@en ;
+    sh:property [ sh:message "Every ui:GraphView instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every ui:GraphView instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass ui:GraphView .
+
+shape:GridLayoutShape a sh:NodeShape ;
+    rdfs:label "Grid Layout class shape"@en ;
+    rdfs:comment "Checks label and description on ui:GridLayout instances."@en ;
+    sh:property [ sh:message "Every ui:GridLayout instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every ui:GridLayout instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass ui:GridLayout .
+
+shape:GridTrackShape a sh:NodeShape ;
+    rdfs:label "Grid Track class shape"@en ;
+    rdfs:comment "Checks label and description on ui:GridTrack instances."@en ;
+    sh:property [ sh:message "Every ui:GridTrack instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every ui:GridTrack instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass ui:GridTrack .
+
+shape:HybridViewShape a sh:NodeShape ;
+    rdfs:label "Hybrid View class shape"@en ;
+    rdfs:comment "Checks label and description on ui:HybridView instances."@en ;
+    sh:property [ sh:message "Every ui:HybridView instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every ui:HybridView instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass ui:HybridView .
+
+shape:InformationArchitectureShape a sh:NodeShape ;
+    rdfs:label "Information Architecture class shape"@en ;
+    rdfs:comment "Checks label and description on ui:InformationArchitecture instances."@en ;
+    sh:property [ sh:message "Every ui:InformationArchitecture instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every ui:InformationArchitecture instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass ui:InformationArchitecture .
+
+shape:InformationHierarchyShape a sh:NodeShape ;
+    rdfs:label "Information Hierarchy class shape"@en ;
+    rdfs:comment "Checks label and description on ui:InformationHierarchy instances."@en ;
+    sh:property [ sh:message "Every ui:InformationHierarchy instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every ui:InformationHierarchy instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass ui:InformationHierarchy .
+
+shape:InformationSpaceShape a sh:NodeShape ;
+    rdfs:label "Information Space class shape"@en ;
+    rdfs:comment "Checks label and description on ui:InformationSpace instances."@en ;
+    sh:property [ sh:message "Every ui:InformationSpace instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every ui:InformationSpace instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass ui:InformationSpace .
+
+shape:InputComponentShape a sh:NodeShape ;
+    rdfs:label "Input Component class shape"@en ;
+    rdfs:comment "Checks label and description on ui:InputComponent instances."@en ;
+    sh:property [ sh:message "Every ui:InputComponent instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every ui:InputComponent instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass ui:InputComponent .
+
+shape:LayoutShape a sh:NodeShape ;
+    rdfs:label "Layout class shape"@en ;
+    rdfs:comment "Checks label and description on ui:Layout instances."@en ;
+    sh:property [ sh:message "Every ui:Layout instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every ui:Layout instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass ui:Layout .
+
+shape:LayoutTemplateShape a sh:NodeShape ;
+    rdfs:label "Layout Template class shape"@en ;
+    rdfs:comment "Checks label and description on ui:LayoutTemplate instances."@en ;
+    sh:property [ sh:message "Every ui:LayoutTemplate instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every ui:LayoutTemplate instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass ui:LayoutTemplate .
+
+shape:LoadingStateContractShape a sh:NodeShape ;
+    rdfs:label "Loading State Contract class shape"@en ;
+    rdfs:comment "Checks label and description on ui:LoadingStateContract instances."@en ;
+    sh:property [ sh:message "Every ui:LoadingStateContract instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every ui:LoadingStateContract instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass ui:LoadingStateContract .
+
+shape:MasonryLayoutShape a sh:NodeShape ;
+    rdfs:label "Masonry Layout class shape"@en ;
+    rdfs:comment "Checks label and description on ui:MasonryLayout instances."@en ;
+    sh:property [ sh:message "Every ui:MasonryLayout instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every ui:MasonryLayout instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass ui:MasonryLayout .
+
+shape:MasterDetailLayoutShape a sh:NodeShape ;
+    rdfs:label "Master Detail Layout class shape"@en ;
+    rdfs:comment "Checks label and description on ui:MasterDetailLayout instances."@en ;
+    sh:property [ sh:message "Every ui:MasterDetailLayout instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every ui:MasterDetailLayout instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass ui:MasterDetailLayout .
+
+shape:NavigationComponentShape a sh:NodeShape ;
+    rdfs:label "Navigation Component class shape"@en ;
+    rdfs:comment "Checks label and description on ui:NavigationComponent instances."@en ;
+    sh:property [ sh:message "Every ui:NavigationComponent instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every ui:NavigationComponent instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass ui:NavigationComponent .
+
+shape:NavigationItemShape a sh:NodeShape ;
+    rdfs:label "Navigation Item class shape"@en ;
+    rdfs:comment "Checks label and description on ui:NavigationItem instances."@en ;
+    sh:property [ sh:message "Every ui:NavigationItem instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every ui:NavigationItem instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass ui:NavigationItem .
+
+shape:NavigationModelShape a sh:NodeShape ;
+    rdfs:label "Navigation Model class shape"@en ;
+    rdfs:comment "Checks label and description on ui:NavigationModel instances."@en ;
+    sh:property [ sh:message "Every ui:NavigationModel instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every ui:NavigationModel instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass ui:NavigationModel .
+
+shape:NavigationRuleShape a sh:NodeShape ;
+    rdfs:label "Navigation Rule class shape"@en ;
+    rdfs:comment "Checks label and description on ui:NavigationRule instances."@en ;
+    sh:property [ sh:message "Every ui:NavigationRule instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every ui:NavigationRule instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass ui:NavigationRule .
+
+shape:OverflowRuleShape a sh:NodeShape ;
+    rdfs:label "Overflow Rule class shape"@en ;
+    rdfs:comment "Checks label and description on ui:OverflowRule instances."@en ;
+    sh:property [ sh:message "Every ui:OverflowRule instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every ui:OverflowRule instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass ui:OverflowRule .
+
+shape:OverlayComponentShape a sh:NodeShape ;
+    rdfs:label "Overlay Component class shape"@en ;
+    rdfs:comment "Checks label and description on ui:OverlayComponent instances."@en ;
+    sh:property [ sh:message "Every ui:OverlayComponent instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every ui:OverlayComponent instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass ui:OverlayComponent .
+
+shape:PageShape a sh:NodeShape ;
+    rdfs:label "Page class shape"@en ;
+    rdfs:comment "Checks label and description on ui:Page instances."@en ;
+    sh:property [ sh:message "Every ui:Page instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every ui:Page instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass ui:Page .
+
+shape:PanelShape a sh:NodeShape ;
+    rdfs:label "Panel class shape"@en ;
+    rdfs:comment "Checks label and description on ui:Panel instances."@en ;
+    sh:property [ sh:message "Every ui:Panel instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every ui:Panel instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass ui:Panel .
+
+shape:PrimitiveComponentShape a sh:NodeShape ;
+    rdfs:label "Primitive Component class shape"@en ;
+    rdfs:comment "Checks label and description on ui:PrimitiveComponent instances."@en ;
+    sh:property [ sh:message "Every ui:PrimitiveComponent instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every ui:PrimitiveComponent instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass ui:PrimitiveComponent .
+
+shape:QueryStateShape a sh:NodeShape ;
+    rdfs:label "Query State class shape"@en ;
+    rdfs:comment "Checks label and description on ui:QueryState instances."@en ;
+    sh:property [ sh:message "Every ui:QueryState instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every ui:QueryState instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass ui:QueryState .
+
+shape:RealTimeComponentShape a sh:NodeShape ;
+    rdfs:label "Real Time Component class shape"@en ;
+    rdfs:comment "Checks label and description on ui:RealTimeComponent instances."@en ;
+    sh:property [ sh:message "Every ui:RealTimeComponent instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every ui:RealTimeComponent instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass ui:RealTimeComponent .
+
+shape:RegionShape a sh:NodeShape ;
+    rdfs:label "Region class shape"@en ;
+    rdfs:comment "Checks label and description on ui:Region instances."@en ;
+    sh:property [ sh:message "Every ui:Region instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every ui:Region instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass ui:Region .
+
+shape:RelationshipComponentShape a sh:NodeShape ;
+    rdfs:label "Relationship Component class shape"@en ;
+    rdfs:comment "Checks label and description on ui:RelationshipComponent instances."@en ;
+    sh:property [ sh:message "Every ui:RelationshipComponent instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every ui:RelationshipComponent instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass ui:RelationshipComponent .
+
+shape:ResponsiveLayoutShape a sh:NodeShape ;
+    rdfs:label "Responsive Layout class shape"@en ;
+    rdfs:comment "Checks label and description on ui:ResponsiveLayout instances."@en ;
+    sh:property [ sh:message "Every ui:ResponsiveLayout instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every ui:ResponsiveLayout instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass ui:ResponsiveLayout .
+
+shape:ResponsiveRuleShape a sh:NodeShape ;
+    rdfs:label "Responsive Rule class shape"@en ;
+    rdfs:comment "Checks label and description on ui:ResponsiveRule instances."@en ;
+    sh:property [ sh:message "Every ui:ResponsiveRule instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every ui:ResponsiveRule instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass ui:ResponsiveRule .
+
+shape:RouteShape a sh:NodeShape ;
+    rdfs:label "Route class shape"@en ;
+    rdfs:comment "Checks label and description on ui:Route instances."@en ;
+    sh:property [ sh:message "Every ui:Route instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every ui:Route instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass ui:Route .
+
+shape:SavedViewDefinitionShape a sh:NodeShape ;
+    rdfs:label "Saved View Definition class shape"@en ;
+    rdfs:comment "Checks label and description on ui:SavedViewDefinition instances."@en ;
+    sh:property [ sh:message "Every ui:SavedViewDefinition instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every ui:SavedViewDefinition instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass ui:SavedViewDefinition .
+
+shape:SectionShape a sh:NodeShape ;
+    rdfs:label "Section class shape"@en ;
+    rdfs:comment "Checks label and description on ui:Section instances."@en ;
+    sh:property [ sh:message "Every ui:Section instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every ui:Section instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass ui:Section .
+
+shape:SelectionModelShape a sh:NodeShape ;
+    rdfs:label "Selection Model class shape"@en ;
+    rdfs:comment "Checks label and description on ui:SelectionModel instances."@en ;
+    sh:property [ sh:message "Every ui:SelectionModel instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every ui:SelectionModel instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass ui:SelectionModel .
+
+shape:SidebarLayoutShape a sh:NodeShape ;
+    rdfs:label "Sidebar Layout class shape"@en ;
+    rdfs:comment "Checks label and description on ui:SidebarLayout instances."@en ;
+    sh:property [ sh:message "Every ui:SidebarLayout instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every ui:SidebarLayout instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass ui:SidebarLayout .
+
+shape:SlotShape a sh:NodeShape ;
+    rdfs:label "Slot class shape"@en ;
+    rdfs:comment "Checks label and description on ui:Slot instances."@en ;
+    sh:property [ sh:message "Every ui:Slot instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every ui:Slot instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass ui:Slot .
+
+shape:SpacingRuleShape a sh:NodeShape ;
+    rdfs:label "Spacing Rule class shape"@en ;
+    rdfs:comment "Checks label and description on ui:SpacingRule instances."@en ;
+    sh:property [ sh:message "Every ui:SpacingRule instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every ui:SpacingRule instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass ui:SpacingRule .
+
+shape:SpecAccessibilityComponentShape a sh:NodeShape ;
+    rdfs:label "AccessibilityComponentShape"@en ;
+    rdfs:comment "Specification shape for ui:Component."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/accessibility#AccessibilityRequirement> ;
+            sh:message "ui:Component requires ui:hasAccessibilityContract."@en ;
+            sh:minCount 1 ;
+            sh:path ui:hasAccessibilityContract ],
+        [ sh:class <https://schema.example.org/se/accessibility#SemanticRole> ;
+            sh:message "ui:Component requires accessibility:implementsSemanticRole."@en ;
+            sh:minCount 1 ;
+            sh:path <https://schema.example.org/se/accessibility#implementsSemanticRole> ] ;
+    sh:targetClass ui:Component .
+
+shape:SpecViewShape a sh:NodeShape ;
+    rdfs:label "ViewShape"@en ;
+    rdfs:comment "Specification shape for ui:View."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/data#Entity> ;
+            sh:message "ui:View requires ui:representsEntity."@en ;
+            sh:minCount 1 ;
+            sh:path ui:representsEntity ],
+        [ sh:class ui:Layout ;
+            sh:message "ui:View requires ui:usesLayout."@en ;
+            sh:minCount 1 ;
+            sh:path ui:usesLayout ] ;
+    sh:targetClass ui:View .
+
+shape:SpecViewTemplateShape a sh:NodeShape ;
+    rdfs:label "ViewTemplateShape"@en ;
+    rdfs:comment "Specification shape for ui:ViewTemplate."@en ;
+    sh:property [ sh:class ui:Layout ;
+            sh:message "ui:ViewTemplate requires ui:usesLayout."@en ;
+            sh:minCount 1 ;
+            sh:path ui:usesLayout ],
+        [ sh:class <https://schema.example.org/se/data#Entity> ;
+            sh:message "ui:ViewTemplate requires ui:representsEntity."@en ;
+            sh:minCount 1 ;
+            sh:path ui:representsEntity ] ;
+    sh:targetClass ui:ViewTemplate .
+
+shape:SplitLayoutShape a sh:NodeShape ;
+    rdfs:label "Split Layout class shape"@en ;
+    rdfs:comment "Checks label and description on ui:SplitLayout instances."@en ;
+    sh:property [ sh:message "Every ui:SplitLayout instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every ui:SplitLayout instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass ui:SplitLayout .
+
+shape:StackLayoutShape a sh:NodeShape ;
+    rdfs:label "Stack Layout class shape"@en ;
+    rdfs:comment "Checks label and description on ui:StackLayout instances."@en ;
+    sh:property [ sh:message "Every ui:StackLayout instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every ui:StackLayout instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass ui:StackLayout .
+
+shape:StickyRuleShape a sh:NodeShape ;
+    rdfs:label "Sticky Rule class shape"@en ;
+    rdfs:comment "Checks label and description on ui:StickyRule instances."@en ;
+    sh:property [ sh:message "Every ui:StickyRule instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every ui:StickyRule instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass ui:StickyRule .
+
+shape:TableModelShape a sh:NodeShape ;
+    rdfs:label "Table Model class shape"@en ;
+    rdfs:comment "Checks label and description on ui:TableModel instances."@en ;
+    sh:property [ sh:message "Every ui:TableModel instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every ui:TableModel instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass ui:TableModel .
+
+shape:TimelineViewShape a sh:NodeShape ;
+    rdfs:label "Timeline View class shape"@en ;
+    rdfs:comment "Checks label and description on ui:TimelineView instances."@en ;
+    sh:property [ sh:message "Every ui:TimelineView instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every ui:TimelineView instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass ui:TimelineView .
+
+shape:ViewCompositionShape a sh:NodeShape ;
+    rdfs:label "View Composition class shape"@en ;
+    rdfs:comment "Checks label and description on ui:ViewComposition instances."@en ;
+    sh:property [ sh:message "Every ui:ViewComposition instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every ui:ViewComposition instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass ui:ViewComposition .
+
+shape:ViewContractShape a sh:NodeShape ;
+    rdfs:label "View Contract class shape"@en ;
+    rdfs:comment "Checks label and description on ui:ViewContract instances."@en ;
+    sh:property [ sh:message "Every ui:ViewContract instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every ui:ViewContract instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass ui:ViewContract .
+
+shape:ViewFamilyShape a sh:NodeShape ;
+    rdfs:label "View Family class shape"@en ;
+    rdfs:comment "Checks label and description on ui:ViewFamily instances."@en ;
+    sh:property [ sh:message "Every ui:ViewFamily instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every ui:ViewFamily instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass ui:ViewFamily .
+
+shape:ViewShape a sh:NodeShape ;
+    rdfs:label "View class shape"@en ;
+    rdfs:comment "Checks label and description on ui:View instances."@en ;
+    sh:property [ sh:message "Every ui:View instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every ui:View instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass ui:View .
+
+shape:ViewStateShape a sh:NodeShape ;
+    rdfs:label "View State class shape"@en ;
+    rdfs:comment "Checks label and description on ui:ViewState instances."@en ;
+    sh:property [ sh:message "Every ui:ViewState instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every ui:ViewState instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass ui:ViewState .
+
+shape:ViewTemplateShape a sh:NodeShape ;
+    rdfs:label "View Template class shape"@en ;
+    rdfs:comment "Checks label and description on ui:ViewTemplate instances."@en ;
+    sh:property [ sh:message "Every ui:ViewTemplate instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every ui:ViewTemplate instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass ui:ViewTemplate .
+
+shape:VisibilityRuleShape a sh:NodeShape ;
+    rdfs:label "Visibility Rule class shape"@en ;
+    rdfs:comment "Checks label and description on ui:VisibilityRule instances."@en ;
+    sh:property [ sh:message "Every ui:VisibilityRule instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every ui:VisibilityRule instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass ui:VisibilityRule .
+
+shape:WorkspaceShape a sh:NodeShape ;
+    rdfs:label "Workspace class shape"@en ;
+    rdfs:comment "Checks label and description on ui:Workspace instances."@en ;
+    sh:property [ sh:message "Every ui:Workspace instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every ui:Workspace instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass ui:Workspace .
+
+shape:WorkspaceViewShape a sh:NodeShape ;
+    rdfs:label "Workspace View class shape"@en ;
+    rdfs:comment "Checks label and description on ui:WorkspaceView instances."@en ;
+    sh:property [ sh:message "Every ui:WorkspaceView instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every ui:WorkspaceView instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass ui:WorkspaceView .
+

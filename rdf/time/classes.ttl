@@ -1,0 +1,70 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix time1: <https://schema.example.org/se/time#> .
+
+time1:BusinessCalendar a owl:Class ;
+    rdfs:label "Business Calendar"@en ;
+    rdfs:comment "Calendar of working days and hours."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/time> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+time1:Duration a owl:Class ;
+    rdfs:label "Duration"@en ;
+    rdfs:comment "Length of time."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/time> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+time1:Holiday a owl:Class ;
+    rdfs:label "Holiday"@en ;
+    rdfs:comment "Non-working day."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/time> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+time1:Instant a owl:Class ;
+    rdfs:label "Instant"@en ;
+    rdfs:comment "Point in time."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/time> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+time1:ProperInterval a owl:Class ;
+    rdfs:label "Proper Interval"@en ;
+    rdfs:comment "Interval with distinct start and end points."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/time> ;
+    rdfs:subClassOf time1:Interval .
+
+time1:RecurrenceRule a owl:Class ;
+    rdfs:label "Recurrence Rule"@en ;
+    rdfs:comment "Rule for repeated events."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/time> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Specification> .
+
+time1:SLAWindow a owl:Class ;
+    rdfs:label "SLAWindow"@en ;
+    rdfs:comment "Time window used by a service-level agreement."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/time> ;
+    rdfs:subClassOf time1:Interval .
+
+time1:TemporalValidity a owl:Class ;
+    rdfs:label "Temporal Validity"@en ;
+    rdfs:comment "Validity period for a fact or object."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/time> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+time1:TimeZoneRule a owl:Class ;
+    rdfs:label "Time Zone Rule"@en ;
+    rdfs:comment "Time-zone and daylight-saving rule."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/time> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+time1:WorkingHours a owl:Class ;
+    rdfs:label "Working Hours"@en ;
+    rdfs:comment "Working-hour definition."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/time> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+time1:Interval a owl:Class ;
+    rdfs:label "Interval"@en ;
+    rdfs:comment "Period with start and end."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/time> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+

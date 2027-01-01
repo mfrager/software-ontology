@@ -1,0 +1,20 @@
+@prefix privacy: <https://schema.example.org/se/privacy#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/privacy#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:requestTypePropertyShape a sh:NodeShape ;
+    rdfs:label "Request Type property shape"@en ;
+    rdfs:comment "Checks values of privacy:requestType. Access, deletion, correction, export, or restriction."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path privacy:requestType ] ;
+    sh:targetSubjectsOf privacy:requestType .
+
+shape:retentionPeriodPropertyShape a sh:NodeShape ;
+    rdfs:label "Retention Period property shape"@en ;
+    rdfs:comment "Checks values of privacy:retentionPeriod. Retention duration."@en ;
+    sh:property [ sh:datatype xsd:duration ;
+            sh:path privacy:retentionPeriod ] ;
+    sh:targetSubjectsOf privacy:retentionPeriod .
+

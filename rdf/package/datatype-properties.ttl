@@ -1,0 +1,33 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix package: <https://schema.example.org/se/package#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+package:checksumValue a owl:DatatypeProperty ;
+    rdfs:label "Checksum Value"@en ;
+    rdfs:comment "Checksum value."@en ;
+    rdfs:domain package:PackageChecksum ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> ;
+    rdfs:range xsd:string .
+
+package:packageEpoch a owl:DatatypeProperty ;
+    rdfs:label "Package Epoch"@en ;
+    rdfs:comment "Epoch."@en ;
+    rdfs:domain package:PackageVersion ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> ;
+    rdfs:range xsd:integer .
+
+package:packageName a owl:DatatypeProperty ;
+    rdfs:label "Package Name"@en ;
+    rdfs:comment "Package name."@en ;
+    rdfs:domain package:SystemPackage ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> ;
+    rdfs:range xsd:string .
+
+package:packageRelease a owl:DatatypeProperty ;
+    rdfs:label "Package Release"@en ;
+    rdfs:comment "Release or revision."@en ;
+    rdfs:domain package:PackageVersion ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> ;
+    rdfs:range xsd:string .
+

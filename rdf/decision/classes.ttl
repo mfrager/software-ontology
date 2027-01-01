@@ -1,0 +1,65 @@
+@prefix decision: <https://schema.example.org/se/decision#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+decision:DecisionExplanation a owl:Class ;
+    rdfs:label "Decision Explanation"@en ;
+    rdfs:comment "Explanation of how a decision was reached."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/decision> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+decision:DecisionModel a owl:Class ;
+    rdfs:label "Decision Model"@en ;
+    rdfs:comment "Inputs, rules, and outputs for a decision."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/decision> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Specification> .
+
+decision:DecisionTable a owl:Class ;
+    rdfs:label "Decision Table"@en ;
+    rdfs:comment "Tabular rule representation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/decision> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Specification> .
+
+decision:DecisionTest a owl:Class ;
+    rdfs:label "Decision Test"@en ;
+    rdfs:comment "Test for a decision model."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/decision> ;
+    rdfs:subClassOf <https://schema.example.org/se/test#TestCase> .
+
+decision:HitPolicy a owl:Class ;
+    rdfs:label "Hit Policy"@en ;
+    rdfs:comment "First, unique, priority, collect, or rule order."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/decision> ;
+    rdfs:subClassOf skos:Concept .
+
+decision:InputData a owl:Class ;
+    rdfs:label "Input Data"@en ;
+    rdfs:comment "Input used by a decision."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/decision> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+decision:OutputDecision a owl:Class ;
+    rdfs:label "Output Decision"@en ;
+    rdfs:comment "Result produced by a decision."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/decision> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+decision:RuleExpression a owl:Class ;
+    rdfs:label "Rule Expression"@en ;
+    rdfs:comment "Structured or textual rule expression."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/decision> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+decision:RuleSet a owl:Class ;
+    rdfs:label "Rule Set"@en ;
+    rdfs:comment "Collection of rules."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/decision> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+decision:RuleVersion a owl:Class ;
+    rdfs:label "Rule Version"@en ;
+    rdfs:comment "Version of a rule or rule set."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/decision> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Version> .
+

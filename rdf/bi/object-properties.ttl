@@ -1,0 +1,379 @@
+@prefix bi: <https://schema.example.org/se/bi#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+bi:accessibilityAlternative a owl:ObjectProperty ;
+    rdfs:label "Accessibility Alternative"@en ;
+    rdfs:comment "Accessible alternative."@en ;
+    rdfs:domain bi:Visualization ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/accessibility#AccessibleName> ;
+            rdf:rest ( rdf:langString ) ] .
+
+bi:aggregation a owl:ObjectProperty ;
+    rdfs:label "Aggregation"@en ;
+    rdfs:comment "Aggregation operation."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first bi:Metric ;
+            rdf:rest ( bi:Measure ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:range bi:Aggregation .
+
+bi:axisSemantic a owl:ObjectProperty ;
+    rdfs:label "Axis Semantic"@en ;
+    rdfs:comment "Axis meaning."@en ;
+    rdfs:domain bi:Visualization ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first bi:Dimension ;
+            rdf:rest ( bi:Metric ) ] .
+
+bi:cachePolicy a owl:ObjectProperty ;
+    rdfs:label "Cache Policy"@en ;
+    rdfs:comment "Cache policy."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first bi:QueryDefinition ;
+            rdf:rest ( bi:ReportTemplate ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:range bi:RefreshPolicy .
+
+bi:chartFamily a owl:ObjectProperty ;
+    rdfs:label "Chart Family"@en ;
+    rdfs:comment "Chart family."@en ;
+    rdfs:domain bi:Visualization ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:range bi:ChartType .
+
+bi:colorSemantic a owl:ObjectProperty ;
+    rdfs:label "Color Semantic"@en ;
+    rdfs:comment "Color meaning."@en ;
+    rdfs:domain bi:Visualization ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/design#TokenAlias> ;
+            rdf:rest ( skos:Concept ) ] .
+
+bi:comparisonPeriod a owl:ObjectProperty ;
+    rdfs:label "Comparison Period"@en ;
+    rdfs:comment "Comparison window."@en ;
+    rdfs:domain bi:Visualization ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:range bi:TimeWindow .
+
+bi:containsDimension a owl:ObjectProperty ;
+    rdfs:label "Contains Dimension"@en ;
+    rdfs:comment "Dimension in model."@en ;
+    rdfs:domain bi:SemanticModel ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first bi:Dimension ;
+            rdf:rest ( bi:TimeDimension ) ] .
+
+bi:containsMetric a owl:ObjectProperty ;
+    rdfs:label "Contains Metric"@en ;
+    rdfs:comment "Included metric."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first bi:Dashboard ;
+            rdf:rest ( bi:DashboardTemplate bi:Report bi:ReportTemplate ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first bi:Metric ;
+            rdf:rest ( bi:KPI ) ] .
+
+bi:containsVisualization a owl:ObjectProperty ;
+    rdfs:label "Contains Visualization"@en ;
+    rdfs:comment "Included visualization."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first bi:Dashboard ;
+            rdf:rest ( bi:Report bi:DashboardTemplate ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:range bi:Visualization .
+
+bi:containsWidget a owl:ObjectProperty ;
+    rdfs:label "Contains Widget"@en ;
+    rdfs:comment "Widget containment."@en ;
+    rdfs:domain bi:Dashboard ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:range bi:DashboardWidget .
+
+bi:crossFilter a owl:ObjectProperty ;
+    rdfs:label "Cross Filter"@en ;
+    rdfs:comment "Cross-filter."@en ;
+    rdfs:domain bi:Visualization ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first bi:Visualization ;
+            rdf:rest ( bi:Filter ) ] .
+
+bi:deliveryTarget a owl:ObjectProperty ;
+    rdfs:label "Delivery Target"@en ;
+    rdfs:comment "Delivery target."@en ;
+    rdfs:domain bi:ReportSubscription ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first bi:DistributionList ;
+            rdf:rest ( <https://schema.example.org/se/auth#Principal> <https://schema.example.org/se/event#DeliveryChannel> ) ] .
+
+bi:denominator a owl:ObjectProperty ;
+    rdfs:label "Denominator"@en ;
+    rdfs:comment "Denominator."@en ;
+    rdfs:domain bi:MetricDefinition ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first bi:MetricComponent ;
+            rdf:rest ( bi:Measure ) ] .
+
+bi:drillDown a owl:ObjectProperty ;
+    rdfs:label "Drill Down"@en ;
+    rdfs:comment "Drill-down target."@en ;
+    rdfs:domain bi:Visualization ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/ui#View> ;
+            rdf:rest ( bi:Dimension ) ] .
+
+bi:embeddedIn a owl:ObjectProperty ;
+    rdfs:label "Embedded In"@en ;
+    rdfs:comment "Host view."@en ;
+    rdfs:domain bi:EmbeddedReport ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/ui#View> ;
+            rdf:rest ( <https://schema.example.org/se/ui#Workspace> ) ] .
+
+bi:embeddedReport a owl:ObjectProperty ;
+    rdfs:label "Embedded Report"@en ;
+    rdfs:comment "Embedded report."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first bi:Dashboard ;
+            rdf:rest ( <https://schema.example.org/se/ui#View> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:range bi:EmbeddedReport .
+
+bi:excludesCriterion a owl:ObjectProperty ;
+    rdfs:label "Excludes Criterion"@en ;
+    rdfs:comment "Exclusion rule."@en ;
+    rdfs:domain bi:MetricDefinition ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:range bi:Filter .
+
+bi:exportFormat a owl:ObjectProperty ;
+    rdfs:label "Export Format"@en ;
+    rdfs:comment "Export format."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first bi:ReportExport ;
+            rdf:rest ( bi:Report ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:range bi:ExportFormat .
+
+bi:filter a owl:ObjectProperty ;
+    rdfs:label "Filter"@en ;
+    rdfs:comment "Population filter."@en ;
+    rdfs:domain bi:Metric ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:range bi:Filter .
+
+bi:formula a owl:ObjectProperty ;
+    rdfs:label "Formula"@en ;
+    rdfs:comment "Structured expression."@en ;
+    rdfs:domain bi:MetricDefinition ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first bi:MetricFormula ;
+            rdf:rest ( bi:SemanticExpression ) ] .
+
+bi:groupableBy a owl:ObjectProperty ;
+    rdfs:label "Groupable By"@en ;
+    rdfs:comment "Allowed grouping."@en ;
+    rdfs:domain bi:Metric ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:range bi:Dimension .
+
+bi:hasAnnotation a owl:ObjectProperty ;
+    rdfs:label "Has Annotation"@en ;
+    rdfs:comment "Narrative annotation."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first bi:Report ;
+            rdf:rest ( bi:Visualization bi:Metric ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:range bi:NarrativeAnnotation .
+
+bi:hasDefinition a owl:ObjectProperty ;
+    rdfs:label "Has Definition"@en ;
+    rdfs:comment "Definition body."@en ;
+    rdfs:domain bi:Metric ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first bi:MetricDefinition ;
+            rdf:rest ( bi:MetricFormula ) ] .
+
+bi:hasMetricDefinition a owl:ObjectProperty ;
+    rdfs:label "Has Metric Definition"@en ;
+    rdfs:comment "Metric definition."@en ;
+    rdfs:domain bi:SemanticModel ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first bi:Metric ;
+            rdf:rest ( bi:MetricDefinition ) ] .
+
+bi:hasSchedule a owl:ObjectProperty ;
+    rdfs:label "Has Schedule"@en ;
+    rdfs:comment "Schedule."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first bi:Report ;
+            rdf:rest ( bi:ReportSubscription bi:Dashboard ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:range bi:ReportSchedule .
+
+bi:hasSubscription a owl:ObjectProperty ;
+    rdfs:label "Has Subscription"@en ;
+    rdfs:comment "Subscription."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first bi:Report ;
+            rdf:rest ( bi:Dashboard ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:range bi:ReportSubscription .
+
+bi:hasWriteBackRule a owl:ObjectProperty ;
+    rdfs:label "Has Write Back Rule"@en ;
+    rdfs:comment "Write-back rule."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first bi:Report ;
+            rdf:rest ( bi:Visualization ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:range bi:WriteBackRule .
+
+bi:includesCriterion a owl:ObjectProperty ;
+    rdfs:label "Includes Criterion"@en ;
+    rdfs:comment "Inclusion rule."@en ;
+    rdfs:domain bi:MetricDefinition ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:range bi:Filter .
+
+bi:measures a owl:ObjectProperty ;
+    rdfs:label "Measures"@en ;
+    rdfs:comment "Measured data."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first bi:Metric ;
+            rdf:rest ( bi:Measure ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/data#Attribute> ;
+            rdf:rest ( <https://schema.example.org/se/data#Entity> bi:Measure ) ] .
+
+bi:numerator a owl:ObjectProperty ;
+    rdfs:label "Numerator"@en ;
+    rdfs:comment "Numerator."@en ;
+    rdfs:domain bi:MetricDefinition ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first bi:MetricComponent ;
+            rdf:rest ( bi:Measure ) ] .
+
+bi:operand a owl:ObjectProperty ;
+    rdfs:label "Operand"@en ;
+    rdfs:comment "Operand."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first bi:MetricFormula ;
+            rdf:rest ( bi:SemanticExpression ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first bi:Measure ;
+            rdf:rest ( bi:Dimension bi:Metric bi:SemanticExpression ) ] .
+
+bi:population a owl:ObjectProperty ;
+    rdfs:label "Population"@en ;
+    rdfs:comment "Measured population."@en ;
+    rdfs:domain bi:MetricDefinition ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first bi:Filter ;
+            rdf:rest ( bi:Segment <https://schema.example.org/se/data#Entity> ) ] .
+
+bi:producesExport a owl:ObjectProperty ;
+    rdfs:label "Produces Export"@en ;
+    rdfs:comment "Export output."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first bi:Report ;
+            rdf:rest ( bi:ReportSchedule ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:range bi:ReportExport .
+
+bi:refreshedBy a owl:ObjectProperty ;
+    rdfs:label "Refreshed By"@en ;
+    rdfs:comment "Refresh policy."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first bi:Report ;
+            rdf:rest ( bi:Dashboard bi:DataProjection ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:range bi:RefreshPolicy .
+
+bi:securityPolicy a owl:ObjectProperty ;
+    rdfs:label "Security Policy"@en ;
+    rdfs:comment "Security filter."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first bi:Metric ;
+            rdf:rest ( bi:MetricDefinition ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:range <https://schema.example.org/se/auth#Policy> .
+
+bi:series a owl:ObjectProperty ;
+    rdfs:label "Series"@en ;
+    rdfs:comment "Data series."@en ;
+    rdfs:domain bi:Visualization ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first bi:Metric ;
+            rdf:rest ( bi:Dimension ) ] .
+
+bi:subscribedBy a owl:ObjectProperty ;
+    rdfs:label "Subscribed By"@en ;
+    rdfs:comment "Subscriber."@en ;
+    rdfs:domain bi:ReportSubscription ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/auth#Principal> ;
+            rdf:rest ( bi:DistributionList ) ] .
+
+bi:thresholdLine a owl:ObjectProperty ;
+    rdfs:label "Threshold Line"@en ;
+    rdfs:comment "Threshold line."@en ;
+    rdfs:domain bi:Visualization ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:range bi:Threshold .
+
+bi:traversesRelationship a owl:ObjectProperty ;
+    rdfs:label "Traverses Relationship"@en ;
+    rdfs:comment "Relationship traversal."@en ;
+    rdfs:domain bi:MetricDefinition ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:range <https://schema.example.org/se/data#Relationship> .
+
+bi:visualizesMetric a owl:ObjectProperty ;
+    rdfs:label "Visualizes Metric"@en ;
+    rdfs:comment "Metric shown."@en ;
+    rdfs:domain bi:Visualization ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:range bi:Metric .
+
+bi:writeBackCondition a owl:ObjectProperty ;
+    rdfs:label "Write Back Condition"@en ;
+    rdfs:comment "Condition for write-back."@en ;
+    rdfs:domain bi:WriteBackRule ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first bi:Filter ;
+            rdf:rest ( <https://schema.example.org/se/core#Constraint> ) ] .
+
+bi:writeBackTarget a owl:ObjectProperty ;
+    rdfs:label "Write Back Target"@en ;
+    rdfs:comment "Write-back target."@en ;
+    rdfs:domain bi:WriteBackRule ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/data#Table> ;
+            rdf:rest ( <https://schema.example.org/se/data#Entity> <https://schema.example.org/se/data#DataProduct> ) ] .
+

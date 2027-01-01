@@ -1,0 +1,63 @@
+@prefix governance: <https://schema.example.org/se/governance#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/governance#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:approvedAtPropertyShape a sh:NodeShape ;
+    rdfs:label "Approved At property shape"@en ;
+    rdfs:comment "Checks values of governance:approvedAt. Approval time."@en ;
+    sh:property [ sh:datatype xsd:dateTime ;
+            sh:path governance:approvedAt ] ;
+    sh:targetSubjectsOf governance:approvedAt .
+
+shape:deprecatedAtPropertyShape a sh:NodeShape ;
+    rdfs:label "Deprecated At property shape"@en ;
+    rdfs:comment "Checks values of governance:deprecatedAt. Deprecation time."@en ;
+    sh:property [ sh:datatype xsd:dateTime ;
+            sh:path governance:deprecatedAt ] ;
+    sh:targetSubjectsOf governance:deprecatedAt .
+
+shape:impactDescriptionPropertyShape a sh:NodeShape ;
+    rdfs:label "Impact Description property shape"@en ;
+    rdfs:comment "Checks values of governance:impactDescription. Impact description."@en ;
+    sh:property [ sh:datatype rdf:langString ;
+            sh:path governance:impactDescription ] ;
+    sh:targetSubjectsOf governance:impactDescription .
+
+shape:proposedAtPropertyShape a sh:NodeShape ;
+    rdfs:label "Proposed At property shape"@en ;
+    rdfs:comment "Checks values of governance:proposedAt. Proposal time."@en ;
+    sh:property [ sh:datatype xsd:dateTime ;
+            sh:path governance:proposedAt ] ;
+    sh:targetSubjectsOf governance:proposedAt .
+
+shape:publishedAtPropertyShape a sh:NodeShape ;
+    rdfs:label "Published At property shape"@en ;
+    rdfs:comment "Checks values of governance:publishedAt. Publication time."@en ;
+    sh:property [ sh:datatype xsd:dateTime ;
+            sh:path governance:publishedAt ] ;
+    sh:targetSubjectsOf governance:publishedAt .
+
+shape:requiresReviewPropertyShape a sh:NodeShape ;
+    rdfs:label "Requires Review property shape"@en ;
+    rdfs:comment "Checks values of governance:requiresReview. Review requirement."@en ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:path governance:requiresReview ] ;
+    sh:targetSubjectsOf governance:requiresReview .
+
+shape:retiredAtPropertyShape a sh:NodeShape ;
+    rdfs:label "Retired At property shape"@en ;
+    rdfs:comment "Checks values of governance:retiredAt. Retirement time."@en ;
+    sh:property [ sh:datatype xsd:dateTime ;
+            sh:path governance:retiredAt ] ;
+    sh:targetSubjectsOf governance:retiredAt .
+
+shape:reviewedAtPropertyShape a sh:NodeShape ;
+    rdfs:label "Reviewed At property shape"@en ;
+    rdfs:comment "Checks values of governance:reviewedAt. Review time."@en ;
+    sh:property [ sh:datatype xsd:dateTime ;
+            sh:path governance:reviewedAt ] ;
+    sh:targetSubjectsOf governance:reviewedAt .
+

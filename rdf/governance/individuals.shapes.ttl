@@ -1,0 +1,39 @@
+@prefix governance: <https://schema.example.org/se/governance#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/governance#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:LifecycleStateIndividualShape a sh:NodeShape ;
+    rdfs:label "Lifecycle State individual shape"@en ;
+    rdfs:comment "Checks label and description on governance:LifecycleState individuals."@en ;
+    sh:property [ sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass governance:LifecycleState .
+
+shape:MaturityDimensionIndividualShape a sh:NodeShape ;
+    rdfs:label "Maturity Dimension individual shape"@en ;
+    rdfs:comment "Checks label and description on governance:MaturityDimension individuals."@en ;
+    sh:property [ sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass governance:MaturityDimension .
+
+shape:MaturityLevelIndividualShape a sh:NodeShape ;
+    rdfs:label "Maturity Level individual shape"@en ;
+    rdfs:comment "Checks label and description on governance:MaturityLevel individuals."@en ;
+    sh:property [ sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass governance:MaturityLevel .
+

@@ -1,0 +1,196 @@
+@prefix artifact: <https://schema.example.org/se/artifact#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+artifact:AdapterArtifact a owl:Class ;
+    rdfs:label "Adapter Artifact"@en ;
+    rdfs:comment "Interface or semantic adapter."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/artifact> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+artifact:AdapterTemplate a owl:Class ;
+    rdfs:label "Adapter Template"@en ;
+    rdfs:comment "Interface or semantic adapter template."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/artifact> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Template> .
+
+artifact:ApplicationArtifact a owl:Class ;
+    rdfs:label "Application Artifact"@en ;
+    rdfs:comment "Complete application or application-level artifact."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/artifact> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+artifact:ApplicationTemplate a owl:Class ;
+    rdfs:label "Application Template"@en ;
+    rdfs:comment "Complete application composition template."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/artifact> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Template> .
+
+artifact:ArchitectureArtifact a owl:Class ;
+    rdfs:label "Architecture Artifact"@en ;
+    rdfs:comment "Architecture description or diagram."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/artifact> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+artifact:ArchitectureTemplate a owl:Class ;
+    rdfs:label "Architecture Template"@en ;
+    rdfs:comment "Architectural composition template."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/artifact> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Template> .
+
+artifact:BinaryArtifact a owl:Class ;
+    rdfs:label "Binary Artifact"@en ;
+    rdfs:comment "Built binary artifact."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/artifact> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+artifact:ClassArtifact a owl:Class ;
+    rdfs:label "Class Artifact"@en ;
+    rdfs:comment "Class-level artifact."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/artifact> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+artifact:ComponentArtifact a owl:Class ;
+    rdfs:label "Component Artifact"@en ;
+    rdfs:comment "Software component."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/artifact> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+artifact:ComponentTemplate a owl:Class ;
+    rdfs:label "Component Template"@en ;
+    rdfs:comment "Reusable software component template."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/artifact> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Template> .
+
+artifact:ConfigurationArtifact a owl:Class ;
+    rdfs:label "Configuration Artifact"@en ;
+    rdfs:comment "Configuration artifact."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/artifact> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+artifact:ConfigurationTemplate a owl:Class ;
+    rdfs:label "Configuration Template"@en ;
+    rdfs:comment "Reusable configuration template."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/artifact> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Template> .
+
+artifact:DocumentationArtifact a owl:Class ;
+    rdfs:label "Documentation Artifact"@en ;
+    rdfs:comment "Documentation artifact."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/artifact> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+artifact:ExampleArtifact a owl:Class ;
+    rdfs:label "Example Artifact"@en ;
+    rdfs:comment "Illustrative implementation or usage."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/artifact> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+artifact:FunctionArtifact a owl:Class ;
+    rdfs:label "Function Artifact"@en ;
+    rdfs:comment "Function-level artifact."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/artifact> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+artifact:InfrastructureArtifact a owl:Class ;
+    rdfs:label "Infrastructure Artifact"@en ;
+    rdfs:comment "Infrastructure definition."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/artifact> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+artifact:InterfaceArtifact a owl:Class ;
+    rdfs:label "Interface Artifact"@en ;
+    rdfs:comment "Interface description artifact."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/artifact> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+artifact:LibraryArtifact a owl:Class ;
+    rdfs:label "Library Artifact"@en ;
+    rdfs:comment "Reusable library."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/artifact> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+artifact:ModuleArtifact a owl:Class ;
+    rdfs:label "Module Artifact"@en ;
+    rdfs:comment "Functional module."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/artifact> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+artifact:ModuleTemplate a owl:Class ;
+    rdfs:label "Module Template"@en ;
+    rdfs:comment "Reusable functional module template."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/artifact> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Template> .
+
+artifact:PackageArtifact a owl:Class ;
+    rdfs:label "Package Artifact"@en ;
+    rdfs:comment "Package."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/artifact> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+artifact:PluginArtifact a owl:Class ;
+    rdfs:label "Plugin Artifact"@en ;
+    rdfs:comment "Plugin."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/artifact> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+artifact:QueryArtifact a owl:Class ;
+    rdfs:label "Query Artifact"@en ;
+    rdfs:comment "Query artifact."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/artifact> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+artifact:SchemaArtifact a owl:Class ;
+    rdfs:label "Schema Artifact"@en ;
+    rdfs:comment "Schema artifact."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/artifact> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+artifact:ScriptArtifact a owl:Class ;
+    rdfs:label "Script Artifact"@en ;
+    rdfs:comment "Script artifact."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/artifact> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+artifact:ServiceArtifact a owl:Class ;
+    rdfs:label "Service Artifact"@en ;
+    rdfs:comment "Service."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/artifact> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+artifact:SubsystemArtifact a owl:Class ;
+    rdfs:label "Subsystem Artifact"@en ;
+    rdfs:comment "Subsystem implementation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/artifact> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+artifact:SubsystemTemplate a owl:Class ;
+    rdfs:label "Subsystem Template"@en ;
+    rdfs:comment "Reusable subsystem template."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/artifact> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Template> .
+
+artifact:TemplateArtifact a owl:Class ;
+    rdfs:label "Template Artifact"@en ;
+    rdfs:comment "Template container or template definition."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/artifact> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+artifact:TestArtifact a owl:Class ;
+    rdfs:label "Test Artifact"@en ;
+    rdfs:comment "Test code or test asset."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/artifact> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+artifact:ViewArtifact a owl:Class ;
+    rdfs:label "View Artifact"@en ;
+    rdfs:comment "UI view artifact."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/artifact> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+artifact:WorkflowArtifact a owl:Class ;
+    rdfs:label "Workflow Artifact"@en ;
+    rdfs:comment "Workflow artifact."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/artifact> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+

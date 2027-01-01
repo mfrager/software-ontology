@@ -1,0 +1,49 @@
+@prefix ex: <https://schema.example.org/examples/measure#> .
+@prefix measure: <https://schema.example.org/se/measure#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:ex1_ConversionRule a measure:ConversionRule ;
+    rdfs:label "Example Conversion Rule"@en ;
+    rdfs:comment "Example instance of measure:ConversionRule."@en ;
+    measure:conversionFactor 0.5 ;
+    measure:convertsFrom ex:ex8_Unit ;
+    measure:convertsTo ex:ex8_Unit .
+
+ex:ex4_ExchangeRate a measure:ExchangeRate ;
+    rdfs:label "Example Exchange Rate"@en ;
+    rdfs:comment "Example instance of measure:ExchangeRate."@en ;
+    measure:exchangeRateFrom ex:ex2_Currency ;
+    measure:exchangeRateTo ex:ex2_Currency ;
+    measure:exchangeRateValue 0.5 .
+
+ex:ex5_MoneyAmount a measure:MoneyAmount ;
+    rdfs:label "Example Money Amount"@en ;
+    rdfs:comment "Example instance of measure:MoneyAmount."@en ;
+    measure:hasCurrency ex:ex2_Currency ;
+    measure:usesRoundingRule ex:ex7_RoundingRule .
+
+ex:ex6_Quantity a measure:Quantity ;
+    rdfs:label "Example Quantity"@en ;
+    rdfs:comment "Example instance of measure:Quantity."@en ;
+    measure:numericValue 0.5 ;
+    measure:unit ex:ex8_Unit .
+
+ex:ex3_Dimension a measure:Dimension ;
+    rdfs:label "Example Dimension"@en ;
+    rdfs:comment "Example instance of measure:Dimension."@en .
+
+ex:ex7_RoundingRule a measure:RoundingRule ;
+    rdfs:label "Example Rounding Rule"@en ;
+    rdfs:comment "Example instance of measure:RoundingRule."@en ;
+    measure:roundingMode "example"^^xsd:string .
+
+ex:ex2_Currency a measure:Currency ;
+    rdfs:label "Example Currency"@en ;
+    rdfs:comment "Example instance of measure:Currency."@en .
+
+ex:ex8_Unit a measure:Unit ;
+    rdfs:label "Example Unit"@en ;
+    rdfs:comment "Example instance of measure:Unit."@en ;
+    measure:hasDimension ex:ex3_Dimension .
+

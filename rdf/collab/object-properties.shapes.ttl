@@ -1,0 +1,110 @@
+@prefix collab: <https://schema.example.org/se/collab#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/collab#> .
+
+shape:authoredByPropertyShape a sh:NodeShape ;
+    rdfs:label "Authored By property shape"@en ;
+    rdfs:comment "Checks values of collab:authoredBy. Author."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/auth#Principal> ;
+            sh:path collab:authoredBy ] ;
+    sh:targetSubjectsOf collab:authoredBy .
+
+shape:commentOnPropertyShape a sh:NodeShape ;
+    rdfs:label "Comment On property shape"@en ;
+    rdfs:comment "Checks values of collab:commentOn. Commented object."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#KnowledgeObject> ;
+            sh:path collab:commentOn ] ;
+    sh:targetSubjectsOf collab:commentOn .
+
+shape:followsPropertyShape a sh:NodeShape ;
+    rdfs:label "Follows property shape"@en ;
+    rdfs:comment "Checks values of collab:follows. Followed object."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#KnowledgeObject> ;
+            sh:path collab:follows ] ;
+    sh:targetSubjectsOf collab:follows .
+
+shape:hasCommentPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Comment property shape"@en ;
+    rdfs:comment "Checks values of collab:hasComment. Comment."@en ;
+    sh:property [ sh:class collab:Comment ;
+            sh:path collab:hasComment ] ;
+    sh:targetSubjectsOf collab:hasComment .
+
+shape:hasCursorPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Cursor property shape"@en ;
+    rdfs:comment "Checks values of collab:hasCursor. Live cursor."@en ;
+    sh:property [ sh:class collab:Cursor ;
+            sh:path collab:hasCursor ] ;
+    sh:targetSubjectsOf collab:hasCursor .
+
+shape:hasFeedPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Feed property shape"@en ;
+    rdfs:comment "Checks values of collab:hasFeed. Activity feed."@en ;
+    sh:property [ sh:class collab:ActivityFeed ;
+            sh:path collab:hasFeed ] ;
+    sh:targetSubjectsOf collab:hasFeed .
+
+shape:hasPresencePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Presence property shape"@en ;
+    rdfs:comment "Checks values of collab:hasPresence. Presence state."@en ;
+    sh:property [ sh:class collab:Presence ;
+            sh:path collab:hasPresence ] ;
+    sh:targetSubjectsOf collab:hasPresence .
+
+shape:hasReactionPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Reaction property shape"@en ;
+    rdfs:comment "Checks values of collab:hasReaction. Reaction."@en ;
+    sh:property [ sh:class collab:Reaction ;
+            sh:path collab:hasReaction ] ;
+    sh:targetSubjectsOf collab:hasReaction .
+
+shape:inThreadPropertyShape a sh:NodeShape ;
+    rdfs:label "In Thread property shape"@en ;
+    rdfs:comment "Checks values of collab:inThread. Thread membership."@en ;
+    sh:property [ sh:class collab:Thread ;
+            sh:path collab:inThread ] ;
+    sh:targetSubjectsOf collab:inThread .
+
+shape:mentionsPropertyShape a sh:NodeShape ;
+    rdfs:label "Mentions property shape"@en ;
+    rdfs:comment "Checks values of collab:mentions. Mentioned principal."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/auth#Principal> ;
+            sh:path collab:mentions ] ;
+    sh:targetSubjectsOf collab:mentions .
+
+shape:presenceUserPropertyShape a sh:NodeShape ;
+    rdfs:label "Presence User property shape"@en ;
+    rdfs:comment "Checks values of collab:presenceUser. Present user."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/auth#Principal> ;
+            sh:path collab:presenceUser ] ;
+    sh:targetSubjectsOf collab:presenceUser .
+
+shape:reactsToPropertyShape a sh:NodeShape ;
+    rdfs:label "Reacts To property shape"@en ;
+    rdfs:comment "Checks values of collab:reactsTo. Reacted object."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#KnowledgeObject> ;
+            sh:path collab:reactsTo ] ;
+    sh:targetSubjectsOf collab:reactsTo .
+
+shape:sharePermissionPropertyShape a sh:NodeShape ;
+    rdfs:label "Share Permission property shape"@en ;
+    rdfs:comment "Checks values of collab:sharePermission. Share permission."@en ;
+    sh:property [ sh:class collab:SharePermission ;
+            sh:path collab:sharePermission ] ;
+    sh:targetSubjectsOf collab:sharePermission .
+
+shape:sharedViaPropertyShape a sh:NodeShape ;
+    rdfs:label "Shared Via property shape"@en ;
+    rdfs:comment "Checks values of collab:sharedVia. Share link."@en ;
+    sh:property [ sh:class collab:ShareLink ;
+            sh:path collab:sharedVia ] ;
+    sh:targetSubjectsOf collab:sharedVia .
+
+shape:subscribedByPropertyShape a sh:NodeShape ;
+    rdfs:label "Subscribed By property shape"@en ;
+    rdfs:comment "Checks values of collab:subscribedBy. Subscriber."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/auth#Principal> ;
+            sh:path collab:subscribedBy ] ;
+    sh:targetSubjectsOf collab:subscribedBy .
+

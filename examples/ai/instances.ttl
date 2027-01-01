@@ -1,0 +1,167 @@
+@prefix ai: <https://schema.example.org/se/ai#> .
+@prefix ex: <https://schema.example.org/examples/ai#> .
+@prefix ns1: <https://schema.example.org/se/source#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:ex11_FeatureSet a ai:FeatureSet ;
+    rdfs:label "Example Feature Set"@en ;
+    rdfs:comment "Example instance of ai:FeatureSet."@en ;
+    ai:hasFeature ex:ex10_Feature .
+
+ex:ex12_FineTuningRun a ai:FineTuningRun ;
+    rdfs:label "Example Fine Tuning Run"@en ;
+    rdfs:comment "Example instance of ai:FineTuningRun."@en ;
+    ai:fineTunes ex:ex17_Model .
+
+ex:ex13_Guardrail a ai:Guardrail ;
+    rdfs:label "Example Guardrail"@en ;
+    rdfs:comment "Example instance of ai:Guardrail."@en ;
+    ai:checksInput ex:ex16_InferenceRun ;
+    ai:guardsOutput ex:ex16_InferenceRun .
+
+ex:ex23_PromptVersion a ai:PromptVersion ;
+    rdfs:label "Example Prompt Version"@en ;
+    rdfs:comment "Example instance of ai:PromptVersion."@en .
+
+ex:ex28_TrainingRun a ai:TrainingRun ;
+    rdfs:label "Example Training Run"@en ;
+    rdfs:comment "Example instance of ai:TrainingRun."@en ;
+    ai:trainsOn ex:ex3_Dataset .
+
+ex:ex2_Completion a ai:Completion ;
+    rdfs:label "Example Completion"@en ;
+    rdfs:comment "Example instance of ai:Completion."@en ;
+    ai:generatedByPrompt ex:ex22_PromptTemplate ;
+    ai:hasHumanFeedback ex:ex15_HumanFeedback ;
+    ai:hasToolCall ex:ex27_ToolCall .
+
+ex:ex30_Source a ns1:Source ;
+    rdfs:label "Example Source"@en ;
+    rdfs:comment "Example instance of source:Source."@en ;
+    ai:embeddedBy ex:ex6_Embedding ;
+    ns1:authorityLevel ex:ex33_SourceAuthority ;
+    ns1:retrievedAt "2026-01-01T00:00:00+00:00"^^xsd:dateTime ;
+    ns1:sourceURL "https://example.org/resource"^^xsd:anyURI .
+
+ex:ex32_Artifact a <https://schema.example.org/se/core#Artifact> ;
+    rdfs:label "Example Artifact"@en ;
+    rdfs:comment "Example instance of core:Artifact."@en ;
+    ai:usesModel ex:ex17_Model .
+
+ex:ex8_EvaluationDataset a ai:EvaluationDataset ;
+    rdfs:label "Example Evaluation Dataset"@en ;
+    rdfs:comment "Example instance of ai:EvaluationDataset."@en ;
+    ai:evaluatesModel ex:ex17_Model ;
+    ai:hasEvaluationCase ex:ex7_EvaluationCase .
+
+ex:ex10_Feature a ai:Feature ;
+    rdfs:label "Example Feature"@en ;
+    rdfs:comment "Example instance of ai:Feature."@en .
+
+ex:ex14_GuardrailResult a ai:GuardrailResult ;
+    rdfs:label "Example Guardrail Result"@en ;
+    rdfs:comment "Example instance of ai:GuardrailResult."@en .
+
+ex:ex15_HumanFeedback a ai:HumanFeedback ;
+    rdfs:label "Example Human Feedback"@en ;
+    rdfs:comment "Example instance of ai:HumanFeedback."@en .
+
+ex:ex18_ModelCard a ai:ModelCard ;
+    rdfs:label "Example Model Card"@en ;
+    rdfs:comment "Example instance of ai:ModelCard."@en .
+
+ex:ex19_ModelDrift a ai:ModelDrift ;
+    rdfs:label "Example Model Drift"@en ;
+    rdfs:comment "Example instance of ai:ModelDrift."@en .
+
+ex:ex1_BiasAssessment a ai:BiasAssessment ;
+    rdfs:label "Example Bias Assessment"@en ;
+    rdfs:comment "Example instance of ai:BiasAssessment."@en .
+
+ex:ex20_ModelProvider a ai:ModelProvider ;
+    rdfs:label "Example Model Provider"@en ;
+    rdfs:comment "Example instance of ai:ModelProvider."@en .
+
+ex:ex21_ModelVersion a ai:ModelVersion ;
+    rdfs:label "Example Model Version"@en ;
+    rdfs:comment "Example instance of ai:ModelVersion."@en ;
+    ai:driftedFrom ex:ex21_ModelVersion .
+
+ex:ex22_PromptTemplate a ai:PromptTemplate ;
+    rdfs:label "Example Prompt Template"@en ;
+    rdfs:comment "Example instance of ai:PromptTemplate."@en .
+
+ex:ex24_SafetyFinding a ai:SafetyFinding ;
+    rdfs:label "Example Safety Finding"@en ;
+    rdfs:comment "Example instance of ai:SafetyFinding."@en .
+
+ex:ex25_SamplingParameters a ai:SamplingParameters ;
+    rdfs:label "Example Sampling Parameters"@en ;
+    rdfs:comment "Example instance of ai:SamplingParameters."@en .
+
+ex:ex26_TokenUsage a ai:TokenUsage ;
+    rdfs:label "Example Token Usage"@en ;
+    rdfs:comment "Example instance of ai:TokenUsage."@en .
+
+ex:ex27_ToolCall a ai:ToolCall ;
+    rdfs:label "Example Tool Call"@en ;
+    rdfs:comment "Example instance of ai:ToolCall."@en .
+
+ex:ex29_VectorIndex a ai:VectorIndex ;
+    rdfs:label "Example Vector Index"@en ;
+    rdfs:comment "Example instance of ai:VectorIndex."@en .
+
+ex:ex31_QualityMetric a <https://schema.example.org/se/quality#QualityMetric> ;
+    rdfs:label "Example Quality Metric"@en ;
+    rdfs:comment "Example instance of quality:QualityMetric."@en .
+
+ex:ex33_SourceAuthority a ns1:SourceAuthority ;
+    rdfs:label "Example Source Authority"@en ;
+    rdfs:comment "Example instance of source:SourceAuthority."@en .
+
+ex:ex3_Dataset a ai:Dataset ;
+    rdfs:label "Example Dataset"@en ;
+    rdfs:comment "Example instance of ai:Dataset."@en ;
+    ai:hasDatasetCard ex:ex4_DatasetCard ;
+    ai:hasDatasetVersion ex:ex5_DatasetVersion .
+
+ex:ex4_DatasetCard a ai:DatasetCard ;
+    rdfs:label "Example Dataset Card"@en ;
+    rdfs:comment "Example instance of ai:DatasetCard."@en .
+
+ex:ex5_DatasetVersion a ai:DatasetVersion ;
+    rdfs:label "Example Dataset Version"@en ;
+    rdfs:comment "Example instance of ai:DatasetVersion."@en .
+
+ex:ex6_Embedding a ai:Embedding ;
+    rdfs:label "Example Embedding"@en ;
+    rdfs:comment "Example instance of ai:Embedding."@en ;
+    ai:indexedIn ex:ex29_VectorIndex .
+
+ex:ex7_EvaluationCase a ai:EvaluationCase ;
+    rdfs:label "Example Evaluation Case"@en ;
+    rdfs:comment "Example instance of ai:EvaluationCase."@en .
+
+ex:ex9_ExplainabilityReport a ai:ExplainabilityReport ;
+    rdfs:label "Example Explainability Report"@en ;
+    rdfs:comment "Example instance of ai:ExplainabilityReport."@en .
+
+ex:ex16_InferenceRun a ai:InferenceRun ;
+    rdfs:label "Example Inference Run"@en ;
+    rdfs:comment "Example instance of ai:InferenceRun."@en ;
+    ai:hasExplainabilityReport ex:ex9_ExplainabilityReport ;
+    ai:hasGuardrailResult ex:ex14_GuardrailResult ;
+    ai:hasSafetyFinding ex:ex24_SafetyFinding ;
+    ai:hasTokenUsage ex:ex26_TokenUsage ;
+    ai:usesSamplingParameters ex:ex25_SamplingParameters .
+
+ex:ex17_Model a ai:Model ;
+    rdfs:label "Example Model"@en ;
+    rdfs:comment "Example instance of ai:Model."@en ;
+    ai:hasBiasAssessment ex:ex1_BiasAssessment ;
+    ai:hasDrift ex:ex19_ModelDrift ;
+    ai:hasModelCard ex:ex18_ModelCard ;
+    ai:measuredBy ex:ex31_QualityMetric ;
+    ai:providedBy ex:ex20_ModelProvider .
+

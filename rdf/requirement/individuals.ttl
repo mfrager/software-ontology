@@ -1,0 +1,28 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix requirement: <https://schema.example.org/se/requirement#> .
+
+requirement:Critical a owl:NamedIndividual,
+        requirement:PriorityLevel ;
+    rdfs:label "Critical"@en ;
+    rdfs:comment "Requirement priority level: Critical."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> .
+
+requirement:High a owl:NamedIndividual,
+        requirement:PriorityLevel ;
+    rdfs:label "High"@en ;
+    rdfs:comment "Requirement priority level: High."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> .
+
+requirement:Low a owl:NamedIndividual,
+        requirement:PriorityLevel ;
+    rdfs:label "Low"@en ;
+    rdfs:comment "Requirement priority level: Low."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> .
+
+requirement:Medium a owl:NamedIndividual,
+        requirement:PriorityLevel ;
+    rdfs:label "Medium"@en ;
+    rdfs:comment "Requirement priority level: Medium."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> .
+

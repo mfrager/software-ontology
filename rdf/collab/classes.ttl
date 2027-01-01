@@ -1,0 +1,64 @@
+@prefix collab: <https://schema.example.org/se/collab#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+collab:ActivityFeed a owl:Class ;
+    rdfs:label "Activity Feed"@en ;
+    rdfs:comment "Feed of activity records."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/collab> ;
+    rdfs:subClassOf <https://schema.example.org/se/ui#View> .
+
+collab:Comment a owl:Class ;
+    rdfs:label "Comment"@en ;
+    rdfs:comment "User comment on an object."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/collab> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+collab:Cursor a owl:Class ;
+    rdfs:label "Cursor"@en ;
+    rdfs:comment "Live pointer position of a collaborator."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/collab> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+collab:Mention a owl:Class ;
+    rdfs:label "Mention"@en ;
+    rdfs:comment "Reference to a user in content."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/collab> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+collab:Presence a owl:Class ;
+    rdfs:label "Presence"@en ;
+    rdfs:comment "Presence state of a user in a view."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/collab> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+collab:Reaction a owl:Class ;
+    rdfs:label "Reaction"@en ;
+    rdfs:comment "Emoji or signal response to content."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/collab> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+collab:ShareLink a owl:Class ;
+    rdfs:label "Share Link"@en ;
+    rdfs:comment "Shareable URL with optional access rules."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/collab> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+collab:SharePermission a owl:Class ;
+    rdfs:label "Share Permission"@en ;
+    rdfs:comment "Access rule for a share link."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/collab> ;
+    rdfs:subClassOf <https://schema.example.org/se/auth#Policy> .
+
+collab:Subscription a owl:Class ;
+    rdfs:label "Subscription"@en ;
+    rdfs:comment "Follow subscription for an object or feed."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/collab> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+collab:Thread a owl:Class ;
+    rdfs:label "Thread"@en ;
+    rdfs:comment "Ordered comment thread."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/collab> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+

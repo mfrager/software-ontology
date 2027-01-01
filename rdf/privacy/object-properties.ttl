@@ -1,0 +1,152 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix privacy: <https://schema.example.org/se/privacy#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+privacy:anonymizes a owl:ObjectProperty ;
+    rdfs:label "Anonymizes"@en ;
+    rdfs:comment "Anonymized data."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first privacy:AnonymizationTechnique ;
+            rdf:rest ( privacy:ProcessingActivity ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/privacy> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/data#Attribute> ;
+            rdf:rest ( <https://schema.example.org/se/data#Entity> ) ] .
+
+privacy:collectsData a owl:ObjectProperty ;
+    rdfs:label "Collects Data"@en ;
+    rdfs:comment "Collected data."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first privacy:ProcessingActivity ;
+            rdf:rest ( <https://schema.example.org/se/core#Artifact> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/privacy> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/data#Entity> ;
+            rdf:rest ( <https://schema.example.org/se/data#Attribute> privacy:PIIIdentifier ) ] .
+
+privacy:hasImpactAssessment a owl:ObjectProperty ;
+    rdfs:label "Has Impact Assessment"@en ;
+    rdfs:comment "Privacy impact assessment."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first privacy:ProcessingActivity ;
+            rdf:rest ( <https://schema.example.org/se/core#Artifact> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/privacy> ;
+    rdfs:range privacy:PrivacyImpactAssessment .
+
+privacy:hasLegalBasis a owl:ObjectProperty ;
+    rdfs:label "Has Legal Basis"@en ;
+    rdfs:comment "Legal basis."@en ;
+    rdfs:domain privacy:ProcessingActivity ;
+    rdfs:isDefinedBy <https://schema.example.org/se/privacy> ;
+    rdfs:range privacy:LegalBasis .
+
+privacy:hasLegalHold a owl:ObjectProperty ;
+    rdfs:label "Has Legal Hold"@en ;
+    rdfs:comment "Legal hold."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/data#Entity> ;
+            rdf:rest ( <https://schema.example.org/se/data#DataStore> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/privacy> ;
+    rdfs:range privacy:LegalHold .
+
+privacy:hasProcessingRecord a owl:ObjectProperty ;
+    rdfs:label "Has Processing Record"@en ;
+    rdfs:comment "Processing record."@en ;
+    rdfs:domain privacy:ProcessingActivity ;
+    rdfs:isDefinedBy <https://schema.example.org/se/privacy> ;
+    rdfs:range privacy:DataProcessingRecord .
+
+privacy:processesData a owl:ObjectProperty ;
+    rdfs:label "Processes Data"@en ;
+    rdfs:comment "Processed data."@en ;
+    rdfs:domain privacy:ProcessingActivity ;
+    rdfs:isDefinedBy <https://schema.example.org/se/privacy> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/data#Entity> ;
+            rdf:rest ( <https://schema.example.org/se/data#Attribute> ) ] .
+
+privacy:pseudonymizes a owl:ObjectProperty ;
+    rdfs:label "Pseudonymizes"@en ;
+    rdfs:comment "Pseudonymized data."@en ;
+    rdfs:domain privacy:PseudonymizationTechnique ;
+    rdfs:isDefinedBy <https://schema.example.org/se/privacy> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/data#Attribute> ;
+            rdf:rest ( privacy:PIIIdentifier ) ] .
+
+privacy:requestedData a owl:ObjectProperty ;
+    rdfs:label "Requested Data"@en ;
+    rdfs:comment "Requested data."@en ;
+    rdfs:domain privacy:DataSubjectRequest ;
+    rdfs:isDefinedBy <https://schema.example.org/se/privacy> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/data#Entity> ;
+            rdf:rest ( <https://schema.example.org/se/data#Attribute> ) ] .
+
+privacy:requiresConsent a owl:ObjectProperty ;
+    rdfs:label "Requires Consent"@en ;
+    rdfs:comment "Required consent."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first privacy:ProcessingActivity ;
+            rdf:rest ( <https://schema.example.org/se/data#Entity> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/privacy> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first privacy:ConsentPurpose ;
+            rdf:rest ( privacy:Consent ) ] .
+
+privacy:requiresDPA a owl:ObjectProperty ;
+    rdfs:label "Requires DPA"@en ;
+    rdfs:comment "Required data processing agreement."@en ;
+    rdfs:domain privacy:ProcessingActivity ;
+    rdfs:isDefinedBy <https://schema.example.org/se/privacy> ;
+    rdfs:range privacy:DataProcessingAgreement .
+
+privacy:retainedUnder a owl:ObjectProperty ;
+    rdfs:label "Retained Under"@en ;
+    rdfs:comment "Retention rule."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/data#Entity> ;
+            rdf:rest ( <https://schema.example.org/se/data#Attribute> <https://schema.example.org/se/data#Table> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/privacy> ;
+    rdfs:range privacy:RetentionRule .
+
+privacy:subjectOfRequest a owl:ObjectProperty ;
+    rdfs:label "Subject Of Request"@en ;
+    rdfs:comment "Data subject."@en ;
+    rdfs:domain privacy:DataSubjectRequest ;
+    rdfs:isDefinedBy <https://schema.example.org/se/privacy> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/auth#Principal> ;
+            rdf:rest ( <https://schema.example.org/se/domain#BusinessActor> ) ] .
+
+privacy:transferFromJurisdiction a owl:ObjectProperty ;
+    rdfs:label "Transfer From Jurisdiction"@en ;
+    rdfs:comment "Source jurisdiction."@en ;
+    rdfs:domain privacy:CrossBorderTransfer ;
+    rdfs:isDefinedBy <https://schema.example.org/se/privacy> ;
+    rdfs:range <https://schema.example.org/se/geo#Jurisdiction> .
+
+privacy:transferToJurisdiction a owl:ObjectProperty ;
+    rdfs:label "Transfer To Jurisdiction"@en ;
+    rdfs:comment "Target jurisdiction."@en ;
+    rdfs:domain privacy:CrossBorderTransfer ;
+    rdfs:isDefinedBy <https://schema.example.org/se/privacy> ;
+    rdfs:range <https://schema.example.org/se/geo#Jurisdiction> .
+
+privacy:transfersAcrossBorder a owl:ObjectProperty ;
+    rdfs:label "Transfers Across Border"@en ;
+    rdfs:comment "Transferred data."@en ;
+    rdfs:domain privacy:CrossBorderTransfer ;
+    rdfs:isDefinedBy <https://schema.example.org/se/privacy> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/data#Entity> ;
+            rdf:rest ( <https://schema.example.org/se/data#DataProduct> ) ] .
+
+privacy:withdrawsConsent a owl:ObjectProperty ;
+    rdfs:label "Withdraws Consent"@en ;
+    rdfs:comment "Withdrawn consent."@en ;
+    rdfs:domain privacy:ConsentWithdrawal ;
+    rdfs:isDefinedBy <https://schema.example.org/se/privacy> ;
+    rdfs:range privacy:Consent .
+

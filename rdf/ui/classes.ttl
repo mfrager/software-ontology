@@ -1,0 +1,443 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix ui: <https://schema.example.org/se/ui#> .
+
+ui:ActivityView a owl:Class ;
+    rdfs:label "Activity View"@en ;
+    rdfs:comment "Event and activity presentation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf ui:View .
+
+ui:AdaptiveLayout a owl:Class ;
+    rdfs:label "Adaptive Layout"@en ;
+    rdfs:comment "Adaptive by context."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf ui:Layout .
+
+ui:Alignment a owl:Class ;
+    rdfs:label "Alignment"@en ;
+    rdfs:comment "Alignment option."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf skos:Concept .
+
+ui:AnalyticalComponent a owl:Class ;
+    rdfs:label "Analytical Component"@en ;
+    rdfs:comment "Chart, metric card, pivot."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf ui:Component .
+
+ui:ApplicationArea a owl:Class ;
+    rdfs:label "Application Area"@en ;
+    rdfs:comment "Major application section."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+ui:AspectRatioRule a owl:Class ;
+    rdfs:label "Aspect Ratio Rule"@en ;
+    rdfs:comment "Aspect ratio."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+ui:BoardView a owl:Class ;
+    rdfs:label "Board View"@en ;
+    rdfs:comment "Grouped or state-oriented view."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf ui:View .
+
+ui:Breakpoint a owl:Class ;
+    rdfs:label "Breakpoint"@en ;
+    rdfs:comment "Responsive breakpoint."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+ui:BreakpointLayout a owl:Class ;
+    rdfs:label "Breakpoint Layout"@en ;
+    rdfs:comment "Layout variant for a specific breakpoint."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf ui:LayoutTemplate .
+
+ui:CalendarView a owl:Class ;
+    rdfs:label "Calendar View"@en ;
+    rdfs:comment "Calendar representation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf ui:View .
+
+ui:CollectionComponent a owl:Class ;
+    rdfs:label "Collection Component"@en ;
+    rdfs:comment "Collection control."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf ui:Component .
+
+ui:CollectionView a owl:Class ;
+    rdfs:label "Collection View"@en ;
+    rdfs:comment "Collection-oriented view."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf ui:View .
+
+ui:ColumnModel a owl:Class ;
+    rdfs:label "Column Model"@en ;
+    rdfs:comment "Definition of one table column."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+ui:ComponentEvent a owl:Class ;
+    rdfs:label "Component Event"@en ;
+    rdfs:comment "Event emitted by a UI component."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+ui:Container a owl:Class ;
+    rdfs:label "Container"@en ;
+    rdfs:comment "Contained layout area."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf ui:Region .
+
+ui:ContextualAction a owl:Class ;
+    rdfs:label "Contextual Action"@en ;
+    rdfs:comment "Action available in context."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf <https://schema.example.org/se/interaction#UserAction> .
+
+ui:DashboardView a owl:Class ;
+    rdfs:label "Dashboard View"@en ;
+    rdfs:comment "Analytical view."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf ui:View .
+
+ui:DataBinding a owl:Class ;
+    rdfs:label "Data Binding"@en ;
+    rdfs:comment "Connection to data or query."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+ui:DetailComponent a owl:Class ;
+    rdfs:label "Detail Component"@en ;
+    rdfs:comment "Record detail control."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf ui:Component .
+
+ui:DetailView a owl:Class ;
+    rdfs:label "Detail View"@en ;
+    rdfs:comment "Single-record view."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf ui:View .
+
+ui:EmptyStateContract a owl:Class ;
+    rdfs:label "Empty State Contract"@en ;
+    rdfs:comment "Required empty-state behavior and content."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf <https://schema.example.org/se/contract#Contract> .
+
+ui:ErrorStateContract a owl:Class ;
+    rdfs:label "Error State Contract"@en ;
+    rdfs:comment "Required error-state behavior and content."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf <https://schema.example.org/se/contract#Contract> .
+
+ui:FlexLayout a owl:Class ;
+    rdfs:label "Flex Layout"@en ;
+    rdfs:comment "Flex layout."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf ui:Layout .
+
+ui:GraphView a owl:Class ;
+    rdfs:label "Graph View"@en ;
+    rdfs:comment "Relationship-oriented view."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf ui:View .
+
+ui:GridLayout a owl:Class ;
+    rdfs:label "Grid Layout"@en ;
+    rdfs:comment "Grid layout."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf ui:Layout .
+
+ui:GridTrack a owl:Class ;
+    rdfs:label "Grid Track"@en ;
+    rdfs:comment "Row or column track."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+ui:HybridView a owl:Class ;
+    rdfs:label "Hybrid View"@en ;
+    rdfs:comment "Coordinated multi-view experience."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf ui:View .
+
+ui:InformationArchitecture a owl:Class ;
+    rdfs:label "Information Architecture"@en ;
+    rdfs:comment "Overall information organization."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Specification> .
+
+ui:InformationHierarchy a owl:Class ;
+    rdfs:label "Information Hierarchy"@en ;
+    rdfs:comment "Information priority structure."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+ui:InformationSpace a owl:Class ;
+    rdfs:label "Information Space"@en ;
+    rdfs:comment "Logical area of information."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+ui:InputComponent a owl:Class ;
+    rdfs:label "Input Component"@en ;
+    rdfs:comment "Input control."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf ui:Component .
+
+ui:LoadingStateContract a owl:Class ;
+    rdfs:label "Loading State Contract"@en ;
+    rdfs:comment "Required loading-state behavior."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf <https://schema.example.org/se/contract#Contract> .
+
+ui:MasonryLayout a owl:Class ;
+    rdfs:label "Masonry Layout"@en ;
+    rdfs:comment "Masonry layout."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf ui:Layout .
+
+ui:MasterDetailLayout a owl:Class ;
+    rdfs:label "Master Detail Layout"@en ;
+    rdfs:comment "Master-detail layout."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf ui:Layout .
+
+ui:NavigationComponent a owl:Class ;
+    rdfs:label "Navigation Component"@en ;
+    rdfs:comment "Navigation control."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf ui:Component .
+
+ui:NavigationItem a owl:Class ;
+    rdfs:label "Navigation Item"@en ;
+    rdfs:comment "Navigable destination."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+ui:NavigationModel a owl:Class ;
+    rdfs:label "Navigation Model"@en ;
+    rdfs:comment "Navigation structure."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+ui:NavigationRule a owl:Class ;
+    rdfs:label "Navigation Rule"@en ;
+    rdfs:comment "Navigation behavior."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+ui:OverflowRule a owl:Class ;
+    rdfs:label "Overflow Rule"@en ;
+    rdfs:comment "Overflow behavior."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+ui:OverlayComponent a owl:Class ;
+    rdfs:label "Overlay Component"@en ;
+    rdfs:comment "Dialog, drawer, popover, toast, and similar."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf ui:Component .
+
+ui:Page a owl:Class ;
+    rdfs:label "Page"@en ;
+    rdfs:comment "Rendered page or route target."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+ui:Panel a owl:Class ;
+    rdfs:label "Panel"@en ;
+    rdfs:comment "Visual region."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+ui:PrimitiveComponent a owl:Class ;
+    rdfs:label "Primitive Component"@en ;
+    rdfs:comment "Primitive element."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf ui:Component .
+
+ui:QueryState a owl:Class ;
+    rdfs:label "Query State"@en ;
+    rdfs:comment "Filters and sort state."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+ui:RealTimeComponent a owl:Class ;
+    rdfs:label "Real Time Component"@en ;
+    rdfs:comment "Live stream, status, activity feed."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf ui:Component .
+
+ui:RelationshipComponent a owl:Class ;
+    rdfs:label "Relationship Component"@en ;
+    rdfs:comment "Graph, association picker, hierarchy viewer."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf ui:Component .
+
+ui:ResponsiveLayout a owl:Class ;
+    rdfs:label "Responsive Layout"@en ;
+    rdfs:comment "Adaptive by breakpoint."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf ui:Layout .
+
+ui:ResponsiveRule a owl:Class ;
+    rdfs:label "Responsive Rule"@en ;
+    rdfs:comment "Responsive behavior."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+ui:Route a owl:Class ;
+    rdfs:label "Route"@en ;
+    rdfs:comment "Application route."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+ui:SavedViewDefinition a owl:Class ;
+    rdfs:label "Saved View Definition"@en ;
+    rdfs:comment "Named persisted view configuration."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+ui:Section a owl:Class ;
+    rdfs:label "Section"@en ;
+    rdfs:comment "Logical grouping."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+ui:SelectionModel a owl:Class ;
+    rdfs:label "Selection Model"@en ;
+    rdfs:comment "Selected objects and rules."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+ui:SidebarLayout a owl:Class ;
+    rdfs:label "Sidebar Layout"@en ;
+    rdfs:comment "Sidebar layout."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf ui:Layout .
+
+ui:Slot a owl:Class ;
+    rdfs:label "Slot"@en ;
+    rdfs:comment "Named replaceable component region."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+ui:SpacingRule a owl:Class ;
+    rdfs:label "Spacing Rule"@en ;
+    rdfs:comment "Spacing rule."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+ui:SplitLayout a owl:Class ;
+    rdfs:label "Split Layout"@en ;
+    rdfs:comment "Split layout."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf ui:Layout .
+
+ui:StackLayout a owl:Class ;
+    rdfs:label "Stack Layout"@en ;
+    rdfs:comment "Stack layout."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf ui:Layout .
+
+ui:StickyRule a owl:Class ;
+    rdfs:label "Sticky Rule"@en ;
+    rdfs:comment "Sticky positioning."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+ui:TableModel a owl:Class ;
+    rdfs:label "Table Model"@en ;
+    rdfs:comment "Column, sort, filter, and selection model for a table view."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+ui:TimelineView a owl:Class ;
+    rdfs:label "Timeline View"@en ;
+    rdfs:comment "Chronological view."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf ui:View .
+
+ui:ViewComposition a owl:Class ;
+    rdfs:label "View Composition"@en ;
+    rdfs:comment "Composition of multiple views."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+ui:ViewContract a owl:Class ;
+    rdfs:label "View Contract"@en ;
+    rdfs:comment "Expected inputs, state, interactions, outputs."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf <https://schema.example.org/se/contract#Contract> .
+
+ui:ViewFamily a owl:Class ;
+    rdfs:label "View Family"@en ;
+    rdfs:comment "Collection, detail, board, etc."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf skos:Concept .
+
+ui:ViewState a owl:Class ;
+    rdfs:label "View State"@en ;
+    rdfs:comment "State of a view."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+ui:ViewTemplate a owl:Class ;
+    rdfs:label "View Template"@en ;
+    rdfs:comment "Reusable information experience."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Template> .
+
+ui:VisibilityRule a owl:Class ;
+    rdfs:label "Visibility Rule"@en ;
+    rdfs:comment "Visibility rule."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+ui:Workspace a owl:Class ;
+    rdfs:label "Workspace"@en ;
+    rdfs:comment "Coordinated working environment."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+ui:WorkspaceView a owl:Class ;
+    rdfs:label "Workspace View"@en ;
+    rdfs:comment "Composite workspace view."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf ui:View .
+
+ui:LayoutTemplate a owl:Class ;
+    rdfs:label "Layout Template"@en ;
+    rdfs:comment "Reusable layout definition."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Template> .
+
+ui:Region a owl:Class ;
+    rdfs:label "Region"@en ;
+    rdfs:comment "Layout area."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+ui:Component a owl:Class ;
+    rdfs:label "Component"@en ;
+    rdfs:comment "UI component."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+ui:Layout a owl:Class ;
+    rdfs:label "Layout"@en ;
+    rdfs:comment "Layout structure."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+ui:View a owl:Class ;
+    rdfs:label "View"@en ;
+    rdfs:comment "Information presentation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+

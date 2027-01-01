@@ -1,0 +1,143 @@
+@prefix finops: <https://schema.example.org/se/finops#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+finops:allocatesCostTo a owl:ObjectProperty ;
+    rdfs:label "Allocates Cost To"@en ;
+    rdfs:comment "Cost target."@en ;
+    rdfs:domain finops:CostAllocation ;
+    rdfs:isDefinedBy <https://schema.example.org/se/finops> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first finops:CostCenter ;
+            rdf:rest ( <https://schema.example.org/se/delivery#Team> <https://schema.example.org/se/tenancy#Tenant> ) ] .
+
+finops:budgetLimit a owl:ObjectProperty ;
+    rdfs:label "Budget Limit"@en ;
+    rdfs:comment "Budget limit."@en ;
+    rdfs:domain finops:Budget ;
+    rdfs:isDefinedBy <https://schema.example.org/se/finops> ;
+    rdfs:range <https://schema.example.org/se/measure#MoneyAmount> .
+
+finops:computedChargeback a owl:ObjectProperty ;
+    rdfs:label "Computed Chargeback"@en ;
+    rdfs:comment "Chargeback."@en ;
+    rdfs:domain finops:Chargeback ;
+    rdfs:isDefinedBy <https://schema.example.org/se/finops> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first finops:CostAllocation ;
+            rdf:rest ( <https://schema.example.org/se/commerce#BillingAccount> ) ] .
+
+finops:costTag a owl:ObjectProperty ;
+    rdfs:label "Cost Tag"@en ;
+    rdfs:comment "Cost tag."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/core#KnowledgeObject> ;
+            rdf:rest ( <https://schema.example.org/se/deploy#Deployment> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/finops> ;
+    rdfs:range finops:CostTag .
+
+finops:forecastAmount a owl:ObjectProperty ;
+    rdfs:label "Forecast Amount"@en ;
+    rdfs:comment "Forecast amount."@en ;
+    rdfs:domain finops:CostForecast ;
+    rdfs:isDefinedBy <https://schema.example.org/se/finops> ;
+    rdfs:range <https://schema.example.org/se/measure#MoneyAmount> .
+
+finops:hasBudget a owl:ObjectProperty ;
+    rdfs:label "Has Budget"@en ;
+    rdfs:comment "Budget."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first finops:CostCenter ;
+            rdf:rest ( <https://schema.example.org/se/delivery#Team> <https://schema.example.org/se/tenancy#Tenant> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/finops> ;
+    rdfs:range finops:Budget .
+
+finops:hasCostAllocation a owl:ObjectProperty ;
+    rdfs:label "Has Cost Allocation"@en ;
+    rdfs:comment "Allocation."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/deploy#Deployment> ;
+            rdf:rest ( <https://schema.example.org/se/runtime#RuntimeService> <https://schema.example.org/se/core#Artifact> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/finops> ;
+    rdfs:range finops:CostAllocation .
+
+finops:hasCostAnomaly a owl:ObjectProperty ;
+    rdfs:label "Has Cost Anomaly"@en ;
+    rdfs:comment "Cost anomaly."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first finops:CostModel ;
+            rdf:rest ( finops:CostCenter <https://schema.example.org/se/tenancy#Tenant> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/finops> ;
+    rdfs:range finops:CostAnomaly .
+
+finops:hasCostCenter a owl:ObjectProperty ;
+    rdfs:label "Has Cost Center"@en ;
+    rdfs:comment "Cost center."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/delivery#Team> ;
+            rdf:rest ( <https://schema.example.org/se/delivery#Project> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/finops> ;
+    rdfs:range finops:CostCenter .
+
+finops:hasCostForecast a owl:ObjectProperty ;
+    rdfs:label "Has Cost Forecast"@en ;
+    rdfs:comment "Forecast."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first finops:Budget ;
+            rdf:rest ( finops:CostCenter ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/finops> ;
+    rdfs:range finops:CostForecast .
+
+finops:hasCostModel a owl:ObjectProperty ;
+    rdfs:label "Has Cost Model"@en ;
+    rdfs:comment "Cost model."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/architecture#System> ;
+            rdf:rest ( <https://schema.example.org/se/deploy#Environment> <https://schema.example.org/se/core#Artifact> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/finops> ;
+    rdfs:range finops:CostModel .
+
+finops:hasResourcePrice a owl:ObjectProperty ;
+    rdfs:label "Has Resource Price"@en ;
+    rdfs:comment "Resource price."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first finops:CostModel ;
+            rdf:rest ( <https://schema.example.org/se/deploy#InfrastructureResource> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/finops> ;
+    rdfs:range finops:ResourcePrice .
+
+finops:hasShowbackReport a owl:ObjectProperty ;
+    rdfs:label "Has Showback Report"@en ;
+    rdfs:comment "Showback report."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first finops:CostCenter ;
+            rdf:rest ( <https://schema.example.org/se/tenancy#Tenant> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/finops> ;
+    rdfs:range finops:ShowbackReport .
+
+finops:hasUnitEconomics a owl:ObjectProperty ;
+    rdfs:label "Has Unit Economics"@en ;
+    rdfs:comment "Unit economics."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/commerce#Product> ;
+            rdf:rest ( <https://schema.example.org/se/commerce#Plan> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/finops> ;
+    rdfs:range finops:UnitEconomics .
+
+finops:pricePerUnit a owl:ObjectProperty ;
+    rdfs:label "Price Per Unit"@en ;
+    rdfs:comment "Price per unit."@en ;
+    rdfs:domain finops:ResourcePrice ;
+    rdfs:isDefinedBy <https://schema.example.org/se/finops> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/measure#MoneyAmount> ;
+            rdf:rest ( <https://schema.example.org/se/measure#Quantity> ) ] .
+
+finops:unitCost a owl:ObjectProperty ;
+    rdfs:label "Unit Cost"@en ;
+    rdfs:comment "Cost per unit."@en ;
+    rdfs:domain finops:UnitEconomics ;
+    rdfs:isDefinedBy <https://schema.example.org/se/finops> ;
+    rdfs:range <https://schema.example.org/se/measure#MoneyAmount> .
+

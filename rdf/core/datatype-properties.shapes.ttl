@@ -1,0 +1,119 @@
+@prefix core: <https://schema.example.org/se/core#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:allowedValuePropertyShape a sh:NodeShape ;
+    rdfs:label "Allowed Value property shape"@en ;
+    rdfs:comment "Checks values of core:allowedValue. Allowed literal value; repeatable."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path core:allowedValue ] ;
+    sh:targetSubjectsOf core:allowedValue .
+
+shape:applicabilityPropertyShape a sh:NodeShape ;
+    rdfs:label "Applicability property shape"@en ;
+    rdfs:comment "Checks values of core:applicability. Where or when the object applies."@en ;
+    sh:property [ sh:datatype rdf:langString ;
+            sh:path core:applicability ] ;
+    sh:targetSubjectsOf core:applicability .
+
+shape:confidencePropertyShape a sh:NodeShape ;
+    rdfs:label "Confidence property shape"@en ;
+    rdfs:comment "Checks values of core:confidence. Confidence in the assertion."@en ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:path core:confidence ] ;
+    sh:targetSubjectsOf core:confidence .
+
+shape:createdAtPropertyShape a sh:NodeShape ;
+    rdfs:label "Created At property shape"@en ;
+    rdfs:comment "Checks values of core:createdAt. Creation time."@en ;
+    sh:property [ sh:datatype xsd:dateTime ;
+            sh:path core:createdAt ] ;
+    sh:targetSubjectsOf core:createdAt .
+
+shape:defaultValuePropertyShape a sh:NodeShape ;
+    rdfs:label "Default Value property shape"@en ;
+    rdfs:comment "Checks values of core:defaultValue. Default value."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path core:defaultValue ] ;
+    sh:targetSubjectsOf core:defaultValue .
+
+shape:descriptionPropertyShape a sh:NodeShape ;
+    rdfs:label "Description property shape"@en ;
+    rdfs:comment "Checks values of core:description. Full explanation."@en ;
+    sh:property [ sh:datatype rdf:langString ;
+            sh:path core:description ] ;
+    sh:targetSubjectsOf core:description .
+
+shape:idPropertyShape a sh:NodeShape ;
+    rdfs:label "Id property shape"@en ;
+    rdfs:comment "Checks values of core:id. Stable internal identifier."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path core:id ] ;
+    sh:targetSubjectsOf core:id .
+
+shape:labelPropertyShape a sh:NodeShape ;
+    rdfs:label "Label property shape"@en ;
+    rdfs:comment "Checks values of core:label. Human-readable label."@en ;
+    sh:property [ sh:datatype rdf:langString ;
+            sh:path core:label ] ;
+    sh:targetSubjectsOf core:label .
+
+shape:limitationPropertyShape a sh:NodeShape ;
+    rdfs:label "Limitation property shape"@en ;
+    rdfs:comment "Checks values of core:limitation. Known boundary or weakness."@en ;
+    sh:property [ sh:datatype rdf:langString ;
+            sh:path core:limitation ] ;
+    sh:targetSubjectsOf core:limitation .
+
+shape:namePropertyShape a sh:NodeShape ;
+    rdfs:label "Name property shape"@en ;
+    rdfs:comment "Checks values of core:name. Canonical machine name."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path core:name ] ;
+    sh:targetSubjectsOf core:name .
+
+shape:qualityScorePropertyShape a sh:NodeShape ;
+    rdfs:label "Quality Score property shape"@en ;
+    rdfs:comment "Checks values of core:qualityScore. Quality evaluation value."@en ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:path core:qualityScore ] ;
+    sh:targetSubjectsOf core:qualityScore .
+
+shape:requiredPropertyShape a sh:NodeShape ;
+    rdfs:label "Required property shape"@en ;
+    rdfs:comment "Checks values of core:required. Whether a value is required."@en ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:path core:required ] ;
+    sh:targetSubjectsOf core:required .
+
+shape:summaryPropertyShape a sh:NodeShape ;
+    rdfs:label "Summary property shape"@en ;
+    rdfs:comment "Checks values of core:summary. Short summary."@en ;
+    sh:property [ sh:datatype rdf:langString ;
+            sh:path core:summary ] ;
+    sh:targetSubjectsOf core:summary .
+
+shape:updatedAtPropertyShape a sh:NodeShape ;
+    rdfs:label "Updated At property shape"@en ;
+    rdfs:comment "Checks values of core:updatedAt. Last modification time."@en ;
+    sh:property [ sh:datatype xsd:dateTime ;
+            sh:path core:updatedAt ] ;
+    sh:targetSubjectsOf core:updatedAt .
+
+shape:versionNumberPropertyShape a sh:NodeShape ;
+    rdfs:label "Version Number property shape"@en ;
+    rdfs:comment "Checks values of core:versionNumber. Version label, e.g. `3.1.0`."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path core:versionNumber ] ;
+    sh:targetSubjectsOf core:versionNumber .
+
+shape:versionPropertyShape a sh:NodeShape ;
+    rdfs:label "Version property shape"@en ;
+    rdfs:comment "Checks values of core:version. Version label literal."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path core:version ] ;
+    sh:targetSubjectsOf core:version .
+

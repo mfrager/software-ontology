@@ -1,0 +1,263 @@
+@prefix design: <https://schema.example.org/se/design#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+design:Border a owl:Class ;
+    rdfs:label "Border"@en ;
+    rdfs:comment "Border definition."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+design:Breakpoint a owl:Class ;
+    rdfs:label "Breakpoint"@en ;
+    rdfs:comment "Design breakpoint."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+design:Color a owl:Class ;
+    rdfs:label "Color"@en ;
+    rdfs:comment "Color definition."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+design:ColorPalette a owl:Class ;
+    rdfs:label "Color Palette"@en ;
+    rdfs:comment "Color palette."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+design:ColorRole a owl:Class ;
+    rdfs:label "Color Role"@en ;
+    rdfs:comment "Semantic role for a color."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+design:ColorToken a owl:Class ;
+    rdfs:label "Color Token"@en ;
+    rdfs:comment "Color token."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> ;
+    rdfs:subClassOf design:DesignToken .
+
+design:ComponentStyle a owl:Class ;
+    rdfs:label "Component Style"@en ;
+    rdfs:comment "Visual style for a component."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+design:ComponentVariant a owl:Class ;
+    rdfs:label "Component Variant"@en ;
+    rdfs:comment "Variant of a component."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+design:DensityMode a owl:Class ;
+    rdfs:label "Density Mode"@en ;
+    rdfs:comment "Comfortable, compact, or dense."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> ;
+    rdfs:subClassOf skos:Concept .
+
+design:DesignConstraint a owl:Class ;
+    rdfs:label "Design Constraint"@en ;
+    rdfs:comment "Visual or behavioral design constraint."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+design:DesignLanguage a owl:Class ;
+    rdfs:label "Design Language"@en ;
+    rdfs:comment "Normative design rules."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Specification> .
+
+design:DesignSystem a owl:Class ;
+    rdfs:label "Design System"@en ;
+    rdfs:comment "Complete visual and interaction language."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+design:Easing a owl:Class ;
+    rdfs:label "Easing"@en ;
+    rdfs:comment "Easing function."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+design:Elevation a owl:Class ;
+    rdfs:label "Elevation"@en ;
+    rdfs:comment "Elevation level."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+design:ElevationScale a owl:Class ;
+    rdfs:label "Elevation Scale"@en ;
+    rdfs:comment "Elevation scale."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+design:FontFamily a owl:Class ;
+    rdfs:label "Font Family"@en ;
+    rdfs:comment "Font family."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+design:FontSize a owl:Class ;
+    rdfs:label "Font Size"@en ;
+    rdfs:comment "Font size."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+design:FontWeight a owl:Class ;
+    rdfs:label "Font Weight"@en ;
+    rdfs:comment "Font weight."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+design:IconSet a owl:Class ;
+    rdfs:label "Icon Set"@en ;
+    rdfs:comment "Icon library."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+design:Iconography a owl:Class ;
+    rdfs:label "Iconography"@en ;
+    rdfs:comment "Iconography convention."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+design:IllustrationStyle a owl:Class ;
+    rdfs:label "Illustration Style"@en ;
+    rdfs:comment "Illustration conventions."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+design:LetterSpacing a owl:Class ;
+    rdfs:label "Letter Spacing"@en ;
+    rdfs:comment "Letter spacing."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+design:LineHeight a owl:Class ;
+    rdfs:label "Line Height"@en ;
+    rdfs:comment "Line height."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+design:MotionDuration a owl:Class ;
+    rdfs:label "Motion Duration"@en ;
+    rdfs:comment "Motion duration."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+design:MotionScale a owl:Class ;
+    rdfs:label "Motion Scale"@en ;
+    rdfs:comment "Motion scale."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+design:Opacity a owl:Class ;
+    rdfs:label "Opacity"@en ;
+    rdfs:comment "Opacity value."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+design:PrimitiveToken a owl:Class ;
+    rdfs:label "Primitive Token"@en ;
+    rdfs:comment "Raw value token."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> ;
+    rdfs:subClassOf design:DesignToken .
+
+design:Radius a owl:Class ;
+    rdfs:label "Radius"@en ;
+    rdfs:comment "Corner radius."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+design:ResponsiveRule a owl:Class ;
+    rdfs:label "Responsive Rule"@en ;
+    rdfs:comment "Design responsiveness rule."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+design:SemanticToken a owl:Class ;
+    rdfs:label "Semantic Token"@en ;
+    rdfs:comment "Role-based token."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> ;
+    rdfs:subClassOf design:DesignToken .
+
+design:Shadow a owl:Class ;
+    rdfs:label "Shadow"@en ;
+    rdfs:comment "Shadow definition."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+design:Sizing a owl:Class ;
+    rdfs:label "Sizing"@en ;
+    rdfs:comment "Sizing definition."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+design:Spacing a owl:Class ;
+    rdfs:label "Spacing"@en ;
+    rdfs:comment "Spacing value or token."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+design:SpacingScale a owl:Class ;
+    rdfs:label "Spacing Scale"@en ;
+    rdfs:comment "Spacing scale."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+design:ThemeVariant a owl:Class ;
+    rdfs:label "Theme Variant"@en ;
+    rdfs:comment "Theme variant."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> ;
+    rdfs:subClassOf design:Theme .
+
+design:TokenAlias a owl:Class ;
+    rdfs:label "Token Alias"@en ;
+    rdfs:comment "Alias from role to value or another token."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+design:TokenGroup a owl:Class ;
+    rdfs:label "Token Group"@en ;
+    rdfs:comment "Token grouping."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+design:TypographyRole a owl:Class ;
+    rdfs:label "Typography Role"@en ;
+    rdfs:comment "Typography role."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+design:TypographyScale a owl:Class ;
+    rdfs:label "Typography Scale"@en ;
+    rdfs:comment "Type scale."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+design:VisualState a owl:Class ;
+    rdfs:label "Visual State"@en ;
+    rdfs:comment "Visual state, e.g. hover, focus, disabled."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> ;
+    rdfs:subClassOf skos:Concept .
+
+design:ZIndex a owl:Class ;
+    rdfs:label "ZIndex"@en ;
+    rdfs:comment "Stacking order."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+design:Theme a owl:Class ;
+    rdfs:label "Theme"@en ;
+    rdfs:comment "Token and style configuration."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+design:DesignToken a owl:Class ;
+    rdfs:label "Design Token"@en ;
+    rdfs:comment "Color, typography, spacing, and other token."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/design> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+

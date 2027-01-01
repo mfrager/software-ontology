@@ -1,0 +1,15 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://schema.example.org/se/i18n> a owl:Ontology ;
+    rdfs:label "Internationalization"@en ;
+    dct:description "Model locale, language, formatting, and direction. Localization affects layout, sorting, input validation, and reporting, not only text."@en ;
+    dct:title "Internationalization"@en ;
+    rdfs:comment "Model locale, language, formatting, and direction. Localization affects layout, sorting, input validation, and reporting, not only text."@en ;
+    owl:imports <https://schema.example.org/se/bi>,
+        <https://schema.example.org/se/core>,
+        <https://schema.example.org/se/ui> ;
+    owl:versionIRI <https://schema.example.org/se/i18n/1.0.0> ;
+    owl:versionInfo "1.0.0" .
+

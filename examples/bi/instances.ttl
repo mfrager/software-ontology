@@ -1,0 +1,358 @@
+@prefix bi: <https://schema.example.org/se/bi#> .
+@prefix ex: <https://schema.example.org/examples/bi#> .
+@prefix ns1: <https://schema.example.org/se/ui#> .
+@prefix ns2: <https://schema.example.org/se/data#> .
+@prefix ns3: <https://schema.example.org/se/requirement#> .
+@prefix ns4: <https://schema.example.org/se/accessibility#> .
+@prefix ns5: <https://schema.example.org/se/core#> .
+@prefix ns6: <https://schema.example.org/se/auth#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:ex11_DimensionHierarchy a bi:DimensionHierarchy ;
+    rdfs:label "Example Dimension Hierarchy"@en ;
+    rdfs:comment "Example instance of bi:DimensionHierarchy."@en .
+
+ex:ex12_DimensionTable a bi:DimensionTable ;
+    rdfs:label "Example Dimension Table"@en ;
+    rdfs:comment "Example instance of bi:DimensionTable."@en .
+
+ex:ex16_Fact a bi:Fact ;
+    rdfs:label "Example Fact"@en ;
+    rdfs:comment "Example instance of bi:Fact."@en .
+
+ex:ex17_FactTable a bi:FactTable ;
+    rdfs:label "Example Fact Table"@en ;
+    rdfs:comment "Example instance of bi:FactTable."@en .
+
+ex:ex19_Forecast a bi:Forecast ;
+    rdfs:label "Example Forecast"@en ;
+    rdfs:comment "Example instance of bi:Forecast."@en .
+
+ex:ex20_ForecastModel a bi:ForecastModel ;
+    rdfs:label "Example Forecast Model"@en ;
+    rdfs:comment "Example instance of bi:ForecastModel."@en .
+
+ex:ex21_Grouping a bi:Grouping ;
+    rdfs:label "Example Grouping"@en ;
+    rdfs:comment "Example instance of bi:Grouping."@en .
+
+ex:ex22_KPI a bi:KPI ;
+    rdfs:label "Example KPI"@en ;
+    rdfs:comment "Example instance of bi:KPI."@en ;
+    bi:aggregation ex:ex1_Aggregation ;
+    bi:hasDefinition ex:ex26_MetricDefinition ;
+    bi:measures ex:ex52_Attribute .
+
+ex:ex29_Predicate a bi:Predicate ;
+    rdfs:label "Example Predicate"@en ;
+    rdfs:comment "Example instance of bi:Predicate."@en .
+
+ex:ex2_Alert a bi:Alert ;
+    rdfs:label "Example Alert"@en ;
+    rdfs:comment "Example instance of bi:Alert."@en .
+
+ex:ex30_QueryDefinition a bi:QueryDefinition ;
+    rdfs:label "Example Query Definition"@en ;
+    rdfs:comment "Example instance of bi:QueryDefinition."@en ;
+    bi:approximationTolerance 0.5 ;
+    bi:cachePolicy ex:ex32_RefreshPolicy ;
+    bi:expectedCardinality 1 ;
+    bi:queryCostEstimate 0.5 ;
+    bi:queryTimeout "PT1H"^^xsd:duration .
+
+ex:ex31_QueryTemplate a bi:QueryTemplate ;
+    rdfs:label "Example Query Template"@en ;
+    rdfs:comment "Example instance of bi:QueryTemplate."@en .
+
+ex:ex33_Report a bi:Report ;
+    rdfs:label "Example Report"@en ;
+    rdfs:comment "Example instance of bi:Report."@en ;
+    bi:hasAnnotation ex:ex28_NarrativeAnnotation ;
+    bi:hasSchedule ex:ex35_ReportSchedule ;
+    bi:hasSubscription ex:ex36_ReportSubscription ;
+    bi:hasWriteBackRule ex:ex48_WriteBackRule ;
+    bi:producesExport ex:ex34_ReportExport ;
+    bi:refreshedBy ex:ex32_RefreshPolicy .
+
+ex:ex37_ReportTemplate a bi:ReportTemplate ;
+    rdfs:label "Example Report Template"@en ;
+    rdfs:comment "Example instance of bi:ReportTemplate."@en ;
+    bi:materializationStrategy "example"^^xsd:string .
+
+ex:ex38_Segment a bi:Segment ;
+    rdfs:label "Example Segment"@en ;
+    rdfs:comment "Example instance of bi:Segment."@en .
+
+ex:ex39_SemanticExpression a bi:SemanticExpression ;
+    rdfs:label "Example Semantic Expression"@en ;
+    rdfs:comment "Example instance of bi:SemanticExpression."@en ;
+    bi:operator "example"^^xsd:string .
+
+ex:ex3_AnalyticalModel a bi:AnalyticalModel ;
+    rdfs:label "Example Analytical Model"@en ;
+    rdfs:comment "Example instance of bi:AnalyticalModel."@en .
+
+ex:ex40_SemanticModel a bi:SemanticModel ;
+    rdfs:label "Example Semantic Model"@en ;
+    rdfs:comment "Example instance of bi:SemanticModel."@en ;
+    bi:containsDimension ex:ex10_Dimension ;
+    bi:hasMetricDefinition ex:ex24_Metric .
+
+ex:ex41_Sorting a bi:Sorting ;
+    rdfs:label "Example Sorting"@en ;
+    rdfs:comment "Example instance of bi:Sorting."@en .
+
+ex:ex42_Target a bi:Target ;
+    rdfs:label "Example Target"@en ;
+    rdfs:comment "Example instance of bi:Target."@en .
+
+ex:ex44_TimeDimension a bi:TimeDimension ;
+    rdfs:label "Example Time Dimension"@en ;
+    rdfs:comment "Example instance of bi:TimeDimension."@en .
+
+ex:ex45_TimeGrain a bi:TimeGrain ;
+    rdfs:label "Example Time Grain"@en ;
+    rdfs:comment "Example instance of bi:TimeGrain."@en .
+
+ex:ex5_Cohort a bi:Cohort ;
+    rdfs:label "Example Cohort"@en ;
+    rdfs:comment "Example instance of bi:Cohort."@en .
+
+ex:ex6_Dashboard a bi:Dashboard ;
+    rdfs:label "Example Dashboard"@en ;
+    rdfs:comment "Example instance of bi:Dashboard."@en ;
+    bi:containsMetric ex:ex24_Metric ;
+    bi:containsVisualization ex:ex47_Visualization ;
+    bi:containsWidget ex:ex8_DashboardWidget ;
+    bi:embeddedReport ex:ex14_EmbeddedReport .
+
+ex:ex7_DashboardTemplate a bi:DashboardTemplate ;
+    rdfs:label "Example Dashboard Template"@en ;
+    rdfs:comment "Example instance of bi:DashboardTemplate."@en .
+
+ex:ex9_DataProjection a bi:DataProjection ;
+    rdfs:label "Example Data Projection"@en ;
+    rdfs:comment "Example instance of bi:DataProjection."@en ;
+    bi:dataFreshness "PT1H"^^xsd:duration .
+
+ex:ex13_DistributionList a bi:DistributionList ;
+    rdfs:label "Example Distribution List"@en ;
+    rdfs:comment "Example instance of bi:DistributionList."@en .
+
+ex:ex14_EmbeddedReport a bi:EmbeddedReport ;
+    rdfs:label "Example Embedded Report"@en ;
+    rdfs:comment "Example instance of bi:EmbeddedReport."@en ;
+    bi:embeddedIn ex:ex51_View ;
+    ns1:representsEntity ex:ex57_Entity ;
+    ns1:usesLayout ex:ex58_Layout .
+
+ex:ex15_ExportFormat a bi:ExportFormat ;
+    rdfs:label "Example Export Format"@en ;
+    rdfs:comment "Example instance of bi:ExportFormat."@en .
+
+ex:ex23_Measure a bi:Measure ;
+    rdfs:label "Example Measure"@en ;
+    rdfs:comment "Example instance of bi:Measure."@en .
+
+ex:ex27_MetricFormula a bi:MetricFormula ;
+    rdfs:label "Example Metric Formula"@en ;
+    rdfs:comment "Example instance of bi:MetricFormula."@en ;
+    bi:operand ex:ex23_Measure .
+
+ex:ex28_NarrativeAnnotation a bi:NarrativeAnnotation ;
+    rdfs:label "Example Narrative Annotation"@en ;
+    rdfs:comment "Example instance of bi:NarrativeAnnotation."@en ;
+    bi:annotationText "Example text"@en .
+
+ex:ex34_ReportExport a bi:ReportExport ;
+    rdfs:label "Example Report Export"@en ;
+    rdfs:comment "Example instance of bi:ReportExport."@en ;
+    bi:exportFormat ex:ex15_ExportFormat .
+
+ex:ex35_ReportSchedule a bi:ReportSchedule ;
+    rdfs:label "Example Report Schedule"@en ;
+    rdfs:comment "Example instance of bi:ReportSchedule."@en ;
+    bi:scheduleExpression "example"^^xsd:string .
+
+ex:ex36_ReportSubscription a bi:ReportSubscription ;
+    rdfs:label "Example Report Subscription"@en ;
+    rdfs:comment "Example instance of bi:ReportSubscription."@en ;
+    bi:deliveryTarget ex:ex13_DistributionList ;
+    bi:subscribedBy ex:ex54_Principal .
+
+ex:ex43_Threshold a bi:Threshold ;
+    rdfs:label "Example Threshold"@en ;
+    rdfs:comment "Example instance of bi:Threshold."@en .
+
+ex:ex46_TimeWindow a bi:TimeWindow ;
+    rdfs:label "Example Time Window"@en ;
+    rdfs:comment "Example instance of bi:TimeWindow."@en .
+
+ex:ex48_WriteBackRule a bi:WriteBackRule ;
+    rdfs:label "Example Write Back Rule"@en ;
+    rdfs:comment "Example instance of bi:WriteBackRule."@en ;
+    bi:writeBackCondition ex:ex18_Filter ;
+    bi:writeBackTarget ex:ex56_Table .
+
+ex:ex49_AccessibleName a ns4:AccessibleName ;
+    rdfs:label "Example Accessible Name"@en ;
+    rdfs:comment "Example instance of accessibility:AccessibleName."@en .
+
+ex:ex4_ChartType a bi:ChartType ;
+    rdfs:label "Example Chart Type"@en ;
+    rdfs:comment "Example instance of bi:ChartType."@en .
+
+ex:ex50_TokenAlias a <https://schema.example.org/se/design#TokenAlias> ;
+    rdfs:label "Example Token Alias"@en ;
+    rdfs:comment "Example instance of design:TokenAlias."@en .
+
+ex:ex53_Policy a ns6:Policy ;
+    rdfs:label "Example Policy"@en ;
+    rdfs:comment "Example instance of auth:Policy."@en ;
+    ns6:appliesTo ex:ex59_Resource ;
+    ns6:requiresCondition ex:ex61_Condition ;
+    ns6:requiresPermission ex:ex60_Permission .
+
+ex:ex54_Principal a ns6:Principal ;
+    rdfs:label "Example Principal"@en ;
+    rdfs:comment "Example instance of auth:Principal."@en .
+
+ex:ex55_Relationship a ns2:Relationship ;
+    rdfs:label "Example Relationship"@en ;
+    rdfs:comment "Example instance of data:Relationship."@en ;
+    ns2:cardinality ex:ex62_Cardinality ;
+    ns2:sourceEntity ex:ex57_Entity ;
+    ns2:targetEntity ex:ex57_Entity .
+
+ex:ex56_Table a ns2:Table ;
+    rdfs:label "Example Table"@en ;
+    rdfs:comment "Example instance of data:Table."@en .
+
+ex:ex59_Resource a ns6:Resource ;
+    rdfs:label "Example Resource"@en ;
+    rdfs:comment "Example instance of auth:Resource."@en .
+
+ex:ex60_Permission a ns6:Permission ;
+    rdfs:label "Example Permission"@en ;
+    rdfs:comment "Example instance of auth:Permission."@en .
+
+ex:ex61_Condition a ns6:Condition ;
+    rdfs:label "Example Condition"@en ;
+    rdfs:comment "Example instance of auth:Condition."@en .
+
+ex:ex62_Cardinality a ns2:Cardinality ;
+    rdfs:label "Example Cardinality"@en ;
+    rdfs:comment "Example instance of data:Cardinality."@en .
+
+ex:ex63_AccessibilityRequirement a ns4:AccessibilityRequirement ;
+    rdfs:label "Example Accessibility Requirement"@en ;
+    rdfs:comment "Example instance of accessibility:AccessibilityRequirement."@en ;
+    ns3:hasAcceptanceCriterion ex:ex65_AcceptanceCriterion ;
+    ns3:verificationMethod ex:ex66_VerificationMethod .
+
+ex:ex64_SemanticRole a ns4:SemanticRole ;
+    rdfs:label "Example Semantic Role"@en ;
+    rdfs:comment "Example instance of accessibility:SemanticRole."@en .
+
+ex:ex65_AcceptanceCriterion a ns3:AcceptanceCriterion ;
+    rdfs:label "Example Acceptance Criterion"@en ;
+    rdfs:comment "Example instance of requirement:AcceptanceCriterion."@en .
+
+ex:ex66_VerificationMethod a <https://schema.example.org/se/test#VerificationMethod> ;
+    rdfs:label "Example Verification Method"@en ;
+    rdfs:comment "Example instance of test:VerificationMethod."@en .
+
+ex:ex8_DashboardWidget a bi:DashboardWidget ;
+    rdfs:label "Example Dashboard Widget"@en ;
+    rdfs:comment "Example instance of bi:DashboardWidget."@en ;
+    ns4:implementsSemanticRole ex:ex64_SemanticRole ;
+    ns1:hasAccessibilityContract ex:ex63_AccessibilityRequirement .
+
+ex:ex1_Aggregation a bi:Aggregation ;
+    rdfs:label "Example Aggregation"@en ;
+    rdfs:comment "Example instance of bi:Aggregation."@en .
+
+ex:ex25_MetricComponent a bi:MetricComponent ;
+    rdfs:label "Example Metric Component"@en ;
+    rdfs:comment "Example instance of bi:MetricComponent."@en .
+
+ex:ex26_MetricDefinition a bi:MetricDefinition ;
+    rdfs:label "Example Metric Definition"@en ;
+    rdfs:comment "Example instance of bi:MetricDefinition."@en ;
+    bi:attributionRule "example"^^xsd:string ;
+    bi:deduplicationRule "example"^^xsd:string ;
+    bi:denominator ex:ex25_MetricComponent ;
+    bi:excludesCriterion ex:ex18_Filter ;
+    bi:formula ex:ex27_MetricFormula ;
+    bi:includesCriterion ex:ex18_Filter ;
+    bi:nullPolicy "example"^^xsd:string ;
+    bi:numerator ex:ex25_MetricComponent ;
+    bi:population ex:ex18_Filter ;
+    bi:timeBasis "example"^^xsd:string ;
+    bi:traversesRelationship ex:ex55_Relationship ;
+    bi:usesHistoricalData true .
+
+ex:ex32_RefreshPolicy a bi:RefreshPolicy ;
+    rdfs:label "Example Refresh Policy"@en ;
+    rdfs:comment "Example instance of bi:RefreshPolicy."@en ;
+    bi:refreshInterval "PT1H"^^xsd:duration .
+
+ex:ex47_Visualization a bi:Visualization ;
+    rdfs:label "Example Visualization"@en ;
+    rdfs:comment "Example instance of bi:Visualization."@en ;
+    bi:accessibilityAlternative ex:ex49_AccessibleName ;
+    bi:annotation "Example text"@en ;
+    bi:axisSemantic ex:ex10_Dimension ;
+    bi:chartFamily ex:ex4_ChartType ;
+    bi:colorSemantic ex:ex50_TokenAlias ;
+    bi:comparisonPeriod ex:ex46_TimeWindow ;
+    bi:crossFilter ex:ex47_Visualization ;
+    bi:dataEncoding "example"^^xsd:string ;
+    bi:drillDown ex:ex51_View ;
+    bi:series ex:ex24_Metric ;
+    bi:thresholdLine ex:ex43_Threshold ;
+    bi:tooltipConfig "example"^^xsd:string ;
+    bi:visualizesMetric ex:ex24_Metric .
+
+ex:ex51_View a ns1:View ;
+    rdfs:label "Example View"@en ;
+    rdfs:comment "Example instance of ui:View."@en ;
+    ns1:representsEntity ex:ex57_Entity ;
+    ns1:usesLayout ex:ex58_Layout .
+
+ex:ex58_Layout a ns1:Layout ;
+    rdfs:label "Example Layout"@en ;
+    rdfs:comment "Example instance of ui:Layout."@en .
+
+ex:ex10_Dimension a bi:Dimension ;
+    rdfs:label "Example Dimension"@en ;
+    rdfs:comment "Example instance of bi:Dimension."@en .
+
+ex:ex52_Attribute a ns2:Attribute ;
+    rdfs:label "Example Attribute"@en ;
+    rdfs:comment "Example instance of data:Attribute."@en .
+
+ex:ex24_Metric a bi:Metric ;
+    rdfs:label "Example Metric"@en ;
+    rdfs:comment "Example instance of bi:Metric."@en ;
+    bi:aggregation ex:ex1_Aggregation ;
+    bi:currency "example"^^xsd:string ;
+    bi:filter ex:ex18_Filter ;
+    bi:groupableBy ex:ex10_Dimension ;
+    bi:hasDefinition ex:ex26_MetricDefinition ;
+    bi:label "Example text"@en ;
+    bi:measures ex:ex52_Attribute ;
+    bi:securityPolicy ex:ex53_Policy ;
+    bi:unit "example"^^xsd:string .
+
+ex:ex57_Entity a ns2:Entity ;
+    rdfs:label "Example Entity"@en ;
+    rdfs:comment "Example instance of data:Entity."@en ;
+    ns5:name "example"^^xsd:string ;
+    ns2:hasAttribute ex:ex52_Attribute .
+
+ex:ex18_Filter a bi:Filter ;
+    rdfs:label "Example Filter"@en ;
+    rdfs:comment "Example instance of bi:Filter."@en .
+

@@ -1,0 +1,14 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://schema.example.org/se/license> a owl:Ontology ;
+    rdfs:label "Licensing and IP"@en ;
+    dct:description "Preserve source licensing and attribution for imported and generated content."@en ;
+    dct:title "Licensing and IP"@en ;
+    rdfs:comment "Preserve source licensing and attribution for imported and generated content."@en ;
+    owl:imports <https://schema.example.org/se/composition>,
+        <https://schema.example.org/se/core> ;
+    owl:versionIRI <https://schema.example.org/se/license/1.0.0> ;
+    owl:versionInfo "1.0.0" .
+

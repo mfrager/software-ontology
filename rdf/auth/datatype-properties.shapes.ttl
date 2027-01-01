@@ -1,0 +1,34 @@
+@prefix auth: <https://schema.example.org/se/auth#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/auth#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:decisionTimePropertyShape a sh:NodeShape ;
+    rdfs:label "Decision Time property shape"@en ;
+    rdfs:comment "Checks values of auth:decisionTime. Evaluation time."@en ;
+    sh:property [ sh:datatype xsd:dateTime ;
+            sh:path auth:decisionTime ] ;
+    sh:targetSubjectsOf auth:decisionTime .
+
+shape:defaultDenyPropertyShape a sh:NodeShape ;
+    rdfs:label "Default Deny property shape"@en ;
+    rdfs:comment "Checks values of auth:defaultDeny. Default-deny marker."@en ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:path auth:defaultDeny ] ;
+    sh:targetSubjectsOf auth:defaultDeny .
+
+shape:effectPropertyShape a sh:NodeShape ;
+    rdfs:label "Effect property shape"@en ;
+    rdfs:comment "Checks values of auth:effect. `allow`, `deny`, or `not-applicable`."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path auth:effect ] ;
+    sh:targetSubjectsOf auth:effect .
+
+shape:policyExpressionPropertyShape a sh:NodeShape ;
+    rdfs:label "Policy Expression property shape"@en ;
+    rdfs:comment "Checks values of auth:policyExpression. Structured or textual condition expression."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path auth:policyExpression ] ;
+    sh:targetSubjectsOf auth:policyExpression .
+

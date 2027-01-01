@@ -1,0 +1,185 @@
+@prefix api: <https://schema.example.org/se/api#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+api:API a owl:Class ;
+    rdfs:label "API"@en ;
+    rdfs:comment "Complete interface surface."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/api> ;
+    rdfs:subClassOf <https://schema.example.org/se/contract#Contract> .
+
+api:APIError a owl:Class ;
+    rdfs:label "APIError"@en ;
+    rdfs:comment "API error definition."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/api> ;
+    rdfs:subClassOf <https://schema.example.org/se/contract#ErrorContract> .
+
+api:APIResource a owl:Class ;
+    rdfs:label "APIResource"@en ;
+    rdfs:comment "Resource exposed by an API."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/api> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+api:APIService a owl:Class ;
+    rdfs:label "APIService"@en ;
+    rdfs:comment "Service exposing an API."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/api> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+api:AsyncAPIDescription a owl:Class ;
+    rdfs:label "Async APIDescription"@en ;
+    rdfs:comment "Linked AsyncAPI document."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/api> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+api:AuthenticationScheme a owl:Class ;
+    rdfs:label "Authentication Scheme"@en ;
+    rdfs:comment "Authentication mechanism."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/api> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+api:Endpoint a owl:Class ;
+    rdfs:label "Endpoint"@en ;
+    rdfs:comment "Addressable endpoint."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/api> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+api:ErrorCode a owl:Class ;
+    rdfs:label "Error Code"@en ;
+    rdfs:comment "Error code."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/api> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+api:ExternalIntegration a owl:Class ;
+    rdfs:label "External Integration"@en ;
+    rdfs:comment "Integration with external system."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/api> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+api:HTTPMethod a owl:Class ;
+    rdfs:label "HTTPMethod"@en ;
+    rdfs:comment "GET, POST, PUT, PATCH, DELETE, and others."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/api> ;
+    rdfs:subClassOf skos:Concept .
+
+api:Header a owl:Class ;
+    rdfs:label "Header"@en ;
+    rdfs:comment "Header parameter."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/api> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Parameter> .
+
+api:IntegrationAdapter a owl:Class ;
+    rdfs:label "Integration Adapter"@en ;
+    rdfs:comment "Adapter for integration."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/api> ;
+    rdfs:subClassOf <https://schema.example.org/se/artifact#AdapterArtifact> .
+
+api:Message a owl:Class ;
+    rdfs:label "Message"@en ;
+    rdfs:comment "Message shape."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/api> ;
+    rdfs:subClassOf <https://schema.example.org/se/contract#DataContract> .
+
+api:MessageChannel a owl:Class ;
+    rdfs:label "Message Channel"@en ;
+    rdfs:comment "Asynchronous channel."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/api> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+api:MessageSchema a owl:Class ;
+    rdfs:label "Message Schema"@en ;
+    rdfs:comment "Message schema."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/api> ;
+    rdfs:subClassOf <https://schema.example.org/se/contract#Schema> .
+
+api:OpenAPIDescription a owl:Class ;
+    rdfs:label "Open APIDescription"@en ;
+    rdfs:comment "Linked OpenAPI document."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/api> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+api:Operation a owl:Class ;
+    rdfs:label "Operation"@en ;
+    rdfs:comment "Operation with request, response, and behavior."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/api> ;
+    rdfs:subClassOf <https://schema.example.org/se/contract#Contract> .
+
+api:PathParameter a owl:Class ;
+    rdfs:label "Path Parameter"@en ;
+    rdfs:comment "Path parameter."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/api> ;
+    rdfs:subClassOf api:Parameter .
+
+api:Payload a owl:Class ;
+    rdfs:label "Payload"@en ;
+    rdfs:comment "Body or message payload."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/api> ;
+    rdfs:subClassOf <https://schema.example.org/se/contract#DataContract> .
+
+api:QueryParameter a owl:Class ;
+    rdfs:label "Query Parameter"@en ;
+    rdfs:comment "Query parameter."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/api> ;
+    rdfs:subClassOf api:Parameter .
+
+api:RateLimitPolicy a owl:Class ;
+    rdfs:label "Rate Limit Policy"@en ;
+    rdfs:comment "Rate limit."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/api> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+api:Request a owl:Class ;
+    rdfs:label "Request"@en ;
+    rdfs:comment "Request shape."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/api> ;
+    rdfs:subClassOf <https://schema.example.org/se/contract#DataContract> .
+
+api:Response a owl:Class ;
+    rdfs:label "Response"@en ;
+    rdfs:comment "Response shape."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/api> ;
+    rdfs:subClassOf <https://schema.example.org/se/contract#DataContract> .
+
+api:Schema a owl:Class ;
+    rdfs:label "Schema"@en ;
+    rdfs:comment "API schema."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/api> ;
+    rdfs:subClassOf <https://schema.example.org/se/contract#Schema> .
+
+api:SchemaCompatibility a owl:Class ;
+    rdfs:label "Schema Compatibility"@en ;
+    rdfs:comment "Compatibility classification of schema change."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/api> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+api:SchemaProperty a owl:Class ;
+    rdfs:label "Schema Property"@en ;
+    rdfs:comment "API schema property."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/api> ;
+    rdfs:subClassOf <https://schema.example.org/se/contract#SchemaProperty> .
+
+api:VersionPolicy a owl:Class ;
+    rdfs:label "Version Policy"@en ;
+    rdfs:comment "Versioning policy."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/api> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+api:Webhook a owl:Class ;
+    rdfs:label "Webhook"@en ;
+    rdfs:comment "Outbound callback."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/api> ;
+    rdfs:subClassOf api:Callback .
+
+api:Callback a owl:Class ;
+    rdfs:label "Callback"@en ;
+    rdfs:comment "Callback definition."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/api> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+api:Parameter a owl:Class ;
+    rdfs:label "Parameter"@en ;
+    rdfs:comment "API parameter."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/api> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Parameter> .
+

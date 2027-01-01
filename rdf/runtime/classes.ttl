@@ -1,0 +1,137 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix runtime: <https://schema.example.org/se/runtime#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+runtime:CircuitBreaker a owl:Class ;
+    rdfs:label "Circuit Breaker"@en ;
+    rdfs:comment "Circuit breaker protecting a runtime call."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/runtime> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+runtime:CircuitBreakerState a owl:Class ;
+    rdfs:label "Circuit Breaker State"@en ;
+    rdfs:comment "Open, half-open, or closed state of a circuit breaker."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/runtime> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+runtime:EscalationPolicy a owl:Class ;
+    rdfs:label "Escalation Policy"@en ;
+    rdfs:comment "Escalation path for alerts or incidents."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/runtime> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Specification> .
+
+runtime:HealthStatus a owl:Class ;
+    rdfs:label "Health Status"@en ;
+    rdfs:comment "Healthy, degraded, unhealthy, or unknown."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/runtime> ;
+    rdfs:subClassOf skos:Concept .
+
+runtime:IncidentResponse a owl:Class ;
+    rdfs:label "Incident Response"@en ;
+    rdfs:comment "Response process or record."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/runtime> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+runtime:OnCallRotation a owl:Class ;
+    rdfs:label "On Call Rotation"@en ;
+    rdfs:comment "One rotation in an on-call schedule."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/runtime> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+runtime:OnCallSchedule a owl:Class ;
+    rdfs:label "On Call Schedule"@en ;
+    rdfs:comment "Rotation schedule for on-call responders."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/runtime> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+runtime:OperationalIncident a owl:Class ;
+    rdfs:label "Operational Incident"@en ;
+    rdfs:comment "Operational disruption."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/runtime> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+runtime:Process a owl:Class ;
+    rdfs:label "Process"@en ;
+    rdfs:comment "Running process."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/runtime> ;
+    rdfs:subClassOf <https://schema.example.org/se/architecture#Process> .
+
+runtime:Queue a owl:Class ;
+    rdfs:label "Queue"@en ;
+    rdfs:comment "Work or message queue."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/runtime> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+runtime:QueueConsumer a owl:Class ;
+    rdfs:label "Queue Consumer"@en ;
+    rdfs:comment "Consumer of a queue."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/runtime> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+runtime:RecoveryAction a owl:Class ;
+    rdfs:label "Recovery Action"@en ;
+    rdfs:comment "Recovery step."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/runtime> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+runtime:ResourceRequirement a owl:Class ;
+    rdfs:label "Resource Requirement"@en ;
+    rdfs:comment "Resource need."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/runtime> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+runtime:Runbook a owl:Class ;
+    rdfs:label "Runbook"@en ;
+    rdfs:comment "Operational procedure."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/runtime> ;
+    rdfs:subClassOf <https://schema.example.org/se/documentation#Runbook> .
+
+runtime:RuntimeConfiguration a owl:Class ;
+    rdfs:label "Runtime Configuration"@en ;
+    rdfs:comment "Runtime configuration."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/runtime> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+runtime:RuntimeDefinition a owl:Class ;
+    rdfs:label "Runtime Definition"@en ;
+    rdfs:comment "Description of how an artifact runs."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/runtime> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Specification> .
+
+runtime:RuntimeDependency a owl:Class ;
+    rdfs:label "Runtime Dependency"@en ;
+    rdfs:comment "Dependency at runtime."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/runtime> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Dependency> .
+
+runtime:RuntimeInstance a owl:Class ;
+    rdfs:label "Runtime Instance"@en ;
+    rdfs:comment "Running instance."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/runtime> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Implementation> .
+
+runtime:RuntimeService a owl:Class ;
+    rdfs:label "Runtime Service"@en ;
+    rdfs:comment "Running service definition."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/runtime> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+runtime:ScheduledJob a owl:Class ;
+    rdfs:label "Scheduled Job"@en ;
+    rdfs:comment "Scheduled job."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/runtime> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+runtime:ServiceDependencyGraph a owl:Class ;
+    rdfs:label "Service Dependency Graph"@en ;
+    rdfs:comment "Runtime dependency graph."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/runtime> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+runtime:Worker a owl:Class ;
+    rdfs:label "Worker"@en ;
+    rdfs:comment "Background worker."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/runtime> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+

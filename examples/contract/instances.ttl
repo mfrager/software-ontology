@@ -1,0 +1,157 @@
+@prefix contract: <https://schema.example.org/se/contract#> .
+@prefix ex: <https://schema.example.org/examples/contract#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:ex14_ParameterDefinition a contract:ParameterDefinition ;
+    rdfs:label "Example Parameter Definition"@en ;
+    rdfs:comment "Example instance of contract:ParameterDefinition."@en .
+
+ex:ex18_RefinementLink a contract:RefinementLink ;
+    rdfs:label "Example Refinement Link"@en ;
+    rdfs:comment "Example instance of contract:RefinementLink."@en .
+
+ex:ex1_CompatibilityRule a contract:CompatibilityRule ;
+    rdfs:label "Example Compatibility Rule"@en ;
+    rdfs:comment "Example instance of contract:CompatibilityRule."@en .
+
+ex:ex22_TemporalContract a contract:TemporalContract ;
+    rdfs:label "Example Temporal Contract"@en ;
+    rdfs:comment "Example instance of contract:TemporalContract."@en ;
+    contract:contractVersion ex:ex24_Version ;
+    contract:hasLivenessObligation ex:ex12_LivenessObligation ;
+    contract:hasSafetyObligation ex:ex19_SafetyObligation ;
+    contract:hasTemporalObligation ex:ex19_SafetyObligation ;
+    contract:inputPort ex:ex9_InputPort ;
+    contract:outputPort ex:ex13_OutputPort .
+
+ex:ex23_Artifact a <https://schema.example.org/se/core#Artifact> ;
+    rdfs:label "Example Artifact"@en ;
+    rdfs:comment "Example instance of core:Artifact."@en ;
+    contract:consumes ex:ex10_Interface ;
+    contract:exposes ex:ex10_Interface .
+
+ex:ex6_DependencyConstraint a contract:DependencyConstraint ;
+    rdfs:label "Example Dependency Constraint"@en ;
+    rdfs:comment "Example instance of contract:DependencyConstraint."@en .
+
+ex:ex8_GuaranteeCondition a contract:GuaranteeCondition ;
+    rdfs:label "Example Guarantee Condition"@en ;
+    rdfs:comment "Example instance of contract:GuaranteeCondition."@en .
+
+ex:ex12_LivenessObligation a contract:LivenessObligation ;
+    rdfs:label "Example Liveness Obligation"@en ;
+    rdfs:comment "Example instance of contract:LivenessObligation."@en .
+
+ex:ex15_Postcondition a contract:Postcondition ;
+    rdfs:label "Example Postcondition"@en ;
+    rdfs:comment "Example instance of contract:Postcondition."@en .
+
+ex:ex16_Precondition a contract:Precondition ;
+    rdfs:label "Example Precondition"@en ;
+    rdfs:comment "Example instance of contract:Precondition."@en .
+
+ex:ex17_Protocol a contract:Protocol ;
+    rdfs:label "Example Protocol"@en ;
+    rdfs:comment "Example instance of contract:Protocol."@en ;
+    contract:protocolName "example"^^xsd:string .
+
+ex:ex20_Schema a contract:Schema ;
+    rdfs:label "Example Schema"@en ;
+    rdfs:comment "Example instance of contract:Schema."@en ;
+    contract:hasProperty ex:ex21_SchemaProperty ;
+    contract:parentSchema ex:ex20_Schema .
+
+ex:ex21_SchemaProperty a contract:SchemaProperty ;
+    rdfs:label "Example Schema Property"@en ;
+    rdfs:comment "Example instance of contract:SchemaProperty."@en ;
+    contract:cardinality "example"^^xsd:string ;
+    contract:propertyType ex:ex28_DataType ;
+    contract:required true .
+
+ex:ex25_Constraint a <https://schema.example.org/se/core#Constraint> ;
+    rdfs:label "Example Constraint"@en ;
+    rdfs:comment "Example instance of core:Constraint."@en .
+
+ex:ex26_Invariant a <https://schema.example.org/se/core#Invariant> ;
+    rdfs:label "Example Invariant"@en ;
+    rdfs:comment "Example instance of core:Invariant."@en .
+
+ex:ex27_Port a <https://schema.example.org/se/core#Port> ;
+    rdfs:label "Example Port"@en ;
+    rdfs:comment "Example instance of core:Port."@en .
+
+ex:ex28_DataType a <https://schema.example.org/se/data#DataType> ;
+    rdfs:label "Example Data Type"@en ;
+    rdfs:comment "Example instance of data:DataType."@en .
+
+ex:ex4_ContractGuarantee a contract:ContractGuarantee ;
+    rdfs:label "Example Contract Guarantee"@en ;
+    rdfs:comment "Example instance of contract:ContractGuarantee."@en ;
+    contract:underCondition ex:ex3_ContractAssumption .
+
+ex:ex7_ErrorContract a contract:ErrorContract ;
+    rdfs:label "Example Error Contract"@en ;
+    rdfs:comment "Example instance of contract:ErrorContract."@en ;
+    contract:contractVersion ex:ex24_Version ;
+    contract:inputPort ex:ex9_InputPort ;
+    contract:outputPort ex:ex13_OutputPort .
+
+ex:ex10_Interface a contract:Interface ;
+    rdfs:label "Example Interface"@en ;
+    rdfs:comment "Example instance of contract:Interface."@en ;
+    contract:hasInput ex:ex5_DataContract ;
+    contract:hasInterfaceVersion ex:ex11_InterfaceVersion ;
+    contract:hasOutput ex:ex5_DataContract ;
+    contract:hasPort ex:ex27_Port .
+
+ex:ex11_InterfaceVersion a contract:InterfaceVersion ;
+    rdfs:label "Example Interface Version"@en ;
+    rdfs:comment "Example instance of contract:InterfaceVersion."@en ;
+    contract:compatibleWithVersion ex:ex11_InterfaceVersion .
+
+ex:ex19_SafetyObligation a contract:SafetyObligation ;
+    rdfs:label "Example Safety Obligation"@en ;
+    rdfs:comment "Example instance of contract:SafetyObligation."@en .
+
+ex:ex3_ContractAssumption a contract:ContractAssumption ;
+    rdfs:label "Example Contract Assumption"@en ;
+    rdfs:comment "Example instance of contract:ContractAssumption."@en .
+
+ex:ex5_DataContract a contract:DataContract ;
+    rdfs:label "Example Data Contract"@en ;
+    rdfs:comment "Example instance of contract:DataContract."@en ;
+    contract:contractVersion ex:ex24_Version ;
+    contract:inputPort ex:ex9_InputPort ;
+    contract:outputPort ex:ex13_OutputPort .
+
+ex:ex2_Contract a contract:Contract ;
+    rdfs:label "Example Contract"@en ;
+    rdfs:comment "Example instance of contract:Contract."@en ;
+    contract:assumes ex:ex3_ContractAssumption ;
+    contract:compatibleWithContract ex:ex2_Contract ;
+    contract:contractVersion ex:ex24_Version ;
+    contract:guarantees ex:ex4_ContractGuarantee ;
+    contract:hasConstraint ex:ex25_Constraint ;
+    contract:hasErrorBehavior ex:ex7_ErrorContract ;
+    contract:hasInvariant ex:ex26_Invariant ;
+    contract:hasPostcondition ex:ex15_Postcondition ;
+    contract:hasPrecondition ex:ex16_Precondition ;
+    contract:hasProtocol ex:ex17_Protocol ;
+    contract:inputPort ex:ex9_InputPort ;
+    contract:outputPort ex:ex13_OutputPort ;
+    contract:refinedBy ex:ex2_Contract ;
+    contract:refinesContract ex:ex2_Contract .
+
+ex:ex13_OutputPort a contract:OutputPort ;
+    rdfs:label "Example Output Port"@en ;
+    rdfs:comment "Example instance of contract:OutputPort."@en .
+
+ex:ex24_Version a <https://schema.example.org/se/core#Version> ;
+    rdfs:label "Example Version"@en ;
+    rdfs:comment "Example instance of core:Version."@en .
+
+ex:ex9_InputPort a contract:InputPort ;
+    rdfs:label "Example Input Port"@en ;
+    rdfs:comment "Example instance of contract:InputPort."@en .
+

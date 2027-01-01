@@ -1,0 +1,111 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix reliability: <https://schema.example.org/se/reliability#> .
+
+reliability:containsFault a owl:ObjectProperty ;
+    rdfs:label "Contains Fault"@en ;
+    rdfs:comment "Fault in tree."@en ;
+    rdfs:domain reliability:FaultTree ;
+    rdfs:isDefinedBy <https://schema.example.org/se/reliability> ;
+    rdfs:range reliability:FailureMode .
+
+reliability:hasBlastRadius a owl:ObjectProperty ;
+    rdfs:label "Has Blast Radius"@en ;
+    rdfs:comment "Blast radius."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first reliability:FailureMode ;
+            rdf:rest ( reliability:ChaosExperiment ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/reliability> ;
+    rdfs:range reliability:BlastRadius .
+
+reliability:hasDegradationMode a owl:ObjectProperty ;
+    rdfs:label "Has Degradation Mode"@en ;
+    rdfs:comment "Degradation mode."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/runtime#RuntimeService> ;
+            rdf:rest ( <https://schema.example.org/se/architecture#System> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/reliability> ;
+    rdfs:range reliability:DegradationMode .
+
+reliability:hasFailureMode a owl:ObjectProperty ;
+    rdfs:label "Has Failure Mode"@en ;
+    rdfs:comment "Failure mode."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/core#Artifact> ;
+            rdf:rest ( <https://schema.example.org/se/runtime#RuntimeService> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/reliability> ;
+    rdfs:range reliability:FailureMode .
+
+reliability:hasFallbackPolicy a owl:ObjectProperty ;
+    rdfs:label "Has Fallback Policy"@en ;
+    rdfs:comment "Fallback policy."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/runtime#RuntimeService> ;
+            rdf:rest ( reliability:FailureMode ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/reliability> ;
+    rdfs:range reliability:FallbackPolicy .
+
+reliability:hasFaultTree a owl:ObjectProperty ;
+    rdfs:label "Has Fault Tree"@en ;
+    rdfs:comment "Fault tree."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/architecture#System> ;
+            rdf:rest ( <https://schema.example.org/se/runtime#RuntimeService> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/reliability> ;
+    rdfs:range reliability:FaultTree .
+
+reliability:hasRetryBudget a owl:ObjectProperty ;
+    rdfs:label "Has Retry Budget"@en ;
+    rdfs:comment "Retry budget."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/runtime#RuntimeService> ;
+            rdf:rest ( <https://schema.example.org/se/api#Operation> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/reliability> ;
+    rdfs:range reliability:RetryBudget .
+
+reliability:injectsFault a owl:ObjectProperty ;
+    rdfs:label "Injects Fault"@en ;
+    rdfs:comment "Injected fault."@en ;
+    rdfs:domain reliability:ChaosExperiment ;
+    rdfs:isDefinedBy <https://schema.example.org/se/reliability> ;
+    rdfs:range reliability:FaultInjection .
+
+reliability:mitigatedBy a owl:ObjectProperty ;
+    rdfs:label "Mitigated By"@en ;
+    rdfs:comment "Mitigation."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first reliability:FailureMode ;
+            rdf:rest ( <https://schema.example.org/se/security#Risk> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/reliability> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first reliability:CircuitBreaker ;
+            rdf:rest ( reliability:Bulkhead reliability:FallbackPolicy ) ] .
+
+reliability:propagatesTo a owl:ObjectProperty ;
+    rdfs:label "Propagates To"@en ;
+    rdfs:comment "Failure propagation."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first reliability:FailureMode ;
+            rdf:rest ( reliability:FailurePropagation ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/reliability> ;
+    rdfs:range reliability:FailureMode .
+
+reliability:testedByChaos a owl:ObjectProperty ;
+    rdfs:label "Tested By Chaos"@en ;
+    rdfs:comment "Chaos experiment."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/runtime#RuntimeService> ;
+            rdf:rest ( <https://schema.example.org/se/architecture#System> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/reliability> ;
+    rdfs:range reliability:ChaosExperiment .
+
+reliability:testedByResilienceTest a owl:ObjectProperty ;
+    rdfs:label "Tested By Resilience Test"@en ;
+    rdfs:comment "Resilience test."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first reliability:FailureMode ;
+            rdf:rest ( reliability:FallbackPolicy ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/reliability> ;
+    rdfs:range reliability:ResilienceTest .
+

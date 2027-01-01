@@ -1,0 +1,38 @@
+@prefix os: <https://schema.example.org/se/os#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+os:devicePath a owl:DatatypeProperty ;
+    rdfs:label "Device Path"@en ;
+    rdfs:comment "Device path."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first os:Partition ;
+            rdf:rest ( os:MountPoint ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/os> ;
+    rdfs:range xsd:string .
+
+os:mountPath a owl:DatatypeProperty ;
+    rdfs:label "Mount Path"@en ;
+    rdfs:comment "Mount path."@en ;
+    rdfs:domain os:MountPoint ;
+    rdfs:isDefinedBy <https://schema.example.org/se/os> ;
+    rdfs:range xsd:string .
+
+os:osVersionString a owl:DatatypeProperty ;
+    rdfs:label "Os Version String"@en ;
+    rdfs:comment "Version string."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first os:OSVersion ;
+            rdf:rest ( os:KernelVersion ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/os> ;
+    rdfs:range xsd:string .
+
+os:serviceStartCommand a owl:DatatypeProperty ;
+    rdfs:label "Service Start Command"@en ;
+    rdfs:comment "Start command."@en ;
+    rdfs:domain os:SystemService ;
+    rdfs:isDefinedBy <https://schema.example.org/se/os> ;
+    rdfs:range xsd:string .
+

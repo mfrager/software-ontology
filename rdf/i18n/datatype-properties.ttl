@@ -1,0 +1,24 @@
+@prefix i18n: <https://schema.example.org/se/i18n#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+i18n:supportsPluralization a owl:DatatypeProperty ;
+    rdfs:label "Supports Pluralization"@en ;
+    rdfs:comment "Pluralization support."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first i18n:TranslationCatalog ;
+            rdf:rest ( <https://schema.example.org/se/ui#Component> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/i18n> ;
+    rdfs:range xsd:boolean .
+
+i18n:translationValue a owl:DatatypeProperty ;
+    rdfs:label "Translation Value"@en ;
+    rdfs:comment "Text."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first i18n:Translation ;
+            rdf:rest ( i18n:LocalizedString ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/i18n> ;
+    rdfs:range xsd:string .
+

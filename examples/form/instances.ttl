@@ -1,0 +1,77 @@
+@prefix ex: <https://schema.example.org/examples/form#> .
+@prefix form: <https://schema.example.org/se/form#> .
+@prefix ns1: <https://schema.example.org/se/data#> .
+@prefix ns2: <https://schema.example.org/se/core#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:ex10_Submission a form:Submission ;
+    rdfs:label "Example Submission"@en ;
+    rdfs:comment "Example instance of form:Submission."@en ;
+    form:hasAttachment ex:ex1_Attachment ;
+    form:submissionData ex:ex12_Entity ;
+    form:submittedBy ex:ex13_Principal ;
+    form:submittedForm ex:ex4_FormDefinition .
+
+ex:ex8_FormState a form:FormState ;
+    rdfs:label "Example Form State"@en ;
+    rdfs:comment "Example instance of form:FormState."@en .
+
+ex:ex12_Entity a ns1:Entity ;
+    rdfs:label "Example Entity"@en ;
+    rdfs:comment "Example instance of data:Entity."@en ;
+    ns2:name "example"^^xsd:string ;
+    ns1:hasAttribute ex:ex11_Attribute .
+
+ex:ex13_Principal a <https://schema.example.org/se/auth#Principal> ;
+    rdfs:label "Example Principal"@en ;
+    rdfs:comment "Example instance of auth:Principal."@en .
+
+ex:ex14_Constraint a ns2:Constraint ;
+    rdfs:label "Example Constraint"@en ;
+    rdfs:comment "Example instance of core:Constraint."@en .
+
+ex:ex1_Attachment a form:Attachment ;
+    rdfs:label "Example Attachment"@en ;
+    rdfs:comment "Example instance of form:Attachment."@en .
+
+ex:ex2_ConditionalVisibility a form:ConditionalVisibility ;
+    rdfs:label "Example Conditional Visibility"@en ;
+    rdfs:comment "Example instance of form:ConditionalVisibility."@en ;
+    form:visibilityCondition ex:ex14_Constraint .
+
+ex:ex3_FieldValidation a form:FieldValidation ;
+    rdfs:label "Example Field Validation"@en ;
+    rdfs:comment "Example instance of form:FieldValidation."@en .
+
+ex:ex4_FormDefinition a form:FormDefinition ;
+    rdfs:label "Example Form Definition"@en ;
+    rdfs:comment "Example instance of form:FormDefinition."@en ;
+    form:hasDraft ex:ex5_FormDraft ;
+    form:hasField ex:ex6_FormField ;
+    form:hasFormVersion ex:ex9_FormVersion ;
+    form:hasSection ex:ex7_FormSection .
+
+ex:ex5_FormDraft a form:FormDraft ;
+    rdfs:label "Example Form Draft"@en ;
+    rdfs:comment "Example instance of form:FormDraft."@en .
+
+ex:ex6_FormField a form:FormField ;
+    rdfs:label "Example Form Field"@en ;
+    rdfs:comment "Example instance of form:FormField."@en ;
+    form:fieldFor ex:ex11_Attribute ;
+    form:hasConditionalVisibility ex:ex2_ConditionalVisibility ;
+    form:hasValidation ex:ex3_FieldValidation .
+
+ex:ex7_FormSection a form:FormSection ;
+    rdfs:label "Example Form Section"@en ;
+    rdfs:comment "Example instance of form:FormSection."@en .
+
+ex:ex9_FormVersion a form:FormVersion ;
+    rdfs:label "Example Form Version"@en ;
+    rdfs:comment "Example instance of form:FormVersion."@en .
+
+ex:ex11_Attribute a ns1:Attribute ;
+    rdfs:label "Example Attribute"@en ;
+    rdfs:comment "Example instance of data:Attribute."@en .
+

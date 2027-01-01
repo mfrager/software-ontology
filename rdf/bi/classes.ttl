@@ -1,0 +1,293 @@
+@prefix bi: <https://schema.example.org/se/bi#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+bi:Aggregation a owl:Class ;
+    rdfs:label "Aggregation"@en ;
+    rdfs:comment "Aggregation operation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+bi:Alert a owl:Class ;
+    rdfs:label "Alert"@en ;
+    rdfs:comment "Triggered condition."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+bi:AnalyticalModel a owl:Class ;
+    rdfs:label "Analytical Model"@en ;
+    rdfs:comment "Analytical structure."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Specification> .
+
+bi:ChartType a owl:Class ;
+    rdfs:label "Chart Type"@en ;
+    rdfs:comment "Chart category."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:subClassOf skos:Concept .
+
+bi:Cohort a owl:Class ;
+    rdfs:label "Cohort"@en ;
+    rdfs:comment "Group defined by shared time or behavior."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+bi:Dashboard a owl:Class ;
+    rdfs:label "Dashboard"@en ;
+    rdfs:comment "Concrete dashboard."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+bi:DashboardTemplate a owl:Class ;
+    rdfs:label "Dashboard Template"@en ;
+    rdfs:comment "Reusable dashboard."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Template> .
+
+bi:DashboardWidget a owl:Class ;
+    rdfs:label "Dashboard Widget"@en ;
+    rdfs:comment "Widget placed on a dashboard."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:subClassOf <https://schema.example.org/se/ui#Component> .
+
+bi:DataProjection a owl:Class ;
+    rdfs:label "Data Projection"@en ;
+    rdfs:comment "Prepared reporting representation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+bi:DimensionHierarchy a owl:Class ;
+    rdfs:label "Dimension Hierarchy"@en ;
+    rdfs:comment "Levels of a dimension."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+bi:DimensionTable a owl:Class ;
+    rdfs:label "Dimension Table"@en ;
+    rdfs:comment "Analytical dimension table."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:subClassOf <https://schema.example.org/se/data#Table> .
+
+bi:DistributionList a owl:Class ;
+    rdfs:label "Distribution List"@en ;
+    rdfs:comment "Recipient group for report delivery."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+bi:EmbeddedReport a owl:Class ;
+    rdfs:label "Embedded Report"@en ;
+    rdfs:comment "Report embedded in another application."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:subClassOf <https://schema.example.org/se/ui#View> .
+
+bi:ExportFormat a owl:Class ;
+    rdfs:label "Export Format"@en ;
+    rdfs:comment "PDF, CSV, XLSX, JSON, or image."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:subClassOf skos:Concept .
+
+bi:Fact a owl:Class ;
+    rdfs:label "Fact"@en ;
+    rdfs:comment "Analytical fact."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+bi:FactTable a owl:Class ;
+    rdfs:label "Fact Table"@en ;
+    rdfs:comment "Analytical fact table."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:subClassOf <https://schema.example.org/se/data#Table> .
+
+bi:Filter a owl:Class ;
+    rdfs:label "Filter"@en ;
+    rdfs:comment "Data selection condition."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+bi:Forecast a owl:Class ;
+    rdfs:label "Forecast"@en ;
+    rdfs:comment "Predicted values."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+bi:ForecastModel a owl:Class ;
+    rdfs:label "Forecast Model"@en ;
+    rdfs:comment "Forecast method or model."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+bi:Grouping a owl:Class ;
+    rdfs:label "Grouping"@en ;
+    rdfs:comment "Grouping specification."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+bi:KPI a owl:Class ;
+    rdfs:label "KPI"@en ;
+    rdfs:comment "Key performance indicator."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:subClassOf bi:Metric .
+
+bi:Measure a owl:Class ;
+    rdfs:label "Measure"@en ;
+    rdfs:comment "Aggregation over data."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+bi:MetricComponent a owl:Class ;
+    rdfs:label "Metric Component"@en ;
+    rdfs:comment "Operand in a metric formula."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+bi:MetricDefinition a owl:Class ;
+    rdfs:label "Metric Definition"@en ;
+    rdfs:comment "Formal calculation definition."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Specification> .
+
+bi:MetricFormula a owl:Class ;
+    rdfs:label "Metric Formula"@en ;
+    rdfs:comment "Expression graph for a calculation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+bi:NarrativeAnnotation a owl:Class ;
+    rdfs:label "Narrative Annotation"@en ;
+    rdfs:comment "Written explanation attached to a report or visualization."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+bi:Predicate a owl:Class ;
+    rdfs:label "Predicate"@en ;
+    rdfs:comment "Expression predicate."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+bi:QueryDefinition a owl:Class ;
+    rdfs:label "Query Definition"@en ;
+    rdfs:comment "Query specification."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Specification> .
+
+bi:QueryTemplate a owl:Class ;
+    rdfs:label "Query Template"@en ;
+    rdfs:comment "Reusable query."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Template> .
+
+bi:RefreshPolicy a owl:Class ;
+    rdfs:label "Refresh Policy"@en ;
+    rdfs:comment "Refresh strategy."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+bi:Report a owl:Class ;
+    rdfs:label "Report"@en ;
+    rdfs:comment "Concrete report."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+bi:ReportExport a owl:Class ;
+    rdfs:label "Report Export"@en ;
+    rdfs:comment "Exported report file."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+bi:ReportSchedule a owl:Class ;
+    rdfs:label "Report Schedule"@en ;
+    rdfs:comment "Schedule for report generation or delivery."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+bi:ReportSubscription a owl:Class ;
+    rdfs:label "Report Subscription"@en ;
+    rdfs:comment "User or group subscription to a report or dashboard."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+bi:ReportTemplate a owl:Class ;
+    rdfs:label "Report Template"@en ;
+    rdfs:comment "Reusable report."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Template> .
+
+bi:Segment a owl:Class ;
+    rdfs:label "Segment"@en ;
+    rdfs:comment "Defined data subset."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+bi:SemanticExpression a owl:Class ;
+    rdfs:label "Semantic Expression"@en ;
+    rdfs:comment "Typed operator/operand expression node."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+bi:SemanticModel a owl:Class ;
+    rdfs:label "Semantic Model"@en ;
+    rdfs:comment "Business semantic layer over data."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Specification> .
+
+bi:Sorting a owl:Class ;
+    rdfs:label "Sorting"@en ;
+    rdfs:comment "Sort specification."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+bi:Target a owl:Class ;
+    rdfs:label "Target"@en ;
+    rdfs:comment "Desired metric value."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+bi:Threshold a owl:Class ;
+    rdfs:label "Threshold"@en ;
+    rdfs:comment "Boundary value."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+bi:TimeDimension a owl:Class ;
+    rdfs:label "Time Dimension"@en ;
+    rdfs:comment "Temporal grouping."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:subClassOf bi:Dimension .
+
+bi:TimeGrain a owl:Class ;
+    rdfs:label "Time Grain"@en ;
+    rdfs:comment "Day, week, month, quarter, year."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:subClassOf skos:Concept .
+
+bi:TimeWindow a owl:Class ;
+    rdfs:label "Time Window"@en ;
+    rdfs:comment "Time range."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+bi:Visualization a owl:Class ;
+    rdfs:label "Visualization"@en ;
+    rdfs:comment "Chart or visual representation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+bi:WriteBackRule a owl:Class ;
+    rdfs:label "Write Back Rule"@en ;
+    rdfs:comment "Rule that writes analysis results back to a data store."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Specification> .
+
+bi:Dimension a owl:Class ;
+    rdfs:label "Dimension"@en ;
+    rdfs:comment "Grouping or slicing attribute."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+bi:Metric a owl:Class ;
+    rdfs:label "Metric"@en ;
+    rdfs:comment "Business measure with semantic definition."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/bi> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+

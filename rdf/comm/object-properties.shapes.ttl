@@ -1,0 +1,83 @@
+@prefix comm: <https://schema.example.org/se/comm#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/comm#> .
+
+shape:hasBouncePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Bounce property shape"@en ;
+    rdfs:comment "Checks values of comm:hasBounce. Bounce record."@en ;
+    sh:property [ sh:class comm:Bounce ;
+            sh:path comm:hasBounce ] ;
+    sh:targetSubjectsOf comm:hasBounce .
+
+shape:hasDeliveryReceiptPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Delivery Receipt property shape"@en ;
+    rdfs:comment "Checks values of comm:hasDeliveryReceipt. Delivery receipt."@en ;
+    sh:property [ sh:class comm:DeliveryReceipt ;
+            sh:path comm:hasDeliveryReceipt ] ;
+    sh:targetSubjectsOf comm:hasDeliveryReceipt .
+
+shape:hasDigestPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Digest property shape"@en ;
+    rdfs:comment "Checks values of comm:hasDigest. Digest definition."@en ;
+    sh:property [ sh:class comm:Digest ;
+            sh:path comm:hasDigest ] ;
+    sh:targetSubjectsOf comm:hasDigest .
+
+shape:hasNotificationPreferencePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Notification Preference property shape"@en ;
+    rdfs:comment "Checks values of comm:hasNotificationPreference. Preference."@en ;
+    sh:property [ sh:class comm:NotificationPreference ;
+            sh:path comm:hasNotificationPreference ] ;
+    sh:targetSubjectsOf comm:hasNotificationPreference .
+
+shape:hasQuietHoursPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Quiet Hours property shape"@en ;
+    rdfs:comment "Checks values of comm:hasQuietHours. Quiet hours."@en ;
+    sh:property [ sh:class comm:QuietHours ;
+            sh:path comm:hasQuietHours ] ;
+    sh:targetSubjectsOf comm:hasQuietHours .
+
+shape:hasVariablePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Variable property shape"@en ;
+    rdfs:comment "Checks values of comm:hasVariable. Template variable."@en ;
+    sh:property [ sh:class comm:TemplateVariable ;
+            sh:path comm:hasVariable ] ;
+    sh:targetSubjectsOf comm:hasVariable .
+
+shape:preferredChannelPropertyShape a sh:NodeShape ;
+    rdfs:label "Preferred Channel property shape"@en ;
+    rdfs:comment "Checks values of comm:preferredChannel. Preferred channel."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/event#DeliveryChannel> ;
+            sh:path comm:preferredChannel ] ;
+    sh:targetSubjectsOf comm:preferredChannel .
+
+shape:sentFromPropertyShape a sh:NodeShape ;
+    rdfs:label "Sent From property shape"@en ;
+    rdfs:comment "Checks values of comm:sentFrom. Sender identity."@en ;
+    sh:property [ sh:class comm:SenderIdentity ;
+            sh:path comm:sentFrom ] ;
+    sh:targetSubjectsOf comm:sentFrom .
+
+shape:sentToPropertyShape a sh:NodeShape ;
+    rdfs:label "Sent To property shape"@en ;
+    rdfs:comment "Checks values of comm:sentTo. Recipient."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/auth#Principal> ] [ sh:class <https://schema.example.org/se/domain#BusinessActor> ] ) ;
+            sh:path comm:sentTo ] ;
+    sh:targetSubjectsOf comm:sentTo .
+
+shape:usesProviderConnectionPropertyShape a sh:NodeShape ;
+    rdfs:label "Uses Provider Connection property shape"@en ;
+    rdfs:comment "Checks values of comm:usesProviderConnection. Provider connection."@en ;
+    sh:property [ sh:class comm:ProviderConnection ;
+            sh:path comm:usesProviderConnection ] ;
+    sh:targetSubjectsOf comm:usesProviderConnection .
+
+shape:usesTemplatePropertyShape a sh:NodeShape ;
+    rdfs:label "Uses Template property shape"@en ;
+    rdfs:comment "Checks values of comm:usesTemplate. Template used."@en ;
+    sh:property [ sh:class comm:MessageTemplate ;
+            sh:path comm:usesTemplate ] ;
+    sh:targetSubjectsOf comm:usesTemplate .
+

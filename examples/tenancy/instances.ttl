@@ -1,0 +1,72 @@
+@prefix ex: <https://schema.example.org/examples/tenancy#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix tenancy: <https://schema.example.org/se/tenancy#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:ex12_KnowledgeObject a <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:label "Example Knowledge Object"@en ;
+    rdfs:comment "Example instance of core:KnowledgeObject."@en ;
+    tenancy:belongsToTenant ex:ex4_Tenant .
+
+ex:ex5_TenantAdmin a tenancy:TenantAdmin ;
+    rdfs:label "Example Tenant Admin"@en ;
+    rdfs:comment "Example instance of tenancy:TenantAdmin."@en ;
+    tenancy:tenantAdminOf ex:ex4_Tenant .
+
+ex:ex7_TenantLifecycle a tenancy:TenantLifecycle ;
+    rdfs:label "Example Tenant Lifecycle"@en ;
+    rdfs:comment "Example instance of tenancy:TenantLifecycle."@en .
+
+ex:ex8_TenantMigration a tenancy:TenantMigration ;
+    rdfs:label "Example Tenant Migration"@en ;
+    rdfs:comment "Example instance of tenancy:TenantMigration."@en ;
+    tenancy:fromTenantRegion ex:ex11_TenantRegion ;
+    tenancy:migratesTenant ex:ex4_Tenant ;
+    tenancy:toTenantRegion ex:ex11_TenantRegion .
+
+ex:ex10_TenantQuota a tenancy:TenantQuota ;
+    rdfs:label "Example Tenant Quota"@en ;
+    rdfs:comment "Example instance of tenancy:TenantQuota."@en ;
+    tenancy:quotaLimit 0.5 ;
+    tenancy:quotaResource ex:ex13_Capability .
+
+ex:ex13_Capability a <https://schema.example.org/se/core#Capability> ;
+    rdfs:label "Example Capability"@en ;
+    rdfs:comment "Example instance of core:Capability."@en .
+
+ex:ex1_CrossTenantAccess a tenancy:CrossTenantAccess ;
+    rdfs:label "Example Cross Tenant Access"@en ;
+    rdfs:comment "Example instance of tenancy:CrossTenantAccess."@en ;
+    tenancy:crossTenantGrant ex:ex4_Tenant .
+
+ex:ex2_IsolationModel a tenancy:IsolationModel ;
+    rdfs:label "Example Isolation Model"@en ;
+    rdfs:comment "Example instance of tenancy:IsolationModel."@en .
+
+ex:ex3_NoisyNeighborPolicy a tenancy:NoisyNeighborPolicy ;
+    rdfs:label "Example Noisy Neighbor Policy"@en ;
+    rdfs:comment "Example instance of tenancy:NoisyNeighborPolicy."@en .
+
+ex:ex6_TenantConfiguration a tenancy:TenantConfiguration ;
+    rdfs:label "Example Tenant Configuration"@en ;
+    rdfs:comment "Example instance of tenancy:TenantConfiguration."@en .
+
+ex:ex9_TenantPlan a tenancy:TenantPlan ;
+    rdfs:label "Example Tenant Plan"@en ;
+    rdfs:comment "Example instance of tenancy:TenantPlan."@en .
+
+ex:ex11_TenantRegion a tenancy:TenantRegion ;
+    rdfs:label "Example Tenant Region"@en ;
+    rdfs:comment "Example instance of tenancy:TenantRegion."@en .
+
+ex:ex4_Tenant a tenancy:Tenant ;
+    rdfs:label "Example Tenant"@en ;
+    rdfs:comment "Example instance of tenancy:Tenant."@en ;
+    tenancy:hasCrossTenantAccess ex:ex1_CrossTenantAccess ;
+    tenancy:hasNoisyNeighborPolicy ex:ex3_NoisyNeighborPolicy ;
+    tenancy:hasTenantConfiguration ex:ex6_TenantConfiguration ;
+    tenancy:hasTenantPlan ex:ex9_TenantPlan ;
+    tenancy:isolatedBy ex:ex2_IsolationModel ;
+    tenancy:locatedInRegion ex:ex11_TenantRegion ;
+    tenancy:usesTenantQuota ex:ex10_TenantQuota .
+

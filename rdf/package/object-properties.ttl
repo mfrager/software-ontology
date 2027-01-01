@@ -1,0 +1,241 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix package: <https://schema.example.org/se/package#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+package:belongsToGroup a owl:ObjectProperty ;
+    rdfs:label "Belongs To Group"@en ;
+    rdfs:comment "Group membership."@en ;
+    rdfs:domain package:SystemPackage ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> ;
+    rdfs:range package:PackageGroup .
+
+package:conflictsWithPackage a owl:ObjectProperty ;
+    rdfs:label "Conflicts With Package"@en ;
+    rdfs:comment "Conflicting package."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first package:PackageConflict ;
+            rdf:rest ( package:SystemPackage ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> ;
+    rdfs:range package:SystemPackage .
+
+package:dependsOnPackage a owl:ObjectProperty ;
+    rdfs:label "Depends On Package"@en ;
+    rdfs:comment "Required package."@en ;
+    rdfs:domain package:PackageDependency ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first package:SystemPackage ;
+            rdf:rest ( package:PackageVersion ) ] .
+
+package:fromRepository a owl:ObjectProperty ;
+    rdfs:label "From Repository"@en ;
+    rdfs:comment "Repository."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first package:SystemPackage ;
+            rdf:rest ( package:PackageVersion ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> ;
+    rdfs:range package:PackageRepository .
+
+package:hasArtifact a owl:ObjectProperty ;
+    rdfs:label "Has Artifact"@en ;
+    rdfs:comment "Built package file."@en ;
+    rdfs:domain package:PackageVersion ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> ;
+    rdfs:range package:PackageArtifact .
+
+package:hasBuildInput a owl:ObjectProperty ;
+    rdfs:label "Has Build Input"@en ;
+    rdfs:comment "Build input."@en ;
+    rdfs:domain package:PackageRecipe ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first package:PackageBuildInput ;
+            rdf:rest ( <https://schema.example.org/se/source#Source> ) ] .
+
+package:hasChecksum a owl:ObjectProperty ;
+    rdfs:label "Has Checksum"@en ;
+    rdfs:comment "Checksum."@en ;
+    rdfs:domain package:PackageArtifact ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> ;
+    rdfs:range package:PackageChecksum .
+
+package:hasDependency a owl:ObjectProperty ;
+    rdfs:label "Has Dependency"@en ;
+    rdfs:comment "Package dependency."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first package:SystemPackage ;
+            rdf:rest ( package:PackageVersion ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> ;
+    rdfs:range package:PackageDependency .
+
+package:hasFileList a owl:ObjectProperty ;
+    rdfs:label "Has File List"@en ;
+    rdfs:comment "File list."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first package:SystemPackage ;
+            rdf:rest ( package:PackageVersion ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> ;
+    rdfs:range package:PackageFileList .
+
+package:hasFormat a owl:ObjectProperty ;
+    rdfs:label "Has Format"@en ;
+    rdfs:comment "Package format."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first package:SystemPackage ;
+            rdf:rest ( package:PackageVersion ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> ;
+    rdfs:range package:PackageFormat .
+
+package:hasLicense a owl:ObjectProperty ;
+    rdfs:label "Has License"@en ;
+    rdfs:comment "License."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first package:SystemPackage ;
+            rdf:rest ( package:PackageMetadata ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> ;
+    rdfs:range <https://schema.example.org/se/license#License> .
+
+package:hasMetadata a owl:ObjectProperty ;
+    rdfs:label "Has Metadata"@en ;
+    rdfs:comment "Package metadata."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first package:SystemPackage ;
+            rdf:rest ( package:PackageVersion ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> ;
+    rdfs:range package:PackageMetadata .
+
+package:hasRecipe a owl:ObjectProperty ;
+    rdfs:label "Has Recipe"@en ;
+    rdfs:comment "Build recipe."@en ;
+    rdfs:domain package:SystemPackage ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> ;
+    rdfs:range package:PackageRecipe .
+
+package:hasSource a owl:ObjectProperty ;
+    rdfs:label "Has Source"@en ;
+    rdfs:comment "Upstream source."@en ;
+    rdfs:domain package:SystemPackage ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> ;
+    rdfs:range package:PackageSource .
+
+package:hasSpecification a owl:ObjectProperty ;
+    rdfs:label "Has Specification"@en ;
+    rdfs:comment "Package specification."@en ;
+    rdfs:domain package:SystemPackage ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> ;
+    rdfs:range package:PackageSpecification .
+
+package:hasUpdate a owl:ObjectProperty ;
+    rdfs:label "Has Update"@en ;
+    rdfs:comment "Available or applied update."@en ;
+    rdfs:domain package:PackageInstallation ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> ;
+    rdfs:range package:PackageUpdate .
+
+package:hasVersion a owl:ObjectProperty ;
+    rdfs:label "Has Version"@en ;
+    rdfs:comment "Package version."@en ;
+    rdfs:domain package:SystemPackage ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> ;
+    rdfs:range package:PackageVersion .
+
+package:inCategory a owl:ObjectProperty ;
+    rdfs:label "In Category"@en ;
+    rdfs:comment "Category."@en ;
+    rdfs:domain package:SystemPackage ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> ;
+    rdfs:range package:PackageCategory .
+
+package:inChannel a owl:ObjectProperty ;
+    rdfs:label "In Channel"@en ;
+    rdfs:comment "Release channel."@en ;
+    rdfs:domain package:PackageVersion ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> ;
+    rdfs:range package:PackageChannel .
+
+package:inFamily a owl:ObjectProperty ;
+    rdfs:label "In Family"@en ;
+    rdfs:comment "Family."@en ;
+    rdfs:domain package:SystemPackage ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> ;
+    rdfs:range package:PackageFamily .
+
+package:installedOn a owl:ObjectProperty ;
+    rdfs:label "Installed On"@en ;
+    rdfs:comment "Installation target."@en ;
+    rdfs:domain package:PackageInstallation ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/os#OperatingSystemSpecification> ;
+            rdf:rest ( <https://schema.example.org/se/runtime#RuntimeInstance> <https://schema.example.org/se/hardware#PhysicalServer> ) ] .
+
+package:installedVersion a owl:ObjectProperty ;
+    rdfs:label "Installed Version"@en ;
+    rdfs:comment "Installed version."@en ;
+    rdfs:domain package:PackageInstallation ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> ;
+    rdfs:range package:PackageVersion .
+
+package:installsPackage a owl:ObjectProperty ;
+    rdfs:label "Installs Package"@en ;
+    rdfs:comment "Installed package."@en ;
+    rdfs:domain package:PackageInstallation ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first package:SystemPackage ;
+            rdf:rest ( package:PackageVersion ) ] .
+
+package:lifecycleState a owl:ObjectProperty ;
+    rdfs:label "Lifecycle State"@en ;
+    rdfs:comment "Lifecycle state."@en ;
+    rdfs:domain package:SystemPackage ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> ;
+    rdfs:range package:PackageLifecycle .
+
+package:maintainedBy a owl:ObjectProperty ;
+    rdfs:label "Maintained By"@en ;
+    rdfs:comment "Maintainer."@en ;
+    rdfs:domain package:SystemPackage ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first package:PackageMaintainer ;
+            rdf:rest ( prov:Agent ) ] .
+
+package:packageArchitecture a owl:ObjectProperty ;
+    rdfs:label "Package Architecture"@en ;
+    rdfs:comment "Target architecture."@en ;
+    rdfs:domain package:PackageVersion ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> ;
+    rdfs:range <https://schema.example.org/se/hardware#CPUArchitecture> .
+
+package:packageSize a owl:ObjectProperty ;
+    rdfs:label "Package Size"@en ;
+    rdfs:comment "Package size."@en ;
+    rdfs:domain package:PackageArtifact ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> ;
+    rdfs:range <https://schema.example.org/se/measure#Quantity> .
+
+package:signedBy a owl:ObjectProperty ;
+    rdfs:label "Signed By"@en ;
+    rdfs:comment "Signing key."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first package:PackageArtifact ;
+            rdf:rest ( package:PackageRepository ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first package:PackageSigningKey ;
+            rdf:rest ( <https://schema.example.org/se/security#CryptographicKey> ) ] .
+
+package:versionConstraint a owl:ObjectProperty ;
+    rdfs:label "Version Constraint"@en ;
+    rdfs:comment "Version constraint."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first package:PackageDependency ;
+            rdf:rest ( package:PackageConstraint ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/package> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first package:PackageConstraint ;
+            rdf:rest ( <https://schema.example.org/se/contract#DependencyConstraint> ) ] .
+

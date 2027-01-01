@@ -1,0 +1,96 @@
+@prefix ex: <https://schema.example.org/examples/support#> .
+@prefix ns1: <https://schema.example.org/se/contract#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix support: <https://schema.example.org/se/support#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:ex10_SatisfactionScore a support:SatisfactionScore ;
+    rdfs:label "Example Satisfaction Score"@en ;
+    rdfs:comment "Example instance of support:SatisfactionScore."@en ;
+    support:scoreValue 0.5 .
+
+ex:ex11_SupportCase a support:SupportCase ;
+    rdfs:label "Example Support Case"@en ;
+    rdfs:comment "Example instance of support:SupportCase."@en ;
+    support:assignedToAgent ex:ex14_Principal ;
+    support:hasAssignment ex:ex1_AgentAssignment ;
+    support:hasEscalation ex:ex4_Escalation ;
+    support:hasKnowledgeArticle ex:ex5_KnowledgeArticle ;
+    support:hasPriority ex:ex2_CasePriority ;
+    support:hasSLA ex:ex9_SLA ;
+    support:hasSatisfactionScore ex:ex10_SatisfactionScore ;
+    support:hasTriage ex:ex13_Triage ;
+    support:inQueue ex:ex7_Queue ;
+    support:relatesToDefect ex:ex3_Defect ;
+    support:reportedBy ex:ex14_Principal .
+
+ex:ex12_SupportTier a support:SupportTier ;
+    rdfs:label "Example Support Tier"@en ;
+    rdfs:comment "Example instance of support:SupportTier."@en .
+
+ex:ex13_Triage a support:Triage ;
+    rdfs:label "Example Triage"@en ;
+    rdfs:comment "Example instance of support:Triage."@en ;
+    support:triageOutcome "example"^^xsd:string ;
+    support:triageOwner ex:ex14_Principal .
+
+ex:ex15_InputPort a ns1:InputPort ;
+    rdfs:label "Example Input Port"@en ;
+    rdfs:comment "Example instance of contract:InputPort."@en .
+
+ex:ex16_OutputPort a ns1:OutputPort ;
+    rdfs:label "Example Output Port"@en ;
+    rdfs:comment "Example instance of contract:OutputPort."@en .
+
+ex:ex17_Version a <https://schema.example.org/se/core#Version> ;
+    rdfs:label "Example Version"@en ;
+    rdfs:comment "Example instance of core:Version."@en .
+
+ex:ex1_AgentAssignment a support:AgentAssignment ;
+    rdfs:label "Example Agent Assignment"@en ;
+    rdfs:comment "Example instance of support:AgentAssignment."@en .
+
+ex:ex2_CasePriority a support:CasePriority ;
+    rdfs:label "Example Case Priority"@en ;
+    rdfs:comment "Example instance of support:CasePriority."@en .
+
+ex:ex3_Defect a support:Defect ;
+    rdfs:label "Example Defect"@en ;
+    rdfs:comment "Example instance of support:Defect."@en ;
+    support:hasRootCause ex:ex8_RootCause .
+
+ex:ex4_Escalation a support:Escalation ;
+    rdfs:label "Example Escalation"@en ;
+    rdfs:comment "Example instance of support:Escalation."@en ;
+    support:escalatesToTier ex:ex12_SupportTier .
+
+ex:ex5_KnowledgeArticle a support:KnowledgeArticle ;
+    rdfs:label "Example Knowledge Article"@en ;
+    rdfs:comment "Example instance of support:KnowledgeArticle."@en .
+
+ex:ex6_Macro a support:Macro ;
+    rdfs:label "Example Macro"@en ;
+    rdfs:comment "Example instance of support:Macro."@en .
+
+ex:ex7_Queue a support:Queue ;
+    rdfs:label "Example Queue"@en ;
+    rdfs:comment "Example instance of support:Queue."@en ;
+    support:hasCase ex:ex11_SupportCase ;
+    support:hasMacro ex:ex6_Macro .
+
+ex:ex8_RootCause a support:RootCause ;
+    rdfs:label "Example Root Cause"@en ;
+    rdfs:comment "Example instance of support:RootCause."@en .
+
+ex:ex9_SLA a support:SLA ;
+    rdfs:label "Example SLA"@en ;
+    rdfs:comment "Example instance of support:SLA."@en ;
+    ns1:contractVersion ex:ex17_Version ;
+    ns1:inputPort ex:ex15_InputPort ;
+    ns1:outputPort ex:ex16_OutputPort ;
+    support:slaTarget "PT1H"^^xsd:duration .
+
+ex:ex14_Principal a <https://schema.example.org/se/auth#Principal> ;
+    rdfs:label "Example Principal"@en ;
+    rdfs:comment "Example instance of auth:Principal."@en .
+

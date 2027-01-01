@@ -1,0 +1,76 @@
+@prefix comm: <https://schema.example.org/se/comm#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+comm:Bounce a owl:Class ;
+    rdfs:label "Bounce"@en ;
+    rdfs:comment "Failed delivery notice."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/comm> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+comm:DeliveryReceipt a owl:Class ;
+    rdfs:label "Delivery Receipt"@en ;
+    rdfs:comment "Record of message delivery."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/comm> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+comm:Digest a owl:Class ;
+    rdfs:label "Digest"@en ;
+    rdfs:comment "Grouped periodic notification."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/comm> ;
+    rdfs:subClassOf <https://schema.example.org/se/event#Notification> .
+
+comm:EmailMessage a owl:Class ;
+    rdfs:label "Email Message"@en ;
+    rdfs:comment "Email message."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/comm> ;
+    rdfs:subClassOf <https://schema.example.org/se/event#Notification> .
+
+comm:MessageTemplate a owl:Class ;
+    rdfs:label "Message Template"@en ;
+    rdfs:comment "Reusable message content."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/comm> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Template> .
+
+comm:NotificationPreference a owl:Class ;
+    rdfs:label "Notification Preference"@en ;
+    rdfs:comment "User preference for channels and frequency."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/comm> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+comm:ProviderConnection a owl:Class ;
+    rdfs:label "Provider Connection"@en ;
+    rdfs:comment "Connection to an email or SMS provider."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/comm> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+comm:PushNotification a owl:Class ;
+    rdfs:label "Push Notification"@en ;
+    rdfs:comment "Push notification."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/comm> ;
+    rdfs:subClassOf <https://schema.example.org/se/event#Notification> .
+
+comm:QuietHours a owl:Class ;
+    rdfs:label "Quiet Hours"@en ;
+    rdfs:comment "Time when non-urgent messages are held."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/comm> ;
+    rdfs:subClassOf <https://schema.example.org/se/time#Interval> .
+
+comm:SenderIdentity a owl:Class ;
+    rdfs:label "Sender Identity"@en ;
+    rdfs:comment "Verified sender name and address."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/comm> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+comm:SmsMessage a owl:Class ;
+    rdfs:label "Sms Message"@en ;
+    rdfs:comment "SMS message."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/comm> ;
+    rdfs:subClassOf <https://schema.example.org/se/event#Notification> .
+
+comm:TemplateVariable a owl:Class ;
+    rdfs:label "Template Variable"@en ;
+    rdfs:comment "Variable inserted into a template."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/comm> ;
+    rdfs:subClassOf <https://schema.example.org/se/contract#SchemaProperty> .
+

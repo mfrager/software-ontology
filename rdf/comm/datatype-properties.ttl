@@ -1,0 +1,26 @@
+@prefix comm: <https://schema.example.org/se/comm#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+comm:deliveryStatus a owl:DatatypeProperty ;
+    rdfs:label "Delivery Status"@en ;
+    rdfs:comment "Delivered, failed, queued, or read."@en ;
+    rdfs:domain comm:DeliveryReceipt ;
+    rdfs:isDefinedBy <https://schema.example.org/se/comm> ;
+    rdfs:range xsd:string .
+
+comm:templateBody a owl:DatatypeProperty ;
+    rdfs:label "Template Body"@en ;
+    rdfs:comment "Message body."@en ;
+    rdfs:domain comm:MessageTemplate ;
+    rdfs:isDefinedBy <https://schema.example.org/se/comm> ;
+    rdfs:range xsd:string .
+
+comm:templateSubject a owl:DatatypeProperty ;
+    rdfs:label "Template Subject"@en ;
+    rdfs:comment "Message subject."@en ;
+    rdfs:domain comm:MessageTemplate ;
+    rdfs:isDefinedBy <https://schema.example.org/se/comm> ;
+    rdfs:range xsd:string .
+

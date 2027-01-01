@@ -1,0 +1,235 @@
+@prefix ex: <https://schema.example.org/examples/hardware#> .
+@prefix hardware: <https://schema.example.org/se/hardware#> .
+@prefix ns1: <https://schema.example.org/se/contract#> .
+@prefix ns2: <https://schema.example.org/se/test#> .
+@prefix ns3: <https://schema.example.org/se/core#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:ex1_BaseboardManagementController a hardware:BaseboardManagementController ;
+    rdfs:label "Example Baseboard Management Controller"@en ;
+    rdfs:comment "Example instance of hardware:BaseboardManagementController."@en .
+
+ex:ex20_MemoryModule a hardware:MemoryModule ;
+    rdfs:label "Example Memory Module"@en ;
+    rdfs:comment "Example instance of hardware:MemoryModule."@en ;
+    hardware:memoryType "example"^^xsd:string .
+
+ex:ex21_MemorySpecification a hardware:MemorySpecification ;
+    rdfs:label "Example Memory Specification"@en ;
+    rdfs:comment "Example instance of hardware:MemorySpecification."@en .
+
+ex:ex22_Motherboard a hardware:Motherboard ;
+    rdfs:label "Example Motherboard"@en ;
+    rdfs:comment "Example instance of hardware:Motherboard."@en .
+
+ex:ex25_Peripheral a hardware:Peripheral ;
+    rdfs:label "Example Peripheral"@en ;
+    rdfs:comment "Example instance of hardware:Peripheral."@en .
+
+ex:ex26_PhysicalServer a hardware:PhysicalServer ;
+    rdfs:label "Example Physical Server"@en ;
+    rdfs:comment "Example instance of hardware:PhysicalServer."@en ;
+    hardware:hostsVirtualMachine ex:ex37_RuntimeInstance .
+
+ex:ex27_PowerSpecification a hardware:PowerSpecification ;
+    rdfs:label "Example Power Specification"@en ;
+    rdfs:comment "Example instance of hardware:PowerSpecification."@en .
+
+ex:ex28_PowerSupply a hardware:PowerSupply ;
+    rdfs:label "Example Power Supply"@en ;
+    rdfs:comment "Example instance of hardware:PowerSupply."@en ;
+    hardware:powerCapacity ex:ex39_Quantity .
+
+ex:ex29_Rack a hardware:Rack ;
+    rdfs:label "Example Rack"@en ;
+    rdfs:comment "Example instance of hardware:Rack."@en .
+
+ex:ex2_Blade a hardware:Blade ;
+    rdfs:label "Example Blade"@en ;
+    rdfs:comment "Example instance of hardware:Blade."@en .
+
+ex:ex30_SolidStateDrive a hardware:SolidStateDrive ;
+    rdfs:label "Example Solid State Drive"@en ;
+    rdfs:comment "Example instance of hardware:SolidStateDrive."@en .
+
+ex:ex31_StorageDevice a hardware:StorageDevice ;
+    rdfs:label "Example Storage Device"@en ;
+    rdfs:comment "Example instance of hardware:StorageDevice."@en ;
+    hardware:storageInterface ex:ex32_StorageInterface .
+
+ex:ex33_StorageSpecification a hardware:StorageSpecification ;
+    rdfs:label "Example Storage Specification"@en ;
+    rdfs:comment "Example instance of hardware:StorageSpecification."@en .
+
+ex:ex3_CPU a hardware:CPU ;
+    rdfs:label "Example CPU"@en ;
+    rdfs:comment "Example instance of hardware:CPU."@en ;
+    hardware:hasCPUFeature ex:ex5_CPUFeature .
+
+ex:ex6_Chassis a hardware:Chassis ;
+    rdfs:label "Example Chassis"@en ;
+    rdfs:comment "Example instance of hardware:Chassis."@en .
+
+ex:ex7_Datacenter a hardware:Datacenter ;
+    rdfs:label "Example Datacenter"@en ;
+    rdfs:comment "Example instance of hardware:Datacenter."@en .
+
+ex:ex8_DiskDrive a hardware:DiskDrive ;
+    rdfs:label "Example Disk Drive"@en ;
+    rdfs:comment "Example instance of hardware:DiskDrive."@en .
+
+ex:ex10_FirmwareVersion a hardware:FirmwareVersion ;
+    rdfs:label "Example Firmware Version"@en ;
+    rdfs:comment "Example instance of hardware:FirmwareVersion."@en .
+
+ex:ex11_FormFactor a hardware:FormFactor ;
+    rdfs:label "Example Form Factor"@en ;
+    rdfs:comment "Example instance of hardware:FormFactor."@en .
+
+ex:ex12_GPU a hardware:GPU ;
+    rdfs:label "Example GPU"@en ;
+    rdfs:comment "Example instance of hardware:GPU."@en .
+
+ex:ex14_HardwareComponent a hardware:HardwareComponent ;
+    rdfs:label "Example Hardware Component"@en ;
+    rdfs:comment "Example instance of hardware:HardwareComponent."@en ;
+    hardware:componentOf ex:ex13_HardwareAsset ;
+    hardware:installedIn ex:ex13_HardwareAsset .
+
+ex:ex15_HardwareLifecycle a hardware:HardwareLifecycle ;
+    rdfs:label "Example Hardware Lifecycle"@en ;
+    rdfs:comment "Example instance of hardware:HardwareLifecycle."@en .
+
+ex:ex16_HardwareModel a hardware:HardwareModel ;
+    rdfs:label "Example Hardware Model"@en ;
+    rdfs:comment "Example instance of hardware:HardwareModel."@en ;
+    hardware:manufacturer ex:ex38_Agent ;
+    hardware:modelNumber "example"^^xsd:string .
+
+ex:ex17_HardwareSpecification a hardware:HardwareSpecification ;
+    rdfs:label "Example Hardware Specification"@en ;
+    rdfs:comment "Example instance of hardware:HardwareSpecification."@en .
+
+ex:ex18_InventoryRecord a hardware:InventoryRecord ;
+    rdfs:label "Example Inventory Record"@en ;
+    rdfs:comment "Example instance of hardware:InventoryRecord."@en ;
+    hardware:inventoryObservedAt "2026-01-01T00:00:00+00:00"^^xsd:dateTime ;
+    hardware:inventoryQuantity 1 .
+
+ex:ex19_Location a hardware:Location ;
+    rdfs:label "Example Location"@en ;
+    rdfs:comment "Example instance of hardware:Location."@en .
+
+ex:ex23_NetworkInterfaceCard a hardware:NetworkInterfaceCard ;
+    rdfs:label "Example Network Interface Card"@en ;
+    rdfs:comment "Example instance of hardware:NetworkInterfaceCard."@en ;
+    hardware:macAddress "example"^^xsd:string ;
+    hardware:nicType ex:ex24_NetworkInterfaceType .
+
+ex:ex24_NetworkInterfaceType a hardware:NetworkInterfaceType ;
+    rdfs:label "Example Network Interface Type"@en ;
+    rdfs:comment "Example instance of hardware:NetworkInterfaceType."@en .
+
+ex:ex32_StorageInterface a hardware:StorageInterface ;
+    rdfs:label "Example Storage Interface"@en ;
+    rdfs:comment "Example instance of hardware:StorageInterface."@en .
+
+ex:ex34_SupportContract a hardware:SupportContract ;
+    rdfs:label "Example Support Contract"@en ;
+    rdfs:comment "Example instance of hardware:SupportContract."@en ;
+    ns1:contractVersion ex:ex42_Version ;
+    ns1:inputPort ex:ex40_InputPort ;
+    ns1:outputPort ex:ex41_OutputPort .
+
+ex:ex35_SystemSpecification a hardware:SystemSpecification ;
+    rdfs:label "Example System Specification"@en ;
+    rdfs:comment "Example instance of hardware:SystemSpecification."@en ;
+    hardware:clockSpeed "example"^^xsd:string ;
+    hardware:cpuArchitecture ex:ex4_CPUArchitecture ;
+    hardware:cpuCoreCount 1 ;
+    hardware:cpuThreadCount 1 ;
+    hardware:memoryCapacity ex:ex39_Quantity ;
+    hardware:storageCapacity ex:ex39_Quantity .
+
+ex:ex36_Warranty a hardware:Warranty ;
+    rdfs:label "Example Warranty"@en ;
+    rdfs:comment "Example instance of hardware:Warranty."@en ;
+    hardware:warrantyUntil "2026-01-01"^^xsd:date .
+
+ex:ex37_RuntimeInstance a <https://schema.example.org/se/runtime#RuntimeInstance> ;
+    rdfs:label "Example Runtime Instance"@en ;
+    rdfs:comment "Example instance of runtime:RuntimeInstance."@en ;
+    ns3:verifiedBy ex:ex43_VerificationEvidence .
+
+ex:ex38_Agent a prov:Agent ;
+    rdfs:label "Example Agent"@en ;
+    rdfs:comment "Example instance of prov:Agent."@en .
+
+ex:ex40_InputPort a ns1:InputPort ;
+    rdfs:label "Example Input Port"@en ;
+    rdfs:comment "Example instance of contract:InputPort."@en .
+
+ex:ex41_OutputPort a ns1:OutputPort ;
+    rdfs:label "Example Output Port"@en ;
+    rdfs:comment "Example instance of contract:OutputPort."@en .
+
+ex:ex43_VerificationEvidence a ns2:VerificationEvidence ;
+    rdfs:label "Example Verification Evidence"@en ;
+    rdfs:comment "Example instance of test:VerificationEvidence."@en ;
+    ns2:actualOutcome "Example text"@en ;
+    ns2:artifactVersion ex:ex42_Version ;
+    ns2:testedConfiguration ex:ex44_TestedConfiguration ;
+    ns2:timestamp "2026-01-01T00:00:00+00:00"^^xsd:dateTime .
+
+ex:ex44_TestedConfiguration a ns2:TestedConfiguration ;
+    rdfs:label "Example Tested Configuration"@en ;
+    rdfs:comment "Example instance of test:TestedConfiguration."@en .
+
+ex:ex4_CPUArchitecture a hardware:CPUArchitecture ;
+    rdfs:label "Example CPUArchitecture"@en ;
+    rdfs:comment "Example instance of hardware:CPUArchitecture."@en .
+
+ex:ex5_CPUFeature a hardware:CPUFeature ;
+    rdfs:label "Example CPUFeature"@en ;
+    rdfs:comment "Example instance of hardware:CPUFeature."@en .
+
+ex:ex9_Firmware a hardware:Firmware ;
+    rdfs:label "Example Firmware"@en ;
+    rdfs:comment "Example instance of hardware:Firmware."@en ;
+    hardware:firmwareVersion ex:ex10_FirmwareVersion .
+
+ex:ex13_HardwareAsset a hardware:HardwareAsset ;
+    rdfs:label "Example Hardware Asset"@en ;
+    rdfs:comment "Example instance of hardware:HardwareAsset."@en ;
+    hardware:assetTag "example"^^xsd:string ;
+    hardware:formFactor ex:ex11_FormFactor ;
+    hardware:hasComponent ex:ex14_HardwareComponent ;
+    hardware:hasComponentSpecification ex:ex17_HardwareSpecification ;
+    hardware:hasFirmware ex:ex9_Firmware ;
+    hardware:hasGPU ex:ex12_GPU ;
+    hardware:hasInventoryRecord ex:ex18_InventoryRecord ;
+    hardware:hasLifecycleState ex:ex15_HardwareLifecycle ;
+    hardware:hasModel ex:ex16_HardwareModel ;
+    hardware:hasNIC ex:ex23_NetworkInterfaceCard ;
+    hardware:hasSupportContract ex:ex34_SupportContract ;
+    hardware:hasSystemSpecification ex:ex35_SystemSpecification ;
+    hardware:hasWarranty ex:ex36_Warranty ;
+    hardware:healthStatus "example"^^xsd:string ;
+    hardware:inServiceAt "2026-01-01"^^xsd:date ;
+    hardware:locatedIn ex:ex19_Location ;
+    hardware:purchasedAt "2026-01-01"^^xsd:date ;
+    hardware:rackPosition "example"^^xsd:string ;
+    hardware:rackUnit 0.5 ;
+    hardware:retiredAt "2026-01-01"^^xsd:date ;
+    hardware:serialNumber "example"^^xsd:string .
+
+ex:ex42_Version a ns3:Version ;
+    rdfs:label "Example Version"@en ;
+    rdfs:comment "Example instance of core:Version."@en .
+
+ex:ex39_Quantity a <https://schema.example.org/se/measure#Quantity> ;
+    rdfs:label "Example Quantity"@en ;
+    rdfs:comment "Example instance of measure:Quantity."@en .
+

@@ -1,0 +1,27 @@
+@prefix contract: <https://schema.example.org/se/contract#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/contract#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:cardinalityPropertyShape a sh:NodeShape ;
+    rdfs:label "Cardinality property shape"@en ;
+    rdfs:comment "Checks values of contract:cardinality. Property cardinality."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path contract:cardinality ] ;
+    sh:targetSubjectsOf contract:cardinality .
+
+shape:protocolNamePropertyShape a sh:NodeShape ;
+    rdfs:label "Protocol Name property shape"@en ;
+    rdfs:comment "Checks values of contract:protocolName. Protocol identifier."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path contract:protocolName ] ;
+    sh:targetSubjectsOf contract:protocolName .
+
+shape:requiredPropertyShape a sh:NodeShape ;
+    rdfs:label "Required property shape"@en ;
+    rdfs:comment "Checks values of contract:required. Required property."@en ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:path contract:required ] ;
+    sh:targetSubjectsOf contract:required .
+

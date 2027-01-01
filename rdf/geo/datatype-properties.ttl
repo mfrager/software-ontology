@@ -1,0 +1,33 @@
+@prefix geo1: <https://schema.example.org/se/geo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+geo1:isResidencyZone a owl:DatatypeProperty ;
+    rdfs:label "Is Residency Zone"@en ;
+    rdfs:comment "Residency flag."@en ;
+    rdfs:domain geo1:ResidencyZone ;
+    rdfs:isDefinedBy <https://schema.example.org/se/geo> ;
+    rdfs:range xsd:boolean .
+
+geo1:latitude a owl:DatatypeProperty ;
+    rdfs:label "Latitude"@en ;
+    rdfs:comment "Latitude."@en ;
+    rdfs:domain geo1:GeoPoint ;
+    rdfs:isDefinedBy <https://schema.example.org/se/geo> ;
+    rdfs:range xsd:decimal .
+
+geo1:longitude a owl:DatatypeProperty ;
+    rdfs:label "Longitude"@en ;
+    rdfs:comment "Longitude."@en ;
+    rdfs:domain geo1:GeoPoint ;
+    rdfs:isDefinedBy <https://schema.example.org/se/geo> ;
+    rdfs:range xsd:decimal .
+
+geo1:postalCode a owl:DatatypeProperty ;
+    rdfs:label "Postal Code"@en ;
+    rdfs:comment "Postal code."@en ;
+    rdfs:domain geo1:Address ;
+    rdfs:isDefinedBy <https://schema.example.org/se/geo> ;
+    rdfs:range xsd:string .
+

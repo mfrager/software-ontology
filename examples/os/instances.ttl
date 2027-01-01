@@ -1,0 +1,137 @@
+@prefix ex: <https://schema.example.org/examples/os#> .
+@prefix os: <https://schema.example.org/se/os#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:ex26_PhysicalServer a <https://schema.example.org/se/hardware#PhysicalServer> ;
+    rdfs:label "Example Physical Server"@en ;
+    rdfs:comment "Example instance of hardware:PhysicalServer."@en ;
+    os:hasOSSpecification ex:ex15_OperatingSystemSpecification .
+
+ex:ex6_KernelVersion a os:KernelVersion ;
+    rdfs:label "Example Kernel Version"@en ;
+    rdfs:comment "Example instance of os:KernelVersion."@en .
+
+ex:ex10_OSFamily a os:OSFamily ;
+    rdfs:label "Example OSFamily"@en ;
+    rdfs:comment "Example instance of os:OSFamily."@en .
+
+ex:ex11_OSImage a os:OSImage ;
+    rdfs:label "Example OSImage"@en ;
+    rdfs:comment "Example instance of os:OSImage."@en ;
+    os:architecture ex:ex24_CPUArchitecture .
+
+ex:ex12_OSLifecycle a os:OSLifecycle ;
+    rdfs:label "Example OSLifecycle"@en ;
+    rdfs:comment "Example instance of os:OSLifecycle."@en .
+
+ex:ex13_OSProfile a os:OSProfile ;
+    rdfs:label "Example OSProfile"@en ;
+    rdfs:comment "Example instance of os:OSProfile."@en .
+
+ex:ex14_OSVersion a os:OSVersion ;
+    rdfs:label "Example OSVersion"@en ;
+    rdfs:comment "Example instance of os:OSVersion."@en ;
+    os:osVersionString "example"^^xsd:string .
+
+ex:ex15_OperatingSystemSpecification a os:OperatingSystemSpecification ;
+    rdfs:label "Example Operating System Specification"@en ;
+    rdfs:comment "Example instance of os:OperatingSystemSpecification."@en ;
+    os:hasBootLoader ex:ex1_BootLoader ;
+    os:hasConfiguration ex:ex8_OSConfiguration ;
+    os:hasDistribution ex:ex9_OSDistribution ;
+    os:hasFilesystem ex:ex2_Filesystem ;
+    os:hasInitSystem ex:ex3_InitSystem ;
+    os:hasKernel ex:ex4_Kernel ;
+    os:hasMountPoint ex:ex7_MountPoint ;
+    os:hasOSFamily ex:ex10_OSFamily ;
+    os:hasOSVersion ex:ex14_OSVersion ;
+    os:hasPackageManagerSpec ex:ex16_PackageManagerSpec ;
+    os:hasPartition ex:ex17_Partition ;
+    os:hasPatchLevel ex:ex18_PatchLevel ;
+    os:hasProfile ex:ex13_OSProfile ;
+    os:hasRepositoryConfig ex:ex19_RepositoryConfig ;
+    os:hasSecurityProfile ex:ex20_SecurityProfile ;
+    os:hasSystemService ex:ex22_SystemService ;
+    os:hasSystemUser ex:ex23_SystemUser .
+
+ex:ex16_PackageManagerSpec a os:PackageManagerSpec ;
+    rdfs:label "Example Package Manager Spec"@en ;
+    rdfs:comment "Example instance of os:PackageManagerSpec."@en .
+
+ex:ex17_Partition a os:Partition ;
+    rdfs:label "Example Partition"@en ;
+    rdfs:comment "Example instance of os:Partition."@en ;
+    os:devicePath "example"^^xsd:string .
+
+ex:ex18_PatchLevel a os:PatchLevel ;
+    rdfs:label "Example Patch Level"@en ;
+    rdfs:comment "Example instance of os:PatchLevel."@en .
+
+ex:ex19_RepositoryConfig a os:RepositoryConfig ;
+    rdfs:label "Example Repository Config"@en ;
+    rdfs:comment "Example instance of os:RepositoryConfig."@en .
+
+ex:ex1_BootLoader a os:BootLoader ;
+    rdfs:label "Example Boot Loader"@en ;
+    rdfs:comment "Example instance of os:BootLoader."@en .
+
+ex:ex20_SecurityProfile a os:SecurityProfile ;
+    rdfs:label "Example Security Profile"@en ;
+    rdfs:comment "Example instance of os:SecurityProfile."@en .
+
+ex:ex21_SystemGroup a os:SystemGroup ;
+    rdfs:label "Example System Group"@en ;
+    rdfs:comment "Example instance of os:SystemGroup."@en .
+
+ex:ex22_SystemService a os:SystemService ;
+    rdfs:label "Example System Service"@en ;
+    rdfs:comment "Example instance of os:SystemService."@en ;
+    os:serviceStartCommand "example"^^xsd:string ;
+    os:supportsService ex:ex25_RuntimeService .
+
+ex:ex23_SystemUser a os:SystemUser ;
+    rdfs:label "Example System User"@en ;
+    rdfs:comment "Example instance of os:SystemUser."@en ;
+    os:inSystemGroup ex:ex21_SystemGroup .
+
+ex:ex24_CPUArchitecture a <https://schema.example.org/se/hardware#CPUArchitecture> ;
+    rdfs:label "Example CPUArchitecture"@en ;
+    rdfs:comment "Example instance of hardware:CPUArchitecture."@en .
+
+ex:ex25_RuntimeService a <https://schema.example.org/se/runtime#RuntimeService> ;
+    rdfs:label "Example Runtime Service"@en ;
+    rdfs:comment "Example instance of runtime:RuntimeService."@en ;
+    os:hasImage ex:ex11_OSImage .
+
+ex:ex2_Filesystem a os:Filesystem ;
+    rdfs:label "Example Filesystem"@en ;
+    rdfs:comment "Example instance of os:Filesystem."@en .
+
+ex:ex3_InitSystem a os:InitSystem ;
+    rdfs:label "Example Init System"@en ;
+    rdfs:comment "Example instance of os:InitSystem."@en .
+
+ex:ex4_Kernel a os:Kernel ;
+    rdfs:label "Example Kernel"@en ;
+    rdfs:comment "Example instance of os:Kernel."@en ;
+    os:hasKernelModule ex:ex5_KernelModule .
+
+ex:ex5_KernelModule a os:KernelModule ;
+    rdfs:label "Example Kernel Module"@en ;
+    rdfs:comment "Example instance of os:KernelModule."@en .
+
+ex:ex7_MountPoint a os:MountPoint ;
+    rdfs:label "Example Mount Point"@en ;
+    rdfs:comment "Example instance of os:MountPoint."@en ;
+    os:mountPath "example"^^xsd:string .
+
+ex:ex8_OSConfiguration a os:OSConfiguration ;
+    rdfs:label "Example OSConfiguration"@en ;
+    rdfs:comment "Example instance of os:OSConfiguration."@en .
+
+ex:ex9_OSDistribution a os:OSDistribution ;
+    rdfs:label "Example OSDistribution"@en ;
+    rdfs:comment "Example instance of os:OSDistribution."@en ;
+    os:osLifecycle ex:ex12_OSLifecycle .
+

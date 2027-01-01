@@ -1,0 +1,100 @@
+@prefix accessibility: <https://schema.example.org/se/accessibility#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+accessibility:AccessibilityCriterion a owl:Class ;
+    rdfs:label "Accessibility Criterion"@en ;
+    rdfs:comment "Individual success criterion."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/accessibility> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+accessibility:AccessibilityFinding a owl:Class ;
+    rdfs:label "Accessibility Finding"@en ;
+    rdfs:comment "Reported accessibility issue."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/accessibility> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+accessibility:AccessibilityRequirement a owl:Class ;
+    rdfs:label "Accessibility Requirement"@en ;
+    rdfs:comment "Requirement derived from a criterion."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/accessibility> ;
+    rdfs:subClassOf <https://schema.example.org/se/requirement#AccessibilityRequirement> .
+
+accessibility:AccessibilityStandard a owl:Class ;
+    rdfs:label "Accessibility Standard"@en ;
+    rdfs:comment "WCAG, WAI-ARIA, or other standard."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/accessibility> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+accessibility:AccessibilityTest a owl:Class ;
+    rdfs:label "Accessibility Test"@en ;
+    rdfs:comment "Accessibility test."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/accessibility> ;
+    rdfs:subClassOf <https://schema.example.org/se/test#AccessibilityTest> .
+
+accessibility:AccessibleName a owl:Class ;
+    rdfs:label "Accessible Name"@en ;
+    rdfs:comment "Accessible name."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/accessibility> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+accessibility:AccessibleProperty a owl:Class ;
+    rdfs:label "Accessible Property"@en ;
+    rdfs:comment "Accessible property."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/accessibility> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+accessibility:AccessibleState a owl:Class ;
+    rdfs:label "Accessible State"@en ;
+    rdfs:comment "Accessible state property."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/accessibility> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+accessibility:AlternativeText a owl:Class ;
+    rdfs:label "Alternative Text"@en ;
+    rdfs:comment "Text alternative for non-text content."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/accessibility> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+accessibility:ContrastRequirement a owl:Class ;
+    rdfs:label "Contrast Requirement"@en ;
+    rdfs:comment "Contrast ratio requirement."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/accessibility> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+accessibility:FocusManagement a owl:Class ;
+    rdfs:label "Focus Management"@en ;
+    rdfs:comment "Focus handling rules."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/accessibility> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+accessibility:FocusOrder a owl:Class ;
+    rdfs:label "Focus Order"@en ;
+    rdfs:comment "Focus sequence."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/accessibility> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+accessibility:KeyboardInteraction a owl:Class ;
+    rdfs:label "Keyboard Interaction"@en ;
+    rdfs:comment "Keyboard operation definition."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/accessibility> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+accessibility:MotionPreference a owl:Class ;
+    rdfs:label "Motion Preference"@en ;
+    rdfs:comment "Reduced-motion preference."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/accessibility> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+accessibility:ScreenReaderBehavior a owl:Class ;
+    rdfs:label "Screen Reader Behavior"@en ;
+    rdfs:comment "Announcement and reading behavior."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/accessibility> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+accessibility:SemanticRole a owl:Class ;
+    rdfs:label "Semantic Role"@en ;
+    rdfs:comment "ARIA or semantic role."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/accessibility> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+

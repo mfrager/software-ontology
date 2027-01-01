@@ -1,0 +1,387 @@
+@prefix auth: <https://schema.example.org/se/auth#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/auth#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:AccessContextShape a sh:NodeShape ;
+    rdfs:label "Access Context class shape"@en ;
+    rdfs:comment "Checks label and description on auth:AccessContext instances."@en ;
+    sh:property [ sh:message "Every auth:AccessContext instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every auth:AccessContext instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass auth:AccessContext .
+
+shape:ActionShape a sh:NodeShape ;
+    rdfs:label "Action class shape"@en ;
+    rdfs:comment "Checks label and description on auth:Action instances."@en ;
+    sh:property [ sh:message "Every auth:Action instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every auth:Action instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass auth:Action .
+
+shape:AgentPrincipalShape a sh:NodeShape ;
+    rdfs:label "Agent Principal class shape"@en ;
+    rdfs:comment "Checks label and description on auth:AgentPrincipal instances."@en ;
+    sh:property [ sh:message "Every auth:AgentPrincipal instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every auth:AgentPrincipal instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass auth:AgentPrincipal .
+
+shape:AuthorizationObligationShape a sh:NodeShape ;
+    rdfs:label "Authorization Obligation class shape"@en ;
+    rdfs:comment "Checks label and description on auth:AuthorizationObligation instances."@en ;
+    sh:property [ sh:message "Every auth:AuthorizationObligation instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every auth:AuthorizationObligation instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass auth:AuthorizationObligation .
+
+shape:ConditionShape a sh:NodeShape ;
+    rdfs:label "Condition class shape"@en ;
+    rdfs:comment "Checks label and description on auth:Condition instances."@en ;
+    sh:property [ sh:message "Every auth:Condition instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every auth:Condition instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass auth:Condition .
+
+shape:DecisionShape a sh:NodeShape ;
+    rdfs:label "Decision class shape"@en ;
+    rdfs:comment "Checks label and description on auth:Decision instances."@en ;
+    sh:property [ sh:message "Every auth:Decision instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every auth:Decision instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass auth:Decision .
+
+shape:DelegationShape a sh:NodeShape ;
+    rdfs:label "Delegation class shape"@en ;
+    rdfs:comment "Checks label and description on auth:Delegation instances."@en ;
+    sh:property [ sh:message "Every auth:Delegation instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every auth:Delegation instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass auth:Delegation .
+
+shape:GrantShape a sh:NodeShape ;
+    rdfs:label "Grant class shape"@en ;
+    rdfs:comment "Checks label and description on auth:Grant instances."@en ;
+    sh:property [ sh:message "Every auth:Grant instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every auth:Grant instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass auth:Grant .
+
+shape:HumanUserShape a sh:NodeShape ;
+    rdfs:label "Human User class shape"@en ;
+    rdfs:comment "Checks label and description on auth:HumanUser instances."@en ;
+    sh:property [ sh:message "Every auth:HumanUser instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every auth:HumanUser instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass auth:HumanUser .
+
+shape:ObligationShape a sh:NodeShape ;
+    rdfs:label "Obligation class shape"@en ;
+    rdfs:comment "Checks label and description on auth:Obligation instances."@en ;
+    sh:property [ sh:message "Every auth:Obligation instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every auth:Obligation instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass auth:Obligation .
+
+shape:OrganizationScopeShape a sh:NodeShape ;
+    rdfs:label "Organization Scope class shape"@en ;
+    rdfs:comment "Checks label and description on auth:OrganizationScope instances."@en ;
+    sh:property [ sh:message "Every auth:OrganizationScope instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every auth:OrganizationScope instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass auth:OrganizationScope .
+
+shape:OwnershipRelationshipShape a sh:NodeShape ;
+    rdfs:label "Ownership Relationship class shape"@en ;
+    rdfs:comment "Checks label and description on auth:OwnershipRelationship instances."@en ;
+    sh:property [ sh:message "Every auth:OwnershipRelationship instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every auth:OwnershipRelationship instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass auth:OwnershipRelationship .
+
+shape:PermissionShape a sh:NodeShape ;
+    rdfs:label "Permission class shape"@en ;
+    rdfs:comment "Checks label and description on auth:Permission instances."@en ;
+    sh:property [ sh:message "Every auth:Permission instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every auth:Permission instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass auth:Permission .
+
+shape:PolicyConditionShape a sh:NodeShape ;
+    rdfs:label "Policy Condition class shape"@en ;
+    rdfs:comment "Checks label and description on auth:PolicyCondition instances."@en ;
+    sh:property [ sh:message "Every auth:PolicyCondition instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every auth:PolicyCondition instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass auth:PolicyCondition .
+
+shape:PolicyDecisionShape a sh:NodeShape ;
+    rdfs:label "Policy Decision class shape"@en ;
+    rdfs:comment "Checks label and description on auth:PolicyDecision instances."@en ;
+    sh:property [ sh:message "Every auth:PolicyDecision instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every auth:PolicyDecision instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass auth:PolicyDecision .
+
+shape:PolicyRuleShape a sh:NodeShape ;
+    rdfs:label "Policy Rule class shape"@en ;
+    rdfs:comment "Checks label and description on auth:PolicyRule instances."@en ;
+    sh:property [ sh:message "Every auth:PolicyRule instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every auth:PolicyRule instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass auth:PolicyRule .
+
+shape:PolicyShape a sh:NodeShape ;
+    rdfs:label "Policy class shape"@en ;
+    rdfs:comment "Checks label and description on auth:Policy instances."@en ;
+    sh:property [ sh:message "Every auth:Policy instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every auth:Policy instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass auth:Policy .
+
+shape:PrincipalShape a sh:NodeShape ;
+    rdfs:label "Principal class shape"@en ;
+    rdfs:comment "Checks label and description on auth:Principal instances."@en ;
+    sh:property [ sh:message "Every auth:Principal instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every auth:Principal instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass auth:Principal .
+
+shape:RelationshipShape a sh:NodeShape ;
+    rdfs:label "Relationship class shape"@en ;
+    rdfs:comment "Checks label and description on auth:Relationship instances."@en ;
+    sh:property [ sh:message "Every auth:Relationship instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every auth:Relationship instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass auth:Relationship .
+
+shape:ResourceShape a sh:NodeShape ;
+    rdfs:label "Resource class shape"@en ;
+    rdfs:comment "Checks label and description on auth:Resource instances."@en ;
+    sh:property [ sh:message "Every auth:Resource instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every auth:Resource instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass auth:Resource .
+
+shape:ResourceTypeShape a sh:NodeShape ;
+    rdfs:label "Resource Type class shape"@en ;
+    rdfs:comment "Checks label and description on auth:ResourceType instances."@en ;
+    sh:property [ sh:message "Every auth:ResourceType instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every auth:ResourceType instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass auth:ResourceType .
+
+shape:RevocationShape a sh:NodeShape ;
+    rdfs:label "Revocation class shape"@en ;
+    rdfs:comment "Checks label and description on auth:Revocation instances."@en ;
+    sh:property [ sh:message "Every auth:Revocation instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every auth:Revocation instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass auth:Revocation .
+
+shape:RoleShape a sh:NodeShape ;
+    rdfs:label "Role class shape"@en ;
+    rdfs:comment "Checks label and description on auth:Role instances."@en ;
+    sh:property [ sh:message "Every auth:Role instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every auth:Role instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass auth:Role .
+
+shape:ScopeShape a sh:NodeShape ;
+    rdfs:label "Scope class shape"@en ;
+    rdfs:comment "Checks label and description on auth:Scope instances."@en ;
+    sh:property [ sh:message "Every auth:Scope instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every auth:Scope instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass auth:Scope .
+
+shape:SeparationOfDutyConstraintShape a sh:NodeShape ;
+    rdfs:label "Separation Of Duty Constraint class shape"@en ;
+    rdfs:comment "Checks label and description on auth:SeparationOfDutyConstraint instances."@en ;
+    sh:property [ sh:message "Every auth:SeparationOfDutyConstraint instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every auth:SeparationOfDutyConstraint instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass auth:SeparationOfDutyConstraint .
+
+shape:ServicePrincipalShape a sh:NodeShape ;
+    rdfs:label "Service Principal class shape"@en ;
+    rdfs:comment "Checks label and description on auth:ServicePrincipal instances."@en ;
+    sh:property [ sh:message "Every auth:ServicePrincipal instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every auth:ServicePrincipal instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass auth:ServicePrincipal .
+
+shape:SpecAuthorizationPolicyShape a sh:NodeShape ;
+    rdfs:label "AuthorizationPolicyShape"@en ;
+    rdfs:comment "Specification shape for auth:Policy."@en ;
+    sh:property [ sh:class auth:Permission ;
+            sh:message "auth:Policy requires auth:requiresPermission."@en ;
+            sh:minCount 1 ;
+            sh:path auth:requiresPermission ],
+        [ sh:class auth:Resource ;
+            sh:message "auth:Policy requires auth:appliesTo."@en ;
+            sh:minCount 1 ;
+            sh:path auth:appliesTo ],
+        [ sh:class auth:Condition ;
+            sh:message "auth:Policy requires auth:requiresCondition."@en ;
+            sh:minCount 1 ;
+            sh:path auth:requiresCondition ] ;
+    sh:targetClass auth:Policy .
+
+shape:TeamScopeShape a sh:NodeShape ;
+    rdfs:label "Team Scope class shape"@en ;
+    rdfs:comment "Checks label and description on auth:TeamScope instances."@en ;
+    sh:property [ sh:message "Every auth:TeamScope instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every auth:TeamScope instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass auth:TeamScope .
+
+shape:TenantScopeShape a sh:NodeShape ;
+    rdfs:label "Tenant Scope class shape"@en ;
+    rdfs:comment "Checks label and description on auth:TenantScope instances."@en ;
+    sh:property [ sh:message "Every auth:TenantScope instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every auth:TenantScope instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass auth:TenantScope .
+

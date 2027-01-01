@@ -1,0 +1,172 @@
+@prefix core: <https://schema.example.org/se/core#> .
+@prefix ex: <https://schema.example.org/examples/core#> .
+@prefix ns1: <https://schema.example.org/se/test#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:ex18_Template a core:Template ;
+    rdfs:label "Example Template"@en ;
+    rdfs:comment "Example instance of core:Template."@en ;
+    core:hasParameter ex:ex15_Parameter .
+
+ex:ex2_Artifact a core:Artifact ;
+    rdfs:label "Example Artifact"@en ;
+    rdfs:comment "Example instance of core:Artifact."@en ;
+    core:hasContract ex:ex7_Contract ;
+    core:hasDependency ex:ex8_Dependency ;
+    core:hasInterface ex:ex12_Interface ;
+    core:hasPort ex:ex16_Port ;
+    core:satisfies ex:ex17_Specification .
+
+ex:ex4_Composition a core:Composition ;
+    rdfs:label "Example Composition"@en ;
+    rdfs:comment "Example instance of core:Composition."@en .
+
+ex:ex5_CompositionRecipe a core:CompositionRecipe ;
+    rdfs:label "Example Composition Recipe"@en ;
+    rdfs:comment "Example instance of core:CompositionRecipe."@en .
+
+ex:ex9_EngineeringDecision a core:EngineeringDecision ;
+    rdfs:label "Example Engineering Decision"@en ;
+    rdfs:comment "Example instance of core:EngineeringDecision."@en .
+
+ex:ex10_EngineeringDomain a core:EngineeringDomain ;
+    rdfs:label "Example Engineering Domain"@en ;
+    rdfs:comment "Example instance of core:EngineeringDomain."@en .
+
+ex:ex11_Implementation a core:Implementation ;
+    rdfs:label "Example Implementation"@en ;
+    rdfs:comment "Example instance of core:Implementation."@en ;
+    core:realizes ex:ex17_Specification ;
+    core:verifiedBy ex:ex25_VerificationEvidence .
+
+ex:ex12_Interface a core:Interface ;
+    rdfs:label "Example Interface"@en ;
+    rdfs:comment "Example instance of core:Interface."@en .
+
+ex:ex13_Invariant a core:Invariant ;
+    rdfs:label "Example Invariant"@en ;
+    rdfs:comment "Example instance of core:Invariant."@en .
+
+ex:ex16_Port a core:Port ;
+    rdfs:label "Example Port"@en ;
+    rdfs:comment "Example instance of core:Port."@en .
+
+ex:ex1_AbstractionLevel a core:AbstractionLevel ;
+    rdfs:label "Example Abstraction Level"@en ;
+    rdfs:comment "Example instance of core:AbstractionLevel."@en .
+
+ex:ex21_LifecycleState a <https://schema.example.org/se/governance#LifecycleState> ;
+    rdfs:label "Example Lifecycle State"@en ;
+    rdfs:comment "Example instance of governance:LifecycleState."@en .
+
+ex:ex22_MaturityLevel a <https://schema.example.org/se/governance#MaturityLevel> ;
+    rdfs:label "Example Maturity Level"@en ;
+    rdfs:comment "Example instance of governance:MaturityLevel."@en .
+
+ex:ex23_Agent a prov:Agent ;
+    rdfs:label "Example Agent"@en ;
+    rdfs:comment "Example instance of prov:Agent."@en .
+
+ex:ex24_DataType a <https://schema.example.org/se/data#DataType> ;
+    rdfs:label "Example Data Type"@en ;
+    rdfs:comment "Example instance of data:DataType."@en .
+
+ex:ex26_TestedConfiguration a ns1:TestedConfiguration ;
+    rdfs:label "Example Tested Configuration"@en ;
+    rdfs:comment "Example instance of test:TestedConfiguration."@en .
+
+ex:ex6_Constraint a core:Constraint ;
+    rdfs:label "Example Constraint"@en ;
+    rdfs:comment "Example instance of core:Constraint."@en .
+
+ex:ex7_Contract a core:Contract ;
+    rdfs:label "Example Contract"@en ;
+    rdfs:comment "Example instance of core:Contract."@en .
+
+ex:ex8_Dependency a core:Dependency ;
+    rdfs:label "Example Dependency"@en ;
+    rdfs:comment "Example instance of core:Dependency."@en .
+
+ex:ex15_Parameter a core:Parameter ;
+    rdfs:label "Example Parameter"@en ;
+    rdfs:comment "Example instance of core:Parameter."@en ;
+    core:allowedValue "example"^^xsd:string ;
+    core:defaultValue "example"^^xsd:string ;
+    core:parameterDependsOn ex:ex15_Parameter ;
+    core:parameterType ex:ex24_DataType ;
+    core:required true .
+
+ex:ex17_Specification a core:Specification ;
+    rdfs:label "Example Specification"@en ;
+    rdfs:comment "Example instance of core:Specification."@en ;
+    core:implementedBy ex:ex11_Implementation .
+
+ex:ex20_Concept a skos:Concept ;
+    rdfs:label "Example Concept"@en ;
+    rdfs:comment "Example instance of skos:Concept."@en .
+
+ex:ex25_VerificationEvidence a ns1:VerificationEvidence ;
+    rdfs:label "Example Verification Evidence"@en ;
+    rdfs:comment "Example instance of test:VerificationEvidence."@en ;
+    ns1:actualOutcome "Example text"@en ;
+    ns1:artifactVersion ex:ex19_Version ;
+    ns1:testedConfiguration ex:ex26_TestedConfiguration ;
+    ns1:timestamp "2026-01-01T00:00:00+00:00"^^xsd:dateTime .
+
+ex:ex3_Capability a core:Capability ;
+    rdfs:label "Example Capability"@en ;
+    rdfs:comment "Example instance of core:Capability."@en .
+
+ex:ex19_Version a core:Version ;
+    rdfs:label "Example Version"@en ;
+    rdfs:comment "Example instance of core:Version."@en ;
+    core:previousVersion ex:ex19_Version ;
+    core:versionNumber "example"^^xsd:string ;
+    core:versionOf ex:ex14_KnowledgeObject .
+
+ex:ex14_KnowledgeObject a core:KnowledgeObject ;
+    rdfs:label "Example Knowledge Object"@en ;
+    rdfs:comment "Example instance of core:KnowledgeObject."@en ;
+    core:abstractionLevel ex:ex1_AbstractionLevel ;
+    core:abstracts ex:ex14_KnowledgeObject ;
+    core:alternativeTo ex:ex14_KnowledgeObject ;
+    core:applicability "Example text"@en ;
+    core:category ex:ex20_Concept ;
+    core:compatibleWith ex:ex14_KnowledgeObject ;
+    core:composedOf ex:ex14_KnowledgeObject ;
+    core:confidence 0.5 ;
+    core:createdAt "2026-01-01T00:00:00+00:00"^^xsd:dateTime ;
+    core:decomposesInto ex:ex14_KnowledgeObject ;
+    core:derivedFrom ex:ex14_KnowledgeObject ;
+    core:description "Example text"@en ;
+    core:engineeringDomain ex:ex10_EngineeringDomain ;
+    core:generalizes ex:ex14_KnowledgeObject ;
+    core:generatedBy ex:ex14_KnowledgeObject ;
+    core:hasConstraint ex:ex6_Constraint ;
+    core:hasInvariant ex:ex13_Invariant ;
+    core:hasLifecycleState ex:ex21_LifecycleState ;
+    core:hasMaturityLevel ex:ex22_MaturityLevel ;
+    core:hasVersion ex:ex19_Version ;
+    core:id "example"^^xsd:string ;
+    core:label "Example text"@en ;
+    core:limitation "Example text"@en ;
+    core:name "example"^^xsd:string ;
+    core:owner ex:ex23_Agent ;
+    core:partOf ex:ex14_KnowledgeObject ;
+    core:providesCapability ex:ex3_Capability ;
+    core:qualityScore 0.5 ;
+    core:refines ex:ex14_KnowledgeObject ;
+    core:relatedTo ex:ex14_KnowledgeObject ;
+    core:requires ex:ex14_KnowledgeObject ;
+    core:requiresCapability ex:ex3_Capability ;
+    core:specializes ex:ex14_KnowledgeObject ;
+    core:summary "Example text"@en ;
+    core:supersedes ex:ex14_KnowledgeObject ;
+    core:tag ex:ex20_Concept ;
+    core:updatedAt "2026-01-01T00:00:00+00:00"^^xsd:dateTime ;
+    core:verifiedBy ex:ex25_VerificationEvidence ;
+    core:version "example"^^xsd:string .
+

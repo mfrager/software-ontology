@@ -1,0 +1,71 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix time1: <https://schema.example.org/se/time#> .
+
+time1:applicableAt a owl:ObjectProperty ;
+    rdfs:label "Applicable At"@en ;
+    rdfs:comment "Point of applicability."@en ;
+    rdfs:domain <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/time> ;
+    rdfs:range time1:Instant .
+
+time1:hasBusinessCalendar a owl:ObjectProperty ;
+    rdfs:label "Has Business Calendar"@en ;
+    rdfs:comment "Business calendar."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first time1:SLAWindow ;
+            rdf:rest ( <https://schema.example.org/se/domain#BusinessRule> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/time> ;
+    rdfs:range time1:BusinessCalendar .
+
+time1:hasHoliday a owl:ObjectProperty ;
+    rdfs:label "Has Holiday"@en ;
+    rdfs:comment "Holiday."@en ;
+    rdfs:domain time1:BusinessCalendar ;
+    rdfs:isDefinedBy <https://schema.example.org/se/time> ;
+    rdfs:range time1:Holiday .
+
+time1:hasRecurrenceRule a owl:ObjectProperty ;
+    rdfs:label "Has Recurrence Rule"@en ;
+    rdfs:comment "Recurrence."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first time1:Interval ;
+            rdf:rest ( <https://schema.example.org/se/event#WorkflowTrigger> <https://schema.example.org/se/bi#ReportSchedule> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/time> ;
+    rdfs:range time1:RecurrenceRule .
+
+time1:hasWorkingHours a owl:ObjectProperty ;
+    rdfs:label "Has Working Hours"@en ;
+    rdfs:comment "Working hours."@en ;
+    rdfs:domain time1:BusinessCalendar ;
+    rdfs:isDefinedBy <https://schema.example.org/se/time> ;
+    rdfs:range time1:WorkingHours .
+
+time1:usesTimeZoneRule a owl:ObjectProperty ;
+    rdfs:label "Uses Time Zone Rule"@en ;
+    rdfs:comment "Time-zone rule."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first time1:BusinessCalendar ;
+            rdf:rest ( <https://schema.example.org/se/i18n#Locale> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/time> ;
+    rdfs:range time1:TimeZoneRule .
+
+time1:validDuring a owl:ObjectProperty ;
+    rdfs:label "Valid During"@en ;
+    rdfs:comment "Validity period."@en ;
+    rdfs:domain <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/time> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first time1:TemporalValidity ;
+            rdf:rest ( time1:Interval ) ] .
+
+time1:withinWindow a owl:ObjectProperty ;
+    rdfs:label "Within Window"@en ;
+    rdfs:comment "Containing window."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/core#KnowledgeObject> ;
+            rdf:rest ( <https://schema.example.org/se/auth#AccessContext> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/time> ;
+    rdfs:range time1:SLAWindow .
+

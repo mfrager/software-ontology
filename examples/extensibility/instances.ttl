@@ -1,0 +1,74 @@
+@prefix ex: <https://schema.example.org/examples/extensibility#> .
+@prefix extensibility: <https://schema.example.org/se/extensibility#> .
+@prefix ns1: <https://schema.example.org/se/data#> .
+@prefix ns2: <https://schema.example.org/se/core#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:ex12_Artifact a ns2:Artifact ;
+    rdfs:label "Example Artifact"@en ;
+    rdfs:comment "Example instance of core:Artifact."@en ;
+    extensibility:hasExtensionPoint ex:ex4_ExtensionPoint .
+
+ex:ex10_PluginManifest a extensibility:PluginManifest ;
+    rdfs:label "Example Plugin Manifest"@en ;
+    rdfs:comment "Example instance of extensibility:PluginManifest."@en ;
+    extensibility:requiresPermission ex:ex3_ExtensionPermission .
+
+ex:ex11_SandboxPolicy a extensibility:SandboxPolicy ;
+    rdfs:label "Example Sandbox Policy"@en ;
+    rdfs:comment "Example instance of extensibility:SandboxPolicy."@en ;
+    extensibility:sandboxLimit "example"^^xsd:string .
+
+ex:ex13_Attribute a ns1:Attribute ;
+    rdfs:label "Example Attribute"@en ;
+    rdfs:comment "Example instance of data:Attribute."@en .
+
+ex:ex1_CustomField a extensibility:CustomField ;
+    rdfs:label "Example Custom Field"@en ;
+    rdfs:comment "Example instance of extensibility:CustomField."@en .
+
+ex:ex2_CustomObject a extensibility:CustomObject ;
+    rdfs:label "Example Custom Object"@en ;
+    rdfs:comment "Example instance of extensibility:CustomObject."@en ;
+    ns2:name "example"^^xsd:string ;
+    ns1:hasAttribute ex:ex13_Attribute .
+
+ex:ex3_ExtensionPermission a extensibility:ExtensionPermission ;
+    rdfs:label "Example Extension Permission"@en ;
+    rdfs:comment "Example instance of extensibility:ExtensionPermission."@en .
+
+ex:ex5_ExtensionScript a extensibility:ExtensionScript ;
+    rdfs:label "Example Extension Script"@en ;
+    rdfs:comment "Example instance of extensibility:ExtensionScript."@en .
+
+ex:ex6_Hook a extensibility:Hook ;
+    rdfs:label "Example Hook"@en ;
+    rdfs:comment "Example instance of extensibility:Hook."@en ;
+    extensibility:attachesTo ex:ex4_ExtensionPoint .
+
+ex:ex7_MarketplaceListing a extensibility:MarketplaceListing ;
+    rdfs:label "Example Marketplace Listing"@en ;
+    rdfs:comment "Example instance of extensibility:MarketplaceListing."@en ;
+    extensibility:hasPlugin ex:ex9_Plugin .
+
+ex:ex8_PackageSignature a extensibility:PackageSignature ;
+    rdfs:label "Example Package Signature"@en ;
+    rdfs:comment "Example instance of extensibility:PackageSignature."@en .
+
+ex:ex9_Plugin a extensibility:Plugin ;
+    rdfs:label "Example Plugin"@en ;
+    rdfs:comment "Example instance of extensibility:Plugin."@en ;
+    extensibility:addsCustomField ex:ex1_CustomField ;
+    extensibility:definesCustomObject ex:ex2_CustomObject ;
+    extensibility:hasListing ex:ex7_MarketplaceListing ;
+    extensibility:hasPackageSignature ex:ex8_PackageSignature ;
+    extensibility:hasPluginManifest ex:ex10_PluginManifest ;
+    extensibility:hasSandboxPolicy ex:ex11_SandboxPolicy ;
+    extensibility:runsScript ex:ex5_ExtensionScript .
+
+ex:ex4_ExtensionPoint a extensibility:ExtensionPoint ;
+    rdfs:label "Example Extension Point"@en ;
+    rdfs:comment "Example instance of extensibility:ExtensionPoint."@en ;
+    extensibility:definesHook ex:ex6_Hook .
+

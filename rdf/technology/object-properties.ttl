@@ -1,0 +1,112 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix technology: <https://schema.example.org/se/technology#> .
+
+technology:compatibleWith a owl:ObjectProperty,
+        owl:SymmetricProperty ;
+    rdfs:label "Compatible With"@en ;
+    rdfs:comment "General compatibility."@en ;
+    rdfs:domain technology:Technology ;
+    rdfs:isDefinedBy <https://schema.example.org/se/technology> ;
+    rdfs:range technology:Technology .
+
+technology:dependsOnPackage a owl:ObjectProperty ;
+    rdfs:label "Depends On Package"@en ;
+    rdfs:comment "Dependency."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first technology:Package ;
+            rdf:rest ( technology:PackageVersion ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/technology> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first technology:Package ;
+            rdf:rest ( technology:PackageVersion ) ] .
+
+technology:deprecatedIn a owl:ObjectProperty ;
+    rdfs:label "Deprecated In"@en ;
+    rdfs:comment "Deprecation version."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first technology:Technology ;
+            rdf:rest ( <https://schema.example.org/se/code#Symbol> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/technology> ;
+    rdfs:range <https://schema.example.org/se/core#Version> .
+
+technology:hasVersion a owl:ObjectProperty ;
+    rdfs:label "Has Version"@en ;
+    rdfs:comment "Version."@en ;
+    rdfs:domain technology:Technology ;
+    rdfs:isDefinedBy <https://schema.example.org/se/technology> ;
+    rdfs:range <https://schema.example.org/se/core#Version> .
+
+technology:implementsSpecification a owl:ObjectProperty ;
+    rdfs:label "Implements Specification"@en ;
+    rdfs:comment "Specification realization."@en ;
+    rdfs:domain technology:Technology ;
+    rdfs:isDefinedBy <https://schema.example.org/se/technology> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first technology:Specification ;
+            rdf:rest ( technology:Standard ) ] .
+
+technology:introducedIn a owl:ObjectProperty ;
+    rdfs:label "Introduced In"@en ;
+    rdfs:comment "Introduction version."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first technology:Technology ;
+            rdf:rest ( <https://schema.example.org/se/code#Symbol> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/technology> ;
+    rdfs:range <https://schema.example.org/se/core#Version> .
+
+technology:providesCapability a owl:ObjectProperty ;
+    rdfs:label "Provides Capability"@en ;
+    rdfs:comment "Provided capability."@en ;
+    rdfs:domain technology:Technology ;
+    rdfs:isDefinedBy <https://schema.example.org/se/technology> ;
+    rdfs:range <https://schema.example.org/se/core#Capability> .
+
+technology:removedIn a owl:ObjectProperty ;
+    rdfs:label "Removed In"@en ;
+    rdfs:comment "Removal version."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first technology:Technology ;
+            rdf:rest ( <https://schema.example.org/se/code#Symbol> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/technology> ;
+    rdfs:range <https://schema.example.org/se/core#Version> .
+
+technology:replacedBy a owl:ObjectProperty ;
+    rdfs:label "Replaced By"@en ;
+    rdfs:comment "Replacement."@en ;
+    rdfs:domain technology:Technology ;
+    rdfs:isDefinedBy <https://schema.example.org/se/technology> ;
+    rdfs:range technology:Technology .
+
+technology:requiresVersion a owl:ObjectProperty ;
+    rdfs:label "Requires Version"@en ;
+    rdfs:comment "Version requirement."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first technology:Technology ;
+            rdf:rest ( <https://schema.example.org/se/core#Artifact> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/technology> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first technology:VersionRange ;
+            rdf:rest ( <https://schema.example.org/se/core#Version> ) ] .
+
+technology:runsOn a owl:ObjectProperty ;
+    rdfs:label "Runs On"@en ;
+    rdfs:comment "Hosting or execution."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first technology:Framework ;
+            rdf:rest ( technology:Runtime <https://schema.example.org/se/core#Artifact> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/technology> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first technology:Platform ;
+            rdf:rest ( technology:Runtime ) ] .
+
+technology:supportsLanguage a owl:ObjectProperty ;
+    rdfs:label "Supports Language"@en ;
+    rdfs:comment "Language support."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first technology:Runtime ;
+            rdf:rest ( technology:Framework technology:Toolchain ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/technology> ;
+    rdfs:range technology:ProgrammingLanguage .
+

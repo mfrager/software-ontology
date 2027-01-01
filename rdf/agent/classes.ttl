@@ -1,0 +1,132 @@
+@prefix agent: <https://schema.example.org/se/agent#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+agent:Agent a owl:Class ;
+    rdfs:label "Agent"@en ;
+    rdfs:comment "Executing model-driven or deterministic agent."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/agent> ;
+    rdfs:subClassOf prov:Agent .
+
+agent:EvaluationRubric a owl:Class ;
+    rdfs:label "Evaluation Rubric"@en ;
+    rdfs:comment "Criteria and scoring guide for role evaluation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/agent> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Specification> .
+
+agent:FailureCategory a owl:Class ;
+    rdfs:label "Failure Category"@en ;
+    rdfs:comment "One failure category."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/agent> ;
+    rdfs:subClassOf skos:Concept .
+
+agent:FailureTaxonomy a owl:Class ;
+    rdfs:label "Failure Taxonomy"@en ;
+    rdfs:comment "Controlled list of agent failure types."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/agent> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+agent:GuardrailOutcome a owl:Class ;
+    rdfs:label "Guardrail Outcome"@en ;
+    rdfs:comment "Result of a guardrail check on agent output or tool input."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/agent> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+agent:PromptPerformanceRecord a owl:Class ;
+    rdfs:label "Prompt Performance Record"@en ;
+    rdfs:comment "Measured performance of a prompt version."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/agent> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+agent:Role a owl:Class ;
+    rdfs:label "Role"@en ;
+    rdfs:comment "Reusable responsibility and capability definition."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/agent> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+agent:RoleBenchmark a owl:Class ;
+    rdfs:label "Role Benchmark"@en ;
+    rdfs:comment "Evaluation task set."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/agent> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+agent:RoleCapability a owl:Class ;
+    rdfs:label "Role Capability"@en ;
+    rdfs:comment "Capability implemented by a role."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/agent> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Capability> .
+
+agent:RoleContract a owl:Class ;
+    rdfs:label "Role Contract"@en ;
+    rdfs:comment "Role input/output contract."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/agent> ;
+    rdfs:subClassOf <https://schema.example.org/se/contract#Contract> .
+
+agent:RoleEvaluation a owl:Class ;
+    rdfs:label "Role Evaluation"@en ;
+    rdfs:comment "Role quality evaluation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/agent> ;
+    rdfs:subClassOf <https://schema.example.org/se/quality#QualityAssessment> .
+
+agent:RoleInstance a owl:Class ;
+    rdfs:label "Role Instance"@en ;
+    rdfs:comment "Runtime invocation of a role."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/agent> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Implementation> .
+
+agent:RoleLifecycle a owl:Class ;
+    rdfs:label "Role Lifecycle"@en ;
+    rdfs:comment "Lifecycle definition."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/agent> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+agent:RoleMutation a owl:Class ;
+    rdfs:label "Role Mutation"@en ;
+    rdfs:comment "Proposed change to a role."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/agent> ;
+    rdfs:subClassOf <https://schema.example.org/se/evolution#Mutation> .
+
+agent:RolePrompt a owl:Class ;
+    rdfs:label "Role Prompt"@en ;
+    rdfs:comment "Prompt definition."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/agent> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+agent:RoleProposal a owl:Class ;
+    rdfs:label "Role Proposal"@en ;
+    rdfs:comment "Proposed new role."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/agent> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+agent:RoleRelationship a owl:Class ;
+    rdfs:label "Role Relationship"@en ;
+    rdfs:comment "Role-to-role relationship."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/agent> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+agent:RoleTool a owl:Class ;
+    rdfs:label "Role Tool"@en ;
+    rdfs:comment "Tool available to a role."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/agent> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+agent:RoleVersion a owl:Class ;
+    rdfs:label "Role Version"@en ;
+    rdfs:comment "Versioned role definition."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/agent> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Version> .
+
+agent:RoleWorkflow a owl:Class ;
+    rdfs:label "Role Workflow"@en ;
+    rdfs:comment "Internal execution DAG."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/agent> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Specification> .
+
+agent:ToolCallLog a owl:Class ;
+    rdfs:label "Tool Call Log"@en ;
+    rdfs:comment "Record of one tool call."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/agent> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+

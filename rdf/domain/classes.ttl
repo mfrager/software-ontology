@@ -1,0 +1,154 @@
+@prefix domain: <https://schema.example.org/se/domain#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+domain:BusinessActor a owl:Class ;
+    rdfs:label "Business Actor"@en ;
+    rdfs:comment "Person or organization acting in the business."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/domain> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+domain:BusinessCapability a owl:Class ;
+    rdfs:label "Business Capability"@en ;
+    rdfs:comment "Ability of the business to achieve an outcome."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/domain> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Capability> .
+
+domain:BusinessEntity a owl:Class ;
+    rdfs:label "Business Entity"@en ;
+    rdfs:comment "Business object type; see also `data:Entity`."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/domain> ;
+    rdfs:subClassOf <https://schema.example.org/se/knowledge#Concept> .
+
+domain:BusinessEvent a owl:Class ;
+    rdfs:label "Business Event"@en ;
+    rdfs:comment "Business occurrence; see also `event:EventType`."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/domain> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+domain:BusinessException a owl:Class ;
+    rdfs:label "Business Exception"@en ;
+    rdfs:comment "Allowed departure from normal rule."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/domain> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+domain:BusinessFunction a owl:Class ;
+    rdfs:label "Business Function"@en ;
+    rdfs:comment "Repeated business operation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/domain> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+domain:BusinessInvariant a owl:Class ;
+    rdfs:label "Business Invariant"@en ;
+    rdfs:comment "Condition that always holds in the business."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/domain> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Invariant> .
+
+domain:BusinessLifecycle a owl:Class ;
+    rdfs:label "Business Lifecycle"@en ;
+    rdfs:comment "Allowed states and transitions."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/domain> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+domain:BusinessMetric a owl:Class ;
+    rdfs:label "Business Metric"@en ;
+    rdfs:comment "Business measure; see `bi:Metric`."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/domain> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+domain:BusinessObject a owl:Class ;
+    rdfs:label "Business Object"@en ;
+    rdfs:comment "Object manipulated in a process."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/domain> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+domain:BusinessObjective a owl:Class ;
+    rdfs:label "Business Objective"@en ;
+    rdfs:comment "Desired outcome."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/domain> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+domain:BusinessOutcome a owl:Class ;
+    rdfs:label "Business Outcome"@en ;
+    rdfs:comment "Achieved result."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/domain> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+domain:BusinessPolicy a owl:Class ;
+    rdfs:label "Business Policy"@en ;
+    rdfs:comment "Organizational policy."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/domain> ;
+    rdfs:subClassOf <https://schema.example.org/se/knowledge#Rule> .
+
+domain:BusinessProcess a owl:Class ;
+    rdfs:label "Business Process"@en ;
+    rdfs:comment "Ordered business activity."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/domain> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+domain:BusinessRelationship a owl:Class ;
+    rdfs:label "Business Relationship"@en ;
+    rdfs:comment "Semantic relation between business entities."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/domain> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+domain:BusinessRole a owl:Class ;
+    rdfs:label "Business Role"@en ;
+    rdfs:comment "Role played in the business."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/domain> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+domain:BusinessRule a owl:Class ;
+    rdfs:label "Business Rule"@en ;
+    rdfs:comment "Rule governing business behavior."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/domain> ;
+    rdfs:subClassOf <https://schema.example.org/se/knowledge#Rule> .
+
+domain:BusinessScenario a owl:Class ;
+    rdfs:label "Business Scenario"@en ;
+    rdfs:comment "Concrete business situation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/domain> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+domain:BusinessState a owl:Class ;
+    rdfs:label "Business State"@en ;
+    rdfs:comment "State in a business lifecycle."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/domain> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+domain:BusinessTerm a owl:Class ;
+    rdfs:label "Business Term"@en ;
+    rdfs:comment "Defined business vocabulary term."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/domain> ;
+    rdfs:subClassOf <https://schema.example.org/se/knowledge#Term> .
+
+domain:BusinessTransaction a owl:Class ;
+    rdfs:label "Business Transaction"@en ;
+    rdfs:comment "Business exchange or unit of work."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/domain> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+domain:BusinessTransition a owl:Class ;
+    rdfs:label "Business Transition"@en ;
+    rdfs:comment "Allowed transition in a business lifecycle."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/domain> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+domain:Stakeholder a owl:Class ;
+    rdfs:label "Stakeholder"@en ;
+    rdfs:comment "Interested party."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/domain> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+domain:Subdomain a owl:Class ;
+    rdfs:label "Subdomain"@en ;
+    rdfs:comment "Focused part of a domain."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/domain> ;
+    rdfs:subClassOf domain:BusinessDomain .
+
+domain:BusinessDomain a owl:Class ;
+    rdfs:label "Business Domain"@en ;
+    rdfs:comment "Top-level area of business activity."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/domain> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+

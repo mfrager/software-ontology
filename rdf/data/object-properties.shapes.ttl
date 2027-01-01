@@ -1,0 +1,400 @@
+@prefix data: <https://schema.example.org/se/data#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/data#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+shape:belongsToAggregatePropertyShape a sh:NodeShape ;
+    rdfs:label "Belongs To Aggregate property shape"@en ;
+    rdfs:comment "Checks values of data:belongsToAggregate. Aggregate membership."@en ;
+    sh:property [ sh:class data:Aggregate ;
+            sh:path data:belongsToAggregate ] ;
+    sh:targetSubjectsOf data:belongsToAggregate .
+
+shape:cardinalityPropertyShape a sh:NodeShape ;
+    rdfs:label "Cardinality property shape"@en ;
+    rdfs:comment "Checks values of data:cardinality. Cardinality individual."@en ;
+    sh:property [ sh:class data:Cardinality ;
+            sh:path data:cardinality ] ;
+    sh:targetSubjectsOf data:cardinality .
+
+shape:consumesDataProductPropertyShape a sh:NodeShape ;
+    rdfs:label "Consumes Data Product property shape"@en ;
+    rdfs:comment "Checks values of data:consumesDataProduct. Consumption."@en ;
+    sh:property [ sh:class data:DataProduct ;
+            sh:path data:consumesDataProduct ] ;
+    sh:targetSubjectsOf data:consumesDataProduct .
+
+shape:containsEntityPropertyShape a sh:NodeShape ;
+    rdfs:label "Contains Entity property shape"@en ;
+    rdfs:comment "Checks values of data:containsEntity. Domain model membership."@en ;
+    sh:property [ sh:class data:Entity ;
+            sh:path data:containsEntity ] ;
+    sh:targetSubjectsOf data:containsEntity .
+
+shape:containsRelationshipPropertyShape a sh:NodeShape ;
+    rdfs:label "Contains Relationship property shape"@en ;
+    rdfs:comment "Checks values of data:containsRelationship. Domain model membership."@en ;
+    sh:property [ sh:class data:Relationship ;
+            sh:path data:containsRelationship ] ;
+    sh:targetSubjectsOf data:containsRelationship .
+
+shape:contractPartyPropertyShape a sh:NodeShape ;
+    rdfs:label "Contract Party property shape"@en ;
+    rdfs:comment "Checks values of data:contractParty. Producer or consumer."@en ;
+    sh:property [ sh:or ( [ sh:class prov:Agent ] [ sh:class <https://schema.example.org/se/core#Artifact> ] ) ;
+            sh:path data:contractParty ] ;
+    sh:targetSubjectsOf data:contractParty .
+
+shape:contractSLAPropertyShape a sh:NodeShape ;
+    rdfs:label "Contract SLA property shape"@en ;
+    rdfs:comment "Checks values of data:contractSLA. Data contract service level."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/observe#SLO> ] [ sh:class <https://schema.example.org/se/test#TestSpecification> ] ) ;
+            sh:path data:contractSLA ] ;
+    sh:targetSubjectsOf data:contractSLA .
+
+shape:dataClassificationPropertyShape a sh:NodeShape ;
+    rdfs:label "Data Classification property shape"@en ;
+    rdfs:comment "Checks values of data:dataClassification. Data classification of an entity or attribute."@en ;
+    sh:property [ sh:class skos:Concept ;
+            sh:path data:dataClassification ] ;
+    sh:targetSubjectsOf data:dataClassification .
+
+shape:derivedFromAttributePropertyShape a sh:NodeShape ;
+    rdfs:label "Derived From Attribute property shape"@en ;
+    rdfs:comment "Checks values of data:derivedFromAttribute. Calculation input."@en ;
+    sh:property [ sh:class data:Attribute ;
+            sh:path data:derivedFromAttribute ] ;
+    sh:targetSubjectsOf data:derivedFromAttribute .
+
+shape:federatesSourcePropertyShape a sh:NodeShape ;
+    rdfs:label "Federates Source property shape"@en ;
+    rdfs:comment "Checks values of data:federatesSource. Federated source."@en ;
+    sh:property [ sh:or ( [ sh:class data:DataSource ] [ sh:class data:DataStore ] ) ;
+            sh:path data:federatesSource ] ;
+    sh:targetSubjectsOf data:federatesSource .
+
+shape:foreignKeyTargetPropertyShape a sh:NodeShape ;
+    rdfs:label "Foreign Key Target property shape"@en ;
+    rdfs:comment "Checks values of data:foreignKeyTarget. Target."@en ;
+    sh:property [ sh:or ( [ sh:class data:Table ] [ sh:class data:Column ] ) ;
+            sh:path data:foreignKeyTarget ] ;
+    sh:targetSubjectsOf data:foreignKeyTarget .
+
+shape:fromStatePropertyShape a sh:NodeShape ;
+    rdfs:label "From State property shape"@en ;
+    rdfs:comment "Checks values of data:fromState. Source state."@en ;
+    sh:property [ sh:class data:State ;
+            sh:path data:fromState ] ;
+    sh:targetSubjectsOf data:fromState .
+
+shape:hasAggregateRootPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Aggregate Root property shape"@en ;
+    rdfs:comment "Checks values of data:hasAggregateRoot. Aggregate root."@en ;
+    sh:property [ sh:class data:AggregateRoot ;
+            sh:path data:hasAggregateRoot ] ;
+    sh:targetSubjectsOf data:hasAggregateRoot .
+
+shape:hasAssociationAttributePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Association Attribute property shape"@en ;
+    rdfs:comment "Checks values of data:hasAssociationAttribute. Attribute on association."@en ;
+    sh:property [ sh:class data:AssociationAttribute ;
+            sh:path data:hasAssociationAttribute ] ;
+    sh:targetSubjectsOf data:hasAssociationAttribute .
+
+shape:hasAttributePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Attribute property shape"@en ;
+    rdfs:comment "Checks values of data:hasAttribute. Entity attribute."@en ;
+    sh:property [ sh:class data:Attribute ;
+            sh:path data:hasAttribute ] ;
+    sh:targetSubjectsOf data:hasAttribute .
+
+shape:hasBatchJobPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Batch Job property shape"@en ;
+    rdfs:comment "Checks values of data:hasBatchJob. Batch job."@en ;
+    sh:property [ sh:class data:BatchJob ;
+            sh:path data:hasBatchJob ] ;
+    sh:targetSubjectsOf data:hasBatchJob .
+
+shape:hasColumnPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Column property shape"@en ;
+    rdfs:comment "Checks values of data:hasColumn. Column membership."@en ;
+    sh:property [ sh:class data:Column ;
+            sh:path data:hasColumn ] ;
+    sh:targetSubjectsOf data:hasColumn .
+
+shape:hasCompatibilityRulePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Compatibility Rule property shape"@en ;
+    rdfs:comment "Checks values of data:hasCompatibilityRule. Rule."@en ;
+    sh:property [ sh:class data:SchemaCompatibilityRule ;
+            sh:path data:hasCompatibilityRule ] ;
+    sh:targetSubjectsOf data:hasCompatibilityRule .
+
+shape:hasConstraintPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Constraint property shape"@en ;
+    rdfs:comment "Checks values of data:hasConstraint. Constraint."@en ;
+    sh:property [ sh:class data:Constraint ;
+            sh:path data:hasConstraint ] ;
+    sh:targetSubjectsOf data:hasConstraint .
+
+shape:hasDataTypePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Data Type property shape"@en ;
+    rdfs:comment "Checks values of data:hasDataType. Type."@en ;
+    sh:property [ sh:or ( [ sh:class data:DataType ] [ sh:class data:Enumeration ] ) ;
+            sh:path data:hasDataType ] ;
+    sh:targetSubjectsOf data:hasDataType .
+
+shape:hasIdentifierPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Identifier property shape"@en ;
+    rdfs:comment "Checks values of data:hasIdentifier. Identifier."@en ;
+    sh:property [ sh:class data:EntityIdentifier ;
+            sh:path data:hasIdentifier ] ;
+    sh:targetSubjectsOf data:hasIdentifier .
+
+shape:hasIndexPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Index property shape"@en ;
+    rdfs:comment "Checks values of data:hasIndex. Index."@en ;
+    sh:property [ sh:class data:Index ;
+            sh:path data:hasIndex ] ;
+    sh:targetSubjectsOf data:hasIndex .
+
+shape:hasLifecyclePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Lifecycle property shape"@en ;
+    rdfs:comment "Checks values of data:hasLifecycle. Lifecycle."@en ;
+    sh:property [ sh:class data:Lifecycle ;
+            sh:path data:hasLifecycle ] ;
+    sh:targetSubjectsOf data:hasLifecycle .
+
+shape:hasMigrationPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Migration property shape"@en ;
+    rdfs:comment "Checks values of data:hasMigration. Migration."@en ;
+    sh:property [ sh:class data:Migration ;
+            sh:path data:hasMigration ] ;
+    sh:targetSubjectsOf data:hasMigration .
+
+shape:hasRelationshipPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Relationship property shape"@en ;
+    rdfs:comment "Checks values of data:hasRelationship. Relationship."@en ;
+    sh:property [ sh:class data:Relationship ;
+            sh:path data:hasRelationship ] ;
+    sh:targetSubjectsOf data:hasRelationship .
+
+shape:hasSchemaRegistryPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Schema Registry property shape"@en ;
+    rdfs:comment "Checks values of data:hasSchemaRegistry. Registry."@en ;
+    sh:property [ sh:class data:SchemaRegistry ;
+            sh:path data:hasSchemaRegistry ] ;
+    sh:targetSubjectsOf data:hasSchemaRegistry .
+
+shape:hasStatePropertyShape a sh:NodeShape ;
+    rdfs:label "Has State property shape"@en ;
+    rdfs:comment "Checks values of data:hasState. State."@en ;
+    sh:property [ sh:class data:State ;
+            sh:path data:hasState ] ;
+    sh:targetSubjectsOf data:hasState .
+
+shape:hasTablePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Table property shape"@en ;
+    rdfs:comment "Checks values of data:hasTable. Table membership."@en ;
+    sh:property [ sh:class data:Table ;
+            sh:path data:hasTable ] ;
+    sh:targetSubjectsOf data:hasTable .
+
+shape:hasTransitionPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Transition property shape"@en ;
+    rdfs:comment "Checks values of data:hasTransition. Transition."@en ;
+    sh:property [ sh:class data:Transition ;
+            sh:path data:hasTransition ] ;
+    sh:targetSubjectsOf data:hasTransition .
+
+shape:historicalStatePropertyShape a sh:NodeShape ;
+    rdfs:label "Historical State property shape"@en ;
+    rdfs:comment "Checks values of data:historicalState. Past state of an entity."@en ;
+    sh:property [ sh:class data:HistoryRecord ;
+            sh:path data:historicalState ] ;
+    sh:targetSubjectsOf data:historicalState .
+
+shape:identifiesPropertyShape a sh:NodeShape ;
+    rdfs:label "Identifies property shape"@en ;
+    rdfs:comment "Checks values of data:identifies. Target entity."@en ;
+    sh:property [ sh:class data:Entity ;
+            sh:path data:identifies ] ;
+    sh:targetSubjectsOf data:identifies .
+
+shape:lifecycleDependencyPropertyShape a sh:NodeShape ;
+    rdfs:label "Lifecycle Dependency property shape"@en ;
+    rdfs:comment "Checks values of data:lifecycleDependency. Lifecycle coupling."@en ;
+    sh:property [ sh:class data:Lifecycle ;
+            sh:path data:lifecycleDependency ] ;
+    sh:targetSubjectsOf data:lifecycleDependency .
+
+shape:mappingSourcePropertyShape a sh:NodeShape ;
+    rdfs:label "Mapping Source property shape"@en ;
+    rdfs:comment "Checks values of data:mappingSource. Source schema."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/contract#Schema> ] [ sh:class data:Table ] ) ;
+            sh:path data:mappingSource ] ;
+    sh:targetSubjectsOf data:mappingSource .
+
+shape:mappingTargetPropertyShape a sh:NodeShape ;
+    rdfs:label "Mapping Target property shape"@en ;
+    rdfs:comment "Checks values of data:mappingTarget. Target schema."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/contract#Schema> ] [ sh:class data:Table ] ) ;
+            sh:path data:mappingTarget ] ;
+    sh:targetSubjectsOf data:mappingTarget .
+
+shape:migrationFromPropertyShape a sh:NodeShape ;
+    rdfs:label "Migration From property shape"@en ;
+    rdfs:comment "Checks values of data:migrationFrom. Source schema or version."@en ;
+    sh:property [ sh:or ( [ sh:class data:DatabaseSchema ] [ sh:class <https://schema.example.org/se/core#Version> ] ) ;
+            sh:path data:migrationFrom ] ;
+    sh:targetSubjectsOf data:migrationFrom .
+
+shape:migrationToPropertyShape a sh:NodeShape ;
+    rdfs:label "Migration To property shape"@en ;
+    rdfs:comment "Checks values of data:migrationTo. Target schema or version."@en ;
+    sh:property [ sh:or ( [ sh:class data:DatabaseSchema ] [ sh:class <https://schema.example.org/se/core#Version> ] ) ;
+            sh:path data:migrationTo ] ;
+    sh:targetSubjectsOf data:migrationTo .
+
+shape:ownedByDataDomainPropertyShape a sh:NodeShape ;
+    rdfs:label "Owned By Data Domain property shape"@en ;
+    rdfs:comment "Checks values of data:ownedByDataDomain. Ownership."@en ;
+    sh:property [ sh:or ( [ sh:class data:DataDomain ] [ sh:class data:DataDomainOwner ] ) ;
+            sh:path data:ownedByDataDomain ] ;
+    sh:targetSubjectsOf data:ownedByDataDomain .
+
+shape:ownerPropertyShape a sh:NodeShape ;
+    rdfs:label "Owner property shape"@en ;
+    rdfs:comment "Checks values of data:owner. Owner of a data entity."@en ;
+    sh:property [ sh:class prov:Agent ;
+            sh:path data:owner ] ;
+    sh:targetSubjectsOf data:owner .
+
+shape:ownershipPropertyShape a sh:NodeShape ;
+    rdfs:label "Ownership property shape"@en ;
+    rdfs:comment "Checks values of data:ownership. Owning entity."@en ;
+    sh:property [ sh:class data:Entity ;
+            sh:path data:ownership ] ;
+    sh:targetSubjectsOf data:ownership .
+
+shape:partitionKeyPropertyShape a sh:NodeShape ;
+    rdfs:label "Partition Key property shape"@en ;
+    rdfs:comment "Checks values of data:partitionKey. Partition key."@en ;
+    sh:property [ sh:or ( [ sh:class data:Column ] [ sh:class data:Attribute ] ) ;
+            sh:path data:partitionKey ] ;
+    sh:targetSubjectsOf data:partitionKey .
+
+shape:producesDataProductPropertyShape a sh:NodeShape ;
+    rdfs:label "Produces Data Product property shape"@en ;
+    rdfs:comment "Checks values of data:producesDataProduct. Production."@en ;
+    sh:property [ sh:class data:DataProduct ;
+            sh:path data:producesDataProduct ] ;
+    sh:targetSubjectsOf data:producesDataProduct .
+
+shape:registersSubjectPropertyShape a sh:NodeShape ;
+    rdfs:label "Registers Subject property shape"@en ;
+    rdfs:comment "Checks values of data:registersSubject. Registered subject."@en ;
+    sh:property [ sh:class data:SchemaSubject ;
+            sh:path data:registersSubject ] ;
+    sh:targetSubjectsOf data:registersSubject .
+
+shape:representsEntityPropertyShape a sh:NodeShape ;
+    rdfs:label "Represents Entity property shape"@en ;
+    rdfs:comment "Checks values of data:representsEntity. Physical representation of entity."@en ;
+    sh:property [ sh:class data:Entity ;
+            sh:path data:representsEntity ] ;
+    sh:targetSubjectsOf data:representsEntity .
+
+shape:rowLevelSecurityPolicyPropertyShape a sh:NodeShape ;
+    rdfs:label "Row Level Security Policy property shape"@en ;
+    rdfs:comment "Checks values of data:rowLevelSecurityPolicy. Row-level security policy."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/auth#Policy> ;
+            sh:path data:rowLevelSecurityPolicy ] ;
+    sh:targetSubjectsOf data:rowLevelSecurityPolicy .
+
+shape:sourceEntityPropertyShape a sh:NodeShape ;
+    rdfs:label "Source Entity property shape"@en ;
+    rdfs:comment "Checks values of data:sourceEntity. Source entity."@en ;
+    sh:property [ sh:class data:Entity ;
+            sh:path data:sourceEntity ] ;
+    sh:targetSubjectsOf data:sourceEntity .
+
+shape:subjectCompatibilityPropertyShape a sh:NodeShape ;
+    rdfs:label "Subject Compatibility property shape"@en ;
+    rdfs:comment "Checks values of data:subjectCompatibility. Compatibility mode."@en ;
+    sh:property [ sh:class data:CompatibilityMode ;
+            sh:path data:subjectCompatibility ] ;
+    sh:targetSubjectsOf data:subjectCompatibility .
+
+shape:subjectSchemaPropertyShape a sh:NodeShape ;
+    rdfs:label "Subject Schema property shape"@en ;
+    rdfs:comment "Checks values of data:subjectSchema. Schema under subject."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/contract#Schema> ;
+            sh:path data:subjectSchema ] ;
+    sh:targetSubjectsOf data:subjectSchema .
+
+shape:targetEntityPropertyShape a sh:NodeShape ;
+    rdfs:label "Target Entity property shape"@en ;
+    rdfs:comment "Checks values of data:targetEntity. Target entity."@en ;
+    sh:property [ sh:class data:Entity ;
+            sh:path data:targetEntity ] ;
+    sh:targetSubjectsOf data:targetEntity .
+
+shape:toStatePropertyShape a sh:NodeShape ;
+    rdfs:label "To State property shape"@en ;
+    rdfs:comment "Checks values of data:toState. Destination state."@en ;
+    sh:property [ sh:class data:State ;
+            sh:path data:toState ] ;
+    sh:targetSubjectsOf data:toState .
+
+shape:transactionTimePropertyShape a sh:NodeShape ;
+    rdfs:label "Transaction Time property shape"@en ;
+    rdfs:comment "Checks values of data:transactionTime. Time when the fact was recorded in the system."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/time#Interval> ;
+            sh:path data:transactionTime ] ;
+    sh:targetSubjectsOf data:transactionTime .
+
+shape:transitionEmitsEventPropertyShape a sh:NodeShape ;
+    rdfs:label "Transition Emits Event property shape"@en ;
+    rdfs:comment "Checks values of data:transitionEmitsEvent. Emitted event."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/event#EventType> ;
+            sh:path data:transitionEmitsEvent ] ;
+    sh:targetSubjectsOf data:transitionEmitsEvent .
+
+shape:transitionPreconditionPropertyShape a sh:NodeShape ;
+    rdfs:label "Transition Precondition property shape"@en ;
+    rdfs:comment "Checks values of data:transitionPrecondition. Precondition."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#Constraint> ;
+            sh:path data:transitionPrecondition ] ;
+    sh:targetSubjectsOf data:transitionPrecondition .
+
+shape:transitionRequiredPermissionPropertyShape a sh:NodeShape ;
+    rdfs:label "Transition Required Permission property shape"@en ;
+    rdfs:comment "Checks values of data:transitionRequiredPermission. Required permission."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/auth#Permission> ;
+            sh:path data:transitionRequiredPermission ] ;
+    sh:targetSubjectsOf data:transitionRequiredPermission .
+
+shape:usesCDCPropertyShape a sh:NodeShape ;
+    rdfs:label "Uses CDC property shape"@en ;
+    rdfs:comment "Checks values of data:usesCDC. Change capture stream."@en ;
+    sh:property [ sh:class data:CDCStream ;
+            sh:path data:usesCDC ] ;
+    sh:targetSubjectsOf data:usesCDC .
+
+shape:validTimePropertyShape a sh:NodeShape ;
+    rdfs:label "Valid Time property shape"@en ;
+    rdfs:comment "Checks values of data:validTime. Time period when a fact is true in the business."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/time#Interval> ;
+            sh:path data:validTime ] ;
+    sh:targetSubjectsOf data:validTime .
+
+shape:versionColumnPropertyShape a sh:NodeShape ;
+    rdfs:label "Version Column property shape"@en ;
+    rdfs:comment "Checks values of data:versionColumn. Optimistic concurrency column."@en ;
+    sh:property [ sh:class data:Column ;
+            sh:path data:versionColumn ] ;
+    sh:targetSubjectsOf data:versionColumn .
+

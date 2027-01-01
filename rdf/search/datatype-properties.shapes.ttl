@@ -1,0 +1,20 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix search: <https://schema.example.org/se/search#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/search#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:indexTypePropertyShape a sh:NodeShape ;
+    rdfs:label "Index Type property shape"@en ;
+    rdfs:comment "Checks values of search:indexType. Keyword, vector, or hybrid."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path search:indexType ] ;
+    sh:targetSubjectsOf search:indexType .
+
+shape:relevanceScorePropertyShape a sh:NodeShape ;
+    rdfs:label "Relevance Score property shape"@en ;
+    rdfs:comment "Checks values of search:relevanceScore. Score."@en ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:path search:relevanceScore ] ;
+    sh:targetSubjectsOf search:relevanceScore .
+

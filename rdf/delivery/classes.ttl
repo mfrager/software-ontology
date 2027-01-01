@@ -1,0 +1,88 @@
+@prefix delivery: <https://schema.example.org/se/delivery#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+delivery:Backlog a owl:Class ;
+    rdfs:label "Backlog"@en ;
+    rdfs:comment "Ordered list of planned work."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/delivery> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+delivery:Burndown a owl:Class ;
+    rdfs:label "Burndown"@en ;
+    rdfs:comment "Chart of remaining work over time."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/delivery> ;
+    rdfs:subClassOf <https://schema.example.org/se/bi#Visualization> .
+
+delivery:Capacity a owl:Class ;
+    rdfs:label "Capacity"@en ;
+    rdfs:comment "Available effort in a period."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/delivery> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+delivery:DeliveryBoard a owl:Class ;
+    rdfs:label "Delivery Board"@en ;
+    rdfs:comment "Board that shows work flow."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/delivery> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+delivery:DependencyLink a owl:Class ;
+    rdfs:label "Dependency Link"@en ;
+    rdfs:comment "Dependency between work items."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/delivery> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Dependency> .
+
+delivery:Epic a owl:Class ;
+    rdfs:label "Epic"@en ;
+    rdfs:comment "Large body of work that contains stories."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/delivery> ;
+    rdfs:subClassOf delivery:WorkItem .
+
+delivery:Estimate a owl:Class ;
+    rdfs:label "Estimate"@en ;
+    rdfs:comment "Size or effort estimate."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/delivery> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+delivery:Milestone a owl:Class ;
+    rdfs:label "Milestone"@en ;
+    rdfs:comment "Significant delivery point."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/delivery> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+delivery:Project a owl:Class ;
+    rdfs:label "Project"@en ;
+    rdfs:comment "Collection of work with a goal and boundary."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/delivery> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+delivery:Sprint a owl:Class ;
+    rdfs:label "Sprint"@en ;
+    rdfs:comment "Fixed time box for work."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/delivery> ;
+    rdfs:subClassOf <https://schema.example.org/se/time#Interval> .
+
+delivery:Story a owl:Class ;
+    rdfs:label "Story"@en ;
+    rdfs:comment "User-valued unit of work."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/delivery> ;
+    rdfs:subClassOf delivery:WorkItem .
+
+delivery:Task a owl:Class ;
+    rdfs:label "Task"@en ;
+    rdfs:comment "Technical unit of work."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/delivery> ;
+    rdfs:subClassOf delivery:WorkItem .
+
+delivery:Team a owl:Class ;
+    rdfs:label "Team"@en ;
+    rdfs:comment "Group that performs work."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/delivery> ;
+    rdfs:subClassOf <https://schema.example.org/se/domain#BusinessActor> .
+
+delivery:WorkItem a owl:Class ;
+    rdfs:label "Work Item"@en ;
+    rdfs:comment "Any tracked unit of work."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/delivery> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+

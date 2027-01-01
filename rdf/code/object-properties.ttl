@@ -1,0 +1,159 @@
+@prefix code: <https://schema.example.org/se/code#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+code:calls a owl:ObjectProperty ;
+    rdfs:label "Calls"@en ;
+    rdfs:comment "Calls."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first code:Function ;
+            rdf:rest ( code:Method ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/code> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first code:Function ;
+            rdf:rest ( code:Method ) ] .
+
+code:containsSymbol a owl:ObjectProperty ;
+    rdfs:label "Contains Symbol"@en ;
+    rdfs:comment "Contains symbol."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first code:SourceFile ;
+            rdf:rest ( code:Package code:Class ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/code> ;
+    rdfs:range code:Symbol .
+
+code:declares a owl:ObjectProperty ;
+    rdfs:label "Declares"@en ;
+    rdfs:comment "Declares symbol."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first code:SourceFile ;
+            rdf:rest ( code:Package code:Class ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/code> ;
+    rdfs:range code:Symbol .
+
+code:exports a owl:ObjectProperty ;
+    rdfs:label "Exports"@en ;
+    rdfs:comment "Exports."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first code:SourceFile ;
+            rdf:rest ( code:Module ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/code> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first code:Export ;
+            rdf:rest ( code:Symbol ) ] .
+
+code:generatedFrom a owl:ObjectProperty ;
+    rdfs:label "Generated From"@en ;
+    rdfs:comment "Origin of generated code."@en ;
+    rdfs:domain code:GeneratedCode ;
+    rdfs:isDefinedBy <https://schema.example.org/se/code> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first code:CodeTemplate ;
+            rdf:rest ( <https://schema.example.org/se/core#Template> <https://schema.example.org/se/core#KnowledgeObject> ) ] .
+
+code:implementsInterface a owl:ObjectProperty ;
+    rdfs:label "Implements Interface"@en ;
+    rdfs:comment "Implements."@en ;
+    rdfs:domain code:Class ;
+    rdfs:isDefinedBy <https://schema.example.org/se/code> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first code:Interface ;
+            rdf:rest ( <https://schema.example.org/se/core#Interface> ) ] .
+
+code:imports a owl:ObjectProperty ;
+    rdfs:label "Imports"@en ;
+    rdfs:comment "Imports."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first code:SourceFile ;
+            rdf:rest ( code:Module ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/code> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first code:Import ;
+            rdf:rest ( code:Namespace code:Symbol ) ] .
+
+code:inheritsFrom a owl:ObjectProperty ;
+    rdfs:label "Inherits From"@en ;
+    rdfs:comment "Inheritance."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first code:Class ;
+            rdf:rest ( code:Type ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/code> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first code:Class ;
+            rdf:rest ( code:Type ) ] .
+
+code:instantiates a owl:ObjectProperty ;
+    rdfs:label "Instantiates"@en ;
+    rdfs:comment "Instantiates."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first code:Class ;
+            rdf:rest ( code:Function ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/code> ;
+    rdfs:range code:Class .
+
+code:language a owl:ObjectProperty ;
+    rdfs:label "Language"@en ;
+    rdfs:comment "Language."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first code:SourceFile ;
+            rdf:rest ( code:Symbol ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/code> ;
+    rdfs:range <https://schema.example.org/se/technology#ProgrammingLanguage> .
+
+code:overrides a owl:ObjectProperty ;
+    rdfs:label "Overrides"@en ;
+    rdfs:comment "Overrides."@en ;
+    rdfs:domain code:Method ;
+    rdfs:isDefinedBy <https://schema.example.org/se/code> ;
+    rdfs:range code:Method .
+
+code:protectedBy a owl:ObjectProperty ;
+    rdfs:label "Protected By"@en ;
+    rdfs:comment "Policy protecting code path."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first code:Symbol ;
+            rdf:rest ( <https://schema.example.org/se/core#Artifact> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/code> ;
+    rdfs:range <https://schema.example.org/se/auth#Policy> .
+
+code:readsFrom a owl:ObjectProperty ;
+    rdfs:label "Reads From"@en ;
+    rdfs:comment "Data read."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first code:Symbol ;
+            rdf:rest ( <https://schema.example.org/se/core#Artifact> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/code> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/data#Table> ;
+            rdf:rest ( <https://schema.example.org/se/data#Entity> ) ] .
+
+code:referencesSymbol a owl:ObjectProperty ;
+    rdfs:label "References Symbol"@en ;
+    rdfs:comment "References code symbol."@en ;
+    rdfs:domain <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/code> ;
+    rdfs:range code:Symbol .
+
+code:testedBy a owl:ObjectProperty ;
+    rdfs:label "Tested By"@en ;
+    rdfs:comment "Tests covering code."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first code:Symbol ;
+            rdf:rest ( <https://schema.example.org/se/core#Artifact> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/code> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/test#TestSuite> ;
+            rdf:rest ( <https://schema.example.org/se/test#TestCase> ) ] .
+
+code:writesTo a owl:ObjectProperty ;
+    rdfs:label "Writes To"@en ;
+    rdfs:comment "Data written."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first code:Symbol ;
+            rdf:rest ( <https://schema.example.org/se/core#Artifact> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/code> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/data#Table> ;
+            rdf:rest ( <https://schema.example.org/se/data#Entity> ) ] .
+

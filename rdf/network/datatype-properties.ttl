@@ -1,0 +1,61 @@
+@prefix network: <https://schema.example.org/se/network#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+network:cidrNotation a owl:DatatypeProperty ;
+    rdfs:label "Cidr Notation"@en ;
+    rdfs:comment "CIDR notation."@en ;
+    rdfs:domain network:CIDRBlock ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:range xsd:string .
+
+network:dnsName a owl:DatatypeProperty ;
+    rdfs:label "Dns Name"@en ;
+    rdfs:comment "Record name."@en ;
+    rdfs:domain network:DNSRecord ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:range xsd:string .
+
+network:dnsRecordType a owl:DatatypeProperty ;
+    rdfs:label "Dns Record Type"@en ;
+    rdfs:comment "Record type."@en ;
+    rdfs:domain network:DNSRecord ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:range xsd:string .
+
+network:dnsValue a owl:DatatypeProperty ;
+    rdfs:label "Dns Value"@en ;
+    rdfs:comment "Record value."@en ;
+    rdfs:domain network:DNSRecord ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:range xsd:string .
+
+network:firewallAction a owl:DatatypeProperty ;
+    rdfs:label "Firewall Action"@en ;
+    rdfs:comment "Allow or deny."@en ;
+    rdfs:domain network:FirewallRule ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:range xsd:string .
+
+network:ipAddressValue a owl:DatatypeProperty ;
+    rdfs:label "Ip Address Value"@en ;
+    rdfs:comment "Address literal."@en ;
+    rdfs:domain network:IPAddress ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:range xsd:string .
+
+network:latencyValue a owl:DatatypeProperty ;
+    rdfs:label "Latency Value"@en ;
+    rdfs:comment "Latency value."@en ;
+    rdfs:domain network:LatencySpecification ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:range xsd:duration .
+
+network:portNumber a owl:DatatypeProperty ;
+    rdfs:label "Port Number"@en ;
+    rdfs:comment "Port number."@en ;
+    rdfs:domain network:Port ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:range xsd:integer .
+

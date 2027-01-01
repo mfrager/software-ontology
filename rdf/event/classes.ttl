@@ -1,0 +1,317 @@
+@prefix event: <https://schema.example.org/se/event#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+event:ActivityRecord a owl:Class ;
+    rdfs:label "Activity Record"@en ;
+    rdfs:comment "Actual recorded activity."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+event:ActivityType a owl:Class ;
+    rdfs:label "Activity Type"@en ;
+    rdfs:comment "Category of business activity."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+event:AssigneeRule a owl:Class ;
+    rdfs:label "Assignee Rule"@en ;
+    rdfs:comment "Rule for assigning a human task."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Specification> .
+
+event:DeadLetterQueue a owl:Class ;
+    rdfs:label "Dead Letter Queue"@en ;
+    rdfs:comment "Store for failed messages."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+event:DeliveryChannel a owl:Class ;
+    rdfs:label "Delivery Channel"@en ;
+    rdfs:comment "Email, in-app, SMS, push, or webhook."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+event:DeliverySemantics a owl:Class ;
+    rdfs:label "Delivery Semantics"@en ;
+    rdfs:comment "At-most-once, at-least-once, exactly-once intent."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:subClassOf skos:Concept .
+
+event:EscalationPolicy a owl:Class ;
+    rdfs:label "Escalation Policy"@en ;
+    rdfs:comment "Policy for overdue tasks."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:subClassOf <https://schema.example.org/se/runtime#EscalationPolicy> .
+
+event:Event a owl:Class ;
+    rdfs:label "Event"@en ;
+    rdfs:comment "Occurrence of something that happened."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+event:EventBroker a owl:Class ;
+    rdfs:label "Event Broker"@en ;
+    rdfs:comment "Event routing infrastructure."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+event:EventCatalogEntry a owl:Class ;
+    rdfs:label "Event Catalog Entry"@en ;
+    rdfs:comment "Catalog entry for an event type."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+event:EventChannel a owl:Class ;
+    rdfs:label "Event Channel"@en ;
+    rdfs:comment "Channel for events."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+event:EventConsumer a owl:Class ;
+    rdfs:label "Event Consumer"@en ;
+    rdfs:comment "System consuming events."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+event:EventEnvelope a owl:Class ;
+    rdfs:label "Event Envelope"@en ;
+    rdfs:comment "Wrapper for event delivery."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:subClassOf <https://schema.example.org/se/contract#DataContract> .
+
+event:EventHandler a owl:Class ;
+    rdfs:label "Event Handler"@en ;
+    rdfs:comment "Handler for an event."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+event:EventProducer a owl:Class ;
+    rdfs:label "Event Producer"@en ;
+    rdfs:comment "System producing events."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+event:EventProjection a owl:Class ;
+    rdfs:label "Event Projection"@en ;
+    rdfs:comment "Event-driven read model."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:subClassOf event:Projection .
+
+event:EventSchema a owl:Class ;
+    rdfs:label "Event Schema"@en ;
+    rdfs:comment "Event payload structure."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:subClassOf <https://schema.example.org/se/contract#Schema> .
+
+event:EventSnapshot a owl:Class ;
+    rdfs:label "Event Snapshot"@en ;
+    rdfs:comment "Point-in-time state derived from an event stream."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+event:EventStore a owl:Class ;
+    rdfs:label "Event Store"@en ;
+    rdfs:comment "Durable event log."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+event:EventSubscription a owl:Class ;
+    rdfs:label "Event Subscription"@en ;
+    rdfs:comment "Event-specific subscription."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:subClassOf event:Subscription .
+
+event:EventType a owl:Class ;
+    rdfs:label "Event Type"@en ;
+    rdfs:comment "Category of event."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+event:IdempotencyRule a owl:Class ;
+    rdfs:label "Idempotency Rule"@en ;
+    rdfs:comment "Duplicate-suppression rule."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+event:Notification a owl:Class ;
+    rdfs:label "Notification"@en ;
+    rdfs:comment "Delivered information to a recipient."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+event:NotificationRule a owl:Class ;
+    rdfs:label "Notification Rule"@en ;
+    rdfs:comment "Notification policy."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Specification> .
+
+event:OrderingRule a owl:Class ;
+    rdfs:label "Ordering Rule"@en ;
+    rdfs:comment "Ordering guarantee."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+event:ProcessManager a owl:Class ;
+    rdfs:label "Process Manager"@en ;
+    rdfs:comment "Coordinator that reacts to events and drives a long-running process."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+event:RetryPolicy a owl:Class ;
+    rdfs:label "Retry Policy"@en ;
+    rdfs:comment "Retry behavior."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+event:SchemaUpcastRule a owl:Class ;
+    rdfs:label "Schema Upcast Rule"@en ;
+    rdfs:comment "Rule that transforms an old event schema to a newer one."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Specification> .
+
+event:UIEventSubscription a owl:Class ;
+    rdfs:label "UIEvent Subscription"@en ;
+    rdfs:comment "UI subscription for live presentation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:subClassOf event:Subscription .
+
+event:Workflow a owl:Class ;
+    rdfs:label "Workflow"@en ;
+    rdfs:comment "Executable workflow."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+event:WorkflowAction a owl:Class ;
+    rdfs:label "Workflow Action"@en ;
+    rdfs:comment "Action executed by a step."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+event:WorkflowApproval a owl:Class ;
+    rdfs:label "Workflow Approval"@en ;
+    rdfs:comment "Task that requests approval."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:subClassOf event:HumanTask .
+
+event:WorkflowBranch a owl:Class ;
+    rdfs:label "Workflow Branch"@en ;
+    rdfs:comment "Conditional branch."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:subClassOf event:WorkflowStep .
+
+event:WorkflowCompensation a owl:Class ;
+    rdfs:label "Workflow Compensation"@en ;
+    rdfs:comment "Workflow compensation step."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:subClassOf event:CompensationAction .
+
+event:WorkflowCondition a owl:Class ;
+    rdfs:label "Workflow Condition"@en ;
+    rdfs:comment "Branch or guard condition."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+event:WorkflowDefinition a owl:Class ;
+    rdfs:label "Workflow Definition"@en ;
+    rdfs:comment "Workflow structure."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Specification> .
+
+event:WorkflowEscalation a owl:Class ;
+    rdfs:label "Workflow Escalation"@en ;
+    rdfs:comment "Step that escalates an overdue or blocked task."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:subClassOf event:WorkflowStep .
+
+event:WorkflowFailure a owl:Class ;
+    rdfs:label "Workflow Failure"@en ;
+    rdfs:comment "Failure outcome."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+event:WorkflowInstance a owl:Class ;
+    rdfs:label "Workflow Instance"@en ;
+    rdfs:comment "Running workflow instance."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Implementation> .
+
+event:WorkflowJoin a owl:Class ;
+    rdfs:label "Workflow Join"@en ;
+    rdfs:comment "Join point for parallel paths."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:subClassOf event:WorkflowStep .
+
+event:WorkflowLoop a owl:Class ;
+    rdfs:label "Workflow Loop"@en ;
+    rdfs:comment "Loop construct."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:subClassOf event:WorkflowStep .
+
+event:WorkflowParallelBlock a owl:Class ;
+    rdfs:label "Workflow Parallel Block"@en ;
+    rdfs:comment "Parallel execution block."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:subClassOf event:WorkflowStep .
+
+event:WorkflowResult a owl:Class ;
+    rdfs:label "Workflow Result"@en ;
+    rdfs:comment "Output of a workflow run."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+event:WorkflowTimer a owl:Class ;
+    rdfs:label "Workflow Timer"@en ;
+    rdfs:comment "Scheduled or delayed step."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:subClassOf event:WorkflowStep .
+
+event:WorkflowTrigger a owl:Class ;
+    rdfs:label "Workflow Trigger"@en ;
+    rdfs:comment "Trigger that starts a workflow."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+event:WorkflowVariable a owl:Class ;
+    rdfs:label "Workflow Variable"@en ;
+    rdfs:comment "Workflow data variable."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Parameter> .
+
+event:WorkflowWait a owl:Class ;
+    rdfs:label "Workflow Wait"@en ;
+    rdfs:comment "Wait state."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:subClassOf event:WorkflowStep .
+
+event:CompensationAction a owl:Class ;
+    rdfs:label "Compensation Action"@en ;
+    rdfs:comment "Action that reverses a prior effect."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+event:HumanTask a owl:Class ;
+    rdfs:label "Human Task"@en ;
+    rdfs:comment "Task assigned to a person or role."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:subClassOf event:WorkflowStep .
+
+event:Projection a owl:Class ;
+    rdfs:label "Projection"@en ;
+    rdfs:comment "Derived event-driven data representation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+event:Subscription a owl:Class ;
+    rdfs:label "Subscription"@en ;
+    rdfs:comment "Subscription specification."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+event:WorkflowStep a owl:Class ;
+    rdfs:label "Workflow Step"@en ;
+    rdfs:comment "Node in a workflow graph."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/event> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+

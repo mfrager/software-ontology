@@ -1,0 +1,163 @@
+@prefix interaction: <https://schema.example.org/se/interaction#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+interaction:hasAction a owl:ObjectProperty ;
+    rdfs:label "Has Action"@en ;
+    rdfs:comment "Action."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first interaction:Transition ;
+            rdf:rest ( interaction:ActionSequence ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first interaction:ActionSequence ;
+            rdf:rest ( interaction:UserAction <https://schema.example.org/se/core#KnowledgeObject> ) ] .
+
+interaction:hasAnimation a owl:ObjectProperty ;
+    rdfs:label "Has Animation"@en ;
+    rdfs:comment "Animation."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first interaction:Transition ;
+            rdf:rest ( interaction:Feedback ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> ;
+    rdfs:range interaction:Animation .
+
+interaction:hasErrorBehavior a owl:ObjectProperty ;
+    rdfs:label "Has Error Behavior"@en ;
+    rdfs:comment "Error behavior."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first interaction:Transition ;
+            rdf:rest ( interaction:InteractionPattern ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> ;
+    rdfs:range interaction:ErrorRecovery .
+
+interaction:hasFeedback a owl:ObjectProperty ;
+    rdfs:label "Has Feedback"@en ;
+    rdfs:comment "Feedback."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first interaction:Transition ;
+            rdf:rest ( interaction:State ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> ;
+    rdfs:range interaction:Feedback .
+
+interaction:hasFocusTransition a owl:ObjectProperty ;
+    rdfs:label "Has Focus Transition"@en ;
+    rdfs:comment "Focus change."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first interaction:InteractionPattern ;
+            rdf:rest ( interaction:Transition ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> ;
+    rdfs:range interaction:FocusTransition .
+
+interaction:hasGuard a owl:ObjectProperty ;
+    rdfs:label "Has Guard"@en ;
+    rdfs:comment "Guard condition."@en ;
+    rdfs:domain interaction:Transition ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> ;
+    rdfs:range interaction:Guard .
+
+interaction:hasInitialState a owl:ObjectProperty ;
+    rdfs:label "Has Initial State"@en ;
+    rdfs:comment "Initial state."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first interaction:InteractionPattern ;
+            rdf:rest ( interaction:StateMachine ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> ;
+    rdfs:range interaction:State .
+
+interaction:hasKeyboardBinding a owl:ObjectProperty ;
+    rdfs:label "Has Keyboard Binding"@en ;
+    rdfs:comment "Keyboard binding."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first interaction:InteractionPattern ;
+            rdf:rest ( <https://schema.example.org/se/ui#Component> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> ;
+    rdfs:range interaction:KeyboardBinding .
+
+interaction:hasPrecondition a owl:ObjectProperty ;
+    rdfs:label "Has Precondition"@en ;
+    rdfs:comment "Precondition."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first interaction:Transition ;
+            rdf:rest ( interaction:InteractionPattern ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> ;
+    rdfs:range <https://schema.example.org/se/core#Constraint> .
+
+interaction:hasSideEffect a owl:ObjectProperty ;
+    rdfs:label "Has Side Effect"@en ;
+    rdfs:comment "Side effect."@en ;
+    rdfs:domain interaction:Transition ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> ;
+    rdfs:range interaction:SideEffect .
+
+interaction:hasState a owl:ObjectProperty ;
+    rdfs:label "Has State"@en ;
+    rdfs:comment "State membership."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first interaction:InteractionPattern ;
+            rdf:rest ( interaction:StateMachine ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> ;
+    rdfs:range interaction:State .
+
+interaction:hasTransition a owl:ObjectProperty ;
+    rdfs:label "Has Transition"@en ;
+    rdfs:comment "Transition membership."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first interaction:InteractionPattern ;
+            rdf:rest ( interaction:StateMachine ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> ;
+    rdfs:range interaction:Transition .
+
+interaction:hasTrigger a owl:ObjectProperty ;
+    rdfs:label "Has Trigger"@en ;
+    rdfs:comment "Trigger."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first interaction:Transition ;
+            rdf:rest ( interaction:InteractionPattern ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first interaction:Trigger ;
+            rdf:rest ( interaction:UserAction ) ] .
+
+interaction:hasUndoBehavior a owl:ObjectProperty ;
+    rdfs:label "Has Undo Behavior"@en ;
+    rdfs:comment "Undo behavior."@en ;
+    rdfs:domain interaction:InteractionPattern ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> ;
+    rdfs:range interaction:UndoOperation .
+
+interaction:hasVisualTreatment a owl:ObjectProperty ;
+    rdfs:label "Has Visual Treatment"@en ;
+    rdfs:comment "Visual treatment."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first interaction:State ;
+            rdf:rest ( <https://schema.example.org/se/design#VisualState> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/design#ComponentStyle> ;
+            rdf:rest ( <https://schema.example.org/se/design#DesignToken> ) ] .
+
+interaction:sourceState a owl:ObjectProperty ;
+    rdfs:label "Source State"@en ;
+    rdfs:comment "Source state."@en ;
+    rdfs:domain interaction:Transition ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> ;
+    rdfs:range interaction:State .
+
+interaction:targetState a owl:ObjectProperty ;
+    rdfs:label "Target State"@en ;
+    rdfs:comment "Destination state."@en ;
+    rdfs:domain interaction:Transition ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> ;
+    rdfs:range interaction:State .
+
+interaction:usesOptimisticOperation a owl:ObjectProperty ;
+    rdfs:label "Uses Optimistic Operation"@en ;
+    rdfs:comment "Optimistic behavior."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first interaction:Transition ;
+            rdf:rest ( interaction:InteractionPattern ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/interaction> ;
+    rdfs:range interaction:OptimisticOperation .
+

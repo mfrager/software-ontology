@@ -1,0 +1,149 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/time#> .
+@prefix time1: <https://schema.example.org/se/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:BusinessCalendarShape a sh:NodeShape ;
+    rdfs:label "Business Calendar class shape"@en ;
+    rdfs:comment "Checks label and description on time:BusinessCalendar instances."@en ;
+    sh:property [ sh:message "Every time:BusinessCalendar instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every time:BusinessCalendar instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass time1:BusinessCalendar .
+
+shape:DurationShape a sh:NodeShape ;
+    rdfs:label "Duration class shape"@en ;
+    rdfs:comment "Checks label and description on time:Duration instances."@en ;
+    sh:property [ sh:message "Every time:Duration instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every time:Duration instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass time1:Duration .
+
+shape:HolidayShape a sh:NodeShape ;
+    rdfs:label "Holiday class shape"@en ;
+    rdfs:comment "Checks label and description on time:Holiday instances."@en ;
+    sh:property [ sh:message "Every time:Holiday instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every time:Holiday instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass time1:Holiday .
+
+shape:InstantShape a sh:NodeShape ;
+    rdfs:label "Instant class shape"@en ;
+    rdfs:comment "Checks label and description on time:Instant instances."@en ;
+    sh:property [ sh:message "Every time:Instant instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every time:Instant instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass time1:Instant .
+
+shape:IntervalShape a sh:NodeShape ;
+    rdfs:label "Interval class shape"@en ;
+    rdfs:comment "Checks label and description on time:Interval instances."@en ;
+    sh:property [ sh:message "Every time:Interval instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every time:Interval instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass time1:Interval .
+
+shape:ProperIntervalShape a sh:NodeShape ;
+    rdfs:label "Proper Interval class shape"@en ;
+    rdfs:comment "Checks label and description on time:ProperInterval instances."@en ;
+    sh:property [ sh:message "Every time:ProperInterval instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every time:ProperInterval instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass time1:ProperInterval .
+
+shape:RecurrenceRuleShape a sh:NodeShape ;
+    rdfs:label "Recurrence Rule class shape"@en ;
+    rdfs:comment "Checks label and description on time:RecurrenceRule instances."@en ;
+    sh:property [ sh:message "Every time:RecurrenceRule instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every time:RecurrenceRule instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass time1:RecurrenceRule .
+
+shape:SLAWindowShape a sh:NodeShape ;
+    rdfs:label "SLAWindow class shape"@en ;
+    rdfs:comment "Checks label and description on time:SLAWindow instances."@en ;
+    sh:property [ sh:message "Every time:SLAWindow instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every time:SLAWindow instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass time1:SLAWindow .
+
+shape:TemporalValidityShape a sh:NodeShape ;
+    rdfs:label "Temporal Validity class shape"@en ;
+    rdfs:comment "Checks label and description on time:TemporalValidity instances."@en ;
+    sh:property [ sh:message "Every time:TemporalValidity instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every time:TemporalValidity instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass time1:TemporalValidity .
+
+shape:TimeZoneRuleShape a sh:NodeShape ;
+    rdfs:label "Time Zone Rule class shape"@en ;
+    rdfs:comment "Checks label and description on time:TimeZoneRule instances."@en ;
+    sh:property [ sh:message "Every time:TimeZoneRule instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every time:TimeZoneRule instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass time1:TimeZoneRule .
+
+shape:WorkingHoursShape a sh:NodeShape ;
+    rdfs:label "Working Hours class shape"@en ;
+    rdfs:comment "Checks label and description on time:WorkingHours instances."@en ;
+    sh:property [ sh:message "Every time:WorkingHours instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every time:WorkingHours instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass time1:WorkingHours .
+

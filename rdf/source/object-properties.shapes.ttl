@@ -1,0 +1,111 @@
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/source#> .
+@prefix source: <https://schema.example.org/se/source#> .
+
+shape:authorityLevelPropertyShape a sh:NodeShape ;
+    rdfs:label "Authority Level property shape"@en ;
+    rdfs:comment "Checks values of source:authorityLevel. Authority category."@en ;
+    sh:property [ sh:class source:SourceAuthority ;
+            sh:path source:authorityLevel ] ;
+    sh:targetSubjectsOf source:authorityLevel .
+
+shape:extractedFromPropertyShape a sh:NodeShape ;
+    rdfs:label "Extracted From property shape"@en ;
+    rdfs:comment "Checks values of source:extractedFrom. Origin of extracted content."@en ;
+    sh:property [ sh:class source:Source ;
+            sh:path source:extractedFrom ] ;
+    sh:targetSubjectsOf source:extractedFrom .
+
+shape:extractionInputPropertyShape a sh:NodeShape ;
+    rdfs:label "Extraction Input property shape"@en ;
+    rdfs:comment "Checks values of source:extractionInput. Extraction input."@en ;
+    sh:property [ sh:class source:Source ;
+            sh:path source:extractionInput ] ;
+    sh:targetSubjectsOf source:extractionInput .
+
+shape:extractionOutputPropertyShape a sh:NodeShape ;
+    rdfs:label "Extraction Output property shape"@en ;
+    rdfs:comment "Checks values of source:extractionOutput. Extraction output."@en ;
+    sh:property [ sh:class source:ExtractionResult ;
+            sh:path source:extractionOutput ] ;
+    sh:targetSubjectsOf source:extractionOutput .
+
+shape:hasBlockPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Block property shape"@en ;
+    rdfs:comment "Checks values of source:hasBlock. Structured block containment."@en ;
+    sh:property [ sh:class source:DocumentBlock ;
+            sh:path source:hasBlock ] ;
+    sh:targetSubjectsOf source:hasBlock .
+
+shape:hasCitationPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Citation property shape"@en ;
+    rdfs:comment "Checks values of source:hasCitation. Attaches citation to a claim or object."@en ;
+    sh:property [ sh:class source:Citation ;
+            sh:path source:hasCitation ] ;
+    sh:targetSubjectsOf source:hasCitation .
+
+shape:hasCodeFragmentPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Code Fragment property shape"@en ;
+    rdfs:comment "Checks values of source:hasCodeFragment. Code fragment containment."@en ;
+    sh:property [ sh:class source:CodeFragment ;
+            sh:path source:hasCodeFragment ] ;
+    sh:targetSubjectsOf source:hasCodeFragment .
+
+shape:hasDiagramPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Diagram property shape"@en ;
+    rdfs:comment "Checks values of source:hasDiagram. Diagram containment."@en ;
+    sh:property [ sh:class source:Diagram ;
+            sh:path source:hasDiagram ] ;
+    sh:targetSubjectsOf source:hasDiagram .
+
+shape:hasParagraphPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Paragraph property shape"@en ;
+    rdfs:comment "Checks values of source:hasParagraph. Paragraph containment."@en ;
+    sh:property [ sh:class source:DocumentParagraph ;
+            sh:path source:hasParagraph ] ;
+    sh:targetSubjectsOf source:hasParagraph .
+
+shape:hasSectionPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Section property shape"@en ;
+    rdfs:comment "Checks values of source:hasSection. Section containment."@en ;
+    sh:property [ sh:class source:DocumentSection ;
+            sh:path source:hasSection ] ;
+    sh:targetSubjectsOf source:hasSection .
+
+shape:hasSnapshotPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Snapshot property shape"@en ;
+    rdfs:comment "Checks values of source:hasSnapshot. Versioned capture."@en ;
+    sh:property [ sh:class source:SourceSnapshot ;
+            sh:path source:hasSnapshot ] ;
+    sh:targetSubjectsOf source:hasSnapshot .
+
+shape:hasTablePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Table property shape"@en ;
+    rdfs:comment "Checks values of source:hasTable. Table containment."@en ;
+    sh:property [ sh:class source:Table ;
+            sh:path source:hasTable ] ;
+    sh:targetSubjectsOf source:hasTable .
+
+shape:publishedByPropertyShape a sh:NodeShape ;
+    rdfs:label "Published By property shape"@en ;
+    rdfs:comment "Checks values of source:publishedBy. Publisher or authoring organization."@en ;
+    sh:property [ sh:class prov:Agent ;
+            sh:path source:publishedBy ] ;
+    sh:targetSubjectsOf source:publishedBy .
+
+shape:referencesSourcePropertyShape a sh:NodeShape ;
+    rdfs:label "References Source property shape"@en ;
+    rdfs:comment "Checks values of source:referencesSource. Cites or links to source."@en ;
+    sh:property [ sh:class source:Source ;
+            sh:path source:referencesSource ] ;
+    sh:targetSubjectsOf source:referencesSource .
+
+shape:reliabilityAssessmentPropertyShape a sh:NodeShape ;
+    rdfs:label "Reliability Assessment property shape"@en ;
+    rdfs:comment "Checks values of source:reliabilityAssessment. Reliability assessment."@en ;
+    sh:property [ sh:class source:SourceReliability ;
+            sh:path source:reliabilityAssessment ] ;
+    sh:targetSubjectsOf source:reliabilityAssessment .
+

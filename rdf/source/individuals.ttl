@@ -1,0 +1,64 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix source: <https://schema.example.org/se/source#> .
+
+source:CommunityDocumentation a owl:NamedIndividual,
+        source:SourceAuthority ;
+    rdfs:label "Community Documentation"@en ;
+    rdfs:comment "Source authority category: Community Documentation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/source> .
+
+source:DiscussionOrForum a owl:NamedIndividual,
+        source:SourceAuthority ;
+    rdfs:label "Discussion Or Forum"@en ;
+    rdfs:comment "Source authority category: Discussion Or Forum."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/source> .
+
+source:InternalEngineeringExperience a owl:NamedIndividual,
+        source:SourceAuthority ;
+    rdfs:label "Internal Engineering Experience"@en ;
+    rdfs:comment "Source authority category: Internal Engineering Experience."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/source> .
+
+source:LLMGeneratedMaterial a owl:NamedIndividual,
+        source:SourceAuthority ;
+    rdfs:label "LLMGenerated Material"@en ;
+    rdfs:comment "Source authority category: LLMGenerated Material."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/source> .
+
+source:MaintainerDocumentation a owl:NamedIndividual,
+        source:SourceAuthority ;
+    rdfs:label "Maintainer Documentation"@en ;
+    rdfs:comment "Source authority category: Maintainer Documentation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/source> .
+
+source:NormativeStandard a owl:NamedIndividual,
+        source:SourceAuthority ;
+    rdfs:label "Normative Standard"@en ;
+    rdfs:comment "Source authority category: Normative Standard."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/source> .
+
+source:OfficialSourceCode a owl:NamedIndividual,
+        source:SourceAuthority ;
+    rdfs:label "Official Source Code"@en ;
+    rdfs:comment "Source authority category: Official Source Code."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/source> .
+
+source:OfficialVendorDocumentation a owl:NamedIndividual,
+        source:SourceAuthority ;
+    rdfs:label "Official Vendor Documentation"@en ;
+    rdfs:comment "Source authority category: Official Vendor Documentation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/source> .
+
+source:PeerReviewedResearch a owl:NamedIndividual,
+        source:SourceAuthority ;
+    rdfs:label "Peer Reviewed Research"@en ;
+    rdfs:comment "Source authority category: Peer Reviewed Research."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/source> .
+
+source:RecognizedTechnicalPublication a owl:NamedIndividual,
+        source:SourceAuthority ;
+    rdfs:label "Recognized Technical Publication"@en ;
+    rdfs:comment "Source authority category: Recognized Technical Publication."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/source> .
+

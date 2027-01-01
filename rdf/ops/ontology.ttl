@@ -1,0 +1,27 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://schema.example.org/se/ops> a owl:Ontology ;
+    rdfs:label "IT operations and service management"@en ;
+    dct:description "Model service catalogs, configuration items, ITIL-style change, problem, and incident records, postmortems, maintenance tasks, runbook execution, teams, shifts, and handovers. Runtime health and telemetry stay in `runtime:`, `observe:`, and `test:`."@en ;
+    dct:title "IT operations and service management"@en ;
+    rdfs:comment "Model service catalogs, configuration items, ITIL-style change, problem, and incident records, postmortems, maintenance tasks, runbook execution, teams, shifts, and handovers. Runtime health and telemetry stay in `runtime:`, `observe:`, and `test:`."@en ;
+    owl:imports <https://schema.example.org/se/architecture>,
+        <https://schema.example.org/se/auth>,
+        <https://schema.example.org/se/bi>,
+        <https://schema.example.org/se/core>,
+        <https://schema.example.org/se/delivery>,
+        <https://schema.example.org/se/deploy>,
+        <https://schema.example.org/se/devops>,
+        <https://schema.example.org/se/documentation>,
+        <https://schema.example.org/se/domain>,
+        <https://schema.example.org/se/hardware>,
+        <https://schema.example.org/se/observe>,
+        <https://schema.example.org/se/runtime>,
+        <https://schema.example.org/se/security>,
+        <https://schema.example.org/se/support>,
+        <https://schema.example.org/se/time> ;
+    owl:versionIRI <https://schema.example.org/se/ops/1.0.0> ;
+    owl:versionInfo "1.0.0" .
+

@@ -1,0 +1,17 @@
+@prefix architecture: <https://schema.example.org/se/architecture#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/architecture#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:ArchitecturePatternIndividualShape a sh:NodeShape ;
+    rdfs:label "Architecture Pattern individual shape"@en ;
+    rdfs:comment "Checks label and description on architecture:ArchitecturePattern individuals."@en ;
+    sh:property [ sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass architecture:ArchitecturePattern .
+

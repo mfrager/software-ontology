@@ -1,0 +1,334 @@
+@prefix devops: <https://schema.example.org/se/devops#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+devops:changeTargets a owl:ObjectProperty ;
+    rdfs:label "Change Targets"@en ;
+    rdfs:comment "Change target."@en ;
+    rdfs:domain devops:ChangeRequest ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/core#Artifact> ;
+            rdf:rest ( <https://schema.example.org/se/deploy#Environment> devops:IaCStack ) ] .
+
+devops:checksOutSource a owl:ObjectProperty ;
+    rdfs:label "Checks Out Source"@en ;
+    rdfs:comment "Source checkout."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first devops:PipelineRun ;
+            rdf:rest ( devops:Build ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first devops:SourceCheckout ;
+            rdf:rest ( <https://schema.example.org/se/code#Repository> ) ] .
+
+devops:containsRelease a owl:ObjectProperty ;
+    rdfs:label "Contains Release"@en ;
+    rdfs:comment "Released artifact."@en ;
+    rdfs:domain devops:ReleaseTrain ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/deploy#Release> ;
+            rdf:rest ( devops:BuildArtifact ) ] .
+
+devops:detectedDrift a owl:ObjectProperty ;
+    rdfs:label "Detected Drift"@en ;
+    rdfs:comment "Drift finding."@en ;
+    rdfs:domain devops:DriftDetection ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:range devops:DriftFinding .
+
+devops:driftResource a owl:ObjectProperty ;
+    rdfs:label "Drift Resource"@en ;
+    rdfs:comment "Drifted resource."@en ;
+    rdfs:domain devops:DriftFinding ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/deploy#InfrastructureResource> ;
+            rdf:rest ( <https://schema.example.org/se/core#Artifact> ) ] .
+
+devops:fromEnvironment a owl:ObjectProperty ;
+    rdfs:label "From Environment"@en ;
+    rdfs:comment "Source environment."@en ;
+    rdfs:domain devops:EnvironmentPromotion ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:range <https://schema.example.org/se/deploy#Environment> .
+
+devops:gateCondition a owl:ObjectProperty ;
+    rdfs:label "Gate Condition"@en ;
+    rdfs:comment "Gate condition."@en ;
+    rdfs:domain devops:QualityGate ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/core#Constraint> ;
+            rdf:rest ( <https://schema.example.org/se/test#TestSuite> ) ] .
+
+devops:hasChangeRequest a owl:ObjectProperty ;
+    rdfs:label "Has Change Request"@en ;
+    rdfs:comment "Change request."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/core#Artifact> ;
+            rdf:rest ( <https://schema.example.org/se/delivery#WorkItem> <https://schema.example.org/se/governance#ChangeProposal> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:range devops:ChangeRequest .
+
+devops:hasCommitStatus a owl:ObjectProperty ;
+    rdfs:label "Has Commit Status"@en ;
+    rdfs:comment "Commit status."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/code#Commit> ;
+            rdf:rest ( <https://schema.example.org/se/code#PullRequest> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:range devops:CommitStatus .
+
+devops:hasDeploymentStage a owl:ObjectProperty ;
+    rdfs:label "Has Deployment Stage"@en ;
+    rdfs:comment "Deployment stage."@en ;
+    rdfs:domain devops:Pipeline ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:range devops:DeploymentStage .
+
+devops:hasDriftDetection a owl:ObjectProperty ;
+    rdfs:label "Has Drift Detection"@en ;
+    rdfs:comment "Drift check."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first devops:IaCStack ;
+            rdf:rest ( <https://schema.example.org/se/deploy#Environment> <https://schema.example.org/se/runtime#RuntimeService> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:range devops:DriftDetection .
+
+devops:hasIaCPlan a owl:ObjectProperty ;
+    rdfs:label "Has Ia CPlan"@en ;
+    rdfs:comment "IaC plan."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first devops:IaCStack ;
+            rdf:rest ( devops:PipelineRun ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:range devops:IaCPlan .
+
+devops:hasIaCState a owl:ObjectProperty ;
+    rdfs:label "Has Ia CState"@en ;
+    rdfs:comment "IaC state."@en ;
+    rdfs:domain devops:IaCStack ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:range devops:IaCState .
+
+devops:hasJob a owl:ObjectProperty ;
+    rdfs:label "Has Job"@en ;
+    rdfs:comment "Stage job."@en ;
+    rdfs:domain devops:PipelineStage ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:range devops:PipelineJob .
+
+devops:hasPipelinePolicy a owl:ObjectProperty ;
+    rdfs:label "Has Pipeline Policy"@en ;
+    rdfs:comment "Pipeline policy."@en ;
+    rdfs:domain devops:Pipeline ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:range devops:PipelinePolicy .
+
+devops:hasQualityGate a owl:ObjectProperty ;
+    rdfs:label "Has Quality Gate"@en ;
+    rdfs:comment "Quality gate."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first devops:Pipeline ;
+            rdf:rest ( devops:PipelineStage ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:range devops:QualityGate .
+
+devops:hasReleaseTrain a owl:ObjectProperty ;
+    rdfs:label "Has Release Train"@en ;
+    rdfs:comment "Release train."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/delivery#Project> ;
+            rdf:rest ( <https://schema.example.org/se/governance#Library> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:range devops:ReleaseTrain .
+
+devops:hasRollbackAction a owl:ObjectProperty ;
+    rdfs:label "Has Rollback Action"@en ;
+    rdfs:comment "Rollback action."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first devops:ChangeRequest ;
+            rdf:rest ( <https://schema.example.org/se/deploy#Deployment> <https://schema.example.org/se/deploy#Release> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:range devops:RollbackAction .
+
+devops:hasStage a owl:ObjectProperty ;
+    rdfs:label "Has Stage"@en ;
+    rdfs:comment "Pipeline stage."@en ;
+    rdfs:domain devops:Pipeline ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:range devops:PipelineStage .
+
+devops:hasStep a owl:ObjectProperty ;
+    rdfs:label "Has Step"@en ;
+    rdfs:comment "Job step."@en ;
+    rdfs:domain devops:PipelineJob ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:range devops:PipelineStep .
+
+devops:hasTestStage a owl:ObjectProperty ;
+    rdfs:label "Has Test Stage"@en ;
+    rdfs:comment "Test stage."@en ;
+    rdfs:domain devops:Pipeline ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:range devops:TestStage .
+
+devops:hasTrigger a owl:ObjectProperty ;
+    rdfs:label "Has Trigger"@en ;
+    rdfs:comment "Pipeline trigger."@en ;
+    rdfs:domain devops:Pipeline ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:range devops:PipelineTrigger .
+
+devops:hasVariable a owl:ObjectProperty ;
+    rdfs:label "Has Variable"@en ;
+    rdfs:comment "Variable."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first devops:Pipeline ;
+            rdf:rest ( devops:PipelineRun ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:range devops:PipelineVariable .
+
+devops:jobNeedsJob a owl:ObjectProperty ;
+    rdfs:label "Job Needs Job"@en ;
+    rdfs:comment "Job dependency."@en ;
+    rdfs:domain devops:PipelineJob ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:range devops:PipelineJob .
+
+devops:managedByStack a owl:ObjectProperty ;
+    rdfs:label "Managed By Stack"@en ;
+    rdfs:comment "Managing stack."@en ;
+    rdfs:domain <https://schema.example.org/se/deploy#InfrastructureResource> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:range devops:IaCStack .
+
+devops:planAppliesTo a owl:ObjectProperty ;
+    rdfs:label "Plan Applies To"@en ;
+    rdfs:comment "Planned change target."@en ;
+    rdfs:domain devops:IaCPlan ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/deploy#InfrastructureResource> ;
+            rdf:rest ( <https://schema.example.org/se/deploy#Environment> devops:IaCStack ) ] .
+
+devops:producedArtifact a owl:ObjectProperty ;
+    rdfs:label "Produced Artifact"@en ;
+    rdfs:comment "Produced artifact."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first devops:Build ;
+            rdf:rest ( devops:PipelineRun ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:range devops:BuildArtifact .
+
+devops:promotesArtifact a owl:ObjectProperty ;
+    rdfs:label "Promotes Artifact"@en ;
+    rdfs:comment "Promoted artifact."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first devops:EnvironmentPromotion ;
+            rdf:rest ( devops:ArtifactPromotion ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first devops:BuildArtifact ;
+            rdf:rest ( <https://schema.example.org/se/deploy#ReleaseArtifact> ) ] .
+
+devops:referencesSecret a owl:ObjectProperty ;
+    rdfs:label "References Secret"@en ;
+    rdfs:comment "Secret reference."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first devops:PipelineJob ;
+            rdf:rest ( devops:ConfigAsCode <https://schema.example.org/se/deploy#Deployment> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first devops:SecretReference ;
+            rdf:rest ( <https://schema.example.org/se/deploy#Secret> ) ] .
+
+devops:runsOnRunner a owl:ObjectProperty ;
+    rdfs:label "Runs On Runner"@en ;
+    rdfs:comment "Runner."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first devops:PipelineJob ;
+            rdf:rest ( devops:Build ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:range devops:BuildRunner .
+
+devops:runsPipeline a owl:ObjectProperty ;
+    rdfs:label "Runs Pipeline"@en ;
+    rdfs:comment "Pipeline run."@en ;
+    rdfs:domain devops:PipelineRun ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:range devops:Pipeline .
+
+devops:syncsRepository a owl:ObjectProperty ;
+    rdfs:label "Syncs Repository"@en ;
+    rdfs:comment "Synced repository or target."@en ;
+    rdfs:domain devops:GitOpsSync ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/code#Repository> ;
+            rdf:rest ( <https://schema.example.org/se/deploy#DeploymentTarget> ) ] .
+
+devops:toEnvironment a owl:ObjectProperty ;
+    rdfs:label "To Environment"@en ;
+    rdfs:comment "Target environment."@en ;
+    rdfs:domain devops:EnvironmentPromotion ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:range <https://schema.example.org/se/deploy#Environment> .
+
+devops:triggeredByCommit a owl:ObjectProperty ;
+    rdfs:label "Triggered By Commit"@en ;
+    rdfs:comment "Source commit."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first devops:PipelineTrigger ;
+            rdf:rest ( devops:PipelineRun ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:range <https://schema.example.org/se/code#Commit> .
+
+devops:triggeredByPullRequest a owl:ObjectProperty ;
+    rdfs:label "Triggered By Pull Request"@en ;
+    rdfs:comment "Pull request."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first devops:PipelineTrigger ;
+            rdf:rest ( devops:PipelineRun ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:range <https://schema.example.org/se/code#PullRequest> .
+
+devops:usesBuildCache a owl:ObjectProperty ;
+    rdfs:label "Uses Build Cache"@en ;
+    rdfs:comment "Build cache."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first devops:Build ;
+            rdf:rest ( devops:PipelineJob ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:range devops:BuildCache .
+
+devops:usesBuildEnvironment a owl:ObjectProperty ;
+    rdfs:label "Uses Build Environment"@en ;
+    rdfs:comment "Build environment."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first devops:Build ;
+            rdf:rest ( devops:PipelineRun ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:range devops:BuildEnvironment .
+
+devops:usesConfigAsCode a owl:ObjectProperty ;
+    rdfs:label "Uses Config As Code"@en ;
+    rdfs:comment "Configuration as code."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first devops:Pipeline ;
+            rdf:rest ( <https://schema.example.org/se/deploy#Deployment> <https://schema.example.org/se/runtime#RuntimeService> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:range devops:ConfigAsCode .
+
+devops:usesIaCModule a owl:ObjectProperty ;
+    rdfs:label "Uses Ia CModule"@en ;
+    rdfs:comment "IaC module."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first devops:IaCTemplate ;
+            rdf:rest ( devops:IaCStack ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:range devops:IaCModule .
+

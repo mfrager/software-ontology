@@ -1,0 +1,168 @@
+@prefix ex: <https://schema.example.org/examples/governance#> .
+@prefix governance: <https://schema.example.org/se/governance#> .
+@prefix ns1: <https://schema.example.org/se/auth#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:ex10_EvolutionProposal a governance:EvolutionProposal ;
+    rdfs:label "Example Evolution Proposal"@en ;
+    rdfs:comment "Example instance of governance:EvolutionProposal."@en .
+
+ex:ex11_Library a governance:Library ;
+    rdfs:label "Example Library"@en ;
+    rdfs:comment "Example instance of governance:Library."@en ;
+    governance:hasChangeProposal ex:ex7_ChangeProposal ;
+    governance:hasContribution ex:ex8_Contribution ;
+    governance:hasLibraryEntry ex:ex13_LibraryEntry .
+
+ex:ex15_LibraryRelease a governance:LibraryRelease ;
+    rdfs:label "Example Library Release"@en ;
+    rdfs:comment "Example instance of governance:LibraryRelease."@en .
+
+ex:ex16_LibrarySnapshot a governance:LibrarySnapshot ;
+    rdfs:label "Example Library Snapshot"@en ;
+    rdfs:comment "Example instance of governance:LibrarySnapshot."@en .
+
+ex:ex17_LifecycleState a governance:LifecycleState ;
+    rdfs:label "Example Lifecycle State"@en ;
+    rdfs:comment "Example instance of governance:LifecycleState."@en .
+
+ex:ex19_MaturityLevel a governance:MaturityLevel ;
+    rdfs:label "Example Maturity Level"@en ;
+    rdfs:comment "Example instance of governance:MaturityLevel."@en ;
+    governance:maturityDimension ex:ex18_MaturityDimension .
+
+ex:ex1_AccessPolicy a governance:AccessPolicy ;
+    rdfs:label "Example Access Policy"@en ;
+    rdfs:comment "Example instance of governance:AccessPolicy."@en ;
+    ns1:appliesTo ex:ex30_Resource ;
+    ns1:requiresCondition ex:ex32_Condition ;
+    ns1:requiresPermission ex:ex31_Permission .
+
+ex:ex20_Publication a governance:Publication ;
+    rdfs:label "Example Publication"@en ;
+    rdfs:comment "Example instance of governance:Publication."@en .
+
+ex:ex22_ReleaseNote a governance:ReleaseNote ;
+    rdfs:label "Example Release Note"@en ;
+    rdfs:comment "Example instance of governance:ReleaseNote."@en .
+
+ex:ex23_Replacement a governance:Replacement ;
+    rdfs:label "Example Replacement"@en ;
+    rdfs:comment "Example instance of governance:Replacement."@en .
+
+ex:ex4_ArtifactOwner a governance:ArtifactOwner ;
+    rdfs:label "Example Artifact Owner"@en ;
+    rdfs:comment "Example instance of governance:ArtifactOwner."@en .
+
+ex:ex6_ChangeLog a governance:ChangeLog ;
+    rdfs:label "Example Change Log"@en ;
+    rdfs:comment "Example instance of governance:ChangeLog."@en .
+
+ex:ex12_LibraryCollection a governance:LibraryCollection ;
+    rdfs:label "Example Library Collection"@en ;
+    rdfs:comment "Example instance of governance:LibraryCollection."@en .
+
+ex:ex13_LibraryEntry a governance:LibraryEntry ;
+    rdfs:label "Example Library Entry"@en ;
+    rdfs:comment "Example instance of governance:LibraryEntry."@en ;
+    governance:entryFor ex:ex28_KnowledgeObject ;
+    governance:inCollection ex:ex12_LibraryCollection .
+
+ex:ex14_LibraryMaintainer a governance:LibraryMaintainer ;
+    rdfs:label "Example Library Maintainer"@en ;
+    rdfs:comment "Example instance of governance:LibraryMaintainer."@en .
+
+ex:ex21_Rejection a governance:Rejection ;
+    rdfs:label "Example Rejection"@en ;
+    rdfs:comment "Example instance of governance:Rejection."@en .
+
+ex:ex24_Retirement a governance:Retirement ;
+    rdfs:label "Example Retirement"@en ;
+    rdfs:comment "Example instance of governance:Retirement."@en .
+
+ex:ex25_Review a governance:Review ;
+    rdfs:label "Example Review"@en ;
+    rdfs:comment "Example instance of governance:Review."@en ;
+    governance:hasComment ex:ex26_ReviewComment .
+
+ex:ex26_ReviewComment a governance:ReviewComment ;
+    rdfs:label "Example Review Comment"@en ;
+    rdfs:comment "Example instance of governance:ReviewComment."@en .
+
+ex:ex27_Artifact a <https://schema.example.org/se/core#Artifact> ;
+    rdfs:label "Example Artifact"@en ;
+    rdfs:comment "Example instance of core:Artifact."@en .
+
+ex:ex29_Agent a prov:Agent ;
+    rdfs:label "Example Agent"@en ;
+    rdfs:comment "Example instance of prov:Agent."@en .
+
+ex:ex2_Approval a governance:Approval ;
+    rdfs:label "Example Approval"@en ;
+    rdfs:comment "Example instance of governance:Approval."@en .
+
+ex:ex30_Resource a ns1:Resource ;
+    rdfs:label "Example Resource"@en ;
+    rdfs:comment "Example instance of auth:Resource."@en .
+
+ex:ex31_Permission a ns1:Permission ;
+    rdfs:label "Example Permission"@en ;
+    rdfs:comment "Example instance of auth:Permission."@en .
+
+ex:ex32_Condition a ns1:Condition ;
+    rdfs:label "Example Condition"@en ;
+    rdfs:comment "Example instance of auth:Condition."@en .
+
+ex:ex3_ArtifactLineage a governance:ArtifactLineage ;
+    rdfs:label "Example Artifact Lineage"@en ;
+    rdfs:comment "Example instance of governance:ArtifactLineage."@en ;
+    governance:lineageFrom ex:ex28_KnowledgeObject ;
+    governance:lineageTo ex:ex28_KnowledgeObject .
+
+ex:ex5_ChangeImpact a governance:ChangeImpact ;
+    rdfs:label "Example Change Impact"@en ;
+    rdfs:comment "Example instance of governance:ChangeImpact."@en ;
+    governance:affectsArtifact ex:ex27_Artifact ;
+    governance:impactDescription "Example text"@en .
+
+ex:ex7_ChangeProposal a governance:ChangeProposal ;
+    rdfs:label "Example Change Proposal"@en ;
+    rdfs:comment "Example instance of governance:ChangeProposal."@en ;
+    governance:hasChangeImpact ex:ex5_ChangeImpact .
+
+ex:ex8_Contribution a governance:Contribution ;
+    rdfs:label "Example Contribution"@en ;
+    rdfs:comment "Example instance of governance:Contribution."@en .
+
+ex:ex9_Deprecation a governance:Deprecation ;
+    rdfs:label "Example Deprecation"@en ;
+    rdfs:comment "Example instance of governance:Deprecation."@en .
+
+ex:ex18_MaturityDimension a governance:MaturityDimension ;
+    rdfs:label "Example Maturity Dimension"@en ;
+    rdfs:comment "Example instance of governance:MaturityDimension."@en .
+
+ex:ex28_KnowledgeObject a <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:label "Example Knowledge Object"@en ;
+    rdfs:comment "Example instance of core:KnowledgeObject."@en ;
+    governance:approvedAt "2026-01-01T00:00:00+00:00"^^xsd:dateTime ;
+    governance:approvedBy ex:ex29_Agent ;
+    governance:deprecatedAt "2026-01-01T00:00:00+00:00"^^xsd:dateTime ;
+    governance:hasApproval ex:ex2_Approval ;
+    governance:hasDeprecation ex:ex9_Deprecation ;
+    governance:hasLineage ex:ex3_ArtifactLineage ;
+    governance:hasMaturityDimension ex:ex18_MaturityDimension ;
+    governance:hasRejection ex:ex21_Rejection ;
+    governance:hasRetirement ex:ex24_Retirement ;
+    governance:hasReview ex:ex25_Review ;
+    governance:maintainedBy ex:ex14_LibraryMaintainer ;
+    governance:proposedAt "2026-01-01T00:00:00+00:00"^^xsd:dateTime ;
+    governance:publishedAt "2026-01-01T00:00:00+00:00"^^xsd:dateTime ;
+    governance:replacedBy ex:ex28_KnowledgeObject ;
+    governance:requiresReview true ;
+    governance:retiredAt "2026-01-01T00:00:00+00:00"^^xsd:dateTime ;
+    governance:reviewedAt "2026-01-01T00:00:00+00:00"^^xsd:dateTime ;
+    governance:supersedes ex:ex28_KnowledgeObject .
+

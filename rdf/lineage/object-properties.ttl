@@ -1,0 +1,124 @@
+@prefix lineage: <https://schema.example.org/se/lineage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+lineage:affectsMetric a owl:ObjectProperty ;
+    rdfs:label "Affects Metric"@en ;
+    rdfs:comment "Affected metric."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first lineage:DataQualityIssue ;
+            rdf:rest ( lineage:DataQualityRule lineage:DataLineageNode ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/lineage> ;
+    rdfs:range <https://schema.example.org/se/bi#Metric> .
+
+lineage:containsAnomaly a owl:ObjectProperty ;
+    rdfs:label "Contains Anomaly"@en ;
+    rdfs:comment "Anomaly."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first lineage:DataQualityAssessment ;
+            rdf:rest ( lineage:DataQualityMetric ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/lineage> ;
+    rdfs:range lineage:DataAnomaly .
+
+lineage:dependsOnData a owl:ObjectProperty ;
+    rdfs:label "Depends On Data"@en ;
+    rdfs:comment "Data dependency."@en ;
+    rdfs:domain <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/lineage> ;
+    rdfs:range <https://schema.example.org/se/core#KnowledgeObject> .
+
+lineage:derivedFromData a owl:ObjectProperty ;
+    rdfs:label "Derived From Data"@en ;
+    rdfs:comment "Source data."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/core#KnowledgeObject> ;
+            rdf:rest ( lineage:DataLineageNode ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/lineage> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/data#Entity> ;
+            rdf:rest ( <https://schema.example.org/se/data#Table> lineage:DataLineageNode ) ] .
+
+lineage:hasAssessment a owl:ObjectProperty ;
+    rdfs:label "Has Assessment"@en ;
+    rdfs:comment "Assessment."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first lineage:DataQualityMetric ;
+            rdf:rest ( <https://schema.example.org/se/data#Entity> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/lineage> ;
+    rdfs:range lineage:DataQualityAssessment .
+
+lineage:hasLineageNode a owl:ObjectProperty ;
+    rdfs:label "Has Lineage Node"@en ;
+    rdfs:comment "Node membership."@en ;
+    rdfs:domain lineage:DataLineage ;
+    rdfs:isDefinedBy <https://schema.example.org/se/lineage> ;
+    rdfs:range lineage:DataLineageNode .
+
+lineage:hasQualityRule a owl:ObjectProperty ;
+    rdfs:label "Has Quality Rule"@en ;
+    rdfs:comment "Rule."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/data#Entity> ;
+            rdf:rest ( <https://schema.example.org/se/data#Table> lineage:DataQualityAssessment ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/lineage> ;
+    rdfs:range lineage:DataQualityRule .
+
+lineage:hasSource a owl:ObjectProperty ;
+    rdfs:label "Has Source"@en ;
+    rdfs:comment "Lineage source."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first lineage:DataLineageNode ;
+            rdf:rest ( <https://schema.example.org/se/bi#DataProjection> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/lineage> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/data#Table> ;
+            rdf:rest ( <https://schema.example.org/se/data#Entity> lineage:DataLineageNode ) ] .
+
+lineage:hasTarget a owl:ObjectProperty ;
+    rdfs:label "Has Target"@en ;
+    rdfs:comment "Lineage target."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first lineage:DataTransformation ;
+            rdf:rest ( lineage:DataLineageNode ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/lineage> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/data#Table> ;
+            rdf:rest ( <https://schema.example.org/se/data#Entity> <https://schema.example.org/se/bi#DataProjection> ) ] .
+
+lineage:measuredBy a owl:ObjectProperty ;
+    rdfs:label "Measured By"@en ;
+    rdfs:comment "Quality metric."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/core#KnowledgeObject> ;
+            rdf:rest ( <https://schema.example.org/se/data#Entity> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/lineage> ;
+    rdfs:range lineage:DataQualityMetric .
+
+lineage:qualityDimension a owl:ObjectProperty ;
+    rdfs:label "Quality Dimension"@en ;
+    rdfs:comment "Dimension."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first lineage:DataQualityMetric ;
+            rdf:rest ( lineage:DataQualityRule ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/lineage> ;
+    rdfs:range lineage:DataQualityDimension .
+
+lineage:transformedBy a owl:ObjectProperty ;
+    rdfs:label "Transformed By"@en ;
+    rdfs:comment "Transformation."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first lineage:DataLineageNode ;
+            rdf:rest ( <https://schema.example.org/se/core#Artifact> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/lineage> ;
+    rdfs:range lineage:DataTransformation .
+
+lineage:validatedBy a owl:ObjectProperty ;
+    rdfs:label "Validated By"@en ;
+    rdfs:comment "Quality rule."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/data#Entity> ;
+            rdf:rest ( <https://schema.example.org/se/data#Table> <https://schema.example.org/se/core#Artifact> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/lineage> ;
+    rdfs:range lineage:DataQualityRule .
+

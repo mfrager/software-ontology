@@ -1,0 +1,40 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix security: <https://schema.example.org/se/security#> .
+
+security:DenialOfService a owl:NamedIndividual,
+        security:StrideCategory ;
+    rdfs:label "Denial Of Service"@en ;
+    rdfs:comment "STRIDE threat category: Denial Of Service."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> .
+
+security:ElevationOfPrivilege a owl:NamedIndividual,
+        security:StrideCategory ;
+    rdfs:label "Elevation Of Privilege"@en ;
+    rdfs:comment "STRIDE threat category: Elevation Of Privilege."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> .
+
+security:InformationDisclosure a owl:NamedIndividual,
+        security:StrideCategory ;
+    rdfs:label "Information Disclosure"@en ;
+    rdfs:comment "STRIDE threat category: Information Disclosure."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> .
+
+security:Repudiation a owl:NamedIndividual,
+        security:StrideCategory ;
+    rdfs:label "Repudiation"@en ;
+    rdfs:comment "STRIDE threat category: Repudiation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> .
+
+security:Spoofing a owl:NamedIndividual,
+        security:StrideCategory ;
+    rdfs:label "Spoofing"@en ;
+    rdfs:comment "STRIDE threat category: Spoofing."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> .
+
+security:Tampering a owl:NamedIndividual,
+        security:StrideCategory ;
+    rdfs:label "Tampering"@en ;
+    rdfs:comment "STRIDE threat category: Tampering."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/security> .
+

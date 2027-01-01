@@ -1,0 +1,221 @@
+@prefix hardware: <https://schema.example.org/se/hardware#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+hardware:componentOf a owl:ObjectProperty ;
+    rdfs:label "Component Of"@en ;
+    rdfs:comment "Parent asset."@en ;
+    rdfs:domain hardware:HardwareComponent ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:range hardware:HardwareAsset .
+
+hardware:cpuArchitecture a owl:ObjectProperty ;
+    rdfs:label "Cpu Architecture"@en ;
+    rdfs:comment "CPU architecture."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first hardware:SystemSpecification ;
+            rdf:rest ( hardware:CPU ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:range hardware:CPUArchitecture .
+
+hardware:firmwareVersion a owl:ObjectProperty ;
+    rdfs:label "Firmware Version"@en ;
+    rdfs:comment "Firmware version."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first hardware:Firmware ;
+            rdf:rest ( hardware:HardwareAsset ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first hardware:FirmwareVersion ;
+            rdf:rest ( <https://schema.example.org/se/core#Version> ) ] .
+
+hardware:formFactor a owl:ObjectProperty ;
+    rdfs:label "Form Factor"@en ;
+    rdfs:comment "Physical form factor."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first hardware:HardwareAsset ;
+            rdf:rest ( hardware:HardwareModel ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:range hardware:FormFactor .
+
+hardware:hasCPUFeature a owl:ObjectProperty ;
+    rdfs:label "Has CPUFeature"@en ;
+    rdfs:comment "CPU feature."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first hardware:CPU ;
+            rdf:rest ( hardware:SystemSpecification ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:range hardware:CPUFeature .
+
+hardware:hasComponent a owl:ObjectProperty ;
+    rdfs:label "Has Component"@en ;
+    rdfs:comment "Installed or supported component."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first hardware:HardwareAsset ;
+            rdf:rest ( hardware:HardwareModel ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:range hardware:HardwareComponent .
+
+hardware:hasComponentSpecification a owl:ObjectProperty ;
+    rdfs:label "Has Component Specification"@en ;
+    rdfs:comment "Component specification."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first hardware:HardwareAsset ;
+            rdf:rest ( hardware:HardwareComponent ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:range hardware:HardwareSpecification .
+
+hardware:hasFirmware a owl:ObjectProperty ;
+    rdfs:label "Has Firmware"@en ;
+    rdfs:comment "Firmware."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first hardware:HardwareAsset ;
+            rdf:rest ( hardware:HardwareComponent ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first hardware:Firmware ;
+            rdf:rest ( hardware:FirmwareVersion ) ] .
+
+hardware:hasGPU a owl:ObjectProperty ;
+    rdfs:label "Has GPU"@en ;
+    rdfs:comment "GPU."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first hardware:HardwareAsset ;
+            rdf:rest ( hardware:SystemSpecification ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:range hardware:GPU .
+
+hardware:hasInventoryRecord a owl:ObjectProperty ;
+    rdfs:label "Has Inventory Record"@en ;
+    rdfs:comment "Inventory record."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first hardware:HardwareAsset ;
+            rdf:rest ( hardware:Datacenter hardware:Rack ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:range hardware:InventoryRecord .
+
+hardware:hasLifecycleState a owl:ObjectProperty ;
+    rdfs:label "Has Lifecycle State"@en ;
+    rdfs:comment "Lifecycle state."@en ;
+    rdfs:domain hardware:HardwareAsset ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:range hardware:HardwareLifecycle .
+
+hardware:hasModel a owl:ObjectProperty ;
+    rdfs:label "Has Model"@en ;
+    rdfs:comment "Model."@en ;
+    rdfs:domain hardware:HardwareAsset ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:range hardware:HardwareModel .
+
+hardware:hasNIC a owl:ObjectProperty ;
+    rdfs:label "Has NIC"@en ;
+    rdfs:comment "Network adapter."@en ;
+    rdfs:domain hardware:HardwareAsset ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:range hardware:NetworkInterfaceCard .
+
+hardware:hasSupportContract a owl:ObjectProperty ;
+    rdfs:label "Has Support Contract"@en ;
+    rdfs:comment "Support contract."@en ;
+    rdfs:domain hardware:HardwareAsset ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:range hardware:SupportContract .
+
+hardware:hasSystemSpecification a owl:ObjectProperty ;
+    rdfs:label "Has System Specification"@en ;
+    rdfs:comment "System specification."@en ;
+    rdfs:domain hardware:HardwareAsset ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:range hardware:SystemSpecification .
+
+hardware:hasWarranty a owl:ObjectProperty ;
+    rdfs:label "Has Warranty"@en ;
+    rdfs:comment "Warranty."@en ;
+    rdfs:domain hardware:HardwareAsset ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:range hardware:Warranty .
+
+hardware:hostsVirtualMachine a owl:ObjectProperty ;
+    rdfs:label "Hosts Virtual Machine"@en ;
+    rdfs:comment "Hosted runtime."@en ;
+    rdfs:domain hardware:PhysicalServer ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/runtime#RuntimeInstance> ;
+            rdf:rest ( <https://schema.example.org/se/deploy#Node> ) ] .
+
+hardware:installedIn a owl:ObjectProperty ;
+    rdfs:label "Installed In"@en ;
+    rdfs:comment "Physical placement."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first hardware:HardwareComponent ;
+            rdf:rest ( hardware:HardwareAsset ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first hardware:HardwareAsset ;
+            rdf:rest ( hardware:Rack hardware:Datacenter ) ] .
+
+hardware:locatedIn a owl:ObjectProperty ;
+    rdfs:label "Located In"@en ;
+    rdfs:comment "Location."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first hardware:HardwareAsset ;
+            rdf:rest ( hardware:Rack ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first hardware:Location ;
+            rdf:rest ( hardware:Datacenter ) ] .
+
+hardware:manufacturer a owl:ObjectProperty ;
+    rdfs:label "Manufacturer"@en ;
+    rdfs:comment "Manufacturer."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first hardware:HardwareModel ;
+            rdf:rest ( hardware:HardwareAsset ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:range prov:Agent .
+
+hardware:memoryCapacity a owl:ObjectProperty ;
+    rdfs:label "Memory Capacity"@en ;
+    rdfs:comment "Memory capacity."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first hardware:SystemSpecification ;
+            rdf:rest ( hardware:MemoryModule ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:range <https://schema.example.org/se/measure#Quantity> .
+
+hardware:nicType a owl:ObjectProperty ;
+    rdfs:label "Nic Type"@en ;
+    rdfs:comment "Interface type."@en ;
+    rdfs:domain hardware:NetworkInterfaceCard ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:range hardware:NetworkInterfaceType .
+
+hardware:powerCapacity a owl:ObjectProperty ;
+    rdfs:label "Power Capacity"@en ;
+    rdfs:comment "Power capacity or draw."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first hardware:PowerSupply ;
+            rdf:rest ( hardware:PowerSpecification ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:range <https://schema.example.org/se/measure#Quantity> .
+
+hardware:storageCapacity a owl:ObjectProperty ;
+    rdfs:label "Storage Capacity"@en ;
+    rdfs:comment "Storage capacity."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first hardware:SystemSpecification ;
+            rdf:rest ( hardware:StorageDevice ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:range <https://schema.example.org/se/measure#Quantity> .
+
+hardware:storageInterface a owl:ObjectProperty ;
+    rdfs:label "Storage Interface"@en ;
+    rdfs:comment "Storage interface."@en ;
+    rdfs:domain hardware:StorageDevice ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:range hardware:StorageInterface .
+

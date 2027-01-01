@@ -1,0 +1,445 @@
+@prefix data: <https://schema.example.org/se/data#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+data:belongsToAggregate a owl:ObjectProperty ;
+    rdfs:label "Belongs To Aggregate"@en ;
+    rdfs:comment "Aggregate membership."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first data:Entity ;
+            rdf:rest ( data:ValueObject ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range data:Aggregate .
+
+data:cardinality a owl:ObjectProperty ;
+    rdfs:label "Cardinality"@en ;
+    rdfs:comment "Cardinality individual."@en ;
+    rdfs:domain data:Relationship ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range data:Cardinality .
+
+data:consumesDataProduct a owl:ObjectProperty ;
+    rdfs:label "Consumes Data Product"@en ;
+    rdfs:comment "Consumption."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/core#Artifact> ;
+            rdf:rest ( <https://schema.example.org/se/ui#View> <https://schema.example.org/se/bi#Report> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range data:DataProduct .
+
+data:containsEntity a owl:ObjectProperty ;
+    rdfs:label "Contains Entity"@en ;
+    rdfs:comment "Domain model membership."@en ;
+    rdfs:domain data:DomainModel ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range data:Entity .
+
+data:containsRelationship a owl:ObjectProperty ;
+    rdfs:label "Contains Relationship"@en ;
+    rdfs:comment "Domain model membership."@en ;
+    rdfs:domain data:DomainModel ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range data:Relationship .
+
+data:contractParty a owl:ObjectProperty ;
+    rdfs:label "Contract Party"@en ;
+    rdfs:comment "Producer or consumer."@en ;
+    rdfs:domain data:DataMeshContract ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first prov:Agent ;
+            rdf:rest ( <https://schema.example.org/se/core#Artifact> ) ] .
+
+data:contractSLA a owl:ObjectProperty ;
+    rdfs:label "Contract SLA"@en ;
+    rdfs:comment "Data contract service level."@en ;
+    rdfs:domain data:DataMeshContract ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/observe#SLO> ;
+            rdf:rest ( <https://schema.example.org/se/test#TestSpecification> ) ] .
+
+data:dataClassification a owl:ObjectProperty ;
+    rdfs:label "Data Classification"@en ;
+    rdfs:comment "Data classification of an entity or attribute."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first data:Entity ;
+            rdf:rest ( data:Attribute ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range skos:Concept .
+
+data:derivedFromAttribute a owl:ObjectProperty ;
+    rdfs:label "Derived From Attribute"@en ;
+    rdfs:comment "Calculation input."@en ;
+    rdfs:domain data:DerivedAttribute ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range data:Attribute .
+
+data:federatesSource a owl:ObjectProperty ;
+    rdfs:label "Federates Source"@en ;
+    rdfs:comment "Federated source."@en ;
+    rdfs:domain data:FederatedQuery ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first data:DataSource ;
+            rdf:rest ( data:DataStore ) ] .
+
+data:foreignKeyTarget a owl:ObjectProperty ;
+    rdfs:label "Foreign Key Target"@en ;
+    rdfs:comment "Target."@en ;
+    rdfs:domain data:ForeignKey ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first data:Table ;
+            rdf:rest ( data:Column ) ] .
+
+data:fromState a owl:ObjectProperty ;
+    rdfs:label "From State"@en ;
+    rdfs:comment "Source state."@en ;
+    rdfs:domain data:Transition ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range data:State .
+
+data:hasAggregateRoot a owl:ObjectProperty ;
+    rdfs:label "Has Aggregate Root"@en ;
+    rdfs:comment "Aggregate root."@en ;
+    rdfs:domain data:Aggregate ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range data:AggregateRoot .
+
+data:hasAssociationAttribute a owl:ObjectProperty ;
+    rdfs:label "Has Association Attribute"@en ;
+    rdfs:comment "Attribute on association."@en ;
+    rdfs:domain data:Association ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range data:AssociationAttribute .
+
+data:hasAttribute a owl:ObjectProperty ;
+    rdfs:label "Has Attribute"@en ;
+    rdfs:comment "Entity attribute."@en ;
+    rdfs:domain data:Entity ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range data:Attribute .
+
+data:hasBatchJob a owl:ObjectProperty ;
+    rdfs:label "Has Batch Job"@en ;
+    rdfs:comment "Batch job."@en ;
+    rdfs:domain data:DataPipeline ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range data:BatchJob .
+
+data:hasColumn a owl:ObjectProperty ;
+    rdfs:label "Has Column"@en ;
+    rdfs:comment "Column membership."@en ;
+    rdfs:domain data:Table ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range data:Column .
+
+data:hasCompatibilityRule a owl:ObjectProperty ;
+    rdfs:label "Has Compatibility Rule"@en ;
+    rdfs:comment "Rule."@en ;
+    rdfs:domain data:SchemaSubject ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range data:SchemaCompatibilityRule .
+
+data:hasConstraint a owl:ObjectProperty ;
+    rdfs:label "Has Constraint"@en ;
+    rdfs:comment "Constraint."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first data:Table ;
+            rdf:rest ( data:Column ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range data:Constraint .
+
+data:hasDataType a owl:ObjectProperty ;
+    rdfs:label "Has Data Type"@en ;
+    rdfs:comment "Type."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first data:Attribute ;
+            rdf:rest ( data:Column ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first data:DataType ;
+            rdf:rest ( data:Enumeration ) ] .
+
+data:hasIdentifier a owl:ObjectProperty ;
+    rdfs:label "Has Identifier"@en ;
+    rdfs:comment "Identifier."@en ;
+    rdfs:domain data:Entity ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range data:EntityIdentifier .
+
+data:hasIndex a owl:ObjectProperty ;
+    rdfs:label "Has Index"@en ;
+    rdfs:comment "Index."@en ;
+    rdfs:domain data:Table ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range data:Index .
+
+data:hasLifecycle a owl:ObjectProperty ;
+    rdfs:label "Has Lifecycle"@en ;
+    rdfs:comment "Lifecycle."@en ;
+    rdfs:domain data:Entity ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range data:Lifecycle .
+
+data:hasMigration a owl:ObjectProperty ;
+    rdfs:label "Has Migration"@en ;
+    rdfs:comment "Migration."@en ;
+    rdfs:domain data:DatabaseSchema ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range data:Migration .
+
+data:hasRelationship a owl:ObjectProperty ;
+    rdfs:label "Has Relationship"@en ;
+    rdfs:comment "Relationship."@en ;
+    rdfs:domain data:Entity ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range data:Relationship .
+
+data:hasSchemaRegistry a owl:ObjectProperty ;
+    rdfs:label "Has Schema Registry"@en ;
+    rdfs:comment "Registry."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first data:DatabaseSchema ;
+            rdf:rest ( <https://schema.example.org/se/core#Artifact> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range data:SchemaRegistry .
+
+data:hasState a owl:ObjectProperty ;
+    rdfs:label "Has State"@en ;
+    rdfs:comment "State."@en ;
+    rdfs:domain data:Lifecycle ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range data:State .
+
+data:hasTable a owl:ObjectProperty ;
+    rdfs:label "Has Table"@en ;
+    rdfs:comment "Table membership."@en ;
+    rdfs:domain data:DatabaseSchema ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range data:Table .
+
+data:hasTransition a owl:ObjectProperty ;
+    rdfs:label "Has Transition"@en ;
+    rdfs:comment "Transition."@en ;
+    rdfs:domain data:Lifecycle ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range data:Transition .
+
+data:historicalState a owl:ObjectProperty ;
+    rdfs:label "Historical State"@en ;
+    rdfs:comment "Past state of an entity."@en ;
+    rdfs:domain data:Entity ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range data:HistoryRecord .
+
+data:identifies a owl:ObjectProperty ;
+    rdfs:label "Identifies"@en ;
+    rdfs:comment "Target entity."@en ;
+    rdfs:domain data:EntityIdentifier ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range data:Entity .
+
+data:lifecycleDependency a owl:ObjectProperty ;
+    rdfs:label "Lifecycle Dependency"@en ;
+    rdfs:comment "Lifecycle coupling."@en ;
+    rdfs:domain data:Relationship ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range data:Lifecycle .
+
+data:mappingSource a owl:ObjectProperty ;
+    rdfs:label "Mapping Source"@en ;
+    rdfs:comment "Source schema."@en ;
+    rdfs:domain data:SchemaMapping ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/contract#Schema> ;
+            rdf:rest ( data:Table ) ] .
+
+data:mappingTarget a owl:ObjectProperty ;
+    rdfs:label "Mapping Target"@en ;
+    rdfs:comment "Target schema."@en ;
+    rdfs:domain data:SchemaMapping ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/contract#Schema> ;
+            rdf:rest ( data:Table ) ] .
+
+data:migrationFrom a owl:ObjectProperty ;
+    rdfs:label "Migration From"@en ;
+    rdfs:comment "Source schema or version."@en ;
+    rdfs:domain data:Migration ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first data:DatabaseSchema ;
+            rdf:rest ( <https://schema.example.org/se/core#Version> ) ] .
+
+data:migrationTo a owl:ObjectProperty ;
+    rdfs:label "Migration To"@en ;
+    rdfs:comment "Target schema or version."@en ;
+    rdfs:domain data:Migration ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first data:DatabaseSchema ;
+            rdf:rest ( <https://schema.example.org/se/core#Version> ) ] .
+
+data:ownedByDataDomain a owl:ObjectProperty ;
+    rdfs:label "Owned By Data Domain"@en ;
+    rdfs:comment "Ownership."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first data:DataProduct ;
+            rdf:rest ( data:Entity ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first data:DataDomain ;
+            rdf:rest ( data:DataDomainOwner ) ] .
+
+data:owner a owl:ObjectProperty ;
+    rdfs:label "Owner"@en ;
+    rdfs:comment "Owner of a data entity."@en ;
+    rdfs:domain data:Entity ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range prov:Agent .
+
+data:ownership a owl:ObjectProperty ;
+    rdfs:label "Ownership"@en ;
+    rdfs:comment "Owning entity."@en ;
+    rdfs:domain data:Relationship ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range data:Entity .
+
+data:partitionKey a owl:ObjectProperty ;
+    rdfs:label "Partition Key"@en ;
+    rdfs:comment "Partition key."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first data:Table ;
+            rdf:rest ( data:PartitionStrategy ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first data:Column ;
+            rdf:rest ( data:Attribute ) ] .
+
+data:producesDataProduct a owl:ObjectProperty ;
+    rdfs:label "Produces Data Product"@en ;
+    rdfs:comment "Production."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/core#Artifact> ;
+            rdf:rest ( data:DataPipeline ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range data:DataProduct .
+
+data:registersSubject a owl:ObjectProperty ;
+    rdfs:label "Registers Subject"@en ;
+    rdfs:comment "Registered subject."@en ;
+    rdfs:domain data:SchemaRegistry ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range data:SchemaSubject .
+
+data:representsEntity a owl:ObjectProperty ;
+    rdfs:label "Represents Entity"@en ;
+    rdfs:comment "Physical representation of entity."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first data:Table ;
+            rdf:rest ( data:View data:MaterializedView ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range data:Entity .
+
+data:rowLevelSecurityPolicy a owl:ObjectProperty ;
+    rdfs:label "Row Level Security Policy"@en ;
+    rdfs:comment "Row-level security policy."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first data:Entity ;
+            rdf:rest ( data:Table ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range <https://schema.example.org/se/auth#Policy> .
+
+data:sourceEntity a owl:ObjectProperty ;
+    rdfs:label "Source Entity"@en ;
+    rdfs:comment "Source entity."@en ;
+    rdfs:domain data:Relationship ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range data:Entity .
+
+data:subjectCompatibility a owl:ObjectProperty ;
+    rdfs:label "Subject Compatibility"@en ;
+    rdfs:comment "Compatibility mode."@en ;
+    rdfs:domain data:SchemaSubject ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range data:CompatibilityMode .
+
+data:subjectSchema a owl:ObjectProperty ;
+    rdfs:label "Subject Schema"@en ;
+    rdfs:comment "Schema under subject."@en ;
+    rdfs:domain data:SchemaSubject ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range <https://schema.example.org/se/contract#Schema> .
+
+data:targetEntity a owl:ObjectProperty ;
+    rdfs:label "Target Entity"@en ;
+    rdfs:comment "Target entity."@en ;
+    rdfs:domain data:Relationship ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range data:Entity .
+
+data:toState a owl:ObjectProperty ;
+    rdfs:label "To State"@en ;
+    rdfs:comment "Destination state."@en ;
+    rdfs:domain data:Transition ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range data:State .
+
+data:transactionTime a owl:ObjectProperty ;
+    rdfs:label "Transaction Time"@en ;
+    rdfs:comment "Time when the fact was recorded in the system."@en ;
+    rdfs:domain data:Entity ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range <https://schema.example.org/se/time#Interval> .
+
+data:transitionEmitsEvent a owl:ObjectProperty ;
+    rdfs:label "Transition Emits Event"@en ;
+    rdfs:comment "Emitted event."@en ;
+    rdfs:domain data:Transition ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range <https://schema.example.org/se/event#EventType> .
+
+data:transitionPrecondition a owl:ObjectProperty ;
+    rdfs:label "Transition Precondition"@en ;
+    rdfs:comment "Precondition."@en ;
+    rdfs:domain data:Transition ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range <https://schema.example.org/se/core#Constraint> .
+
+data:transitionRequiredPermission a owl:ObjectProperty ;
+    rdfs:label "Transition Required Permission"@en ;
+    rdfs:comment "Required permission."@en ;
+    rdfs:domain data:Transition ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range <https://schema.example.org/se/auth#Permission> .
+
+data:usesCDC a owl:ObjectProperty ;
+    rdfs:label "Uses CDC"@en ;
+    rdfs:comment "Change capture stream."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first data:DataPipeline ;
+            rdf:rest ( data:DataProduct ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range data:CDCStream .
+
+data:validTime a owl:ObjectProperty ;
+    rdfs:label "Valid Time"@en ;
+    rdfs:comment "Time period when a fact is true in the business."@en ;
+    rdfs:domain data:Entity ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range <https://schema.example.org/se/time#Interval> .
+
+data:versionColumn a owl:ObjectProperty ;
+    rdfs:label "Version Column"@en ;
+    rdfs:comment "Optimistic concurrency column."@en ;
+    rdfs:domain data:Table ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range data:Column .
+

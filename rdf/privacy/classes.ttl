@@ -1,0 +1,95 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix privacy: <https://schema.example.org/se/privacy#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+privacy:AnonymizationTechnique a owl:Class ;
+    rdfs:label "Anonymization Technique"@en ;
+    rdfs:comment "Method that removes identifiability."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/privacy> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+privacy:Consent a owl:Class ;
+    rdfs:label "Consent"@en ;
+    rdfs:comment "Consent given by a data subject."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/privacy> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+privacy:ConsentPurpose a owl:Class ;
+    rdfs:label "Consent Purpose"@en ;
+    rdfs:comment "Purpose for which consent is given."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/privacy> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+privacy:ConsentWithdrawal a owl:Class ;
+    rdfs:label "Consent Withdrawal"@en ;
+    rdfs:comment "Withdrawal of consent."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/privacy> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+privacy:CrossBorderTransfer a owl:Class ;
+    rdfs:label "Cross Border Transfer"@en ;
+    rdfs:comment "Transfer of data across jurisdictions."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/privacy> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+privacy:DataProcessingAgreement a owl:Class ;
+    rdfs:label "Data Processing Agreement"@en ;
+    rdfs:comment "Agreement between controller and processor."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/privacy> ;
+    rdfs:subClassOf <https://schema.example.org/se/contract#Contract> .
+
+privacy:DataProcessingRecord a owl:Class ;
+    rdfs:label "Data Processing Record"@en ;
+    rdfs:comment "Record of processing activities."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/privacy> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+privacy:DataSubjectRequest a owl:Class ;
+    rdfs:label "Data Subject Request"@en ;
+    rdfs:comment "Request to access, correct, delete, export, or restrict data."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/privacy> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+privacy:LegalBasis a owl:Class ;
+    rdfs:label "Legal Basis"@en ;
+    rdfs:comment "Legal basis for processing, such as consent or contract."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/privacy> ;
+    rdfs:subClassOf skos:Concept .
+
+privacy:LegalHold a owl:Class ;
+    rdfs:label "Legal Hold"@en ;
+    rdfs:comment "Rule that stops deletion during legal proceedings."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/privacy> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+privacy:PIIIdentifier a owl:Class ;
+    rdfs:label "PIIIdentifier"@en ;
+    rdfs:comment "Attribute that identifies a person."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/privacy> ;
+    rdfs:subClassOf <https://schema.example.org/se/data#Attribute> .
+
+privacy:PrivacyImpactAssessment a owl:Class ;
+    rdfs:label "Privacy Impact Assessment"@en ;
+    rdfs:comment "Assessment of privacy risk."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/privacy> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+privacy:ProcessingActivity a owl:Class ;
+    rdfs:label "Processing Activity"@en ;
+    rdfs:comment "Activity that processes personal data."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/privacy> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+privacy:PseudonymizationTechnique a owl:Class ;
+    rdfs:label "Pseudonymization Technique"@en ;
+    rdfs:comment "Method that replaces identifiers with pseudonyms."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/privacy> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+privacy:RetentionRule a owl:Class ;
+    rdfs:label "Retention Rule"@en ;
+    rdfs:comment "Rule for how long data is kept."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/privacy> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+

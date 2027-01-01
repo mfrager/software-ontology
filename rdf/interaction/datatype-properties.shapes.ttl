@@ -1,0 +1,27 @@
+@prefix interaction: <https://schema.example.org/se/interaction#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/interaction#> .
+
+shape:hasBehaviorPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Behavior property shape"@en ;
+    rdfs:comment "Checks values of interaction:hasBehavior. Interaction behavior."@en ;
+    sh:property [ sh:datatype rdf:langString ;
+            sh:path interaction:hasBehavior ] ;
+    sh:targetSubjectsOf interaction:hasBehavior .
+
+shape:hasConcurrencyBehaviorPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Concurrency Behavior property shape"@en ;
+    rdfs:comment "Checks values of interaction:hasConcurrencyBehavior. Concurrency behavior."@en ;
+    sh:property [ sh:datatype rdf:langString ;
+            sh:path interaction:hasConcurrencyBehavior ] ;
+    sh:targetSubjectsOf interaction:hasConcurrencyBehavior .
+
+shape:hasFailureModePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Failure Mode property shape"@en ;
+    rdfs:comment "Checks values of interaction:hasFailureMode. Failure mode."@en ;
+    sh:property [ sh:datatype rdf:langString ;
+            sh:path interaction:hasFailureMode ] ;
+    sh:targetSubjectsOf interaction:hasFailureMode .
+

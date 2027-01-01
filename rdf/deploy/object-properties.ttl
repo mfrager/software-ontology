@@ -1,0 +1,238 @@
+@prefix deploy: <https://schema.example.org/se/deploy#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+deploy:containsRelease a owl:ObjectProperty ;
+    rdfs:label "Contains Release"@en ;
+    rdfs:comment "Release content."@en ;
+    rdfs:domain deploy:Release ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:range deploy:ReleaseArtifact .
+
+deploy:deploysArtifact a owl:ObjectProperty ;
+    rdfs:label "Deploys Artifact"@en ;
+    rdfs:comment "Deployed artifact."@en ;
+    rdfs:domain deploy:Deployment ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/core#Artifact> ;
+            rdf:rest ( deploy:ReleaseArtifact ) ] .
+
+deploy:deploysTo a owl:ObjectProperty ;
+    rdfs:label "Deploys To"@en ;
+    rdfs:comment "Target."@en ;
+    rdfs:domain deploy:Deployment ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first deploy:Environment ;
+            rdf:rest ( deploy:DeploymentTarget ) ] .
+
+deploy:failoverTo a owl:ObjectProperty ;
+    rdfs:label "Failover To"@en ;
+    rdfs:comment "Failover target."@en ;
+    rdfs:domain deploy:FailoverPlan ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first deploy:DeploymentTarget ;
+            rdf:rest ( deploy:Environment ) ] .
+
+deploy:hasBackup a owl:ObjectProperty ;
+    rdfs:label "Has Backup"@en ;
+    rdfs:comment "Backup."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first deploy:DatabaseInstance ;
+            rdf:rest ( deploy:StorageVolume ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:range deploy:Backup .
+
+deploy:hasBackupPolicy a owl:ObjectProperty ;
+    rdfs:label "Has Backup Policy"@en ;
+    rdfs:comment "Backup policy."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first deploy:DatabaseInstance ;
+            rdf:rest ( deploy:StorageVolume ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:range deploy:BackupPolicy .
+
+deploy:hasConfigurationProfile a owl:ObjectProperty ;
+    rdfs:label "Has Configuration Profile"@en ;
+    rdfs:comment "Configuration."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first deploy:Deployment ;
+            rdf:rest ( <https://schema.example.org/se/core#Artifact> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:range deploy:ConfigurationProfile .
+
+deploy:hasEnvironment a owl:ObjectProperty ;
+    rdfs:label "Has Environment"@en ;
+    rdfs:comment "Environment."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first deploy:Deployment ;
+            rdf:rest ( deploy:DeploymentPlan ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:range deploy:Environment .
+
+deploy:hasEnvironmentVariable a owl:ObjectProperty ;
+    rdfs:label "Has Environment Variable"@en ;
+    rdfs:comment "Variable."@en ;
+    rdfs:domain deploy:ConfigurationProfile ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:range deploy:EnvironmentVariable .
+
+deploy:hasFailoverPlan a owl:ObjectProperty ;
+    rdfs:label "Has Failover Plan"@en ;
+    rdfs:comment "Failover plan."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first deploy:Environment ;
+            rdf:rest ( <https://schema.example.org/se/runtime#RuntimeService> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:range deploy:FailoverPlan .
+
+deploy:hasMaintenanceWindow a owl:ObjectProperty ;
+    rdfs:label "Has Maintenance Window"@en ;
+    rdfs:comment "Maintenance window."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first deploy:Deployment ;
+            rdf:rest ( deploy:Environment <https://schema.example.org/se/runtime#RuntimeService> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:range deploy:MaintenanceWindow .
+
+deploy:hasPromotionPath a owl:ObjectProperty ;
+    rdfs:label "Has Promotion Path"@en ;
+    rdfs:comment "Promotion path."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first deploy:DeploymentPipeline ;
+            rdf:rest ( deploy:Release ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:range deploy:PromotionPath .
+
+deploy:hasRecoveryObjective a owl:ObjectProperty ;
+    rdfs:label "Has Recovery Objective"@en ;
+    rdfs:comment "RTO or RPO."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/core#Artifact> ;
+            rdf:rest ( deploy:Environment <https://schema.example.org/se/runtime#RuntimeService> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:range deploy:RecoveryObjective .
+
+deploy:hasRecoveryPlan a owl:ObjectProperty ;
+    rdfs:label "Has Recovery Plan"@en ;
+    rdfs:comment "Recovery plan."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/architecture#System> ;
+            rdf:rest ( deploy:Environment ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:range deploy:DisasterRecoveryPlan .
+
+deploy:hasResource a owl:ObjectProperty ;
+    rdfs:label "Has Resource"@en ;
+    rdfs:comment "Resource."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first deploy:Environment ;
+            rdf:rest ( deploy:Deployment deploy:Cluster ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:range deploy:InfrastructureResource .
+
+deploy:hasRollbackPlan a owl:ObjectProperty ;
+    rdfs:label "Has Rollback Plan"@en ;
+    rdfs:comment "Rollback plan."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first deploy:Release ;
+            rdf:rest ( deploy:Deployment ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:range deploy:RollbackPlan .
+
+deploy:hasScalingPolicy a owl:ObjectProperty ;
+    rdfs:label "Has Scaling Policy"@en ;
+    rdfs:comment "Scaling policy."@en ;
+    rdfs:domain deploy:ServiceDeployment ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:range deploy:ScalingPolicy .
+
+deploy:networkPolicy a owl:ObjectProperty ;
+    rdfs:label "Network Policy"@en ;
+    rdfs:comment "Network policy."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first deploy:Network ;
+            rdf:rest ( deploy:ServiceDeployment ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/security#SecurityPolicy> ;
+            rdf:rest ( <https://schema.example.org/se/core#Constraint> ) ] .
+
+deploy:producesRestorePoint a owl:ObjectProperty ;
+    rdfs:label "Produces Restore Point"@en ;
+    rdfs:comment "Restore point."@en ;
+    rdfs:domain deploy:Backup ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:range deploy:RestorePoint .
+
+deploy:promotionStage a owl:ObjectProperty ;
+    rdfs:label "Promotion Stage"@en ;
+    rdfs:comment "Ordered environment."@en ;
+    rdfs:domain deploy:PromotionPath ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:range deploy:Environment .
+
+deploy:referencesSecret a owl:ObjectProperty ;
+    rdfs:label "References Secret"@en ;
+    rdfs:comment "Secret reference."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first deploy:ConfigurationProfile ;
+            rdf:rest ( deploy:Deployment ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:range deploy:Secret .
+
+deploy:replicatesTo a owl:ObjectProperty ;
+    rdfs:label "Replicates To"@en ;
+    rdfs:comment "Replication target."@en ;
+    rdfs:domain deploy:Replication ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first deploy:DeploymentTarget ;
+            rdf:rest ( deploy:Environment <https://schema.example.org/se/data#DataStore> ) ] .
+
+deploy:replicationSource a owl:ObjectProperty ;
+    rdfs:label "Replication Source"@en ;
+    rdfs:comment "Replication source."@en ;
+    rdfs:domain deploy:Replication ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first deploy:DeploymentTarget ;
+            rdf:rest ( <https://schema.example.org/se/data#DataStore> ) ] .
+
+deploy:restoresFrom a owl:ObjectProperty ;
+    rdfs:label "Restores From"@en ;
+    rdfs:comment "Restore source."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first deploy:DatabaseInstance ;
+            rdf:rest ( deploy:StorageVolume ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:range deploy:RestorePoint .
+
+deploy:runsContainerImage a owl:ObjectProperty ;
+    rdfs:label "Runs Container Image"@en ;
+    rdfs:comment "Image."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first deploy:Container ;
+            rdf:rest ( deploy:ServiceDeployment ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:range deploy:ContainerImage .
+
+deploy:triggersDeploymentEvent a owl:ObjectProperty ;
+    rdfs:label "Triggers Deployment Event"@en ;
+    rdfs:comment "Event."@en ;
+    rdfs:domain deploy:Deployment ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:range deploy:DeploymentEvent .
+
+deploy:usesHealthCheck a owl:ObjectProperty ;
+    rdfs:label "Uses Health Check"@en ;
+    rdfs:comment "Health check."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first deploy:ServiceDeployment ;
+            rdf:rest ( deploy:Container ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/deploy> ;
+    rdfs:range deploy:HealthCheck .
+

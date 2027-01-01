@@ -1,0 +1,88 @@
+@prefix commerce: <https://schema.example.org/se/commerce#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+commerce:BillingAccount a owl:Class ;
+    rdfs:label "Billing Account"@en ;
+    rdfs:comment "Customer billing identity."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/commerce> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+commerce:Entitlement a owl:Class ;
+    rdfs:label "Entitlement"@en ;
+    rdfs:comment "Right granted by a subscription."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/commerce> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+commerce:Invoice a owl:Class ;
+    rdfs:label "Invoice"@en ;
+    rdfs:comment "Request for payment."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/commerce> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+commerce:Meter a owl:Class ;
+    rdfs:label "Meter"@en ;
+    rdfs:comment "Usage measurement definition."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/commerce> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+commerce:Payment a owl:Class ;
+    rdfs:label "Payment"@en ;
+    rdfs:comment "Payment transaction."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/commerce> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+commerce:Plan a owl:Class ;
+    rdfs:label "Plan"@en ;
+    rdfs:comment "Packaging and feature set for a product."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/commerce> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+commerce:Price a owl:Class ;
+    rdfs:label "Price"@en ;
+    rdfs:comment "Price for a plan or product."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/commerce> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+commerce:PriceBook a owl:Class ;
+    rdfs:label "Price Book"@en ;
+    rdfs:comment "Collection of prices for a market or period."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/commerce> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+commerce:Product a owl:Class ;
+    rdfs:label "Product"@en ;
+    rdfs:comment "Sellable product or service."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/commerce> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+commerce:Quota a owl:Class ;
+    rdfs:label "Quota"@en ;
+    rdfs:comment "Usage limit tied to an entitlement."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/commerce> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+commerce:Refund a owl:Class ;
+    rdfs:label "Refund"@en ;
+    rdfs:comment "Return of payment."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/commerce> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+commerce:Subscription a owl:Class ;
+    rdfs:label "Subscription"@en ;
+    rdfs:comment "Customer subscription to a plan."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/commerce> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+commerce:TaxRule a owl:Class ;
+    rdfs:label "Tax Rule"@en ;
+    rdfs:comment "Tax calculation rule."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/commerce> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+commerce:UsageRecord a owl:Class ;
+    rdfs:label "Usage Record"@en ;
+    rdfs:comment "Metered usage event or total."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/commerce> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+

@@ -1,0 +1,12 @@
+@prefix collab: <https://schema.example.org/se/collab#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+collab:presenceState a owl:DatatypeProperty ;
+    rdfs:label "Presence State"@en ;
+    rdfs:comment "Online, away, busy, or offline."@en ;
+    rdfs:domain collab:Presence ;
+    rdfs:isDefinedBy <https://schema.example.org/se/collab> ;
+    rdfs:range xsd:string .
+

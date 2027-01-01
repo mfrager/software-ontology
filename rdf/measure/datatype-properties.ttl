@@ -1,0 +1,33 @@
+@prefix measure: <https://schema.example.org/se/measure#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+measure:conversionFactor a owl:DatatypeProperty ;
+    rdfs:label "Conversion Factor"@en ;
+    rdfs:comment "Factor or formula."@en ;
+    rdfs:domain measure:ConversionRule ;
+    rdfs:isDefinedBy <https://schema.example.org/se/measure> ;
+    rdfs:range xsd:decimal .
+
+measure:exchangeRateValue a owl:DatatypeProperty ;
+    rdfs:label "Exchange Rate Value"@en ;
+    rdfs:comment "Rate value."@en ;
+    rdfs:domain measure:ExchangeRate ;
+    rdfs:isDefinedBy <https://schema.example.org/se/measure> ;
+    rdfs:range xsd:decimal .
+
+measure:numericValue a owl:DatatypeProperty ;
+    rdfs:label "Numeric Value"@en ;
+    rdfs:comment "Numeric value."@en ;
+    rdfs:domain measure:Quantity ;
+    rdfs:isDefinedBy <https://schema.example.org/se/measure> ;
+    rdfs:range xsd:decimal .
+
+measure:roundingMode a owl:DatatypeProperty ;
+    rdfs:label "Rounding Mode"@en ;
+    rdfs:comment "Half-up, half-even, floor, or ceil."@en ;
+    rdfs:domain measure:RoundingRule ;
+    rdfs:isDefinedBy <https://schema.example.org/se/measure> ;
+    rdfs:range xsd:string .
+

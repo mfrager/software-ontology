@@ -1,0 +1,26 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix support: <https://schema.example.org/se/support#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+support:scoreValue a owl:DatatypeProperty ;
+    rdfs:label "Score Value"@en ;
+    rdfs:comment "Score value."@en ;
+    rdfs:domain support:SatisfactionScore ;
+    rdfs:isDefinedBy <https://schema.example.org/se/support> ;
+    rdfs:range xsd:decimal .
+
+support:slaTarget a owl:DatatypeProperty ;
+    rdfs:label "Sla Target"@en ;
+    rdfs:comment "Response or resolution target."@en ;
+    rdfs:domain support:SLA ;
+    rdfs:isDefinedBy <https://schema.example.org/se/support> ;
+    rdfs:range xsd:duration .
+
+support:triageOutcome a owl:DatatypeProperty ;
+    rdfs:label "Triage Outcome"@en ;
+    rdfs:comment "Accepted, rejected, duplicate, or deferred."@en ;
+    rdfs:domain support:Triage ;
+    rdfs:isDefinedBy <https://schema.example.org/se/support> ;
+    rdfs:range xsd:string .
+

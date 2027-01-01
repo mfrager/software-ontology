@@ -1,0 +1,27 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/technology#> .
+@prefix technology: <https://schema.example.org/se/technology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:versionRangeEndPropertyShape a sh:NodeShape ;
+    rdfs:label "Version Range End property shape"@en ;
+    rdfs:comment "Checks values of technology:versionRangeEnd. Upper bound."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path technology:versionRangeEnd ] ;
+    sh:targetSubjectsOf technology:versionRangeEnd .
+
+shape:versionRangeIncludesPropertyShape a sh:NodeShape ;
+    rdfs:label "Version Range Includes property shape"@en ;
+    rdfs:comment "Checks values of technology:versionRangeIncludes. Included version."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path technology:versionRangeIncludes ] ;
+    sh:targetSubjectsOf technology:versionRangeIncludes .
+
+shape:versionRangeStartPropertyShape a sh:NodeShape ;
+    rdfs:label "Version Range Start property shape"@en ;
+    rdfs:comment "Checks values of technology:versionRangeStart. Lower bound."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path technology:versionRangeStart ] ;
+    sh:targetSubjectsOf technology:versionRangeStart .
+

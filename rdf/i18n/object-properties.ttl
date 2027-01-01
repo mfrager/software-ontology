@@ -1,0 +1,132 @@
+@prefix i18n: <https://schema.example.org/se/i18n#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+i18n:hasCalendarSystem a owl:ObjectProperty ;
+    rdfs:label "Has Calendar System"@en ;
+    rdfs:comment "Calendar."@en ;
+    rdfs:domain i18n:Locale ;
+    rdfs:isDefinedBy <https://schema.example.org/se/i18n> ;
+    rdfs:range i18n:CalendarSystem .
+
+i18n:hasFallbackLocale a owl:ObjectProperty ;
+    rdfs:label "Has Fallback Locale"@en ;
+    rdfs:comment "Fallback."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/core#KnowledgeObject> ;
+            rdf:rest ( i18n:Locale ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/i18n> ;
+    rdfs:range i18n:Locale .
+
+i18n:hasMeasurementSystem a owl:ObjectProperty ;
+    rdfs:label "Has Measurement System"@en ;
+    rdfs:comment "Measurement system."@en ;
+    rdfs:domain i18n:Locale ;
+    rdfs:isDefinedBy <https://schema.example.org/se/i18n> ;
+    rdfs:range i18n:MeasurementSystem .
+
+i18n:hasRegionalConstraint a owl:ObjectProperty ;
+    rdfs:label "Has Regional Constraint"@en ;
+    rdfs:comment "Constraint."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first i18n:Locale ;
+            rdf:rest ( <https://schema.example.org/se/core#Artifact> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/i18n> ;
+    rdfs:range i18n:RegionalConstraint .
+
+i18n:hasTimeZone a owl:ObjectProperty ;
+    rdfs:label "Has Time Zone"@en ;
+    rdfs:comment "Time zone."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first i18n:Locale ;
+            rdf:rest ( <https://schema.example.org/se/core#KnowledgeObject> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/i18n> ;
+    rdfs:range i18n:TimeZone .
+
+i18n:hasTranslation a owl:ObjectProperty ;
+    rdfs:label "Has Translation"@en ;
+    rdfs:comment "Translation."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/ui#Component> ;
+            rdf:rest ( <https://schema.example.org/se/ui#View> <https://schema.example.org/se/documentation#DocumentationPage> i18n:LocalizedString ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/i18n> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first i18n:Translation ;
+            rdf:rest ( i18n:LocalizedString ) ] .
+
+i18n:hasVariant a owl:ObjectProperty ;
+    rdfs:label "Has Variant"@en ;
+    rdfs:comment "Variant."@en ;
+    rdfs:domain i18n:Language ;
+    rdfs:isDefinedBy <https://schema.example.org/se/i18n> ;
+    rdfs:range i18n:LanguageVariant .
+
+i18n:inCatalog a owl:ObjectProperty ;
+    rdfs:label "In Catalog"@en ;
+    rdfs:comment "Catalog membership."@en ;
+    rdfs:domain i18n:Translation ;
+    rdfs:isDefinedBy <https://schema.example.org/se/i18n> ;
+    rdfs:range i18n:TranslationCatalog .
+
+i18n:inLanguage a owl:ObjectProperty ;
+    rdfs:label "In Language"@en ;
+    rdfs:comment "Language."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first i18n:Locale ;
+            rdf:rest ( i18n:LocalizedString ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/i18n> ;
+    rdfs:range i18n:Language .
+
+i18n:supportsLocale a owl:ObjectProperty ;
+    rdfs:label "Supports Locale"@en ;
+    rdfs:comment "Supported locale."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/ui#Component> ;
+            rdf:rest ( <https://schema.example.org/se/ui#View> <https://schema.example.org/se/bi#Report> <https://schema.example.org/se/core#Artifact> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/i18n> ;
+    rdfs:range i18n:Locale .
+
+i18n:translationKey a owl:ObjectProperty ;
+    rdfs:label "Translation Key"@en ;
+    rdfs:comment "Key."@en ;
+    rdfs:domain i18n:Translation ;
+    rdfs:isDefinedBy <https://schema.example.org/se/i18n> ;
+    rdfs:range i18n:TranslationKey .
+
+i18n:usesCurrencyFormat a owl:ObjectProperty ;
+    rdfs:label "Uses Currency Format"@en ;
+    rdfs:comment "Currency format."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/ui#Component> ;
+            rdf:rest ( <https://schema.example.org/se/bi#Report> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/i18n> ;
+    rdfs:range i18n:CurrencyFormat .
+
+i18n:usesDateFormat a owl:ObjectProperty ;
+    rdfs:label "Uses Date Format"@en ;
+    rdfs:comment "Date format."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/ui#Component> ;
+            rdf:rest ( <https://schema.example.org/se/bi#Report> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/i18n> ;
+    rdfs:range i18n:DateFormat .
+
+i18n:usesNumberFormat a owl:ObjectProperty ;
+    rdfs:label "Uses Number Format"@en ;
+    rdfs:comment "Number format."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/ui#Component> ;
+            rdf:rest ( <https://schema.example.org/se/bi#Report> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/i18n> ;
+    rdfs:range i18n:NumberFormat .
+
+i18n:usesTextDirection a owl:ObjectProperty ;
+    rdfs:label "Uses Text Direction"@en ;
+    rdfs:comment "Direction."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/ui#Component> ;
+            rdf:rest ( <https://schema.example.org/se/ui#View> <https://schema.example.org/se/ui#Layout> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/i18n> ;
+    rdfs:range i18n:TextDirection .
+

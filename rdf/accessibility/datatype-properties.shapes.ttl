@@ -1,0 +1,55 @@
+@prefix accessibility: <https://schema.example.org/se/accessibility#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/accessibility#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:contrastRatioPropertyShape a sh:NodeShape ;
+    rdfs:label "Contrast Ratio property shape"@en ;
+    rdfs:comment "Checks values of accessibility:contrastRatio. Required ratio."@en ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:path accessibility:contrastRatio ] ;
+    sh:targetSubjectsOf accessibility:contrastRatio .
+
+shape:findingStatusPropertyShape a sh:NodeShape ;
+    rdfs:label "Finding Status property shape"@en ;
+    rdfs:comment "Checks values of accessibility:findingStatus. Open, fixed, or accepted."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path accessibility:findingStatus ] ;
+    sh:targetSubjectsOf accessibility:findingStatus .
+
+shape:focusablePropertyShape a sh:NodeShape ;
+    rdfs:label "Focusable property shape"@en ;
+    rdfs:comment "Checks values of accessibility:focusable. Focusable flag."@en ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:path accessibility:focusable ] ;
+    sh:targetSubjectsOf accessibility:focusable .
+
+shape:keyBindingPropertyShape a sh:NodeShape ;
+    rdfs:label "Key Binding property shape"@en ;
+    rdfs:comment "Checks values of accessibility:keyBinding. Key or shortcut."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path accessibility:keyBinding ] ;
+    sh:targetSubjectsOf accessibility:keyBinding .
+
+shape:keyboardOperablePropertyShape a sh:NodeShape ;
+    rdfs:label "Keyboard Operable property shape"@en ;
+    rdfs:comment "Checks values of accessibility:keyboardOperable. Full keyboard operation."@en ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:path accessibility:keyboardOperable ] ;
+    sh:targetSubjectsOf accessibility:keyboardOperable .
+
+shape:screenReaderTestedPropertyShape a sh:NodeShape ;
+    rdfs:label "Screen Reader Tested property shape"@en ;
+    rdfs:comment "Checks values of accessibility:screenReaderTested. Screen-reader test status."@en ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:path accessibility:screenReaderTested ] ;
+    sh:targetSubjectsOf accessibility:screenReaderTested .
+
+shape:wcagLevelPropertyShape a sh:NodeShape ;
+    rdfs:label "Wcag Level property shape"@en ;
+    rdfs:comment "Checks values of accessibility:wcagLevel. A, AA, or AAA."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path accessibility:wcagLevel ] ;
+    sh:targetSubjectsOf accessibility:wcagLevel .
+

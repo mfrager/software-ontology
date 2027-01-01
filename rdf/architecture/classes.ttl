@@ -1,0 +1,317 @@
+@prefix architecture: <https://schema.example.org/se/architecture#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+architecture:Adapter a owl:Class ;
+    rdfs:label "Adapter"@en ;
+    rdfs:comment "Connector between differing contracts."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:subClassOf <https://schema.example.org/se/artifact#AdapterArtifact> .
+
+architecture:Application a owl:Class ;
+    rdfs:label "Application"@en ;
+    rdfs:comment "User-facing software system."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:subClassOf architecture:System .
+
+architecture:ArchitecturalDecision a owl:Class ;
+    rdfs:label "Architectural Decision"@en ;
+    rdfs:comment "Recorded architecture choice."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#EngineeringDecision> .
+
+architecture:Architecture a owl:Class ;
+    rdfs:label "Architecture"@en ;
+    rdfs:comment "Structural specification of a system."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Specification> .
+
+architecture:ArchitecturePattern a owl:Class ;
+    rdfs:label "Architecture Pattern"@en ;
+    rdfs:comment "Reusable architectural solution."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:subClassOf <https://schema.example.org/se/knowledge#Pattern> .
+
+architecture:ArchitectureTactic a owl:Class ;
+    rdfs:label "Architecture Tactic"@en ;
+    rdfs:comment "Design tactic that improves a quality attribute."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:subClassOf <https://schema.example.org/se/knowledge#Pattern> .
+
+architecture:BoundaryInvariant a owl:Class ;
+    rdfs:label "Boundary Invariant"@en ;
+    rdfs:comment "Property preserved across boundaries."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Invariant> .
+
+architecture:BoundedContext a owl:Class ;
+    rdfs:label "Bounded Context"@en ;
+    rdfs:comment "Explicit boundary of a domain model."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+architecture:BoundedContextMapping a owl:Class ;
+    rdfs:label "Bounded Context Mapping"@en ;
+    rdfs:comment "Relationship between two bounded contexts."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+architecture:C4Level a owl:Class ;
+    rdfs:label "C4 Level"@en ;
+    rdfs:comment "Context, container, component, or code level."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:subClassOf skos:Concept .
+
+architecture:Cache a owl:Class ;
+    rdfs:label "Cache"@en ;
+    rdfs:comment "Cache resource."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:subClassOf <https://schema.example.org/se/deploy#CacheInstance> .
+
+architecture:Channel a owl:Class ;
+    rdfs:label "Channel"@en ;
+    rdfs:comment "Communication path."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+architecture:Cluster a owl:Class ;
+    rdfs:label "Cluster"@en ;
+    rdfs:comment "Group of nodes; also `deploy:Cluster`."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+architecture:ComponentView a owl:Class ;
+    rdfs:label "Component View"@en ;
+    rdfs:comment "C4 component view."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:subClassOf architecture:ArchitectureView .
+
+architecture:Connector a owl:Class ;
+    rdfs:label "Connector"@en ;
+    rdfs:comment "Connector between parts."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+architecture:ContainerView a owl:Class ;
+    rdfs:label "Container View"@en ;
+    rdfs:comment "C4 container view."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:subClassOf architecture:ArchitectureView .
+
+architecture:ContextMap a owl:Class ;
+    rdfs:label "Context Map"@en ;
+    rdfs:comment "Map of bounded contexts and their relationships."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+architecture:DataView a owl:Class ;
+    rdfs:label "Data View"@en ;
+    rdfs:comment "Data architecture view."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:subClassOf architecture:ArchitectureView .
+
+architecture:DatabaseServer a owl:Class ;
+    rdfs:label "Database Server"@en ;
+    rdfs:comment "Database host or instance."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:subClassOf <https://schema.example.org/se/deploy#DatabaseInstance> .
+
+architecture:DependencyRule a owl:Class ;
+    rdfs:label "Dependency Rule"@en ;
+    rdfs:comment "Allowed dependency direction."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+architecture:DeploymentView a owl:Class ;
+    rdfs:label "Deployment View"@en ;
+    rdfs:comment "Deployment view."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:subClassOf architecture:ArchitectureView .
+
+architecture:DevelopmentView a owl:Class ;
+    rdfs:label "Development View"@en ;
+    rdfs:comment "4+1 development view."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:subClassOf architecture:ArchitectureView .
+
+architecture:ExternalSystem a owl:Class ;
+    rdfs:label "External System"@en ;
+    rdfs:comment "System outside the project boundary."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:subClassOf architecture:System .
+
+architecture:IntegrationBoundary a owl:Class ;
+    rdfs:label "Integration Boundary"@en ;
+    rdfs:comment "Edge of an integrated system."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+architecture:Job a owl:Class ;
+    rdfs:label "Job"@en ;
+    rdfs:comment "Scheduled or one-off task."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+architecture:Layer a owl:Class ;
+    rdfs:label "Layer"@en ;
+    rdfs:comment "Horizontal level in a layered architecture."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+architecture:LayeringRule a owl:Class ;
+    rdfs:label "Layering Rule"@en ;
+    rdfs:comment "Layer access rule."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+architecture:LogicalView a owl:Class ;
+    rdfs:label "Logical View"@en ;
+    rdfs:comment "4+1 logical view."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:subClassOf architecture:ArchitectureView .
+
+architecture:MessageBroker a owl:Class ;
+    rdfs:label "Message Broker"@en ;
+    rdfs:comment "Message routing infrastructure."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+architecture:Module a owl:Class ;
+    rdfs:label "Module"@en ;
+    rdfs:comment "Cohesive functional unit."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+architecture:Node a owl:Class ;
+    rdfs:label "Node"@en ;
+    rdfs:comment "Server or execution host; also `deploy:Node`."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+architecture:Package a owl:Class ;
+    rdfs:label "Package"@en ;
+    rdfs:comment "Grouping unit for code or artifacts."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+architecture:PhysicalView a owl:Class ;
+    rdfs:label "Physical View"@en ;
+    rdfs:comment "4+1 physical view."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:subClassOf architecture:ArchitectureView .
+
+architecture:Platform a owl:Class ;
+    rdfs:label "Platform"@en ;
+    rdfs:comment "Shared foundation for applications."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:subClassOf architecture:System .
+
+architecture:Process a owl:Class ;
+    rdfs:label "Process"@en ;
+    rdfs:comment "Running program image."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+architecture:ProcessView a owl:Class ;
+    rdfs:label "Process View"@en ;
+    rdfs:comment "4+1 process view."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:subClassOf architecture:ArchitectureView .
+
+architecture:QualityAttributeScenario a owl:Class ;
+    rdfs:label "Quality Attribute Scenario"@en ;
+    rdfs:comment "Concrete quality scenario with stimulus, response, and measure."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:subClassOf <https://schema.example.org/se/requirement#NonFunctionalRequirement> .
+
+architecture:RiskTheme a owl:Class ;
+    rdfs:label "Risk Theme"@en ;
+    rdfs:comment "Recurring architectural risk."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+architecture:SensitivityPoint a owl:Class ;
+    rdfs:label "Sensitivity Point"@en ;
+    rdfs:comment "Design decision that strongly affects a quality attribute."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+architecture:Service a owl:Class ;
+    rdfs:label "Service"@en ;
+    rdfs:comment "Independently addressable system capability."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:subClassOf architecture:System .
+
+architecture:ServiceInstance a owl:Class ;
+    rdfs:label "Service Instance"@en ;
+    rdfs:comment "Deployed instance of a service."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:subClassOf <https://schema.example.org/se/runtime#RuntimeInstance> .
+
+architecture:Subsystem a owl:Class ;
+    rdfs:label "Subsystem"@en ;
+    rdfs:comment "Major bounded part of a system."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+architecture:SystemBoundary a owl:Class ;
+    rdfs:label "System Boundary"@en ;
+    rdfs:comment "Edge of a system."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+architecture:SystemContextView a owl:Class ;
+    rdfs:label "System Context View"@en ;
+    rdfs:comment "C4 system context view."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:subClassOf architecture:ArchitectureView .
+
+architecture:Topology a owl:Class ;
+    rdfs:label "Topology"@en ;
+    rdfs:comment "Arrangement of nodes and connections."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+architecture:TradeoffPoint a owl:Class ;
+    rdfs:label "Tradeoff Point"@en ;
+    rdfs:comment "Design decision that affects several quality attributes in different directions."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+architecture:TrustBoundary a owl:Class ;
+    rdfs:label "Trust Boundary"@en ;
+    rdfs:comment "Edge between trust levels; also used by `security:`."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+architecture:UbiquitousLanguage a owl:Class ;
+    rdfs:label "Ubiquitous Language"@en ;
+    rdfs:comment "Shared language of a bounded context."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+architecture:UbiquitousTerm a owl:Class ;
+    rdfs:label "Ubiquitous Term"@en ;
+    rdfs:comment "Term in a ubiquitous language."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:subClassOf <https://schema.example.org/se/knowledge#Term> .
+
+architecture:Worker a owl:Class ;
+    rdfs:label "Worker"@en ;
+    rdfs:comment "Background processing unit."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+architecture:System a owl:Class ;
+    rdfs:label "System"@en ;
+    rdfs:comment "Coherent collection of parts with a purpose."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+architecture:ArchitectureView a owl:Class ;
+    rdfs:label "Architecture View"@en ;
+    rdfs:comment "A representation of an architecture for a specific audience and concern."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+

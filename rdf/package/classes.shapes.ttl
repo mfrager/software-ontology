@@ -1,0 +1,331 @@
+@prefix package: <https://schema.example.org/se/package#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/package#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:PackageArtifactShape a sh:NodeShape ;
+    rdfs:label "Package Artifact class shape"@en ;
+    rdfs:comment "Checks label and description on package:PackageArtifact instances."@en ;
+    sh:property [ sh:message "Every package:PackageArtifact instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every package:PackageArtifact instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass package:PackageArtifact .
+
+shape:PackageBuildInputShape a sh:NodeShape ;
+    rdfs:label "Package Build Input class shape"@en ;
+    rdfs:comment "Checks label and description on package:PackageBuildInput instances."@en ;
+    sh:property [ sh:message "Every package:PackageBuildInput instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every package:PackageBuildInput instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass package:PackageBuildInput .
+
+shape:PackageCategoryShape a sh:NodeShape ;
+    rdfs:label "Package Category class shape"@en ;
+    rdfs:comment "Checks label and description on package:PackageCategory instances."@en ;
+    sh:property [ sh:message "Every package:PackageCategory instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every package:PackageCategory instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass package:PackageCategory .
+
+shape:PackageChannelShape a sh:NodeShape ;
+    rdfs:label "Package Channel class shape"@en ;
+    rdfs:comment "Checks label and description on package:PackageChannel instances."@en ;
+    sh:property [ sh:message "Every package:PackageChannel instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every package:PackageChannel instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass package:PackageChannel .
+
+shape:PackageChecksumShape a sh:NodeShape ;
+    rdfs:label "Package Checksum class shape"@en ;
+    rdfs:comment "Checks label and description on package:PackageChecksum instances."@en ;
+    sh:property [ sh:message "Every package:PackageChecksum instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every package:PackageChecksum instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass package:PackageChecksum .
+
+shape:PackageConflictShape a sh:NodeShape ;
+    rdfs:label "Package Conflict class shape"@en ;
+    rdfs:comment "Checks label and description on package:PackageConflict instances."@en ;
+    sh:property [ sh:message "Every package:PackageConflict instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every package:PackageConflict instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass package:PackageConflict .
+
+shape:PackageConstraintShape a sh:NodeShape ;
+    rdfs:label "Package Constraint class shape"@en ;
+    rdfs:comment "Checks label and description on package:PackageConstraint instances."@en ;
+    sh:property [ sh:message "Every package:PackageConstraint instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every package:PackageConstraint instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass package:PackageConstraint .
+
+shape:PackageDependencyShape a sh:NodeShape ;
+    rdfs:label "Package Dependency class shape"@en ;
+    rdfs:comment "Checks label and description on package:PackageDependency instances."@en ;
+    sh:property [ sh:message "Every package:PackageDependency instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every package:PackageDependency instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass package:PackageDependency .
+
+shape:PackageFamilyShape a sh:NodeShape ;
+    rdfs:label "Package Family class shape"@en ;
+    rdfs:comment "Checks label and description on package:PackageFamily instances."@en ;
+    sh:property [ sh:message "Every package:PackageFamily instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every package:PackageFamily instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass package:PackageFamily .
+
+shape:PackageFileListShape a sh:NodeShape ;
+    rdfs:label "Package File List class shape"@en ;
+    rdfs:comment "Checks label and description on package:PackageFileList instances."@en ;
+    sh:property [ sh:message "Every package:PackageFileList instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every package:PackageFileList instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass package:PackageFileList .
+
+shape:PackageFormatShape a sh:NodeShape ;
+    rdfs:label "Package Format class shape"@en ;
+    rdfs:comment "Checks label and description on package:PackageFormat instances."@en ;
+    sh:property [ sh:message "Every package:PackageFormat instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every package:PackageFormat instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass package:PackageFormat .
+
+shape:PackageGroupShape a sh:NodeShape ;
+    rdfs:label "Package Group class shape"@en ;
+    rdfs:comment "Checks label and description on package:PackageGroup instances."@en ;
+    sh:property [ sh:message "Every package:PackageGroup instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every package:PackageGroup instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass package:PackageGroup .
+
+shape:PackageInstallationShape a sh:NodeShape ;
+    rdfs:label "Package Installation class shape"@en ;
+    rdfs:comment "Checks label and description on package:PackageInstallation instances."@en ;
+    sh:property [ sh:message "Every package:PackageInstallation instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every package:PackageInstallation instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass package:PackageInstallation .
+
+shape:PackageLifecycleShape a sh:NodeShape ;
+    rdfs:label "Package Lifecycle class shape"@en ;
+    rdfs:comment "Checks label and description on package:PackageLifecycle instances."@en ;
+    sh:property [ sh:message "Every package:PackageLifecycle instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every package:PackageLifecycle instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass package:PackageLifecycle .
+
+shape:PackageMaintainerShape a sh:NodeShape ;
+    rdfs:label "Package Maintainer class shape"@en ;
+    rdfs:comment "Checks label and description on package:PackageMaintainer instances."@en ;
+    sh:property [ sh:message "Every package:PackageMaintainer instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every package:PackageMaintainer instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass package:PackageMaintainer .
+
+shape:PackageMetadataShape a sh:NodeShape ;
+    rdfs:label "Package Metadata class shape"@en ;
+    rdfs:comment "Checks label and description on package:PackageMetadata instances."@en ;
+    sh:property [ sh:message "Every package:PackageMetadata instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every package:PackageMetadata instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass package:PackageMetadata .
+
+shape:PackageRecipeShape a sh:NodeShape ;
+    rdfs:label "Package Recipe class shape"@en ;
+    rdfs:comment "Checks label and description on package:PackageRecipe instances."@en ;
+    sh:property [ sh:message "Every package:PackageRecipe instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every package:PackageRecipe instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass package:PackageRecipe .
+
+shape:PackageRepositoryShape a sh:NodeShape ;
+    rdfs:label "Package Repository class shape"@en ;
+    rdfs:comment "Checks label and description on package:PackageRepository instances."@en ;
+    sh:property [ sh:message "Every package:PackageRepository instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every package:PackageRepository instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass package:PackageRepository .
+
+shape:PackageRepositorySigningShape a sh:NodeShape ;
+    rdfs:label "Package Repository Signing class shape"@en ;
+    rdfs:comment "Checks label and description on package:PackageRepositorySigning instances."@en ;
+    sh:property [ sh:message "Every package:PackageRepositorySigning instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every package:PackageRepositorySigning instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass package:PackageRepositorySigning .
+
+shape:PackageSigningKeyShape a sh:NodeShape ;
+    rdfs:label "Package Signing Key class shape"@en ;
+    rdfs:comment "Checks label and description on package:PackageSigningKey instances."@en ;
+    sh:property [ sh:message "Every package:PackageSigningKey instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every package:PackageSigningKey instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass package:PackageSigningKey .
+
+shape:PackageSourceShape a sh:NodeShape ;
+    rdfs:label "Package Source class shape"@en ;
+    rdfs:comment "Checks label and description on package:PackageSource instances."@en ;
+    sh:property [ sh:message "Every package:PackageSource instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every package:PackageSource instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass package:PackageSource .
+
+shape:PackageSpecificationShape a sh:NodeShape ;
+    rdfs:label "Package Specification class shape"@en ;
+    rdfs:comment "Checks label and description on package:PackageSpecification instances."@en ;
+    sh:property [ sh:message "Every package:PackageSpecification instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every package:PackageSpecification instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass package:PackageSpecification .
+
+shape:PackageUpdateShape a sh:NodeShape ;
+    rdfs:label "Package Update class shape"@en ;
+    rdfs:comment "Checks label and description on package:PackageUpdate instances."@en ;
+    sh:property [ sh:message "Every package:PackageUpdate instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every package:PackageUpdate instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass package:PackageUpdate .
+
+shape:PackageVersionShape a sh:NodeShape ;
+    rdfs:label "Package Version class shape"@en ;
+    rdfs:comment "Checks label and description on package:PackageVersion instances."@en ;
+    sh:property [ sh:message "Every package:PackageVersion instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every package:PackageVersion instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass package:PackageVersion .
+
+shape:SystemPackageShape a sh:NodeShape ;
+    rdfs:label "System Package class shape"@en ;
+    rdfs:comment "Checks label and description on package:SystemPackage instances."@en ;
+    sh:property [ sh:message "Every package:SystemPackage instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every package:SystemPackage instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass package:SystemPackage .
+

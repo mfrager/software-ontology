@@ -1,0 +1,13 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://schema.example.org/se/source> a owl:Ontology ;
+    rdfs:label "Source management"@en ;
+    dct:description "Represent original material from which knowledge is extracted, addressable down to section, paragraph, code symbol, line range, or page."@en ;
+    dct:title "Source management"@en ;
+    rdfs:comment "Represent original material from which knowledge is extracted, addressable down to section, paragraph, code symbol, line range, or page."@en ;
+    owl:imports <https://schema.example.org/se/core> ;
+    owl:versionIRI <https://schema.example.org/se/source/1.0.0> ;
+    owl:versionInfo "1.0.0" .
+

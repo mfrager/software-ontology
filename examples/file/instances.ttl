@@ -1,0 +1,79 @@
+@prefix ex: <https://schema.example.org/examples/file#> .
+@prefix file: <https://schema.example.org/se/file#> .
+@prefix ns1: <https://schema.example.org/se/auth#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:ex2_FileObject a file:FileObject ;
+    rdfs:label "Example File Object"@en ;
+    rdfs:comment "Example instance of file:FileObject."@en ;
+    file:contentHash "example"^^xsd:string ;
+    file:fileName "example"^^xsd:string ;
+    file:fileSize 1 ;
+    file:hasBlob ex:ex1_Blob ;
+    file:hasFilePermission ex:ex3_FilePermission ;
+    file:hasMalwareScan ex:ex5_MalwareScan ;
+    file:hasVersion ex:ex4_FileVersion ;
+    file:mimeType "example"^^xsd:string ;
+    file:storedAt ex:ex8_StorageLocation ;
+    file:uploadedBy ex:ex11_Principal .
+
+ex:ex9_Thumbnail a file:Thumbnail ;
+    rdfs:label "Example Thumbnail"@en ;
+    rdfs:comment "Example instance of file:Thumbnail."@en .
+
+ex:ex10_UploadSession a file:UploadSession ;
+    rdfs:label "Example Upload Session"@en ;
+    rdfs:comment "Example instance of file:UploadSession."@en .
+
+ex:ex11_Principal a ns1:Principal ;
+    rdfs:label "Example Principal"@en ;
+    rdfs:comment "Example instance of auth:Principal."@en ;
+    file:hasUploadSession ex:ex10_UploadSession .
+
+ex:ex12_Resource a ns1:Resource ;
+    rdfs:label "Example Resource"@en ;
+    rdfs:comment "Example instance of auth:Resource."@en .
+
+ex:ex13_Permission a ns1:Permission ;
+    rdfs:label "Example Permission"@en ;
+    rdfs:comment "Example instance of auth:Permission."@en .
+
+ex:ex14_Condition a ns1:Condition ;
+    rdfs:label "Example Condition"@en ;
+    rdfs:comment "Example instance of auth:Condition."@en .
+
+ex:ex1_Blob a file:Blob ;
+    rdfs:label "Example Blob"@en ;
+    rdfs:comment "Example instance of file:Blob."@en .
+
+ex:ex3_FilePermission a file:FilePermission ;
+    rdfs:label "Example File Permission"@en ;
+    rdfs:comment "Example instance of file:FilePermission."@en ;
+    ns1:appliesTo ex:ex12_Resource ;
+    ns1:requiresCondition ex:ex14_Condition ;
+    ns1:requiresPermission ex:ex13_Permission .
+
+ex:ex4_FileVersion a file:FileVersion ;
+    rdfs:label "Example File Version"@en ;
+    rdfs:comment "Example instance of file:FileVersion."@en .
+
+ex:ex5_MalwareScan a file:MalwareScan ;
+    rdfs:label "Example Malware Scan"@en ;
+    rdfs:comment "Example instance of file:MalwareScan."@en ;
+    file:scanResult "example"^^xsd:string .
+
+ex:ex6_MediaAsset a file:MediaAsset ;
+    rdfs:label "Example Media Asset"@en ;
+    rdfs:comment "Example instance of file:MediaAsset."@en ;
+    file:hasRendition ex:ex7_Rendition .
+
+ex:ex7_Rendition a file:Rendition ;
+    rdfs:label "Example Rendition"@en ;
+    rdfs:comment "Example instance of file:Rendition."@en ;
+    file:renditionOf ex:ex6_MediaAsset .
+
+ex:ex8_StorageLocation a file:StorageLocation ;
+    rdfs:label "Example Storage Location"@en ;
+    rdfs:comment "Example instance of file:StorageLocation."@en .
+

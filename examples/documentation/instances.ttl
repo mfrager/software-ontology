@@ -1,0 +1,125 @@
+@prefix documentation: <https://schema.example.org/se/documentation#> .
+@prefix ex: <https://schema.example.org/examples/documentation#> .
+@prefix ns1: <https://schema.example.org/se/contract#> .
+@prefix ns2: <https://schema.example.org/se/requirement#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:ex11_DocumentationSet a documentation:DocumentationSet ;
+    rdfs:label "Example Documentation Set"@en ;
+    rdfs:comment "Example instance of documentation:DocumentationSet."@en ;
+    documentation:hasPage ex:ex9_DocumentationPage .
+
+ex:ex12_Runbook a documentation:Runbook ;
+    rdfs:label "Example Runbook"@en ;
+    rdfs:comment "Example instance of documentation:Runbook."@en .
+
+ex:ex13_TroubleshootingGuide a documentation:TroubleshootingGuide ;
+    rdfs:label "Example Troubleshooting Guide"@en ;
+    rdfs:comment "Example instance of documentation:TroubleshootingGuide."@en .
+
+ex:ex14_Tutorial a documentation:Tutorial ;
+    rdfs:label "Example Tutorial"@en ;
+    rdfs:comment "Example instance of documentation:Tutorial."@en ;
+    documentation:demonstrates ex:ex16_Artifact .
+
+ex:ex15_UserGuide a documentation:UserGuide ;
+    rdfs:label "Example User Guide"@en ;
+    rdfs:comment "Example instance of documentation:UserGuide."@en .
+
+ex:ex1_APIReference a documentation:APIReference ;
+    rdfs:label "Example APIReference"@en ;
+    rdfs:comment "Example instance of documentation:APIReference."@en .
+
+ex:ex2_ArchitectureDocument a documentation:ArchitectureDocument ;
+    rdfs:label "Example Architecture Document"@en ;
+    rdfs:comment "Example instance of documentation:ArchitectureDocument."@en .
+
+ex:ex3_CodeExample a documentation:CodeExample ;
+    rdfs:label "Example Code Example"@en ;
+    rdfs:comment "Example instance of documentation:CodeExample."@en .
+
+ex:ex4_DecisionRecord a documentation:DecisionRecord ;
+    rdfs:label "Example Decision Record"@en ;
+    rdfs:comment "Example instance of documentation:DecisionRecord."@en .
+
+ex:ex5_DeploymentGuide a documentation:DeploymentGuide ;
+    rdfs:label "Example Deployment Guide"@en ;
+    rdfs:comment "Example instance of documentation:DeploymentGuide."@en .
+
+ex:ex6_DeveloperGuide a documentation:DeveloperGuide ;
+    rdfs:label "Example Developer Guide"@en ;
+    rdfs:comment "Example instance of documentation:DeveloperGuide."@en .
+
+ex:ex7_DocumentationCoverage a documentation:DocumentationCoverage ;
+    rdfs:label "Example Documentation Coverage"@en ;
+    rdfs:comment "Example instance of documentation:DocumentationCoverage."@en ;
+    documentation:coverageValue 0.5 ;
+    documentation:coversArtifact ex:ex16_Artifact .
+
+ex:ex10_DocumentationSection a documentation:DocumentationSection ;
+    rdfs:label "Example Documentation Section"@en ;
+    rdfs:comment "Example instance of documentation:DocumentationSection."@en .
+
+ex:ex17_KnowledgeObject a <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:label "Example Knowledge Object"@en ;
+    rdfs:comment "Example instance of core:KnowledgeObject."@en .
+
+ex:ex18_Concept a <https://schema.example.org/se/knowledge#Concept> ;
+    rdfs:label "Example Concept"@en ;
+    rdfs:comment "Example instance of knowledge:Concept."@en .
+
+ex:ex19_API a <https://schema.example.org/se/api#API> ;
+    rdfs:label "Example API"@en ;
+    rdfs:comment "Example instance of api:API."@en ;
+    ns1:contractVersion ex:ex23_Version ;
+    ns1:inputPort ex:ex21_InputPort ;
+    ns1:outputPort ex:ex22_OutputPort .
+
+ex:ex20_Requirement a ns2:Requirement ;
+    rdfs:label "Example Requirement"@en ;
+    rdfs:comment "Example instance of requirement:Requirement."@en ;
+    ns2:hasAcceptanceCriterion ex:ex24_AcceptanceCriterion ;
+    ns2:verificationMethod ex:ex25_VerificationMethod .
+
+ex:ex21_InputPort a ns1:InputPort ;
+    rdfs:label "Example Input Port"@en ;
+    rdfs:comment "Example instance of contract:InputPort."@en .
+
+ex:ex22_OutputPort a ns1:OutputPort ;
+    rdfs:label "Example Output Port"@en ;
+    rdfs:comment "Example instance of contract:OutputPort."@en .
+
+ex:ex23_Version a <https://schema.example.org/se/core#Version> ;
+    rdfs:label "Example Version"@en ;
+    rdfs:comment "Example instance of core:Version."@en .
+
+ex:ex24_AcceptanceCriterion a ns2:AcceptanceCriterion ;
+    rdfs:label "Example Acceptance Criterion"@en ;
+    rdfs:comment "Example instance of requirement:AcceptanceCriterion."@en .
+
+ex:ex25_VerificationMethod a <https://schema.example.org/se/test#VerificationMethod> ;
+    rdfs:label "Example Verification Method"@en ;
+    rdfs:comment "Example instance of test:VerificationMethod."@en .
+
+ex:ex8_DocumentationGeneration a documentation:DocumentationGeneration ;
+    rdfs:label "Example Documentation Generation"@en ;
+    rdfs:comment "Example instance of documentation:DocumentationGeneration."@en .
+
+ex:ex9_DocumentationPage a documentation:DocumentationPage ;
+    rdfs:label "Example Documentation Page"@en ;
+    rdfs:comment "Example instance of documentation:DocumentationPage."@en ;
+    documentation:describes ex:ex16_Artifact ;
+    documentation:documents ex:ex17_KnowledgeObject ;
+    documentation:explains ex:ex18_Concept ;
+    documentation:generatedBy ex:ex8_DocumentationGeneration ;
+    documentation:generatedFrom ex:ex16_Artifact ;
+    documentation:hasSection ex:ex10_DocumentationSection ;
+    documentation:referencesAPI ex:ex19_API ;
+    documentation:referencesArtifact ex:ex16_Artifact ;
+    documentation:referencesRequirement ex:ex20_Requirement .
+
+ex:ex16_Artifact a <https://schema.example.org/se/core#Artifact> ;
+    rdfs:label "Example Artifact"@en ;
+    rdfs:comment "Example instance of core:Artifact."@en .
+

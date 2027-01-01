@@ -1,0 +1,113 @@
+@prefix ex: <https://schema.example.org/examples/interaction#> .
+@prefix interaction: <https://schema.example.org/se/interaction#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+ex:ex10_InteractionPattern a interaction:InteractionPattern ;
+    rdfs:label "Example Interaction Pattern"@en ;
+    rdfs:comment "Example instance of interaction:InteractionPattern."@en ;
+    interaction:hasConcurrencyBehavior "Example text"@en ;
+    interaction:hasFailureMode "Example text"@en ;
+    interaction:hasFocusTransition ex:ex5_FocusTransition ;
+    interaction:hasInitialState ex:ex15_State ;
+    interaction:hasKeyboardBinding ex:ex12_KeyboardBinding ;
+    interaction:hasState ex:ex15_State ;
+    interaction:hasTransition ex:ex17_Transition ;
+    interaction:hasUndoBehavior ex:ex19_UndoOperation .
+
+ex:ex11_InteractionSpecification a interaction:InteractionSpecification ;
+    rdfs:label "Example Interaction Specification"@en ;
+    rdfs:comment "Example instance of interaction:InteractionSpecification."@en .
+
+ex:ex16_StateMachine a interaction:StateMachine ;
+    rdfs:label "Example State Machine"@en ;
+    rdfs:comment "Example instance of interaction:StateMachine."@en .
+
+ex:ex20_UserAction a interaction:UserAction ;
+    rdfs:label "Example User Action"@en ;
+    rdfs:comment "Example instance of interaction:UserAction."@en .
+
+ex:ex6_Gesture a interaction:Gesture ;
+    rdfs:label "Example Gesture"@en ;
+    rdfs:comment "Example instance of interaction:Gesture."@en .
+
+ex:ex8_Interaction a interaction:Interaction ;
+    rdfs:label "Example Interaction"@en ;
+    rdfs:comment "Example instance of interaction:Interaction."@en .
+
+ex:ex9_InteractionContext a interaction:InteractionContext ;
+    rdfs:label "Example Interaction Context"@en ;
+    rdfs:comment "Example instance of interaction:InteractionContext."@en .
+
+ex:ex12_KeyboardBinding a interaction:KeyboardBinding ;
+    rdfs:label "Example Keyboard Binding"@en ;
+    rdfs:comment "Example instance of interaction:KeyboardBinding."@en .
+
+ex:ex13_OptimisticOperation a interaction:OptimisticOperation ;
+    rdfs:label "Example Optimistic Operation"@en ;
+    rdfs:comment "Example instance of interaction:OptimisticOperation."@en .
+
+ex:ex14_SideEffect a interaction:SideEffect ;
+    rdfs:label "Example Side Effect"@en ;
+    rdfs:comment "Example instance of interaction:SideEffect."@en .
+
+ex:ex17_Transition a interaction:Transition ;
+    rdfs:label "Example Transition"@en ;
+    rdfs:comment "Example instance of interaction:Transition."@en ;
+    interaction:hasAction ex:ex1_ActionSequence ;
+    interaction:hasAnimation ex:ex2_Animation ;
+    interaction:hasErrorBehavior ex:ex3_ErrorRecovery ;
+    interaction:hasFeedback ex:ex4_Feedback ;
+    interaction:hasGuard ex:ex7_Guard ;
+    interaction:hasPrecondition ex:ex21_Constraint ;
+    interaction:hasSideEffect ex:ex14_SideEffect ;
+    interaction:hasTrigger ex:ex18_Trigger ;
+    interaction:sourceState ex:ex15_State ;
+    interaction:targetState ex:ex15_State ;
+    interaction:usesOptimisticOperation ex:ex13_OptimisticOperation .
+
+ex:ex18_Trigger a interaction:Trigger ;
+    rdfs:label "Example Trigger"@en ;
+    rdfs:comment "Example instance of interaction:Trigger."@en .
+
+ex:ex19_UndoOperation a interaction:UndoOperation ;
+    rdfs:label "Example Undo Operation"@en ;
+    rdfs:comment "Example instance of interaction:UndoOperation."@en .
+
+ex:ex1_ActionSequence a interaction:ActionSequence ;
+    rdfs:label "Example Action Sequence"@en ;
+    rdfs:comment "Example instance of interaction:ActionSequence."@en .
+
+ex:ex21_Constraint a <https://schema.example.org/se/core#Constraint> ;
+    rdfs:label "Example Constraint"@en ;
+    rdfs:comment "Example instance of core:Constraint."@en .
+
+ex:ex22_ComponentStyle a <https://schema.example.org/se/design#ComponentStyle> ;
+    rdfs:label "Example Component Style"@en ;
+    rdfs:comment "Example instance of design:ComponentStyle."@en .
+
+ex:ex2_Animation a interaction:Animation ;
+    rdfs:label "Example Animation"@en ;
+    rdfs:comment "Example instance of interaction:Animation."@en .
+
+ex:ex3_ErrorRecovery a interaction:ErrorRecovery ;
+    rdfs:label "Example Error Recovery"@en ;
+    rdfs:comment "Example instance of interaction:ErrorRecovery."@en .
+
+ex:ex4_Feedback a interaction:Feedback ;
+    rdfs:label "Example Feedback"@en ;
+    rdfs:comment "Example instance of interaction:Feedback."@en .
+
+ex:ex5_FocusTransition a interaction:FocusTransition ;
+    rdfs:label "Example Focus Transition"@en ;
+    rdfs:comment "Example instance of interaction:FocusTransition."@en .
+
+ex:ex7_Guard a interaction:Guard ;
+    rdfs:label "Example Guard"@en ;
+    rdfs:comment "Example instance of interaction:Guard."@en .
+
+ex:ex15_State a interaction:State ;
+    rdfs:label "Example State"@en ;
+    rdfs:comment "Example instance of interaction:State."@en ;
+    interaction:hasBehavior "Example text"@en ;
+    interaction:hasVisualTreatment ex:ex22_ComponentStyle .
+

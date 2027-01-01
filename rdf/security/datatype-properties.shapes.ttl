@@ -1,0 +1,141 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix security: <https://schema.example.org/se/security#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/security#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:authenticationMethodPropertyShape a sh:NodeShape ;
+    rdfs:label "Authentication Method property shape"@en ;
+    rdfs:comment "Checks values of security:authenticationMethod. Authentication method."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/api#AuthenticationScheme> ;
+            sh:path security:authenticationMethod ] ;
+    sh:targetSubjectsOf security:authenticationMethod .
+
+shape:authorizationMechanismPropertyShape a sh:NodeShape ;
+    rdfs:label "Authorization Mechanism property shape"@en ;
+    rdfs:comment "Checks values of security:authorizationMechanism. Authorization mechanism."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/auth#Policy> ] [ sh:datatype xsd:string ] ) ;
+            sh:path security:authorizationMechanism ] ;
+    sh:targetSubjectsOf security:authorizationMechanism .
+
+shape:availabilityLevelPropertyShape a sh:NodeShape ;
+    rdfs:label "Availability Level property shape"@en ;
+    rdfs:comment "Checks values of security:availabilityLevel. Availability rating."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path security:availabilityLevel ] ;
+    sh:targetSubjectsOf security:availabilityLevel .
+
+shape:confidentialityLevelPropertyShape a sh:NodeShape ;
+    rdfs:label "Confidentiality Level property shape"@en ;
+    rdfs:comment "Checks values of security:confidentialityLevel. Confidentiality rating."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path security:confidentialityLevel ] ;
+    sh:targetSubjectsOf security:confidentialityLevel .
+
+shape:cvssScorePropertyShape a sh:NodeShape ;
+    rdfs:label "Cvss Score property shape"@en ;
+    rdfs:comment "Checks values of security:cvssScore. Severity score if available."@en ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:path security:cvssScore ] ;
+    sh:targetSubjectsOf security:cvssScore .
+
+shape:dataClassificationPropertyShape a sh:NodeShape ;
+    rdfs:label "Data Classification property shape"@en ;
+    rdfs:comment "Checks values of security:dataClassification. Classification; subproperty of `data:dataClassification`."@en ;
+    sh:property [ sh:class skos:Concept ;
+            sh:path security:dataClassification ] ;
+    sh:targetSubjectsOf security:dataClassification .
+
+shape:encryptionAtRestPropertyShape a sh:NodeShape ;
+    rdfs:label "Encryption At Rest property shape"@en ;
+    rdfs:comment "Checks values of security:encryptionAtRest. Encryption at rest."@en ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:path security:encryptionAtRest ] ;
+    sh:targetSubjectsOf security:encryptionAtRest .
+
+shape:encryptionInTransitPropertyShape a sh:NodeShape ;
+    rdfs:label "Encryption In Transit property shape"@en ;
+    rdfs:comment "Checks values of security:encryptionInTransit. Encryption in transit."@en ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:path security:encryptionInTransit ] ;
+    sh:targetSubjectsOf security:encryptionInTransit .
+
+shape:impactPropertyShape a sh:NodeShape ;
+    rdfs:label "Impact property shape"@en ;
+    rdfs:comment "Checks values of security:impact. Impact."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path security:impact ] ;
+    sh:targetSubjectsOf security:impact .
+
+shape:integrityLevelPropertyShape a sh:NodeShape ;
+    rdfs:label "Integrity Level property shape"@en ;
+    rdfs:comment "Checks values of security:integrityLevel. Integrity rating."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path security:integrityLevel ] ;
+    sh:targetSubjectsOf security:integrityLevel .
+
+shape:mitigationStatusPropertyShape a sh:NodeShape ;
+    rdfs:label "Mitigation Status property shape"@en ;
+    rdfs:comment "Checks values of security:mitigationStatus. Status."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path security:mitigationStatus ] ;
+    sh:targetSubjectsOf security:mitigationStatus .
+
+shape:riskScorePropertyShape a sh:NodeShape ;
+    rdfs:label "Risk Score property shape"@en ;
+    rdfs:comment "Checks values of security:riskScore. Score."@en ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:path security:riskScore ] ;
+    sh:targetSubjectsOf security:riskScore .
+
+shape:rotationIntervalPropertyShape a sh:NodeShape ;
+    rdfs:label "Rotation Interval property shape"@en ;
+    rdfs:comment "Checks values of security:rotationInterval. Rotation interval."@en ;
+    sh:property [ sh:datatype xsd:duration ;
+            sh:path security:rotationInterval ] ;
+    sh:targetSubjectsOf security:rotationInterval .
+
+shape:sensitivityPropertyShape a sh:NodeShape ;
+    rdfs:label "Sensitivity property shape"@en ;
+    rdfs:comment "Checks values of security:sensitivity. Sensitivity rating."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path security:sensitivity ] ;
+    sh:targetSubjectsOf security:sensitivity .
+
+shape:slsaLevelPropertyShape a sh:NodeShape ;
+    rdfs:label "Slsa Level property shape"@en ;
+    rdfs:comment "Checks values of security:slsaLevel. SLSA level."@en ;
+    sh:property [ sh:datatype xsd:integer ;
+            sh:path security:slsaLevel ] ;
+    sh:targetSubjectsOf security:slsaLevel .
+
+shape:threatLikelihoodPropertyShape a sh:NodeShape ;
+    rdfs:label "Threat Likelihood property shape"@en ;
+    rdfs:comment "Checks values of security:threatLikelihood. Likelihood."@en ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:path security:threatLikelihood ] ;
+    sh:targetSubjectsOf security:threatLikelihood .
+
+shape:trustLevelPropertyShape a sh:NodeShape ;
+    rdfs:label "Trust Level property shape"@en ;
+    rdfs:comment "Checks values of security:trustLevel. Trust level."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path security:trustLevel ] ;
+    sh:targetSubjectsOf security:trustLevel .
+
+shape:vexStatusPropertyShape a sh:NodeShape ;
+    rdfs:label "Vex Status property shape"@en ;
+    rdfs:comment "Checks values of security:vexStatus. Not affected, affected, fixed, or under investigation."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path security:vexStatus ] ;
+    sh:targetSubjectsOf security:vexStatus .
+
+shape:vulnerabilityStatusPropertyShape a sh:NodeShape ;
+    rdfs:label "Vulnerability Status property shape"@en ;
+    rdfs:comment "Checks values of security:vulnerabilityStatus. Open, patched, accepted, or unknown."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path security:vulnerabilityStatus ] ;
+    sh:targetSubjectsOf security:vulnerabilityStatus .
+

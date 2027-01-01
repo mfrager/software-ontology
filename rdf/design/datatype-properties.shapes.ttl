@@ -1,0 +1,41 @@
+@prefix design: <https://schema.example.org/se/design#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/design#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:easingPropertyShape a sh:NodeShape ;
+    rdfs:label "Easing property shape"@en ;
+    rdfs:comment "Checks values of design:easing. Easing function."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path design:easing ] ;
+    sh:targetSubjectsOf design:easing .
+
+shape:motionDurationPropertyShape a sh:NodeShape ;
+    rdfs:label "Motion Duration property shape"@en ;
+    rdfs:comment "Checks values of design:motionDuration. Duration."@en ;
+    sh:property [ sh:datatype xsd:duration ;
+            sh:path design:motionDuration ] ;
+    sh:targetSubjectsOf design:motionDuration .
+
+shape:tokenFormatFilePropertyShape a sh:NodeShape ;
+    rdfs:label "Token Format File property shape"@en ;
+    rdfs:comment "Checks values of design:tokenFormatFile. Linked Design Tokens Format file."@en ;
+    sh:property [ sh:datatype xsd:anyURI ;
+            sh:path design:tokenFormatFile ] ;
+    sh:targetSubjectsOf design:tokenFormatFile .
+
+shape:tokenTypePropertyShape a sh:NodeShape ;
+    rdfs:label "Token Type property shape"@en ;
+    rdfs:comment "Checks values of design:tokenType. Token type."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path design:tokenType ] ;
+    sh:targetSubjectsOf design:tokenType .
+
+shape:tokenValuePropertyShape a sh:NodeShape ;
+    rdfs:label "Token Value property shape"@en ;
+    rdfs:comment "Checks values of design:tokenValue. Raw token value."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path design:tokenValue ] ;
+    sh:targetSubjectsOf design:tokenValue .
+

@@ -1,0 +1,61 @@
+@prefix geo1: <https://schema.example.org/se/geo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+geo1:containsPlace a owl:ObjectProperty ;
+    rdfs:label "Contains Place"@en ;
+    rdfs:comment "Member place."@en ;
+    rdfs:domain geo1:GeoCollection ;
+    rdfs:isDefinedBy <https://schema.example.org/se/geo> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first geo1:Country ;
+            rdf:rest ( geo1:Region geo1:Address ) ] .
+
+geo1:hasAddress a owl:ObjectProperty ;
+    rdfs:label "Has Address"@en ;
+    rdfs:comment "Address."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/domain#BusinessActor> ;
+            rdf:rest ( <https://schema.example.org/se/deploy#Node> <https://schema.example.org/se/core#KnowledgeObject> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/geo> ;
+    rdfs:range geo1:Address .
+
+geo1:hasBoundary a owl:ObjectProperty ;
+    rdfs:label "Has Boundary"@en ;
+    rdfs:comment "Boundary."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first geo1:Region ;
+            rdf:rest ( geo1:ResidencyZone geo1:Jurisdiction ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/geo> ;
+    rdfs:range geo1:GeoBoundary .
+
+geo1:hasGeoPoint a owl:ObjectProperty ;
+    rdfs:label "Has Geo Point"@en ;
+    rdfs:comment "Coordinates."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first geo1:Address ;
+            rdf:rest ( <https://schema.example.org/se/deploy#Node> geo1:GeoCollection ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/geo> ;
+    rdfs:range geo1:GeoPoint .
+
+geo1:hasJurisdiction a owl:ObjectProperty ;
+    rdfs:label "Has Jurisdiction"@en ;
+    rdfs:comment "Applicable jurisdiction."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first geo1:Region ;
+            rdf:rest ( <https://schema.example.org/se/tenancy#TenantRegion> <https://schema.example.org/se/deploy#Environment> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/geo> ;
+    rdfs:range geo1:Jurisdiction .
+
+geo1:locatedIn a owl:ObjectProperty ;
+    rdfs:label "Located In"@en ;
+    rdfs:comment "Location."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first geo1:Address ;
+            rdf:rest ( geo1:Region <https://schema.example.org/se/deploy#Node> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/geo> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first geo1:Country ;
+            rdf:rest ( geo1:Region geo1:Jurisdiction ) ] .
+

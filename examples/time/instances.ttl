@@ -1,0 +1,65 @@
+@prefix ex: <https://schema.example.org/examples/time#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix time1: <https://schema.example.org/se/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:ex12_KnowledgeObject a <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:label "Example Knowledge Object"@en ;
+    rdfs:comment "Example instance of core:KnowledgeObject."@en ;
+    time1:applicableAt ex:ex4_Instant ;
+    time1:validDuring ex:ex9_TemporalValidity ;
+    time1:withinWindow ex:ex8_SLAWindow .
+
+ex:ex2_Duration a time1:Duration ;
+    rdfs:label "Example Duration"@en ;
+    rdfs:comment "Example instance of time:Duration."@en ;
+    time1:durationValue "PT1H"^^xsd:duration .
+
+ex:ex5_Interval a time1:Interval ;
+    rdfs:label "Example Interval"@en ;
+    rdfs:comment "Example instance of time:Interval."@en ;
+    time1:endTime "2026-01-01T00:00:00+00:00"^^xsd:dateTime ;
+    time1:hasRecurrenceRule ex:ex7_RecurrenceRule ;
+    time1:startTime "2026-01-01T00:00:00+00:00"^^xsd:dateTime .
+
+ex:ex6_ProperInterval a time1:ProperInterval ;
+    rdfs:label "Example Proper Interval"@en ;
+    rdfs:comment "Example instance of time:ProperInterval."@en .
+
+ex:ex10_TimeZoneRule a time1:TimeZoneRule ;
+    rdfs:label "Example Time Zone Rule"@en ;
+    rdfs:comment "Example instance of time:TimeZoneRule."@en .
+
+ex:ex11_WorkingHours a time1:WorkingHours ;
+    rdfs:label "Example Working Hours"@en ;
+    rdfs:comment "Example instance of time:WorkingHours."@en .
+
+ex:ex1_BusinessCalendar a time1:BusinessCalendar ;
+    rdfs:label "Example Business Calendar"@en ;
+    rdfs:comment "Example instance of time:BusinessCalendar."@en ;
+    time1:hasHoliday ex:ex3_Holiday ;
+    time1:hasWorkingHours ex:ex11_WorkingHours ;
+    time1:usesTimeZoneRule ex:ex10_TimeZoneRule .
+
+ex:ex3_Holiday a time1:Holiday ;
+    rdfs:label "Example Holiday"@en ;
+    rdfs:comment "Example instance of time:Holiday."@en .
+
+ex:ex4_Instant a time1:Instant ;
+    rdfs:label "Example Instant"@en ;
+    rdfs:comment "Example instance of time:Instant."@en .
+
+ex:ex7_RecurrenceRule a time1:RecurrenceRule ;
+    rdfs:label "Example Recurrence Rule"@en ;
+    rdfs:comment "Example instance of time:RecurrenceRule."@en ;
+    time1:recurrenceExpression "example"^^xsd:string .
+
+ex:ex8_SLAWindow a time1:SLAWindow ;
+    rdfs:label "Example SLAWindow"@en ;
+    rdfs:comment "Example instance of time:SLAWindow."@en ;
+    time1:hasBusinessCalendar ex:ex1_BusinessCalendar .
+
+ex:ex9_TemporalValidity a time1:TemporalValidity ;
+    rdfs:label "Example Temporal Validity"@en ;
+    rdfs:comment "Example instance of time:TemporalValidity."@en .
+

@@ -1,0 +1,136 @@
+@prefix contract: <https://schema.example.org/se/contract#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+contract:CompatibilityRule a owl:Class ;
+    rdfs:label "Compatibility Rule"@en ;
+    rdfs:comment "Contract compatibility rule."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/contract> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+contract:ContractAssumption a owl:Class ;
+    rdfs:label "Contract Assumption"@en ;
+    rdfs:comment "Condition assumed by a contract."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/contract> ;
+    rdfs:subClassOf <https://schema.example.org/se/formal#Assumption> .
+
+contract:ContractGuarantee a owl:Class ;
+    rdfs:label "Contract Guarantee"@en ;
+    rdfs:comment "Condition guaranteed by a contract."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/contract> ;
+    rdfs:subClassOf <https://schema.example.org/se/formal#Guarantee> .
+
+contract:DataContract a owl:Class ;
+    rdfs:label "Data Contract"@en ;
+    rdfs:comment "Shape and semantics of exchanged data."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/contract> ;
+    rdfs:subClassOf contract:Contract .
+
+contract:DependencyConstraint a owl:Class ;
+    rdfs:label "Dependency Constraint"@en ;
+    rdfs:comment "Dependency version or capability limit."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/contract> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+contract:ErrorContract a owl:Class ;
+    rdfs:label "Error Contract"@en ;
+    rdfs:comment "Failure and error behavior."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/contract> ;
+    rdfs:subClassOf contract:Contract .
+
+contract:GuaranteeCondition a owl:Class ;
+    rdfs:label "Guarantee Condition"@en ;
+    rdfs:comment "Condition guaranteed under assumptions."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/contract> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+contract:InputPort a owl:Class ;
+    rdfs:label "Input Port"@en ;
+    rdfs:comment "Input connection point."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/contract> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Port> .
+
+contract:Interface a owl:Class ;
+    rdfs:label "Interface"@en ;
+    rdfs:comment "Boundary exposed or consumed."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/contract> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Interface> .
+
+contract:InterfaceVersion a owl:Class ;
+    rdfs:label "Interface Version"@en ;
+    rdfs:comment "Version of an interface contract."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/contract> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Version> .
+
+contract:LivenessObligation a owl:Class ;
+    rdfs:label "Liveness Obligation"@en ;
+    rdfs:comment "Obligation that good states eventually occur."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/contract> ;
+    rdfs:subClassOf <https://schema.example.org/se/formal#LivenessProperty> .
+
+contract:OutputPort a owl:Class ;
+    rdfs:label "Output Port"@en ;
+    rdfs:comment "Output connection point."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/contract> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Port> .
+
+contract:ParameterDefinition a owl:Class ;
+    rdfs:label "Parameter Definition"@en ;
+    rdfs:comment "Parameter schema and constraints."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/contract> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Parameter> .
+
+contract:Postcondition a owl:Class ;
+    rdfs:label "Postcondition"@en ;
+    rdfs:comment "Must hold after an operation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/contract> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+contract:Precondition a owl:Class ;
+    rdfs:label "Precondition"@en ;
+    rdfs:comment "Must hold before an operation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/contract> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+contract:Protocol a owl:Class ;
+    rdfs:label "Protocol"@en ;
+    rdfs:comment "Interaction protocol."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/contract> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+contract:RefinementLink a owl:Class ;
+    rdfs:label "Refinement Link"@en ;
+    rdfs:comment "Refinement from one contract or specification to another."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/contract> ;
+    rdfs:subClassOf <https://schema.example.org/se/formal#Refinement> .
+
+contract:SafetyObligation a owl:Class ;
+    rdfs:label "Safety Obligation"@en ;
+    rdfs:comment "Obligation that bad states never occur."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/contract> ;
+    rdfs:subClassOf <https://schema.example.org/se/formal#SafetyProperty> .
+
+contract:Schema a owl:Class ;
+    rdfs:label "Schema"@en ;
+    rdfs:comment "Structural definition of data or messages."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/contract> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+contract:SchemaProperty a owl:Class ;
+    rdfs:label "Schema Property"@en ;
+    rdfs:comment "Property in a schema."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/contract> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+contract:TemporalContract a owl:Class ;
+    rdfs:label "Temporal Contract"@en ;
+    rdfs:comment "Contract with temporal obligations."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/contract> ;
+    rdfs:subClassOf contract:Contract .
+
+contract:Contract a owl:Class ;
+    rdfs:label "Contract"@en ;
+    rdfs:comment "Machine-checkable behavioral obligation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/contract> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Contract> .
+

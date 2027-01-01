@@ -1,0 +1,221 @@
+@prefix api: <https://schema.example.org/se/api#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+api:callsExternal a owl:ObjectProperty ;
+    rdfs:label "Calls External"@en ;
+    rdfs:comment "External call."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first api:Operation ;
+            rdf:rest ( api:APIService ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/api> ;
+    rdfs:range api:ExternalIntegration .
+
+api:consumesMessage a owl:ObjectProperty ;
+    rdfs:label "Consumes Message"@en ;
+    rdfs:comment "Message consumed."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first api:APIService ;
+            rdf:rest ( <https://schema.example.org/se/event#EventConsumer> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/api> ;
+    rdfs:range api:Message .
+
+api:deprecation a owl:ObjectProperty ;
+    rdfs:label "Deprecation"@en ;
+    rdfs:comment "Deprecation notice."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first api:API ;
+            rdf:rest ( api:Operation ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/api> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/core#Version> ;
+            rdf:rest ( <https://schema.example.org/se/core#KnowledgeObject> ) ] .
+
+api:describedByAsyncAPI a owl:ObjectProperty ;
+    rdfs:label "Described By Async API"@en ;
+    rdfs:comment "AsyncAPI link."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first api:API ;
+            rdf:rest ( <https://schema.example.org/se/event#EventType> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/api> ;
+    rdfs:range api:AsyncAPIDescription .
+
+api:describedByOpenAPI a owl:ObjectProperty ;
+    rdfs:label "Described By Open API"@en ;
+    rdfs:comment "OpenAPI link."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first api:API ;
+            rdf:rest ( api:Operation ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/api> ;
+    rdfs:range api:OpenAPIDescription .
+
+api:hasEndpoint a owl:ObjectProperty ;
+    rdfs:label "Has Endpoint"@en ;
+    rdfs:comment "Endpoint membership."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first api:API ;
+            rdf:rest ( api:APIService ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/api> ;
+    rdfs:range api:Endpoint .
+
+api:hasError a owl:ObjectProperty ;
+    rdfs:label "Has Error"@en ;
+    rdfs:comment "Error."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first api:Operation ;
+            rdf:rest ( api:API ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/api> ;
+    rdfs:range api:APIError .
+
+api:hasErrorCode a owl:ObjectProperty ;
+    rdfs:label "Has Error Code"@en ;
+    rdfs:comment "Code."@en ;
+    rdfs:domain api:APIError ;
+    rdfs:isDefinedBy <https://schema.example.org/se/api> ;
+    rdfs:range api:ErrorCode .
+
+api:hasHeader a owl:ObjectProperty ;
+    rdfs:label "Has Header"@en ;
+    rdfs:comment "Header."@en ;
+    rdfs:domain api:Operation ;
+    rdfs:isDefinedBy <https://schema.example.org/se/api> ;
+    rdfs:range api:Header .
+
+api:hasOperation a owl:ObjectProperty ;
+    rdfs:label "Has Operation"@en ;
+    rdfs:comment "Operation."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first api:Endpoint ;
+            rdf:rest ( api:APIResource ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/api> ;
+    rdfs:range api:Operation .
+
+api:hasParameter a owl:ObjectProperty ;
+    rdfs:label "Has Parameter"@en ;
+    rdfs:comment "Parameter."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first api:Operation ;
+            rdf:rest ( api:Endpoint ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/api> ;
+    rdfs:range api:Parameter .
+
+api:hasPayload a owl:ObjectProperty ;
+    rdfs:label "Has Payload"@en ;
+    rdfs:comment "Payload."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first api:Message ;
+            rdf:rest ( api:Operation ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/api> ;
+    rdfs:range api:Payload .
+
+api:hasRateLimit a owl:ObjectProperty ;
+    rdfs:label "Has Rate Limit"@en ;
+    rdfs:comment "Rate limit."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first api:API ;
+            rdf:rest ( api:Operation ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/api> ;
+    rdfs:range api:RateLimitPolicy .
+
+api:hasRequest a owl:ObjectProperty ;
+    rdfs:label "Has Request"@en ;
+    rdfs:comment "Request."@en ;
+    rdfs:domain api:Operation ;
+    rdfs:isDefinedBy <https://schema.example.org/se/api> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first api:Request ;
+            rdf:rest ( <https://schema.example.org/se/contract#DataContract> ) ] .
+
+api:hasResource a owl:ObjectProperty ;
+    rdfs:label "Has Resource"@en ;
+    rdfs:comment "Resource."@en ;
+    rdfs:domain api:API ;
+    rdfs:isDefinedBy <https://schema.example.org/se/api> ;
+    rdfs:range api:APIResource .
+
+api:hasResponse a owl:ObjectProperty ;
+    rdfs:label "Has Response"@en ;
+    rdfs:comment "Response."@en ;
+    rdfs:domain api:Operation ;
+    rdfs:isDefinedBy <https://schema.example.org/se/api> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first api:Response ;
+            rdf:rest ( <https://schema.example.org/se/contract#DataContract> ) ] .
+
+api:hasSchemaCompatibility a owl:ObjectProperty ;
+    rdfs:label "Has Schema Compatibility"@en ;
+    rdfs:comment "Compatibility result."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first api:Operation ;
+            rdf:rest ( api:MessageSchema ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/api> ;
+    rdfs:range api:SchemaCompatibility .
+
+api:hasVersionPolicy a owl:ObjectProperty ;
+    rdfs:label "Has Version Policy"@en ;
+    rdfs:comment "Version policy."@en ;
+    rdfs:domain api:API ;
+    rdfs:isDefinedBy <https://schema.example.org/se/api> ;
+    rdfs:range api:VersionPolicy .
+
+api:hasWebhook a owl:ObjectProperty ;
+    rdfs:label "Has Webhook"@en ;
+    rdfs:comment "Webhook."@en ;
+    rdfs:domain api:API ;
+    rdfs:isDefinedBy <https://schema.example.org/se/api> ;
+    rdfs:range api:Webhook .
+
+api:idempotency a owl:ObjectProperty ;
+    rdfs:label "Idempotency"@en ;
+    rdfs:comment "Idempotency key or contract."@en ;
+    rdfs:domain api:Operation ;
+    rdfs:isDefinedBy <https://schema.example.org/se/api> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first xsd:string ;
+            rdf:rest ( <https://schema.example.org/se/core#KnowledgeObject> ) ] .
+
+api:method a owl:ObjectProperty ;
+    rdfs:label "Method"@en ;
+    rdfs:comment "HTTP method."@en ;
+    rdfs:domain api:Endpoint ;
+    rdfs:isDefinedBy <https://schema.example.org/se/api> ;
+    rdfs:range api:HTTPMethod .
+
+api:producesMessage a owl:ObjectProperty ;
+    rdfs:label "Produces Message"@en ;
+    rdfs:comment "Message produced."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first api:APIService ;
+            rdf:rest ( <https://schema.example.org/se/event#EventProducer> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/api> ;
+    rdfs:range api:Message .
+
+api:retryPolicy a owl:ObjectProperty ;
+    rdfs:label "Retry Policy"@en ;
+    rdfs:comment "Retry policy."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first api:Operation ;
+            rdf:rest ( api:ExternalIntegration ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/api> ;
+    rdfs:range <https://schema.example.org/se/event#RetryPolicy> .
+
+api:usesAuthentication a owl:ObjectProperty ;
+    rdfs:label "Uses Authentication"@en ;
+    rdfs:comment "Authentication."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first api:API ;
+            rdf:rest ( api:Operation ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/api> ;
+    rdfs:range api:AuthenticationScheme .
+
+api:usesAuthorization a owl:ObjectProperty ;
+    rdfs:label "Uses Authorization"@en ;
+    rdfs:comment "Authorization."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first api:API ;
+            rdf:rest ( api:Operation ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/api> ;
+    rdfs:range <https://schema.example.org/se/auth#Policy> .
+

@@ -1,0 +1,227 @@
+@prefix i18n: <https://schema.example.org/se/i18n#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/i18n#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:CalendarSystemShape a sh:NodeShape ;
+    rdfs:label "Calendar System class shape"@en ;
+    rdfs:comment "Checks label and description on i18n:CalendarSystem instances."@en ;
+    sh:property [ sh:message "Every i18n:CalendarSystem instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every i18n:CalendarSystem instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass i18n:CalendarSystem .
+
+shape:CurrencyFormatShape a sh:NodeShape ;
+    rdfs:label "Currency Format class shape"@en ;
+    rdfs:comment "Checks label and description on i18n:CurrencyFormat instances."@en ;
+    sh:property [ sh:message "Every i18n:CurrencyFormat instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every i18n:CurrencyFormat instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass i18n:CurrencyFormat .
+
+shape:DateFormatShape a sh:NodeShape ;
+    rdfs:label "Date Format class shape"@en ;
+    rdfs:comment "Checks label and description on i18n:DateFormat instances."@en ;
+    sh:property [ sh:message "Every i18n:DateFormat instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every i18n:DateFormat instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass i18n:DateFormat .
+
+shape:LanguageShape a sh:NodeShape ;
+    rdfs:label "Language class shape"@en ;
+    rdfs:comment "Checks label and description on i18n:Language instances."@en ;
+    sh:property [ sh:message "Every i18n:Language instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every i18n:Language instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass i18n:Language .
+
+shape:LanguageVariantShape a sh:NodeShape ;
+    rdfs:label "Language Variant class shape"@en ;
+    rdfs:comment "Checks label and description on i18n:LanguageVariant instances."@en ;
+    sh:property [ sh:message "Every i18n:LanguageVariant instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every i18n:LanguageVariant instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass i18n:LanguageVariant .
+
+shape:LocaleShape a sh:NodeShape ;
+    rdfs:label "Locale class shape"@en ;
+    rdfs:comment "Checks label and description on i18n:Locale instances."@en ;
+    sh:property [ sh:message "Every i18n:Locale instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every i18n:Locale instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass i18n:Locale .
+
+shape:LocalizationRuleShape a sh:NodeShape ;
+    rdfs:label "Localization Rule class shape"@en ;
+    rdfs:comment "Checks label and description on i18n:LocalizationRule instances."@en ;
+    sh:property [ sh:message "Every i18n:LocalizationRule instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every i18n:LocalizationRule instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass i18n:LocalizationRule .
+
+shape:LocalizedStringShape a sh:NodeShape ;
+    rdfs:label "Localized String class shape"@en ;
+    rdfs:comment "Checks label and description on i18n:LocalizedString instances."@en ;
+    sh:property [ sh:message "Every i18n:LocalizedString instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every i18n:LocalizedString instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass i18n:LocalizedString .
+
+shape:MeasurementSystemShape a sh:NodeShape ;
+    rdfs:label "Measurement System class shape"@en ;
+    rdfs:comment "Checks label and description on i18n:MeasurementSystem instances."@en ;
+    sh:property [ sh:message "Every i18n:MeasurementSystem instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every i18n:MeasurementSystem instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass i18n:MeasurementSystem .
+
+shape:NumberFormatShape a sh:NodeShape ;
+    rdfs:label "Number Format class shape"@en ;
+    rdfs:comment "Checks label and description on i18n:NumberFormat instances."@en ;
+    sh:property [ sh:message "Every i18n:NumberFormat instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every i18n:NumberFormat instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass i18n:NumberFormat .
+
+shape:RegionalConstraintShape a sh:NodeShape ;
+    rdfs:label "Regional Constraint class shape"@en ;
+    rdfs:comment "Checks label and description on i18n:RegionalConstraint instances."@en ;
+    sh:property [ sh:message "Every i18n:RegionalConstraint instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every i18n:RegionalConstraint instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass i18n:RegionalConstraint .
+
+shape:RegionalFormatShape a sh:NodeShape ;
+    rdfs:label "Regional Format class shape"@en ;
+    rdfs:comment "Checks label and description on i18n:RegionalFormat instances."@en ;
+    sh:property [ sh:message "Every i18n:RegionalFormat instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every i18n:RegionalFormat instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass i18n:RegionalFormat .
+
+shape:TextDirectionShape a sh:NodeShape ;
+    rdfs:label "Text Direction class shape"@en ;
+    rdfs:comment "Checks label and description on i18n:TextDirection instances."@en ;
+    sh:property [ sh:message "Every i18n:TextDirection instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every i18n:TextDirection instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass i18n:TextDirection .
+
+shape:TimeZoneShape a sh:NodeShape ;
+    rdfs:label "Time Zone class shape"@en ;
+    rdfs:comment "Checks label and description on i18n:TimeZone instances."@en ;
+    sh:property [ sh:message "Every i18n:TimeZone instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every i18n:TimeZone instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass i18n:TimeZone .
+
+shape:TranslationCatalogShape a sh:NodeShape ;
+    rdfs:label "Translation Catalog class shape"@en ;
+    rdfs:comment "Checks label and description on i18n:TranslationCatalog instances."@en ;
+    sh:property [ sh:message "Every i18n:TranslationCatalog instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every i18n:TranslationCatalog instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass i18n:TranslationCatalog .
+
+shape:TranslationKeyShape a sh:NodeShape ;
+    rdfs:label "Translation Key class shape"@en ;
+    rdfs:comment "Checks label and description on i18n:TranslationKey instances."@en ;
+    sh:property [ sh:message "Every i18n:TranslationKey instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every i18n:TranslationKey instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass i18n:TranslationKey .
+
+shape:TranslationShape a sh:NodeShape ;
+    rdfs:label "Translation class shape"@en ;
+    rdfs:comment "Checks label and description on i18n:Translation instances."@en ;
+    sh:property [ sh:message "Every i18n:Translation instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every i18n:Translation instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass i18n:Translation .
+

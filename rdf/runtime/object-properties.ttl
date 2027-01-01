@@ -1,0 +1,166 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix runtime: <https://schema.example.org/se/runtime#> .
+
+runtime:consumesQueue a owl:ObjectProperty ;
+    rdfs:label "Consumes Queue"@en ;
+    rdfs:comment "Consumed queue."@en ;
+    rdfs:domain runtime:QueueConsumer ;
+    rdfs:isDefinedBy <https://schema.example.org/se/runtime> ;
+    rdfs:range runtime:Queue .
+
+runtime:dependsOnService a owl:ObjectProperty ;
+    rdfs:label "Depends On Service"@en ;
+    rdfs:comment "Runtime dependency."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first runtime:RuntimeService ;
+            rdf:rest ( runtime:RuntimeInstance ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/runtime> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first runtime:RuntimeService ;
+            rdf:rest ( <https://schema.example.org/se/core#Artifact> ) ] .
+
+runtime:escalatesTo a owl:ObjectProperty ;
+    rdfs:label "Escalates To"@en ;
+    rdfs:comment "Escalation target."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first runtime:EscalationPolicy ;
+            rdf:rest ( runtime:OperationalIncident ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/runtime> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/auth#Principal> ;
+            rdf:rest ( <https://schema.example.org/se/agent#Role> ) ] .
+
+runtime:graphContains a owl:ObjectProperty ;
+    rdfs:label "Graph Contains"@en ;
+    rdfs:comment "Graph node."@en ;
+    rdfs:domain runtime:ServiceDependencyGraph ;
+    rdfs:isDefinedBy <https://schema.example.org/se/runtime> ;
+    rdfs:range runtime:RuntimeService .
+
+runtime:hasBreakerState a owl:ObjectProperty ;
+    rdfs:label "Has Breaker State"@en ;
+    rdfs:comment "Breaker state."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first runtime:RuntimeService ;
+            rdf:rest ( runtime:CircuitBreaker ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/runtime> ;
+    rdfs:range runtime:CircuitBreakerState .
+
+runtime:hasDependencyGraph a owl:ObjectProperty ;
+    rdfs:label "Has Dependency Graph"@en ;
+    rdfs:comment "Dependency graph."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first runtime:RuntimeService ;
+            rdf:rest ( <https://schema.example.org/se/architecture#System> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/runtime> ;
+    rdfs:range runtime:ServiceDependencyGraph .
+
+runtime:hasHealthStatus a owl:ObjectProperty ;
+    rdfs:label "Has Health Status"@en ;
+    rdfs:comment "Health."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first runtime:RuntimeInstance ;
+            rdf:rest ( runtime:RuntimeService ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/runtime> ;
+    rdfs:range runtime:HealthStatus .
+
+runtime:hasOnCallSchedule a owl:ObjectProperty ;
+    rdfs:label "Has On Call Schedule"@en ;
+    rdfs:comment "On-call schedule."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first runtime:RuntimeService ;
+            rdf:rest ( <https://schema.example.org/se/architecture#System> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/runtime> ;
+    rdfs:range runtime:OnCallSchedule .
+
+runtime:hasResourceRequirement a owl:ObjectProperty ;
+    rdfs:label "Has Resource Requirement"@en ;
+    rdfs:comment "Requirement."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first runtime:RuntimeService ;
+            rdf:rest ( runtime:RuntimeInstance ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/runtime> ;
+    rdfs:range runtime:ResourceRequirement .
+
+runtime:hasRotation a owl:ObjectProperty ;
+    rdfs:label "Has Rotation"@en ;
+    rdfs:comment "Rotation."@en ;
+    rdfs:domain runtime:OnCallSchedule ;
+    rdfs:isDefinedBy <https://schema.example.org/se/runtime> ;
+    rdfs:range runtime:OnCallRotation .
+
+runtime:incidentAffects a owl:ObjectProperty ;
+    rdfs:label "Incident Affects"@en ;
+    rdfs:comment "Affected resource."@en ;
+    rdfs:domain runtime:OperationalIncident ;
+    rdfs:isDefinedBy <https://schema.example.org/se/runtime> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first runtime:RuntimeService ;
+            rdf:rest ( runtime:RuntimeInstance ) ] .
+
+runtime:instanceOf a owl:ObjectProperty ;
+    rdfs:label "Instance Of"@en ;
+    rdfs:comment "Instantiated service."@en ;
+    rdfs:domain runtime:RuntimeInstance ;
+    rdfs:isDefinedBy <https://schema.example.org/se/runtime> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first runtime:RuntimeService ;
+            rdf:rest ( <https://schema.example.org/se/core#Artifact> ) ] .
+
+runtime:recoversThrough a owl:ObjectProperty ;
+    rdfs:label "Recovers Through"@en ;
+    rdfs:comment "Recovery."@en ;
+    rdfs:domain runtime:OperationalIncident ;
+    rdfs:isDefinedBy <https://schema.example.org/se/runtime> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first runtime:RecoveryAction ;
+            rdf:rest ( runtime:Runbook ) ] .
+
+runtime:rotationMember a owl:ObjectProperty ;
+    rdfs:label "Rotation Member"@en ;
+    rdfs:comment "Responder."@en ;
+    rdfs:domain runtime:OnCallRotation ;
+    rdfs:isDefinedBy <https://schema.example.org/se/runtime> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first prov:Agent ;
+            rdf:rest ( <https://schema.example.org/se/auth#Principal> ) ] .
+
+runtime:runsOnNode a owl:ObjectProperty ;
+    rdfs:label "Runs On Node"@en ;
+    rdfs:comment "Host."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first runtime:RuntimeInstance ;
+            rdf:rest ( runtime:Process ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/runtime> ;
+    rdfs:range <https://schema.example.org/se/deploy#Node> .
+
+runtime:usesConfiguration a owl:ObjectProperty ;
+    rdfs:label "Uses Configuration"@en ;
+    rdfs:comment "Configuration."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first runtime:RuntimeInstance ;
+            rdf:rest ( runtime:RuntimeService ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/runtime> ;
+    rdfs:range runtime:RuntimeConfiguration .
+
+runtime:usesEscalationPolicy a owl:ObjectProperty ;
+    rdfs:label "Uses Escalation Policy"@en ;
+    rdfs:comment "Escalation policy."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first runtime:OnCallSchedule ;
+            rdf:rest ( runtime:OperationalIncident ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/runtime> ;
+    rdfs:range runtime:EscalationPolicy .
+
+runtime:usesQueue a owl:ObjectProperty ;
+    rdfs:label "Uses Queue"@en ;
+    rdfs:comment "Queue."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first runtime:RuntimeService ;
+            rdf:rest ( runtime:Worker ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/runtime> ;
+    rdfs:range runtime:Queue .
+

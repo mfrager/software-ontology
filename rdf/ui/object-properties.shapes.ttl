@@ -1,0 +1,293 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/ui#> .
+@prefix ui: <https://schema.example.org/se/ui#> .
+
+shape:acceptsPropertyPropertyShape a sh:NodeShape ;
+    rdfs:label "Accepts Property property shape"@en ;
+    rdfs:comment "Checks values of ui:acceptsProperty. Accepted input property."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/contract#SchemaProperty> ] [ sh:class <https://schema.example.org/se/core#Parameter> ] ) ;
+            sh:path ui:acceptsProperty ] ;
+    sh:targetSubjectsOf ui:acceptsProperty .
+
+shape:alignmentPropertyShape a sh:NodeShape ;
+    rdfs:label "Alignment property shape"@en ;
+    rdfs:comment "Checks values of ui:alignment. Alignment."@en ;
+    sh:property [ sh:class ui:Alignment ;
+            sh:path ui:alignment ] ;
+    sh:targetSubjectsOf ui:alignment .
+
+shape:alternativePresentationPropertyShape a sh:NodeShape ;
+    rdfs:label "Alternative Presentation property shape"@en ;
+    rdfs:comment "Checks values of ui:alternativePresentation. Alternative representation."@en ;
+    sh:property [ sh:or ( [ sh:class ui:ViewTemplate ] [ sh:class ui:Component ] ) ;
+            sh:path ui:alternativePresentation ] ;
+    sh:targetSubjectsOf ui:alternativePresentation .
+
+shape:bindingSourcePropertyShape a sh:NodeShape ;
+    rdfs:label "Binding Source property shape"@en ;
+    rdfs:comment "Checks values of ui:bindingSource. Source."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/bi#QueryDefinition> ] [ sh:class <https://schema.example.org/se/data#Entity> ] [ sh:class <https://schema.example.org/se/api#Operation> ] [ sh:class <https://schema.example.org/se/event#EventType> ] ) ;
+            sh:path ui:bindingSource ] ;
+    sh:targetSubjectsOf ui:bindingSource .
+
+shape:bindingTargetPropertyShape a sh:NodeShape ;
+    rdfs:label "Binding Target property shape"@en ;
+    rdfs:comment "Checks values of ui:bindingTarget. Target property or slot."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/contract#SchemaProperty> ] [ sh:class ui:Slot ] ) ;
+            sh:path ui:bindingTarget ] ;
+    sh:targetSubjectsOf ui:bindingTarget .
+
+shape:breakpointPropertyShape a sh:NodeShape ;
+    rdfs:label "Breakpoint property shape"@en ;
+    rdfs:comment "Checks values of ui:breakpoint. Target breakpoint."@en ;
+    sh:property [ sh:class ui:Breakpoint ;
+            sh:path ui:breakpoint ] ;
+    sh:targetSubjectsOf ui:breakpoint .
+
+shape:columnForPropertyShape a sh:NodeShape ;
+    rdfs:label "Column For property shape"@en ;
+    rdfs:comment "Checks values of ui:columnFor. Data field shown."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/data#Attribute> ] [ sh:class <https://schema.example.org/se/bi#Dimension> ] [ sh:class <https://schema.example.org/se/bi#Metric> ] ) ;
+            sh:path ui:columnFor ] ;
+    sh:targetSubjectsOf ui:columnFor .
+
+shape:composedOfPropertyShape a sh:NodeShape ;
+    rdfs:label "Composed Of property shape"@en ;
+    rdfs:comment "Checks values of ui:composedOf. Composition; subproperty of `core:composedOf`."@en ;
+    sh:property [ sh:or ( [ sh:class ui:View ] [ sh:class ui:Component ] [ sh:class ui:Layout ] ) ;
+            sh:path ui:composedOf ] ;
+    sh:targetSubjectsOf ui:composedOf .
+
+shape:conformsToPropertyShape a sh:NodeShape ;
+    rdfs:label "Conforms To property shape"@en ;
+    rdfs:comment "Checks values of ui:conformsTo. Conformance target."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/design#DesignConstraint> ] [ sh:class <https://schema.example.org/se/accessibility#AccessibilityCriterion> ] [ sh:class <https://schema.example.org/se/contract#Contract> ] ) ;
+            sh:path ui:conformsTo ] ;
+    sh:targetSubjectsOf ui:conformsTo .
+
+shape:consumesEventPropertyShape a sh:NodeShape ;
+    rdfs:label "Consumes Event property shape"@en ;
+    rdfs:comment "Checks values of ui:consumesEvent. Consumed event."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/event#EventType> ;
+            sh:path ui:consumesEvent ] ;
+    sh:targetSubjectsOf ui:consumesEvent .
+
+shape:emitsEventPropertyShape a sh:NodeShape ;
+    rdfs:label "Emits Event property shape"@en ;
+    rdfs:comment "Checks values of ui:emitsEvent. Emitted component event."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/event#EventType> ] [ sh:class ui:ComponentEvent ] ) ;
+            sh:path ui:emitsEvent ] ;
+    sh:targetSubjectsOf ui:emitsEvent .
+
+shape:hasAccessibilityContractPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Accessibility Contract property shape"@en ;
+    rdfs:comment "Checks values of ui:hasAccessibilityContract. Accessibility contract."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/accessibility#AccessibilityRequirement> ;
+            sh:path ui:hasAccessibilityContract ] ;
+    sh:targetSubjectsOf ui:hasAccessibilityContract .
+
+shape:hasBreakpointPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Breakpoint property shape"@en ;
+    rdfs:comment "Checks values of ui:hasBreakpoint. Breakpoint."@en ;
+    sh:property [ sh:class ui:Breakpoint ;
+            sh:path ui:hasBreakpoint ] ;
+    sh:targetSubjectsOf ui:hasBreakpoint .
+
+shape:hasChildPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Child property shape"@en ;
+    rdfs:comment "Checks values of ui:hasChild. Child component."@en ;
+    sh:property [ sh:class ui:Component ;
+            sh:path ui:hasChild ] ;
+    sh:targetSubjectsOf ui:hasChild .
+
+shape:hasColumnModelPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Column Model property shape"@en ;
+    rdfs:comment "Checks values of ui:hasColumnModel. Column definition."@en ;
+    sh:property [ sh:class ui:ColumnModel ;
+            sh:path ui:hasColumnModel ] ;
+    sh:targetSubjectsOf ui:hasColumnModel .
+
+shape:hasComponentPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Component property shape"@en ;
+    rdfs:comment "Checks values of ui:hasComponent. Component usage."@en ;
+    sh:property [ sh:class ui:Component ;
+            sh:path ui:hasComponent ] ;
+    sh:targetSubjectsOf ui:hasComponent .
+
+shape:hasDataBindingPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Data Binding property shape"@en ;
+    rdfs:comment "Checks values of ui:hasDataBinding. Data binding."@en ;
+    sh:property [ sh:class ui:DataBinding ;
+            sh:path ui:hasDataBinding ] ;
+    sh:targetSubjectsOf ui:hasDataBinding .
+
+shape:hasEmptyStatePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Empty State property shape"@en ;
+    rdfs:comment "Checks values of ui:hasEmptyState. Empty-state contract."@en ;
+    sh:property [ sh:class ui:EmptyStateContract ;
+            sh:path ui:hasEmptyState ] ;
+    sh:targetSubjectsOf ui:hasEmptyState .
+
+shape:hasErrorStatePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Error State property shape"@en ;
+    rdfs:comment "Checks values of ui:hasErrorState. Error-state contract."@en ;
+    sh:property [ sh:class ui:ErrorStateContract ;
+            sh:path ui:hasErrorState ] ;
+    sh:targetSubjectsOf ui:hasErrorState .
+
+shape:hasInteractionPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Interaction property shape"@en ;
+    rdfs:comment "Checks values of ui:hasInteraction. Interaction behavior."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/interaction#InteractionPattern> ] [ sh:class <https://schema.example.org/se/interaction#Interaction> ] ) ;
+            sh:path ui:hasInteraction ] ;
+    sh:targetSubjectsOf ui:hasInteraction .
+
+shape:hasLoadingStatePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Loading State property shape"@en ;
+    rdfs:comment "Checks values of ui:hasLoadingState. Loading-state contract."@en ;
+    sh:property [ sh:class ui:LoadingStateContract ;
+            sh:path ui:hasLoadingState ] ;
+    sh:targetSubjectsOf ui:hasLoadingState .
+
+shape:hasRegionPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Region property shape"@en ;
+    rdfs:comment "Checks values of ui:hasRegion. Layout region."@en ;
+    sh:property [ sh:or ( [ sh:class ui:Region ] [ sh:class ui:Panel ] ) ;
+            sh:path ui:hasRegion ] ;
+    sh:targetSubjectsOf ui:hasRegion .
+
+shape:hasSectionPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Section property shape"@en ;
+    rdfs:comment "Checks values of ui:hasSection. Section membership."@en ;
+    sh:property [ sh:or ( [ sh:class ui:Section ] [ sh:class ui:Panel ] ) ;
+            sh:path ui:hasSection ] ;
+    sh:targetSubjectsOf ui:hasSection .
+
+shape:hasSlotPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Slot property shape"@en ;
+    rdfs:comment "Checks values of ui:hasSlot. Named slot."@en ;
+    sh:property [ sh:class ui:Slot ;
+            sh:path ui:hasSlot ] ;
+    sh:targetSubjectsOf ui:hasSlot .
+
+shape:hasSpacingRulePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Spacing Rule property shape"@en ;
+    rdfs:comment "Checks values of ui:hasSpacingRule. Spacing rule."@en ;
+    sh:property [ sh:class ui:SpacingRule ;
+            sh:path ui:hasSpacingRule ] ;
+    sh:targetSubjectsOf ui:hasSpacingRule .
+
+shape:hasTableModelPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Table Model property shape"@en ;
+    rdfs:comment "Checks values of ui:hasTableModel. Table model."@en ;
+    sh:property [ sh:class ui:TableModel ;
+            sh:path ui:hasTableModel ] ;
+    sh:targetSubjectsOf ui:hasTableModel .
+
+shape:hasVariantPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Variant property shape"@en ;
+    rdfs:comment "Checks values of ui:hasVariant. Component variant."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/design#ComponentVariant> ] [ sh:class ui:Component ] ) ;
+            sh:path ui:hasVariant ] ;
+    sh:targetSubjectsOf ui:hasVariant .
+
+shape:hasViewTemplatePropertyShape a sh:NodeShape ;
+    rdfs:label "Has View Template property shape"@en ;
+    rdfs:comment "Checks values of ui:hasViewTemplate. Presentation template."@en ;
+    sh:property [ sh:class ui:ViewTemplate ;
+            sh:path ui:hasViewTemplate ] ;
+    sh:targetSubjectsOf ui:hasViewTemplate .
+
+shape:layoutForBreakpointPropertyShape a sh:NodeShape ;
+    rdfs:label "Layout For Breakpoint property shape"@en ;
+    rdfs:comment "Checks values of ui:layoutForBreakpoint. Breakpoint-specific layout."@en ;
+    sh:property [ sh:or ( [ sh:class ui:Breakpoint ] [ sh:class ui:Layout ] ) ;
+            sh:path ui:layoutForBreakpoint ] ;
+    sh:targetSubjectsOf ui:layoutForBreakpoint .
+
+shape:navigatesToPropertyShape a sh:NodeShape ;
+    rdfs:label "Navigates To property shape"@en ;
+    rdfs:comment "Checks values of ui:navigatesTo. Destination."@en ;
+    sh:property [ sh:or ( [ sh:class ui:View ] [ sh:class ui:Route ] [ sh:class ui:Page ] ) ;
+            sh:path ui:navigatesTo ] ;
+    sh:targetSubjectsOf ui:navigatesTo .
+
+shape:representsEntityPropertyShape a sh:NodeShape ;
+    rdfs:label "Represents Entity property shape"@en ;
+    rdfs:comment "Checks values of ui:representsEntity. Business data shown."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/data#Entity> ] [ sh:class <https://schema.example.org/se/domain#BusinessEntity> ] ) ;
+            sh:path ui:representsEntity ] ;
+    sh:targetSubjectsOf ui:representsEntity .
+
+shape:requiresCapabilityPropertyShape a sh:NodeShape ;
+    rdfs:label "Requires Capability property shape"@en ;
+    rdfs:comment "Checks values of ui:requiresCapability. Needed capability."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#Capability> ;
+            sh:path ui:requiresCapability ] ;
+    sh:targetSubjectsOf ui:requiresCapability .
+
+shape:requiresStatePropertyShape a sh:NodeShape ;
+    rdfs:label "Requires State property shape"@en ;
+    rdfs:comment "Checks values of ui:requiresState. State requirement."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/interaction#State> ] [ sh:class ui:ViewState ] ) ;
+            sh:path ui:requiresState ] ;
+    sh:targetSubjectsOf ui:requiresState .
+
+shape:savedQueryStatePropertyShape a sh:NodeShape ;
+    rdfs:label "Saved Query State property shape"@en ;
+    rdfs:comment "Checks values of ui:savedQueryState. Stored filters and sort."@en ;
+    sh:property [ sh:class ui:QueryState ;
+            sh:path ui:savedQueryState ] ;
+    sh:targetSubjectsOf ui:savedQueryState .
+
+shape:savedSelectionModelPropertyShape a sh:NodeShape ;
+    rdfs:label "Saved Selection Model property shape"@en ;
+    rdfs:comment "Checks values of ui:savedSelectionModel. Stored selection rules."@en ;
+    sh:property [ sh:class ui:SelectionModel ;
+            sh:path ui:savedSelectionModel ] ;
+    sh:targetSubjectsOf ui:savedSelectionModel .
+
+shape:savedViewOfPropertyShape a sh:NodeShape ;
+    rdfs:label "Saved View Of property shape"@en ;
+    rdfs:comment "Checks values of ui:savedViewOf. View that owns the saved configuration."@en ;
+    sh:property [ sh:or ( [ sh:class ui:View ] [ sh:class ui:CollectionView ] ) ;
+            sh:path ui:savedViewOf ] ;
+    sh:targetSubjectsOf ui:savedViewOf .
+
+shape:subscribesToPropertyShape a sh:NodeShape ;
+    rdfs:label "Subscribes To property shape"@en ;
+    rdfs:comment "Checks values of ui:subscribesTo. Live event source."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/event#EventType> ;
+            sh:path ui:subscribesTo ] ;
+    sh:targetSubjectsOf ui:subscribesTo .
+
+shape:usesDensityPropertyShape a sh:NodeShape ;
+    rdfs:label "Uses Density property shape"@en ;
+    rdfs:comment "Checks values of ui:usesDensity. Density mode."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/design#DensityMode> ;
+            sh:path ui:usesDensity ] ;
+    sh:targetSubjectsOf ui:usesDensity .
+
+shape:usesDesignTokenPropertyShape a sh:NodeShape ;
+    rdfs:label "Uses Design Token property shape"@en ;
+    rdfs:comment "Checks values of ui:usesDesignToken. Token dependency."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/design#DesignToken> ;
+            sh:path ui:usesDesignToken ] ;
+    sh:targetSubjectsOf ui:usesDesignToken .
+
+shape:usesLayoutPropertyShape a sh:NodeShape ;
+    rdfs:label "Uses Layout property shape"@en ;
+    rdfs:comment "Checks values of ui:usesLayout. Layout."@en ;
+    sh:property [ sh:or ( [ sh:class ui:Layout ] [ sh:class ui:LayoutTemplate ] ) ;
+            sh:path ui:usesLayout ] ;
+    sh:targetSubjectsOf ui:usesLayout .
+
+shape:usesQueryPropertyShape a sh:NodeShape ;
+    rdfs:label "Uses Query property shape"@en ;
+    rdfs:comment "Checks values of ui:usesQuery. Backing query."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/bi#QueryDefinition> ] [ sh:class <https://schema.example.org/se/data#Query> ] [ sh:class <https://schema.example.org/se/api#Operation> ] ) ;
+            sh:path ui:usesQuery ] ;
+    sh:targetSubjectsOf ui:usesQuery .
+

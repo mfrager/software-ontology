@@ -1,0 +1,69 @@
+@prefix file: <https://schema.example.org/se/file#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/file#> .
+
+shape:hasBlobPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Blob property shape"@en ;
+    rdfs:comment "Checks values of file:hasBlob. Binary content."@en ;
+    sh:property [ sh:class file:Blob ;
+            sh:path file:hasBlob ] ;
+    sh:targetSubjectsOf file:hasBlob .
+
+shape:hasFilePermissionPropertyShape a sh:NodeShape ;
+    rdfs:label "Has File Permission property shape"@en ;
+    rdfs:comment "Checks values of file:hasFilePermission. Permission policy."@en ;
+    sh:property [ sh:class file:FilePermission ;
+            sh:path file:hasFilePermission ] ;
+    sh:targetSubjectsOf file:hasFilePermission .
+
+shape:hasMalwareScanPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Malware Scan property shape"@en ;
+    rdfs:comment "Checks values of file:hasMalwareScan. Malware scan."@en ;
+    sh:property [ sh:class file:MalwareScan ;
+            sh:path file:hasMalwareScan ] ;
+    sh:targetSubjectsOf file:hasMalwareScan .
+
+shape:hasRenditionPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Rendition property shape"@en ;
+    rdfs:comment "Checks values of file:hasRendition. Rendition."@en ;
+    sh:property [ sh:or ( [ sh:class file:Rendition ] [ sh:class file:Thumbnail ] ) ;
+            sh:path file:hasRendition ] ;
+    sh:targetSubjectsOf file:hasRendition .
+
+shape:hasUploadSessionPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Upload Session property shape"@en ;
+    rdfs:comment "Checks values of file:hasUploadSession. Upload session."@en ;
+    sh:property [ sh:class file:UploadSession ;
+            sh:path file:hasUploadSession ] ;
+    sh:targetSubjectsOf file:hasUploadSession .
+
+shape:hasVersionPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Version property shape"@en ;
+    rdfs:comment "Checks values of file:hasVersion. File version."@en ;
+    sh:property [ sh:class file:FileVersion ;
+            sh:path file:hasVersion ] ;
+    sh:targetSubjectsOf file:hasVersion .
+
+shape:renditionOfPropertyShape a sh:NodeShape ;
+    rdfs:label "Rendition Of property shape"@en ;
+    rdfs:comment "Checks values of file:renditionOf. Source asset."@en ;
+    sh:property [ sh:class file:MediaAsset ;
+            sh:path file:renditionOf ] ;
+    sh:targetSubjectsOf file:renditionOf .
+
+shape:storedAtPropertyShape a sh:NodeShape ;
+    rdfs:label "Stored At property shape"@en ;
+    rdfs:comment "Checks values of file:storedAt. Storage location."@en ;
+    sh:property [ sh:class file:StorageLocation ;
+            sh:path file:storedAt ] ;
+    sh:targetSubjectsOf file:storedAt .
+
+shape:uploadedByPropertyShape a sh:NodeShape ;
+    rdfs:label "Uploaded By property shape"@en ;
+    rdfs:comment "Checks values of file:uploadedBy. Uploader."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/auth#Principal> ;
+            sh:path file:uploadedBy ] ;
+    sh:targetSubjectsOf file:uploadedBy .
+

@@ -1,0 +1,54 @@
+@prefix accessibility: <https://schema.example.org/se/accessibility#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+accessibility:contrastRatio a owl:DatatypeProperty ;
+    rdfs:label "Contrast Ratio"@en ;
+    rdfs:comment "Required ratio."@en ;
+    rdfs:domain accessibility:ContrastRequirement ;
+    rdfs:isDefinedBy <https://schema.example.org/se/accessibility> ;
+    rdfs:range xsd:decimal .
+
+accessibility:findingStatus a owl:DatatypeProperty ;
+    rdfs:label "Finding Status"@en ;
+    rdfs:comment "Open, fixed, or accepted."@en ;
+    rdfs:domain accessibility:AccessibilityFinding ;
+    rdfs:isDefinedBy <https://schema.example.org/se/accessibility> ;
+    rdfs:range xsd:string .
+
+accessibility:focusable a owl:DatatypeProperty ;
+    rdfs:label "Focusable"@en ;
+    rdfs:comment "Focusable flag."@en ;
+    rdfs:domain <https://schema.example.org/se/ui#Component> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/accessibility> ;
+    rdfs:range xsd:boolean .
+
+accessibility:keyBinding a owl:DatatypeProperty ;
+    rdfs:label "Key Binding"@en ;
+    rdfs:comment "Key or shortcut."@en ;
+    rdfs:domain accessibility:KeyboardInteraction ;
+    rdfs:isDefinedBy <https://schema.example.org/se/accessibility> ;
+    rdfs:range xsd:string .
+
+accessibility:keyboardOperable a owl:DatatypeProperty ;
+    rdfs:label "Keyboard Operable"@en ;
+    rdfs:comment "Full keyboard operation."@en ;
+    rdfs:domain <https://schema.example.org/se/ui#Component> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/accessibility> ;
+    rdfs:range xsd:boolean .
+
+accessibility:screenReaderTested a owl:DatatypeProperty ;
+    rdfs:label "Screen Reader Tested"@en ;
+    rdfs:comment "Screen-reader test status."@en ;
+    rdfs:domain <https://schema.example.org/se/ui#Component> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/accessibility> ;
+    rdfs:range xsd:boolean .
+
+accessibility:wcagLevel a owl:DatatypeProperty ;
+    rdfs:label "Wcag Level"@en ;
+    rdfs:comment "A, AA, or AAA."@en ;
+    rdfs:domain accessibility:AccessibilityCriterion ;
+    rdfs:isDefinedBy <https://schema.example.org/se/accessibility> ;
+    rdfs:range xsd:string .
+

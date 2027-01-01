@@ -1,0 +1,104 @@
+@prefix license: <https://schema.example.org/se/license#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/license#> .
+
+shape:compatibleWithLicensePropertyShape a sh:NodeShape ;
+    rdfs:label "Compatible With License property shape"@en ;
+    rdfs:comment "Checks values of license:compatibleWithLicense. Compatibility."@en ;
+    sh:property [ sh:class license:License ;
+            sh:path license:compatibleWithLicense ] ;
+    sh:targetSubjectsOf license:compatibleWithLicense .
+
+shape:copyrightHolderPropertyShape a sh:NodeShape ;
+    rdfs:label "Copyright Holder property shape"@en ;
+    rdfs:comment "Checks values of license:copyrightHolder. Holder."@en ;
+    sh:property [ sh:class license:CopyrightHolder ;
+            sh:path license:copyrightHolder ] ;
+    sh:targetSubjectsOf license:copyrightHolder .
+
+shape:derivedFromPropertyShape a sh:NodeShape ;
+    rdfs:label "Derived From property shape"@en ;
+    rdfs:comment "Checks values of license:derivedFrom. Source; subproperty of `core:derivedFrom`."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#KnowledgeObject> ;
+            sh:path license:derivedFrom ] ;
+    sh:targetSubjectsOf license:derivedFrom .
+
+shape:grantsPermissionPropertyShape a sh:NodeShape ;
+    rdfs:label "Grants Permission property shape"@en ;
+    rdfs:comment "Checks values of license:grantsPermission. Permission."@en ;
+    sh:property [ sh:class license:LicensePermission ;
+            sh:path license:grantsPermission ] ;
+    sh:targetSubjectsOf license:grantsPermission .
+
+shape:hasCompatibilityPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Compatibility property shape"@en ;
+    rdfs:comment "Checks values of license:hasCompatibility. Assessment."@en ;
+    sh:property [ sh:class license:LicenseCompatibility ;
+            sh:path license:hasCompatibility ] ;
+    sh:targetSubjectsOf license:hasCompatibility .
+
+shape:hasConflictPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Conflict property shape"@en ;
+    rdfs:comment "Checks values of license:hasConflict. Conflict."@en ;
+    sh:property [ sh:class license:LicenseConflict ;
+            sh:path license:hasConflict ] ;
+    sh:targetSubjectsOf license:hasConflict .
+
+shape:hasPatentNoticePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Patent Notice property shape"@en ;
+    rdfs:comment "Checks values of license:hasPatentNotice. Patent notice."@en ;
+    sh:property [ sh:class license:PatentNotice ;
+            sh:path license:hasPatentNotice ] ;
+    sh:targetSubjectsOf license:hasPatentNotice .
+
+shape:hasTrademarkPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Trademark property shape"@en ;
+    rdfs:comment "Checks values of license:hasTrademark. Trademark."@en ;
+    sh:property [ sh:class license:Trademark ;
+            sh:path license:hasTrademark ] ;
+    sh:targetSubjectsOf license:hasTrademark .
+
+shape:incompatibleWithLicensePropertyShape a sh:NodeShape ;
+    rdfs:label "Incompatible With License property shape"@en ;
+    rdfs:comment "Checks values of license:incompatibleWithLicense. Incompatibility."@en ;
+    sh:property [ sh:class license:License ;
+            sh:path license:incompatibleWithLicense ] ;
+    sh:targetSubjectsOf license:incompatibleWithLicense .
+
+shape:licenseVersionPropertyShape a sh:NodeShape ;
+    rdfs:label "License Version property shape"@en ;
+    rdfs:comment "Checks values of license:licenseVersion. Version."@en ;
+    sh:property [ sh:class license:LicenseVersion ;
+            sh:path license:licenseVersion ] ;
+    sh:targetSubjectsOf license:licenseVersion .
+
+shape:licensedUnderPropertyShape a sh:NodeShape ;
+    rdfs:label "Licensed Under property shape"@en ;
+    rdfs:comment "Checks values of license:licensedUnder. License."@en ;
+    sh:property [ sh:or ( [ sh:class license:License ] [ sh:class license:LicenseVersion ] ) ;
+            sh:path license:licensedUnder ] ;
+    sh:targetSubjectsOf license:licensedUnder .
+
+shape:prohibitsUsePropertyShape a sh:NodeShape ;
+    rdfs:label "Prohibits Use property shape"@en ;
+    rdfs:comment "Checks values of license:prohibitsUse. Prohibition."@en ;
+    sh:property [ sh:class license:LicenseRestriction ;
+            sh:path license:prohibitsUse ] ;
+    sh:targetSubjectsOf license:prohibitsUse .
+
+shape:requiresAttributionPropertyShape a sh:NodeShape ;
+    rdfs:label "Requires Attribution property shape"@en ;
+    rdfs:comment "Checks values of license:requiresAttribution. Attribution."@en ;
+    sh:property [ sh:class license:AttributionRequirement ;
+            sh:path license:requiresAttribution ] ;
+    sh:targetSubjectsOf license:requiresAttribution .
+
+shape:requiresDisclosurePropertyShape a sh:NodeShape ;
+    rdfs:label "Requires Disclosure property shape"@en ;
+    rdfs:comment "Checks values of license:requiresDisclosure. Disclosure obligation."@en ;
+    sh:property [ sh:class license:LicenseObligation ;
+            sh:path license:requiresDisclosure ] ;
+    sh:targetSubjectsOf license:requiresDisclosure .
+

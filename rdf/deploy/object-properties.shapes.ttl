@@ -1,0 +1,195 @@
+@prefix deploy: <https://schema.example.org/se/deploy#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/deploy#> .
+
+shape:containsReleasePropertyShape a sh:NodeShape ;
+    rdfs:label "Contains Release property shape"@en ;
+    rdfs:comment "Checks values of deploy:containsRelease. Release content."@en ;
+    sh:property [ sh:class deploy:ReleaseArtifact ;
+            sh:path deploy:containsRelease ] ;
+    sh:targetSubjectsOf deploy:containsRelease .
+
+shape:deploysArtifactPropertyShape a sh:NodeShape ;
+    rdfs:label "Deploys Artifact property shape"@en ;
+    rdfs:comment "Checks values of deploy:deploysArtifact. Deployed artifact."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/core#Artifact> ] [ sh:class deploy:ReleaseArtifact ] ) ;
+            sh:path deploy:deploysArtifact ] ;
+    sh:targetSubjectsOf deploy:deploysArtifact .
+
+shape:deploysToPropertyShape a sh:NodeShape ;
+    rdfs:label "Deploys To property shape"@en ;
+    rdfs:comment "Checks values of deploy:deploysTo. Target."@en ;
+    sh:property [ sh:or ( [ sh:class deploy:Environment ] [ sh:class deploy:DeploymentTarget ] ) ;
+            sh:path deploy:deploysTo ] ;
+    sh:targetSubjectsOf deploy:deploysTo .
+
+shape:failoverToPropertyShape a sh:NodeShape ;
+    rdfs:label "Failover To property shape"@en ;
+    rdfs:comment "Checks values of deploy:failoverTo. Failover target."@en ;
+    sh:property [ sh:or ( [ sh:class deploy:DeploymentTarget ] [ sh:class deploy:Environment ] ) ;
+            sh:path deploy:failoverTo ] ;
+    sh:targetSubjectsOf deploy:failoverTo .
+
+shape:hasBackupPolicyPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Backup Policy property shape"@en ;
+    rdfs:comment "Checks values of deploy:hasBackupPolicy. Backup policy."@en ;
+    sh:property [ sh:class deploy:BackupPolicy ;
+            sh:path deploy:hasBackupPolicy ] ;
+    sh:targetSubjectsOf deploy:hasBackupPolicy .
+
+shape:hasBackupPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Backup property shape"@en ;
+    rdfs:comment "Checks values of deploy:hasBackup. Backup."@en ;
+    sh:property [ sh:class deploy:Backup ;
+            sh:path deploy:hasBackup ] ;
+    sh:targetSubjectsOf deploy:hasBackup .
+
+shape:hasConfigurationProfilePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Configuration Profile property shape"@en ;
+    rdfs:comment "Checks values of deploy:hasConfigurationProfile. Configuration."@en ;
+    sh:property [ sh:class deploy:ConfigurationProfile ;
+            sh:path deploy:hasConfigurationProfile ] ;
+    sh:targetSubjectsOf deploy:hasConfigurationProfile .
+
+shape:hasEnvironmentPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Environment property shape"@en ;
+    rdfs:comment "Checks values of deploy:hasEnvironment. Environment."@en ;
+    sh:property [ sh:class deploy:Environment ;
+            sh:path deploy:hasEnvironment ] ;
+    sh:targetSubjectsOf deploy:hasEnvironment .
+
+shape:hasEnvironmentVariablePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Environment Variable property shape"@en ;
+    rdfs:comment "Checks values of deploy:hasEnvironmentVariable. Variable."@en ;
+    sh:property [ sh:class deploy:EnvironmentVariable ;
+            sh:path deploy:hasEnvironmentVariable ] ;
+    sh:targetSubjectsOf deploy:hasEnvironmentVariable .
+
+shape:hasFailoverPlanPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Failover Plan property shape"@en ;
+    rdfs:comment "Checks values of deploy:hasFailoverPlan. Failover plan."@en ;
+    sh:property [ sh:class deploy:FailoverPlan ;
+            sh:path deploy:hasFailoverPlan ] ;
+    sh:targetSubjectsOf deploy:hasFailoverPlan .
+
+shape:hasMaintenanceWindowPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Maintenance Window property shape"@en ;
+    rdfs:comment "Checks values of deploy:hasMaintenanceWindow. Maintenance window."@en ;
+    sh:property [ sh:class deploy:MaintenanceWindow ;
+            sh:path deploy:hasMaintenanceWindow ] ;
+    sh:targetSubjectsOf deploy:hasMaintenanceWindow .
+
+shape:hasPromotionPathPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Promotion Path property shape"@en ;
+    rdfs:comment "Checks values of deploy:hasPromotionPath. Promotion path."@en ;
+    sh:property [ sh:class deploy:PromotionPath ;
+            sh:path deploy:hasPromotionPath ] ;
+    sh:targetSubjectsOf deploy:hasPromotionPath .
+
+shape:hasRecoveryObjectivePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Recovery Objective property shape"@en ;
+    rdfs:comment "Checks values of deploy:hasRecoveryObjective. RTO or RPO."@en ;
+    sh:property [ sh:class deploy:RecoveryObjective ;
+            sh:path deploy:hasRecoveryObjective ] ;
+    sh:targetSubjectsOf deploy:hasRecoveryObjective .
+
+shape:hasRecoveryPlanPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Recovery Plan property shape"@en ;
+    rdfs:comment "Checks values of deploy:hasRecoveryPlan. Recovery plan."@en ;
+    sh:property [ sh:class deploy:DisasterRecoveryPlan ;
+            sh:path deploy:hasRecoveryPlan ] ;
+    sh:targetSubjectsOf deploy:hasRecoveryPlan .
+
+shape:hasResourcePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Resource property shape"@en ;
+    rdfs:comment "Checks values of deploy:hasResource. Resource."@en ;
+    sh:property [ sh:class deploy:InfrastructureResource ;
+            sh:path deploy:hasResource ] ;
+    sh:targetSubjectsOf deploy:hasResource .
+
+shape:hasRollbackPlanPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Rollback Plan property shape"@en ;
+    rdfs:comment "Checks values of deploy:hasRollbackPlan. Rollback plan."@en ;
+    sh:property [ sh:class deploy:RollbackPlan ;
+            sh:path deploy:hasRollbackPlan ] ;
+    sh:targetSubjectsOf deploy:hasRollbackPlan .
+
+shape:hasScalingPolicyPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Scaling Policy property shape"@en ;
+    rdfs:comment "Checks values of deploy:hasScalingPolicy. Scaling policy."@en ;
+    sh:property [ sh:class deploy:ScalingPolicy ;
+            sh:path deploy:hasScalingPolicy ] ;
+    sh:targetSubjectsOf deploy:hasScalingPolicy .
+
+shape:networkPolicyPropertyShape a sh:NodeShape ;
+    rdfs:label "Network Policy property shape"@en ;
+    rdfs:comment "Checks values of deploy:networkPolicy. Network policy."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/security#SecurityPolicy> ] [ sh:class <https://schema.example.org/se/core#Constraint> ] ) ;
+            sh:path deploy:networkPolicy ] ;
+    sh:targetSubjectsOf deploy:networkPolicy .
+
+shape:producesRestorePointPropertyShape a sh:NodeShape ;
+    rdfs:label "Produces Restore Point property shape"@en ;
+    rdfs:comment "Checks values of deploy:producesRestorePoint. Restore point."@en ;
+    sh:property [ sh:class deploy:RestorePoint ;
+            sh:path deploy:producesRestorePoint ] ;
+    sh:targetSubjectsOf deploy:producesRestorePoint .
+
+shape:promotionStagePropertyShape a sh:NodeShape ;
+    rdfs:label "Promotion Stage property shape"@en ;
+    rdfs:comment "Checks values of deploy:promotionStage. Ordered environment."@en ;
+    sh:property [ sh:class deploy:Environment ;
+            sh:path deploy:promotionStage ] ;
+    sh:targetSubjectsOf deploy:promotionStage .
+
+shape:referencesSecretPropertyShape a sh:NodeShape ;
+    rdfs:label "References Secret property shape"@en ;
+    rdfs:comment "Checks values of deploy:referencesSecret. Secret reference."@en ;
+    sh:property [ sh:class deploy:Secret ;
+            sh:path deploy:referencesSecret ] ;
+    sh:targetSubjectsOf deploy:referencesSecret .
+
+shape:replicatesToPropertyShape a sh:NodeShape ;
+    rdfs:label "Replicates To property shape"@en ;
+    rdfs:comment "Checks values of deploy:replicatesTo. Replication target."@en ;
+    sh:property [ sh:or ( [ sh:class deploy:DeploymentTarget ] [ sh:class deploy:Environment ] [ sh:class <https://schema.example.org/se/data#DataStore> ] ) ;
+            sh:path deploy:replicatesTo ] ;
+    sh:targetSubjectsOf deploy:replicatesTo .
+
+shape:replicationSourcePropertyShape a sh:NodeShape ;
+    rdfs:label "Replication Source property shape"@en ;
+    rdfs:comment "Checks values of deploy:replicationSource. Replication source."@en ;
+    sh:property [ sh:or ( [ sh:class deploy:DeploymentTarget ] [ sh:class <https://schema.example.org/se/data#DataStore> ] ) ;
+            sh:path deploy:replicationSource ] ;
+    sh:targetSubjectsOf deploy:replicationSource .
+
+shape:restoresFromPropertyShape a sh:NodeShape ;
+    rdfs:label "Restores From property shape"@en ;
+    rdfs:comment "Checks values of deploy:restoresFrom. Restore source."@en ;
+    sh:property [ sh:class deploy:RestorePoint ;
+            sh:path deploy:restoresFrom ] ;
+    sh:targetSubjectsOf deploy:restoresFrom .
+
+shape:runsContainerImagePropertyShape a sh:NodeShape ;
+    rdfs:label "Runs Container Image property shape"@en ;
+    rdfs:comment "Checks values of deploy:runsContainerImage. Image."@en ;
+    sh:property [ sh:class deploy:ContainerImage ;
+            sh:path deploy:runsContainerImage ] ;
+    sh:targetSubjectsOf deploy:runsContainerImage .
+
+shape:triggersDeploymentEventPropertyShape a sh:NodeShape ;
+    rdfs:label "Triggers Deployment Event property shape"@en ;
+    rdfs:comment "Checks values of deploy:triggersDeploymentEvent. Event."@en ;
+    sh:property [ sh:class deploy:DeploymentEvent ;
+            sh:path deploy:triggersDeploymentEvent ] ;
+    sh:targetSubjectsOf deploy:triggersDeploymentEvent .
+
+shape:usesHealthCheckPropertyShape a sh:NodeShape ;
+    rdfs:label "Uses Health Check property shape"@en ;
+    rdfs:comment "Checks values of deploy:usesHealthCheck. Health check."@en ;
+    sh:property [ sh:class deploy:HealthCheck ;
+            sh:path deploy:usesHealthCheck ] ;
+    sh:targetSubjectsOf deploy:usesHealthCheck .
+

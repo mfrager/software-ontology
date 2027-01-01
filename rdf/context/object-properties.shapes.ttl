@@ -1,0 +1,244 @@
+@prefix context: <https://schema.example.org/se/context#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/context#> .
+
+shape:answersPropertyShape a sh:NodeShape ;
+    rdfs:label "Answers property shape"@en ;
+    rdfs:comment "Checks values of context:answers. Answered question."@en ;
+    sh:property [ sh:or ( [ sh:class context:Subquestion ] [ sh:class <https://schema.example.org/se/knowledge#OpenQuestion> ] ) ;
+            sh:path context:answers ] ;
+    sh:targetSubjectsOf context:answers .
+
+shape:derivedFromPropertyShape a sh:NodeShape ;
+    rdfs:label "Derived From property shape"@en ;
+    rdfs:comment "Checks values of context:derivedFrom. Derivation."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/core#KnowledgeObject> ] [ sh:class context:ContextSource ] ) ;
+            sh:path context:derivedFrom ] ;
+    sh:targetSubjectsOf context:derivedFrom .
+
+shape:excludesPropertyShape a sh:NodeShape ;
+    rdfs:label "Excludes property shape"@en ;
+    rdfs:comment "Checks values of context:excludes. Explicit exclusion."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#KnowledgeObject> ;
+            sh:path context:excludes ] ;
+    sh:targetSubjectsOf context:excludes .
+
+shape:forArtifactPropertyShape a sh:NodeShape ;
+    rdfs:label "For Artifact property shape"@en ;
+    rdfs:comment "Checks values of context:forArtifact. Target artifact."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#KnowledgeObject> ;
+            sh:path context:forArtifact ] ;
+    sh:targetSubjectsOf context:forArtifact .
+
+shape:forRolePropertyShape a sh:NodeShape ;
+    rdfs:label "For Role property shape"@en ;
+    rdfs:comment "Checks values of context:forRole. Target role."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/agent#Role> ] [ sh:class <https://schema.example.org/se/agent#RoleInstance> ] ) ;
+            sh:path context:forRole ] ;
+    sh:targetSubjectsOf context:forRole .
+
+shape:fragmentOfPropertyShape a sh:NodeShape ;
+    rdfs:label "Fragment Of property shape"@en ;
+    rdfs:comment "Checks values of context:fragmentOf. Origin fragment."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/source#Source> ] [ sh:class <https://schema.example.org/se/core#KnowledgeObject> ] ) ;
+            sh:path context:fragmentOf ] ;
+    sh:targetSubjectsOf context:fragmentOf .
+
+shape:governedByContextPolicyPropertyShape a sh:NodeShape ;
+    rdfs:label "Governed By Context Policy property shape"@en ;
+    rdfs:comment "Checks values of context:governedByContextPolicy. Governing policy."@en ;
+    sh:property [ sh:class context:ContextPolicy ;
+            sh:path context:governedByContextPolicy ] ;
+    sh:targetSubjectsOf context:governedByContextPolicy .
+
+shape:hasCheckpointPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Checkpoint property shape"@en ;
+    rdfs:comment "Checks values of context:hasCheckpoint. Checkpoint."@en ;
+    sh:property [ sh:class context:TranscriptCheckpoint ;
+            sh:path context:hasCheckpoint ] ;
+    sh:targetSubjectsOf context:hasCheckpoint .
+
+shape:hasChildInvestigationPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Child Investigation property shape"@en ;
+    rdfs:comment "Checks values of context:hasChildInvestigation. Child investigation."@en ;
+    sh:property [ sh:class context:RecursiveInvestigation ;
+            sh:path context:hasChildInvestigation ] ;
+    sh:targetSubjectsOf context:hasChildInvestigation .
+
+shape:hasEvidenceBundlePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Evidence Bundle property shape"@en ;
+    rdfs:comment "Checks values of context:hasEvidenceBundle. Evidence bundle."@en ;
+    sh:property [ sh:class context:EvidenceBundle ;
+            sh:path context:hasEvidenceBundle ] ;
+    sh:targetSubjectsOf context:hasEvidenceBundle .
+
+shape:hasFragmentPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Fragment property shape"@en ;
+    rdfs:comment "Checks values of context:hasFragment. Fragment."@en ;
+    sh:property [ sh:class context:ContextFragment ;
+            sh:path context:hasFragment ] ;
+    sh:targetSubjectsOf context:hasFragment .
+
+shape:hasInvestigationNodePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Investigation Node property shape"@en ;
+    rdfs:comment "Checks values of context:hasInvestigationNode. Node."@en ;
+    sh:property [ sh:class context:InvestigationNode ;
+            sh:path context:hasInvestigationNode ] ;
+    sh:targetSubjectsOf context:hasInvestigationNode .
+
+shape:hasMessagePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Message property shape"@en ;
+    rdfs:comment "Checks values of context:hasMessage. Message."@en ;
+    sh:property [ sh:class context:TranscriptMessage ;
+            sh:path context:hasMessage ] ;
+    sh:targetSubjectsOf context:hasMessage .
+
+shape:hasMutationPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Mutation property shape"@en ;
+    rdfs:comment "Checks values of context:hasMutation. Mutation."@en ;
+    sh:property [ sh:class context:TranscriptMutation ;
+            sh:path context:hasMutation ] ;
+    sh:targetSubjectsOf context:hasMutation .
+
+shape:hasResultPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Result property shape"@en ;
+    rdfs:comment "Checks values of context:hasResult. Result."@en ;
+    sh:property [ sh:class context:InvestigationResult ;
+            sh:path context:hasResult ] ;
+    sh:targetSubjectsOf context:hasResult .
+
+shape:hasRetrievalStepPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Retrieval Step property shape"@en ;
+    rdfs:comment "Checks values of context:hasRetrievalStep. Retrieval step."@en ;
+    sh:property [ sh:class context:RetrievalStep ;
+            sh:path context:hasRetrievalStep ] ;
+    sh:targetSubjectsOf context:hasRetrievalStep .
+
+shape:hasRetrievalTracePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Retrieval Trace property shape"@en ;
+    rdfs:comment "Checks values of context:hasRetrievalTrace. Retrieval trace."@en ;
+    sh:property [ sh:class context:ContextRetrievalTrace ;
+            sh:path context:hasRetrievalTrace ] ;
+    sh:targetSubjectsOf context:hasRetrievalTrace .
+
+shape:hasSufficiencyAssessmentPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Sufficiency Assessment property shape"@en ;
+    rdfs:comment "Checks values of context:hasSufficiencyAssessment. Sufficiency."@en ;
+    sh:property [ sh:class context:ContextSufficiencyAssessment ;
+            sh:path context:hasSufficiencyAssessment ] ;
+    sh:targetSubjectsOf context:hasSufficiencyAssessment .
+
+shape:hasTokenAccountingPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Token Accounting property shape"@en ;
+    rdfs:comment "Checks values of context:hasTokenAccounting. Token accounting."@en ;
+    sh:property [ sh:class context:TokenAccountingRecord ;
+            sh:path context:hasTokenAccounting ] ;
+    sh:targetSubjectsOf context:hasTokenAccounting .
+
+shape:hasTranscriptPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Transcript property shape"@en ;
+    rdfs:comment "Checks values of context:hasTranscript. Transcript."@en ;
+    sh:property [ sh:class context:Transcript ;
+            sh:path context:hasTranscript ] ;
+    sh:targetSubjectsOf context:hasTranscript .
+
+shape:inEnvironmentPropertyShape a sh:NodeShape ;
+    rdfs:label "In Environment property shape"@en ;
+    rdfs:comment "Checks values of context:inEnvironment. Environment."@en ;
+    sh:property [ sh:class context:ContextEnvironment ;
+            sh:path context:inEnvironment ] ;
+    sh:targetSubjectsOf context:inEnvironment .
+
+shape:includesEvidencePropertyShape a sh:NodeShape ;
+    rdfs:label "Includes Evidence property shape"@en ;
+    rdfs:comment "Checks values of context:includesEvidence. Included evidence."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/core#KnowledgeObject> ] [ sh:class <https://schema.example.org/se/test#VerificationEvidence> ] ) ;
+            sh:path context:includesEvidence ] ;
+    sh:targetSubjectsOf context:includesEvidence .
+
+shape:invalidatedByPropertyShape a sh:NodeShape ;
+    rdfs:label "Invalidated By property shape"@en ;
+    rdfs:comment "Checks values of context:invalidatedBy. Invalidation trigger."@en ;
+    sh:property [ sh:or ( [ sh:class context:ContextInvalidation ] [ sh:class <https://schema.example.org/se/core#Version> ] ) ;
+            sh:path context:invalidatedBy ] ;
+    sh:targetSubjectsOf context:invalidatedBy .
+
+shape:investigatesPropertyShape a sh:NodeShape ;
+    rdfs:label "Investigates property shape"@en ;
+    rdfs:comment "Checks values of context:investigates. Investigated question."@en ;
+    sh:property [ sh:or ( [ sh:class context:Subquestion ] [ sh:class <https://schema.example.org/se/knowledge#OpenQuestion> ] ) ;
+            sh:path context:investigates ] ;
+    sh:targetSubjectsOf context:investigates .
+
+shape:partitionedIntoPropertyShape a sh:NodeShape ;
+    rdfs:label "Partitioned Into property shape"@en ;
+    rdfs:comment "Checks values of context:partitionedInto. Partition."@en ;
+    sh:property [ sh:class context:ContextPartition ;
+            sh:path context:partitionedInto ] ;
+    sh:targetSubjectsOf context:partitionedInto .
+
+shape:refreshedByPropertyShape a sh:NodeShape ;
+    rdfs:label "Refreshed By property shape"@en ;
+    rdfs:comment "Checks values of context:refreshedBy. Refresh."@en ;
+    sh:property [ sh:class context:ContextRefresh ;
+            sh:path context:refreshedBy ] ;
+    sh:targetSubjectsOf context:refreshedBy .
+
+shape:requiresPropertyShape a sh:NodeShape ;
+    rdfs:label "Requires property shape"@en ;
+    rdfs:comment "Checks values of context:requires. Context requirement."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/core#KnowledgeObject> ] [ sh:class <https://schema.example.org/se/core#Capability> ] ) ;
+            sh:path context:requires ] ;
+    sh:targetSubjectsOf context:requires .
+
+shape:retrievedFragmentPropertyShape a sh:NodeShape ;
+    rdfs:label "Retrieved Fragment property shape"@en ;
+    rdfs:comment "Checks values of context:retrievedFragment. Retrieved item."@en ;
+    sh:property [ sh:or ( [ sh:class context:ContextFragment ] [ sh:class <https://schema.example.org/se/core#KnowledgeObject> ] ) ;
+            sh:path context:retrievedFragment ] ;
+    sh:targetSubjectsOf context:retrievedFragment .
+
+shape:satisfiesPropertyShape a sh:NodeShape ;
+    rdfs:label "Satisfies property shape"@en ;
+    rdfs:comment "Checks values of context:satisfies. Satisfied requirement."@en ;
+    sh:property [ sh:class context:ContextRequirement ;
+            sh:path context:satisfies ] ;
+    sh:targetSubjectsOf context:satisfies .
+
+shape:sourceVersionsPropertyShape a sh:NodeShape ;
+    rdfs:label "Source Versions property shape"@en ;
+    rdfs:comment "Checks values of context:sourceVersions. Pinned source versions."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#Version> ;
+            sh:path context:sourceVersions ] ;
+    sh:targetSubjectsOf context:sourceVersions .
+
+shape:supersedesPropertyShape a sh:NodeShape ;
+    rdfs:label "Supersedes property shape"@en ;
+    rdfs:comment "Checks values of context:supersedes. Supersession."@en ;
+    sh:property [ sh:or ( [ sh:class context:ContextPackage ] [ sh:class context:ContextSnapshot ] ) ;
+            sh:path context:supersedes ] ;
+    sh:targetSubjectsOf context:supersedes .
+
+shape:targetArtifactPropertyShape a sh:NodeShape ;
+    rdfs:label "Target Artifact property shape"@en ;
+    rdfs:comment "Checks values of context:targetArtifact. Target artifact."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#KnowledgeObject> ;
+            sh:path context:targetArtifact ] ;
+    sh:targetSubjectsOf context:targetArtifact .
+
+shape:targetRolePropertyShape a sh:NodeShape ;
+    rdfs:label "Target Role property shape"@en ;
+    rdfs:comment "Checks values of context:targetRole. Target role."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/agent#Role> ;
+            sh:path context:targetRole ] ;
+    sh:targetSubjectsOf context:targetRole .
+
+shape:unresolvedQuestionPropertyShape a sh:NodeShape ;
+    rdfs:label "Unresolved Question property shape"@en ;
+    rdfs:comment "Checks values of context:unresolvedQuestion. Unresolved question."@en ;
+    sh:property [ sh:class context:Subquestion ;
+            sh:path context:unresolvedQuestion ] ;
+    sh:targetSubjectsOf context:unresolvedQuestion .
+

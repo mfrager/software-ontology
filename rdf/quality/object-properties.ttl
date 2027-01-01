@@ -1,0 +1,90 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix quality: <https://schema.example.org/se/quality#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+quality:assessedBy a owl:ObjectProperty ;
+    rdfs:label "Assessed By"@en ;
+    rdfs:comment "Evaluator."@en ;
+    rdfs:domain quality:QualityAssessment ;
+    rdfs:isDefinedBy <https://schema.example.org/se/quality> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first prov:Agent ;
+            rdf:rest ( <https://schema.example.org/se/test#TestRun> ) ] .
+
+quality:hasAttribute a owl:ObjectProperty ;
+    rdfs:label "Has Attribute"@en ;
+    rdfs:comment "Attribute in model/profile."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first quality:QualityModel ;
+            rdf:rest ( quality:QualityProfile ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/quality> ;
+    rdfs:range quality:QualityAttribute .
+
+quality:hasMetric a owl:ObjectProperty ;
+    rdfs:label "Has Metric"@en ;
+    rdfs:comment "Metric used."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first quality:QualityProfile ;
+            rdf:rest ( quality:QualityRequirement ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/quality> ;
+    rdfs:range quality:QualityMetric .
+
+quality:hasThreshold a owl:ObjectProperty ;
+    rdfs:label "Has Threshold"@en ;
+    rdfs:comment "Threshold."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first quality:QualityRequirement ;
+            rdf:rest ( quality:QualityMetric ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/quality> ;
+    rdfs:range quality:QualityThreshold .
+
+quality:hasTradeoff a owl:ObjectProperty ;
+    rdfs:label "Has Tradeoff"@en ;
+    rdfs:comment "Tradeoff."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first quality:QualityProfile ;
+            rdf:rest ( quality:QualityModel ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/quality> ;
+    rdfs:range quality:QualityTradeoff .
+
+quality:hasViolation a owl:ObjectProperty ;
+    rdfs:label "Has Violation"@en ;
+    rdfs:comment "Violation."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first quality:QualityAssessment ;
+            rdf:rest ( quality:QualityProfile ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/quality> ;
+    rdfs:range quality:QualityViolation .
+
+quality:improvementProposal a owl:ObjectProperty ;
+    rdfs:label "Improvement Proposal"@en ;
+    rdfs:comment "Evolution proposal."@en ;
+    rdfs:domain quality:QualityImprovement ;
+    rdfs:isDefinedBy <https://schema.example.org/se/quality> ;
+    rdfs:range <https://schema.example.org/se/governance#EvolutionProposal> .
+
+quality:improves a owl:ObjectProperty ;
+    rdfs:label "Improves"@en ;
+    rdfs:comment "Improved artifact."@en ;
+    rdfs:domain quality:QualityImprovement ;
+    rdfs:isDefinedBy <https://schema.example.org/se/quality> ;
+    rdfs:range <https://schema.example.org/se/core#KnowledgeObject> .
+
+quality:measuresAttribute a owl:ObjectProperty ;
+    rdfs:label "Measures Attribute"@en ;
+    rdfs:comment "Measured attribute."@en ;
+    rdfs:domain quality:QualityMetric ;
+    rdfs:isDefinedBy <https://schema.example.org/se/quality> ;
+    rdfs:range quality:QualityAttribute .
+
+quality:profileOf a owl:ObjectProperty ;
+    rdfs:label "Profile Of"@en ;
+    rdfs:comment "Subject of profile."@en ;
+    rdfs:domain quality:QualityProfile ;
+    rdfs:isDefinedBy <https://schema.example.org/se/quality> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/core#Artifact> ;
+            rdf:rest ( <https://schema.example.org/se/composition#Composition> ) ] .
+

@@ -1,0 +1,148 @@
+@prefix ex: <https://schema.example.org/examples/runtime#> .
+@prefix ns1: <https://schema.example.org/se/test#> .
+@prefix ns2: <https://schema.example.org/se/core#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix runtime: <https://schema.example.org/se/runtime#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:ex11_QueueConsumer a runtime:QueueConsumer ;
+    rdfs:label "Example Queue Consumer"@en ;
+    rdfs:comment "Example instance of runtime:QueueConsumer."@en ;
+    runtime:consumesQueue ex:ex10_Queue .
+
+ex:ex14_Runbook a runtime:Runbook ;
+    rdfs:label "Example Runbook"@en ;
+    rdfs:comment "Example instance of runtime:Runbook."@en .
+
+ex:ex16_RuntimeDefinition a runtime:RuntimeDefinition ;
+    rdfs:label "Example Runtime Definition"@en ;
+    rdfs:comment "Example instance of runtime:RuntimeDefinition."@en .
+
+ex:ex17_RuntimeDependency a runtime:RuntimeDependency ;
+    rdfs:label "Example Runtime Dependency"@en ;
+    rdfs:comment "Example instance of runtime:RuntimeDependency."@en .
+
+ex:ex18_RuntimeInstance a runtime:RuntimeInstance ;
+    rdfs:label "Example Runtime Instance"@en ;
+    rdfs:comment "Example instance of runtime:RuntimeInstance."@en ;
+    ns2:verifiedBy ex:ex26_VerificationEvidence ;
+    runtime:hasHealthStatus ex:ex4_HealthStatus ;
+    runtime:instanceOf ex:ex19_RuntimeService ;
+    runtime:runsOnNode ex:ex25_Node ;
+    runtime:usesConfiguration ex:ex15_RuntimeConfiguration .
+
+ex:ex1_CircuitBreaker a runtime:CircuitBreaker ;
+    rdfs:label "Example Circuit Breaker"@en ;
+    rdfs:comment "Example instance of runtime:CircuitBreaker."@en .
+
+ex:ex20_ScheduledJob a runtime:ScheduledJob ;
+    rdfs:label "Example Scheduled Job"@en ;
+    rdfs:comment "Example instance of runtime:ScheduledJob."@en .
+
+ex:ex22_Worker a runtime:Worker ;
+    rdfs:label "Example Worker"@en ;
+    rdfs:comment "Example instance of runtime:Worker."@en .
+
+ex:ex5_IncidentResponse a runtime:IncidentResponse ;
+    rdfs:label "Example Incident Response"@en ;
+    rdfs:comment "Example instance of runtime:IncidentResponse."@en .
+
+ex:ex8_OperationalIncident a runtime:OperationalIncident ;
+    rdfs:label "Example Operational Incident"@en ;
+    rdfs:comment "Example instance of runtime:OperationalIncident."@en ;
+    runtime:incidentAffects ex:ex19_RuntimeService ;
+    runtime:recoversThrough ex:ex12_RecoveryAction .
+
+ex:ex9_Process a runtime:Process ;
+    rdfs:label "Example Process"@en ;
+    rdfs:comment "Example instance of runtime:Process."@en .
+
+ex:ex12_RecoveryAction a runtime:RecoveryAction ;
+    rdfs:label "Example Recovery Action"@en ;
+    rdfs:comment "Example instance of runtime:RecoveryAction."@en .
+
+ex:ex13_ResourceRequirement a runtime:ResourceRequirement ;
+    rdfs:label "Example Resource Requirement"@en ;
+    rdfs:comment "Example instance of runtime:ResourceRequirement."@en ;
+    runtime:cpuRequest "example"^^xsd:string ;
+    runtime:memoryRequest "example"^^xsd:string ;
+    runtime:storageRequest "example"^^xsd:string .
+
+ex:ex15_RuntimeConfiguration a runtime:RuntimeConfiguration ;
+    rdfs:label "Example Runtime Configuration"@en ;
+    rdfs:comment "Example instance of runtime:RuntimeConfiguration."@en .
+
+ex:ex21_ServiceDependencyGraph a runtime:ServiceDependencyGraph ;
+    rdfs:label "Example Service Dependency Graph"@en ;
+    rdfs:comment "Example instance of runtime:ServiceDependencyGraph."@en ;
+    runtime:graphContains ex:ex19_RuntimeService .
+
+ex:ex23_Principal a <https://schema.example.org/se/auth#Principal> ;
+    rdfs:label "Example Principal"@en ;
+    rdfs:comment "Example instance of auth:Principal."@en .
+
+ex:ex24_Agent a prov:Agent ;
+    rdfs:label "Example Agent"@en ;
+    rdfs:comment "Example instance of prov:Agent."@en .
+
+ex:ex25_Node a <https://schema.example.org/se/deploy#Node> ;
+    rdfs:label "Example Node"@en ;
+    rdfs:comment "Example instance of deploy:Node."@en .
+
+ex:ex26_VerificationEvidence a ns1:VerificationEvidence ;
+    rdfs:label "Example Verification Evidence"@en ;
+    rdfs:comment "Example instance of test:VerificationEvidence."@en ;
+    ns1:actualOutcome "Example text"@en ;
+    ns1:artifactVersion ex:ex27_Version ;
+    ns1:testedConfiguration ex:ex28_TestedConfiguration ;
+    ns1:timestamp "2026-01-01T00:00:00+00:00"^^xsd:dateTime .
+
+ex:ex27_Version a ns2:Version ;
+    rdfs:label "Example Version"@en ;
+    rdfs:comment "Example instance of core:Version."@en .
+
+ex:ex28_TestedConfiguration a ns1:TestedConfiguration ;
+    rdfs:label "Example Tested Configuration"@en ;
+    rdfs:comment "Example instance of test:TestedConfiguration."@en .
+
+ex:ex2_CircuitBreakerState a runtime:CircuitBreakerState ;
+    rdfs:label "Example Circuit Breaker State"@en ;
+    rdfs:comment "Example instance of runtime:CircuitBreakerState."@en .
+
+ex:ex3_EscalationPolicy a runtime:EscalationPolicy ;
+    rdfs:label "Example Escalation Policy"@en ;
+    rdfs:comment "Example instance of runtime:EscalationPolicy."@en ;
+    runtime:escalatesTo ex:ex23_Principal .
+
+ex:ex4_HealthStatus a runtime:HealthStatus ;
+    rdfs:label "Example Health Status"@en ;
+    rdfs:comment "Example instance of runtime:HealthStatus."@en .
+
+ex:ex6_OnCallRotation a runtime:OnCallRotation ;
+    rdfs:label "Example On Call Rotation"@en ;
+    rdfs:comment "Example instance of runtime:OnCallRotation."@en ;
+    runtime:rotationEnd "2026-01-01T00:00:00+00:00"^^xsd:dateTime ;
+    runtime:rotationMember ex:ex24_Agent ;
+    runtime:rotationStart "2026-01-01T00:00:00+00:00"^^xsd:dateTime .
+
+ex:ex7_OnCallSchedule a runtime:OnCallSchedule ;
+    rdfs:label "Example On Call Schedule"@en ;
+    rdfs:comment "Example instance of runtime:OnCallSchedule."@en ;
+    runtime:hasRotation ex:ex6_OnCallRotation ;
+    runtime:usesEscalationPolicy ex:ex3_EscalationPolicy .
+
+ex:ex10_Queue a runtime:Queue ;
+    rdfs:label "Example Queue"@en ;
+    rdfs:comment "Example instance of runtime:Queue."@en .
+
+ex:ex19_RuntimeService a runtime:RuntimeService ;
+    rdfs:label "Example Runtime Service"@en ;
+    rdfs:comment "Example instance of runtime:RuntimeService."@en ;
+    runtime:dependsOnService ex:ex19_RuntimeService ;
+    runtime:hasBreakerState ex:ex2_CircuitBreakerState ;
+    runtime:hasDependencyGraph ex:ex21_ServiceDependencyGraph ;
+    runtime:hasOnCallSchedule ex:ex7_OnCallSchedule ;
+    runtime:hasResourceRequirement ex:ex13_ResourceRequirement ;
+    runtime:usesQueue ex:ex10_Queue .
+

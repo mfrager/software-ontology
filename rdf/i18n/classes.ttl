@@ -1,0 +1,107 @@
+@prefix i18n: <https://schema.example.org/se/i18n#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+i18n:CalendarSystem a owl:Class ;
+    rdfs:label "Calendar System"@en ;
+    rdfs:comment "Calendar system."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/i18n> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+i18n:CurrencyFormat a owl:Class ;
+    rdfs:label "Currency Format"@en ;
+    rdfs:comment "Currency format."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/i18n> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+i18n:DateFormat a owl:Class ;
+    rdfs:label "Date Format"@en ;
+    rdfs:comment "Date format."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/i18n> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+i18n:Language a owl:Class ;
+    rdfs:label "Language"@en ;
+    rdfs:comment "Language."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/i18n> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+i18n:LanguageVariant a owl:Class ;
+    rdfs:label "Language Variant"@en ;
+    rdfs:comment "Language variant or dialect."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/i18n> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+i18n:Locale a owl:Class ;
+    rdfs:label "Locale"@en ;
+    rdfs:comment "Locale identifier combining language and region rules."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/i18n> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+i18n:LocalizationRule a owl:Class ;
+    rdfs:label "Localization Rule"@en ;
+    rdfs:comment "Localization rule."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/i18n> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+i18n:LocalizedString a owl:Class ;
+    rdfs:label "Localized String"@en ;
+    rdfs:comment "String in a specific locale."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/i18n> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+i18n:MeasurementSystem a owl:Class ;
+    rdfs:label "Measurement System"@en ;
+    rdfs:comment "Measurement system."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/i18n> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+i18n:NumberFormat a owl:Class ;
+    rdfs:label "Number Format"@en ;
+    rdfs:comment "Number format."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/i18n> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+i18n:RegionalConstraint a owl:Class ;
+    rdfs:label "Regional Constraint"@en ;
+    rdfs:comment "Regional restriction."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/i18n> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+i18n:RegionalFormat a owl:Class ;
+    rdfs:label "Regional Format"@en ;
+    rdfs:comment "Regional format set."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/i18n> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+i18n:TextDirection a owl:Class ;
+    rdfs:label "Text Direction"@en ;
+    rdfs:comment "Left-to-right or right-to-left."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/i18n> ;
+    rdfs:subClassOf skos:Concept .
+
+i18n:TimeZone a owl:Class ;
+    rdfs:label "Time Zone"@en ;
+    rdfs:comment "Time zone."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/i18n> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+i18n:Translation a owl:Class ;
+    rdfs:label "Translation"@en ;
+    rdfs:comment "Translation entry."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/i18n> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+i18n:TranslationCatalog a owl:Class ;
+    rdfs:label "Translation Catalog"@en ;
+    rdfs:comment "Collection of translations."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/i18n> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+i18n:TranslationKey a owl:Class ;
+    rdfs:label "Translation Key"@en ;
+    rdfs:comment "Stable translation key."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/i18n> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+

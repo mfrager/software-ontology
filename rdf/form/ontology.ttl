@@ -1,0 +1,17 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://schema.example.org/se/form> a owl:Ontology ;
+    rdfs:label "Forms"@en ;
+    dct:description "Model forms, fields, validation, conditional display, submissions, and attachments. Form models connect UI, data, and workflow."@en ;
+    dct:title "Forms"@en ;
+    rdfs:comment "Model forms, fields, validation, conditional display, submissions, and attachments. Form models connect UI, data, and workflow."@en ;
+    owl:imports <https://schema.example.org/se/auth>,
+        <https://schema.example.org/se/contract>,
+        <https://schema.example.org/se/core>,
+        <https://schema.example.org/se/data>,
+        <https://schema.example.org/se/interaction> ;
+    owl:versionIRI <https://schema.example.org/se/form/1.0.0> ;
+    owl:versionInfo "1.0.0" .
+

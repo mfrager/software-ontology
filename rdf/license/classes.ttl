@@ -1,0 +1,89 @@
+@prefix license: <https://schema.example.org/se/license#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+license:AttributionRequirement a owl:Class ;
+    rdfs:label "Attribution Requirement"@en ;
+    rdfs:comment "Attribution requirement."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/license> ;
+    rdfs:subClassOf license:LicenseObligation .
+
+license:ContentAsset a owl:Class ;
+    rdfs:label "Content Asset"@en ;
+    rdfs:comment "Licensed content asset."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/license> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+license:CopyrightHolder a owl:Class ;
+    rdfs:label "Copyright Holder"@en ;
+    rdfs:comment "Copyright holder."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/license> ;
+    rdfs:subClassOf prov:Agent .
+
+license:DerivedArtifact a owl:Class ;
+    rdfs:label "Derived Artifact"@en ;
+    rdfs:comment "Artifact derived from licensed content."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/license> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+license:License a owl:Class ;
+    rdfs:label "License"@en ;
+    rdfs:comment "License."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/license> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+license:LicenseCompatibility a owl:Class ;
+    rdfs:label "License Compatibility"@en ;
+    rdfs:comment "Compatibility assessment."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/license> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+license:LicenseConflict a owl:Class ;
+    rdfs:label "License Conflict"@en ;
+    rdfs:comment "Conflict between licenses."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/license> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+license:LicensePermission a owl:Class ;
+    rdfs:label "License Permission"@en ;
+    rdfs:comment "Permitted action."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/license> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+license:LicenseRestriction a owl:Class ;
+    rdfs:label "License Restriction"@en ;
+    rdfs:comment "Restricted action."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/license> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+license:LicenseVersion a owl:Class ;
+    rdfs:label "License Version"@en ;
+    rdfs:comment "License version."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/license> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Version> .
+
+license:PatentNotice a owl:Class ;
+    rdfs:label "Patent Notice"@en ;
+    rdfs:comment "Patent notice."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/license> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+license:ThirdPartyArtifact a owl:Class ;
+    rdfs:label "Third Party Artifact"@en ;
+    rdfs:comment "Third-party artifact."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/license> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+license:Trademark a owl:Class ;
+    rdfs:label "Trademark"@en ;
+    rdfs:comment "Trademark."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/license> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+license:LicenseObligation a owl:Class ;
+    rdfs:label "License Obligation"@en ;
+    rdfs:comment "Required action."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/license> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+

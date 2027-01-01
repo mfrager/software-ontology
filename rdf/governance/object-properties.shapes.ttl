@@ -1,0 +1,161 @@
+@prefix governance: <https://schema.example.org/se/governance#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/governance#> .
+
+shape:affectsArtifactPropertyShape a sh:NodeShape ;
+    rdfs:label "Affects Artifact property shape"@en ;
+    rdfs:comment "Checks values of governance:affectsArtifact. Affected resource."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/core#Artifact> ] [ sh:class <https://schema.example.org/se/core#Specification> ] [ sh:class <https://schema.example.org/se/test#TestSuite> ] ) ;
+            sh:path governance:affectsArtifact ] ;
+    sh:targetSubjectsOf governance:affectsArtifact .
+
+shape:approvedByPropertyShape a sh:NodeShape ;
+    rdfs:label "Approved By property shape"@en ;
+    rdfs:comment "Checks values of governance:approvedBy. Approver."@en ;
+    sh:property [ sh:class prov:Agent ;
+            sh:path governance:approvedBy ] ;
+    sh:targetSubjectsOf governance:approvedBy .
+
+shape:entryForPropertyShape a sh:NodeShape ;
+    rdfs:label "Entry For property shape"@en ;
+    rdfs:comment "Checks values of governance:entryFor. Linked resource."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#KnowledgeObject> ;
+            sh:path governance:entryFor ] ;
+    sh:targetSubjectsOf governance:entryFor .
+
+shape:hasApprovalPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Approval property shape"@en ;
+    rdfs:comment "Checks values of governance:hasApproval. Approval."@en ;
+    sh:property [ sh:class governance:Approval ;
+            sh:path governance:hasApproval ] ;
+    sh:targetSubjectsOf governance:hasApproval .
+
+shape:hasChangeImpactPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Change Impact property shape"@en ;
+    rdfs:comment "Checks values of governance:hasChangeImpact. Impact analysis."@en ;
+    sh:property [ sh:class governance:ChangeImpact ;
+            sh:path governance:hasChangeImpact ] ;
+    sh:targetSubjectsOf governance:hasChangeImpact .
+
+shape:hasChangeProposalPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Change Proposal property shape"@en ;
+    rdfs:comment "Checks values of governance:hasChangeProposal. Proposal."@en ;
+    sh:property [ sh:class governance:ChangeProposal ;
+            sh:path governance:hasChangeProposal ] ;
+    sh:targetSubjectsOf governance:hasChangeProposal .
+
+shape:hasCommentPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Comment property shape"@en ;
+    rdfs:comment "Checks values of governance:hasComment. Comment."@en ;
+    sh:property [ sh:class governance:ReviewComment ;
+            sh:path governance:hasComment ] ;
+    sh:targetSubjectsOf governance:hasComment .
+
+shape:hasContributionPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Contribution property shape"@en ;
+    rdfs:comment "Checks values of governance:hasContribution. Contribution membership."@en ;
+    sh:property [ sh:class governance:Contribution ;
+            sh:path governance:hasContribution ] ;
+    sh:targetSubjectsOf governance:hasContribution .
+
+shape:hasDeprecationPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Deprecation property shape"@en ;
+    rdfs:comment "Checks values of governance:hasDeprecation. Deprecation."@en ;
+    sh:property [ sh:class governance:Deprecation ;
+            sh:path governance:hasDeprecation ] ;
+    sh:targetSubjectsOf governance:hasDeprecation .
+
+shape:hasLibraryEntryPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Library Entry property shape"@en ;
+    rdfs:comment "Checks values of governance:hasLibraryEntry. Entry membership."@en ;
+    sh:property [ sh:class governance:LibraryEntry ;
+            sh:path governance:hasLibraryEntry ] ;
+    sh:targetSubjectsOf governance:hasLibraryEntry .
+
+shape:hasLineagePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Lineage property shape"@en ;
+    rdfs:comment "Checks values of governance:hasLineage. Lineage record."@en ;
+    sh:property [ sh:class governance:ArtifactLineage ;
+            sh:path governance:hasLineage ] ;
+    sh:targetSubjectsOf governance:hasLineage .
+
+shape:hasMaturityDimensionPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Maturity Dimension property shape"@en ;
+    rdfs:comment "Checks values of governance:hasMaturityDimension. Dimension assignment."@en ;
+    sh:property [ sh:class governance:MaturityDimension ;
+            sh:path governance:hasMaturityDimension ] ;
+    sh:targetSubjectsOf governance:hasMaturityDimension .
+
+shape:hasRejectionPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Rejection property shape"@en ;
+    rdfs:comment "Checks values of governance:hasRejection. Rejection."@en ;
+    sh:property [ sh:class governance:Rejection ;
+            sh:path governance:hasRejection ] ;
+    sh:targetSubjectsOf governance:hasRejection .
+
+shape:hasRetirementPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Retirement property shape"@en ;
+    rdfs:comment "Checks values of governance:hasRetirement. Retirement."@en ;
+    sh:property [ sh:class governance:Retirement ;
+            sh:path governance:hasRetirement ] ;
+    sh:targetSubjectsOf governance:hasRetirement .
+
+shape:hasReviewPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Review property shape"@en ;
+    rdfs:comment "Checks values of governance:hasReview. Review."@en ;
+    sh:property [ sh:class governance:Review ;
+            sh:path governance:hasReview ] ;
+    sh:targetSubjectsOf governance:hasReview .
+
+shape:inCollectionPropertyShape a sh:NodeShape ;
+    rdfs:label "In Collection property shape"@en ;
+    rdfs:comment "Checks values of governance:inCollection. Collection membership."@en ;
+    sh:property [ sh:class governance:LibraryCollection ;
+            sh:path governance:inCollection ] ;
+    sh:targetSubjectsOf governance:inCollection .
+
+shape:lineageFromPropertyShape a sh:NodeShape ;
+    rdfs:label "Lineage From property shape"@en ;
+    rdfs:comment "Checks values of governance:lineageFrom. Ancestor."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#KnowledgeObject> ;
+            sh:path governance:lineageFrom ] ;
+    sh:targetSubjectsOf governance:lineageFrom .
+
+shape:lineageToPropertyShape a sh:NodeShape ;
+    rdfs:label "Lineage To property shape"@en ;
+    rdfs:comment "Checks values of governance:lineageTo. Descendant."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#KnowledgeObject> ;
+            sh:path governance:lineageTo ] ;
+    sh:targetSubjectsOf governance:lineageTo .
+
+shape:maintainedByPropertyShape a sh:NodeShape ;
+    rdfs:label "Maintained By property shape"@en ;
+    rdfs:comment "Checks values of governance:maintainedBy. Maintainer."@en ;
+    sh:property [ sh:or ( [ sh:class governance:LibraryMaintainer ] [ sh:class prov:Agent ] ) ;
+            sh:path governance:maintainedBy ] ;
+    sh:targetSubjectsOf governance:maintainedBy .
+
+shape:maturityDimensionPropertyShape a sh:NodeShape ;
+    rdfs:label "Maturity Dimension property shape"@en ;
+    rdfs:comment "Checks values of governance:maturityDimension. Dimension of maturity."@en ;
+    sh:property [ sh:class governance:MaturityDimension ;
+            sh:path governance:maturityDimension ] ;
+    sh:targetSubjectsOf governance:maturityDimension .
+
+shape:replacedByPropertyShape a sh:NodeShape ;
+    rdfs:label "Replaced By property shape"@en ;
+    rdfs:comment "Checks values of governance:replacedBy. Replacement."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#KnowledgeObject> ;
+            sh:path governance:replacedBy ] ;
+    sh:targetSubjectsOf governance:replacedBy .
+
+shape:supersedesPropertyShape a sh:NodeShape ;
+    rdfs:label "Supersedes property shape"@en ;
+    rdfs:comment "Checks values of governance:supersedes. Supersession; subproperty of `core:supersedes`."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#KnowledgeObject> ;
+            sh:path governance:supersedes ] ;
+    sh:targetSubjectsOf governance:supersedes .
+

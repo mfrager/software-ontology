@@ -1,0 +1,111 @@
+@prefix i18n: <https://schema.example.org/se/i18n#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/i18n#> .
+
+shape:hasCalendarSystemPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Calendar System property shape"@en ;
+    rdfs:comment "Checks values of i18n:hasCalendarSystem. Calendar."@en ;
+    sh:property [ sh:class i18n:CalendarSystem ;
+            sh:path i18n:hasCalendarSystem ] ;
+    sh:targetSubjectsOf i18n:hasCalendarSystem .
+
+shape:hasFallbackLocalePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Fallback Locale property shape"@en ;
+    rdfs:comment "Checks values of i18n:hasFallbackLocale. Fallback."@en ;
+    sh:property [ sh:class i18n:Locale ;
+            sh:path i18n:hasFallbackLocale ] ;
+    sh:targetSubjectsOf i18n:hasFallbackLocale .
+
+shape:hasMeasurementSystemPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Measurement System property shape"@en ;
+    rdfs:comment "Checks values of i18n:hasMeasurementSystem. Measurement system."@en ;
+    sh:property [ sh:class i18n:MeasurementSystem ;
+            sh:path i18n:hasMeasurementSystem ] ;
+    sh:targetSubjectsOf i18n:hasMeasurementSystem .
+
+shape:hasRegionalConstraintPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Regional Constraint property shape"@en ;
+    rdfs:comment "Checks values of i18n:hasRegionalConstraint. Constraint."@en ;
+    sh:property [ sh:class i18n:RegionalConstraint ;
+            sh:path i18n:hasRegionalConstraint ] ;
+    sh:targetSubjectsOf i18n:hasRegionalConstraint .
+
+shape:hasTimeZonePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Time Zone property shape"@en ;
+    rdfs:comment "Checks values of i18n:hasTimeZone. Time zone."@en ;
+    sh:property [ sh:class i18n:TimeZone ;
+            sh:path i18n:hasTimeZone ] ;
+    sh:targetSubjectsOf i18n:hasTimeZone .
+
+shape:hasTranslationPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Translation property shape"@en ;
+    rdfs:comment "Checks values of i18n:hasTranslation. Translation."@en ;
+    sh:property [ sh:or ( [ sh:class i18n:Translation ] [ sh:class i18n:LocalizedString ] ) ;
+            sh:path i18n:hasTranslation ] ;
+    sh:targetSubjectsOf i18n:hasTranslation .
+
+shape:hasVariantPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Variant property shape"@en ;
+    rdfs:comment "Checks values of i18n:hasVariant. Variant."@en ;
+    sh:property [ sh:class i18n:LanguageVariant ;
+            sh:path i18n:hasVariant ] ;
+    sh:targetSubjectsOf i18n:hasVariant .
+
+shape:inCatalogPropertyShape a sh:NodeShape ;
+    rdfs:label "In Catalog property shape"@en ;
+    rdfs:comment "Checks values of i18n:inCatalog. Catalog membership."@en ;
+    sh:property [ sh:class i18n:TranslationCatalog ;
+            sh:path i18n:inCatalog ] ;
+    sh:targetSubjectsOf i18n:inCatalog .
+
+shape:inLanguagePropertyShape a sh:NodeShape ;
+    rdfs:label "In Language property shape"@en ;
+    rdfs:comment "Checks values of i18n:inLanguage. Language."@en ;
+    sh:property [ sh:class i18n:Language ;
+            sh:path i18n:inLanguage ] ;
+    sh:targetSubjectsOf i18n:inLanguage .
+
+shape:supportsLocalePropertyShape a sh:NodeShape ;
+    rdfs:label "Supports Locale property shape"@en ;
+    rdfs:comment "Checks values of i18n:supportsLocale. Supported locale."@en ;
+    sh:property [ sh:class i18n:Locale ;
+            sh:path i18n:supportsLocale ] ;
+    sh:targetSubjectsOf i18n:supportsLocale .
+
+shape:translationKeyPropertyShape a sh:NodeShape ;
+    rdfs:label "Translation Key property shape"@en ;
+    rdfs:comment "Checks values of i18n:translationKey. Key."@en ;
+    sh:property [ sh:class i18n:TranslationKey ;
+            sh:path i18n:translationKey ] ;
+    sh:targetSubjectsOf i18n:translationKey .
+
+shape:usesCurrencyFormatPropertyShape a sh:NodeShape ;
+    rdfs:label "Uses Currency Format property shape"@en ;
+    rdfs:comment "Checks values of i18n:usesCurrencyFormat. Currency format."@en ;
+    sh:property [ sh:class i18n:CurrencyFormat ;
+            sh:path i18n:usesCurrencyFormat ] ;
+    sh:targetSubjectsOf i18n:usesCurrencyFormat .
+
+shape:usesDateFormatPropertyShape a sh:NodeShape ;
+    rdfs:label "Uses Date Format property shape"@en ;
+    rdfs:comment "Checks values of i18n:usesDateFormat. Date format."@en ;
+    sh:property [ sh:class i18n:DateFormat ;
+            sh:path i18n:usesDateFormat ] ;
+    sh:targetSubjectsOf i18n:usesDateFormat .
+
+shape:usesNumberFormatPropertyShape a sh:NodeShape ;
+    rdfs:label "Uses Number Format property shape"@en ;
+    rdfs:comment "Checks values of i18n:usesNumberFormat. Number format."@en ;
+    sh:property [ sh:class i18n:NumberFormat ;
+            sh:path i18n:usesNumberFormat ] ;
+    sh:targetSubjectsOf i18n:usesNumberFormat .
+
+shape:usesTextDirectionPropertyShape a sh:NodeShape ;
+    rdfs:label "Uses Text Direction property shape"@en ;
+    rdfs:comment "Checks values of i18n:usesTextDirection. Direction."@en ;
+    sh:property [ sh:class i18n:TextDirection ;
+            sh:path i18n:usesTextDirection ] ;
+    sh:targetSubjectsOf i18n:usesTextDirection .
+

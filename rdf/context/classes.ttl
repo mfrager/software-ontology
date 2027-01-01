@@ -1,0 +1,184 @@
+@prefix context: <https://schema.example.org/se/context#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+context:CompactionOperation a owl:Class ;
+    rdfs:label "Compaction Operation"@en ;
+    rdfs:comment "Compaction of a transcript."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:subClassOf context:TranscriptMutation .
+
+context:ContextAssembly a owl:Class ;
+    rdfs:label "Context Assembly"@en ;
+    rdfs:comment "Assembly process or result."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+context:ContextBudget a owl:Class ;
+    rdfs:label "Context Budget"@en ;
+    rdfs:comment "Token or item budget."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+context:ContextCandidate a owl:Class ;
+    rdfs:label "Context Candidate"@en ;
+    rdfs:comment "Candidate item for inclusion."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+context:ContextEnvironment a owl:Class ;
+    rdfs:label "Context Environment"@en ;
+    rdfs:comment "Context assembly environment."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+context:ContextExpansionRequest a owl:Class ;
+    rdfs:label "Context Expansion Request"@en ;
+    rdfs:comment "Request to expand context."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+context:ContextFragment a owl:Class ;
+    rdfs:label "Context Fragment"@en ;
+    rdfs:comment "Fragment included in context."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+context:ContextInvalidation a owl:Class ;
+    rdfs:label "Context Invalidation"@en ;
+    rdfs:comment "Trigger for context expiry."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+context:ContextPackage a owl:Class ;
+    rdfs:label "Context Package"@en ;
+    rdfs:comment "Bounded set of context for a task and role."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+context:ContextPartition a owl:Class ;
+    rdfs:label "Context Partition"@en ;
+    rdfs:comment "Partition of sources or context."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+context:ContextPolicy a owl:Class ;
+    rdfs:label "Context Policy"@en ;
+    rdfs:comment "Rule for context inclusion, exclusion, and expiry."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+context:ContextRefresh a owl:Class ;
+    rdfs:label "Context Refresh"@en ;
+    rdfs:comment "Context refresh operation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+context:ContextRequirement a owl:Class ;
+    rdfs:label "Context Requirement"@en ;
+    rdfs:comment "What context a role or task needs."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Specification> .
+
+context:ContextRetrievalTrace a owl:Class ;
+    rdfs:label "Context Retrieval Trace"@en ;
+    rdfs:comment "Trace of how context items were retrieved and selected."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+context:ContextSelection a owl:Class ;
+    rdfs:label "Context Selection"@en ;
+    rdfs:comment "Chosen context items."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+context:ContextSnapshot a owl:Class ;
+    rdfs:label "Context Snapshot"@en ;
+    rdfs:comment "Immutable context capture."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+context:ContextSource a owl:Class ;
+    rdfs:label "Context Source"@en ;
+    rdfs:comment "Source of context."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+context:ContextSufficiencyAssessment a owl:Class ;
+    rdfs:label "Context Sufficiency Assessment"@en ;
+    rdfs:comment "Whether context is sufficient."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:subClassOf <https://schema.example.org/se/quality#QualityAssessment> .
+
+context:ContextView a owl:Class ;
+    rdfs:label "Context View"@en ;
+    rdfs:comment "Query or filtered view over the library for context."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+context:EvidenceBundle a owl:Class ;
+    rdfs:label "Evidence Bundle"@en ;
+    rdfs:comment "Collected evidence."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+context:InvestigationNode a owl:Class ;
+    rdfs:label "Investigation Node"@en ;
+    rdfs:comment "Node in an investigation graph."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+context:InvestigationResult a owl:Class ;
+    rdfs:label "Investigation Result"@en ;
+    rdfs:comment "Result of an investigation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+context:RecursiveInvestigation a owl:Class ;
+    rdfs:label "Recursive Investigation"@en ;
+    rdfs:comment "Recursive RLM investigation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+context:RetrievalStep a owl:Class ;
+    rdfs:label "Retrieval Step"@en ;
+    rdfs:comment "One retrieval or filtering step."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+context:Subquestion a owl:Class ;
+    rdfs:label "Subquestion"@en ;
+    rdfs:comment "Child question of an investigation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+context:TokenAccountingRecord a owl:Class ;
+    rdfs:label "Token Accounting Record"@en ;
+    rdfs:comment "Token usage for a context assembly or agent run."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+context:Transcript a owl:Class ;
+    rdfs:label "Transcript"@en ;
+    rdfs:comment "Active working transcript."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+context:TranscriptCheckpoint a owl:Class ;
+    rdfs:label "Transcript Checkpoint"@en ;
+    rdfs:comment "Restorable transcript state."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+context:TranscriptMessage a owl:Class ;
+    rdfs:label "Transcript Message"@en ;
+    rdfs:comment "Message in a transcript."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+context:TranscriptMutation a owl:Class ;
+    rdfs:label "Transcript Mutation"@en ;
+    rdfs:comment "Change to a transcript."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/context> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+

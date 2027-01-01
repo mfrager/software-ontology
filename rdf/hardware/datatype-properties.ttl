@@ -1,0 +1,135 @@
+@prefix hardware: <https://schema.example.org/se/hardware#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+hardware:assetTag a owl:DatatypeProperty ;
+    rdfs:label "Asset Tag"@en ;
+    rdfs:comment "Inventory tag."@en ;
+    rdfs:domain hardware:HardwareAsset ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:range xsd:string .
+
+hardware:clockSpeed a owl:DatatypeProperty ;
+    rdfs:label "Clock Speed"@en ;
+    rdfs:comment "Clock speed."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first hardware:SystemSpecification ;
+            rdf:rest ( hardware:CPU ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:range xsd:string .
+
+hardware:cpuCoreCount a owl:DatatypeProperty ;
+    rdfs:label "Cpu Core Count"@en ;
+    rdfs:comment "Core count."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first hardware:SystemSpecification ;
+            rdf:rest ( hardware:CPU ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:range xsd:integer .
+
+hardware:cpuThreadCount a owl:DatatypeProperty ;
+    rdfs:label "Cpu Thread Count"@en ;
+    rdfs:comment "Thread count."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first hardware:SystemSpecification ;
+            rdf:rest ( hardware:CPU ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:range xsd:integer .
+
+hardware:healthStatus a owl:DatatypeProperty ;
+    rdfs:label "Health Status"@en ;
+    rdfs:comment "Healthy, degraded, failed, or unknown."@en ;
+    rdfs:domain hardware:HardwareAsset ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:range xsd:string .
+
+hardware:inServiceAt a owl:DatatypeProperty ;
+    rdfs:label "In Service At"@en ;
+    rdfs:comment "Start of service date."@en ;
+    rdfs:domain hardware:HardwareAsset ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:range xsd:date .
+
+hardware:inventoryObservedAt a owl:DatatypeProperty ;
+    rdfs:label "Inventory Observed At"@en ;
+    rdfs:comment "Observation time."@en ;
+    rdfs:domain hardware:InventoryRecord ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:range xsd:dateTime .
+
+hardware:inventoryQuantity a owl:DatatypeProperty ;
+    rdfs:label "Inventory Quantity"@en ;
+    rdfs:comment "Observed count."@en ;
+    rdfs:domain hardware:InventoryRecord ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:range xsd:integer .
+
+hardware:macAddress a owl:DatatypeProperty ;
+    rdfs:label "Mac Address"@en ;
+    rdfs:comment "MAC address."@en ;
+    rdfs:domain hardware:NetworkInterfaceCard ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:range xsd:string .
+
+hardware:memoryType a owl:DatatypeProperty ;
+    rdfs:label "Memory Type"@en ;
+    rdfs:comment "DDR4, DDR5, ECC, and similar."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first hardware:MemoryModule ;
+            rdf:rest ( hardware:MemorySpecification ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:range xsd:string .
+
+hardware:modelNumber a owl:DatatypeProperty ;
+    rdfs:label "Model Number"@en ;
+    rdfs:comment "Model number."@en ;
+    rdfs:domain hardware:HardwareModel ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:range xsd:string .
+
+hardware:purchasedAt a owl:DatatypeProperty ;
+    rdfs:label "Purchased At"@en ;
+    rdfs:comment "Purchase date."@en ;
+    rdfs:domain hardware:HardwareAsset ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:range xsd:date .
+
+hardware:rackPosition a owl:DatatypeProperty ;
+    rdfs:label "Rack Position"@en ;
+    rdfs:comment "Position in rack."@en ;
+    rdfs:domain hardware:HardwareAsset ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:range xsd:string .
+
+hardware:rackUnit a owl:DatatypeProperty ;
+    rdfs:label "Rack Unit"@en ;
+    rdfs:comment "Rack units used or available."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first hardware:HardwareAsset ;
+            rdf:rest ( hardware:Rack ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:range xsd:decimal .
+
+hardware:retiredAt a owl:DatatypeProperty ;
+    rdfs:label "Retired At"@en ;
+    rdfs:comment "Retirement date."@en ;
+    rdfs:domain hardware:HardwareAsset ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:range xsd:date .
+
+hardware:serialNumber a owl:DatatypeProperty ;
+    rdfs:label "Serial Number"@en ;
+    rdfs:comment "Serial number."@en ;
+    rdfs:domain hardware:HardwareAsset ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:range xsd:string .
+
+hardware:warrantyUntil a owl:DatatypeProperty ;
+    rdfs:label "Warranty Until"@en ;
+    rdfs:comment "Warranty end date."@en ;
+    rdfs:domain hardware:Warranty ;
+    rdfs:isDefinedBy <https://schema.example.org/se/hardware> ;
+    rdfs:range xsd:date .
+

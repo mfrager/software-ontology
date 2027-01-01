@@ -1,0 +1,26 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix technology: <https://schema.example.org/se/technology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+technology:versionRangeEnd a owl:DatatypeProperty ;
+    rdfs:label "Version Range End"@en ;
+    rdfs:comment "Upper bound."@en ;
+    rdfs:domain technology:VersionRange ;
+    rdfs:isDefinedBy <https://schema.example.org/se/technology> ;
+    rdfs:range xsd:string .
+
+technology:versionRangeIncludes a owl:DatatypeProperty ;
+    rdfs:label "Version Range Includes"@en ;
+    rdfs:comment "Included version."@en ;
+    rdfs:domain technology:VersionRange ;
+    rdfs:isDefinedBy <https://schema.example.org/se/technology> ;
+    rdfs:range xsd:string .
+
+technology:versionRangeStart a owl:DatatypeProperty ;
+    rdfs:label "Version Range Start"@en ;
+    rdfs:comment "Lower bound."@en ;
+    rdfs:domain technology:VersionRange ;
+    rdfs:isDefinedBy <https://schema.example.org/se/technology> ;
+    rdfs:range xsd:string .
+

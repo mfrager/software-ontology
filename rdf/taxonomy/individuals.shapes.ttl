@@ -1,0 +1,17 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/taxonomy#> .
+@prefix taxonomy: <https://schema.example.org/se/taxonomy#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:ConceptSchemeIndividualShape a sh:NodeShape ;
+    rdfs:label "Concept Scheme individual shape"@en ;
+    rdfs:comment "Checks label and description on taxonomy:ConceptScheme individuals."@en ;
+    sh:property [ sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass taxonomy:ConceptScheme .
+

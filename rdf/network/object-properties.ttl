@@ -1,0 +1,314 @@
+@prefix network: <https://schema.example.org/se/network#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+network:bandwidthValue a owl:ObjectProperty ;
+    rdfs:label "Bandwidth Value"@en ;
+    rdfs:comment "Bandwidth."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first network:TopologyLink ;
+            rdf:rest ( network:NetworkInterface ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first network:Bandwidth ;
+            rdf:rest ( <https://schema.example.org/se/measure#Quantity> ) ] .
+
+network:connectsTo a owl:ObjectProperty ;
+    rdfs:label "Connects To"@en ;
+    rdfs:comment "Connection."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first network:NetworkInterface ;
+            rdf:rest ( network:Endpoint network:TopologyLink ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first network:Endpoint ;
+            rdf:rest ( network:TopologyLink ) ] .
+
+network:destinationAddress a owl:ObjectProperty ;
+    rdfs:label "Destination Address"@en ;
+    rdfs:comment "Destination."@en ;
+    rdfs:domain network:FirewallRule ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first network:CIDRBlock ;
+            rdf:rest ( network:IPAddress network:NetworkSegment ) ] .
+
+network:endpointPort a owl:ObjectProperty ;
+    rdfs:label "Endpoint Port"@en ;
+    rdfs:comment "Port."@en ;
+    rdfs:domain network:Endpoint ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:range network:Port .
+
+network:hasCIDR a owl:ObjectProperty ;
+    rdfs:label "Has CIDR"@en ;
+    rdfs:comment "CIDR block."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first network:Subnet ;
+            rdf:rest ( network:CIDRBlock ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:range network:CIDRBlock .
+
+network:hasDNSRecord a owl:ObjectProperty ;
+    rdfs:label "Has DNSRecord"@en ;
+    rdfs:comment "DNS record."@en ;
+    rdfs:domain network:DNSZone ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:range network:DNSRecord .
+
+network:hasEgress a owl:ObjectProperty ;
+    rdfs:label "Has Egress"@en ;
+    rdfs:comment "Egress."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first network:Network ;
+            rdf:rest ( <https://schema.example.org/se/deploy#Gateway> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:range network:Egress .
+
+network:hasEndpoint a owl:ObjectProperty ;
+    rdfs:label "Has Endpoint"@en ;
+    rdfs:comment "Endpoint."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first network:Network ;
+            rdf:rest ( <https://schema.example.org/se/api#APIService> <https://schema.example.org/se/runtime#RuntimeService> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:range network:Endpoint .
+
+network:hasFirewallRule a owl:ObjectProperty ;
+    rdfs:label "Has Firewall Rule"@en ;
+    rdfs:comment "Firewall rule."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first network:NetworkSegment ;
+            rdf:rest ( network:NetworkPolicy <https://schema.example.org/se/deploy#Gateway> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:range network:FirewallRule .
+
+network:hasIPAddress a owl:ObjectProperty ;
+    rdfs:label "Has IPAddress"@en ;
+    rdfs:comment "IP address."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first network:Subnet ;
+            rdf:rest ( network:NetworkInterface network:Endpoint ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:range network:IPAddress .
+
+network:hasIngress a owl:ObjectProperty ;
+    rdfs:label "Has Ingress"@en ;
+    rdfs:comment "Ingress."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first network:Network ;
+            rdf:rest ( <https://schema.example.org/se/deploy#Gateway> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:range network:Ingress .
+
+network:hasLatencySpecification a owl:ObjectProperty ;
+    rdfs:label "Has Latency Specification"@en ;
+    rdfs:comment "Latency requirement."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first network:Network ;
+            rdf:rest ( network:TopologyLink <https://schema.example.org/se/api#Operation> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:range network:LatencySpecification .
+
+network:hasLoadBalancer a owl:ObjectProperty ;
+    rdfs:label "Has Load Balancer"@en ;
+    rdfs:comment "Load balancer."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first network:Network ;
+            rdf:rest ( <https://schema.example.org/se/runtime#RuntimeService> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:range network:LoadBalancer .
+
+network:hasNATRule a owl:ObjectProperty ;
+    rdfs:label "Has NATRule"@en ;
+    rdfs:comment "NAT rule."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first network:Network ;
+            rdf:rest ( <https://schema.example.org/se/deploy#Gateway> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:range network:NATRule .
+
+network:hasNetworkInterface a owl:ObjectProperty ;
+    rdfs:label "Has Network Interface"@en ;
+    rdfs:comment "Interface."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/hardware#PhysicalServer> ;
+            rdf:rest ( <https://schema.example.org/se/hardware#NetworkInterfaceCard> <https://schema.example.org/se/runtime#RuntimeInstance> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:range network:NetworkInterface .
+
+network:hasNetworkPolicy a owl:ObjectProperty ;
+    rdfs:label "Has Network Policy"@en ;
+    rdfs:comment "Network policy."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/core#Artifact> ;
+            rdf:rest ( network:Network ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:range network:NetworkPolicy .
+
+network:hasNetworkZone a owl:ObjectProperty ;
+    rdfs:label "Has Network Zone"@en ;
+    rdfs:comment "Zone."@en ;
+    rdfs:domain network:NetworkSegment ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:range network:NetworkZone .
+
+network:hasRoute a owl:ObjectProperty ;
+    rdfs:label "Has Route"@en ;
+    rdfs:comment "Route."@en ;
+    rdfs:domain network:RoutingTable ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:range network:Route .
+
+network:hasRoutingTable a owl:ObjectProperty ;
+    rdfs:label "Has Routing Table"@en ;
+    rdfs:comment "Routing table."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first network:Network ;
+            rdf:rest ( network:NetworkSegment ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:range network:RoutingTable .
+
+network:hasSegment a owl:ObjectProperty ;
+    rdfs:label "Has Segment"@en ;
+    rdfs:comment "Network segment."@en ;
+    rdfs:domain network:Network ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:range network:NetworkSegment .
+
+network:hasSubnet a owl:ObjectProperty ;
+    rdfs:label "Has Subnet"@en ;
+    rdfs:comment "Subnet."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first network:Network ;
+            rdf:rest ( network:NetworkSegment ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:range network:Subnet .
+
+network:hasTopologyLink a owl:ObjectProperty ;
+    rdfs:label "Has Topology Link"@en ;
+    rdfs:comment "Link."@en ;
+    rdfs:domain network:Network ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:range network:TopologyLink .
+
+network:hasVPN a owl:ObjectProperty ;
+    rdfs:label "Has VPN"@en ;
+    rdfs:comment "VPN."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first network:Network ;
+            rdf:rest ( <https://schema.example.org/se/hardware#Datacenter> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:range network:VPN .
+
+network:inVLAN a owl:ObjectProperty ;
+    rdfs:label "In VLAN"@en ;
+    rdfs:comment "VLAN membership."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first network:Subnet ;
+            rdf:rest ( network:NetworkInterface ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:range network:VLAN .
+
+network:linkFrom a owl:ObjectProperty ;
+    rdfs:label "Link From"@en ;
+    rdfs:comment "Link source."@en ;
+    rdfs:domain network:TopologyLink ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first network:Endpoint ;
+            rdf:rest ( <https://schema.example.org/se/hardware#NetworkInterfaceCard> ) ] .
+
+network:linkTo a owl:ObjectProperty ;
+    rdfs:label "Link To"@en ;
+    rdfs:comment "Link target."@en ;
+    rdfs:domain network:TopologyLink ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first network:Endpoint ;
+            rdf:rest ( <https://schema.example.org/se/hardware#NetworkInterfaceCard> ) ] .
+
+network:loadBalancesTo a owl:ObjectProperty ;
+    rdfs:label "Load Balances To"@en ;
+    rdfs:comment "Backend target."@en ;
+    rdfs:domain network:LoadBalancer ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first network:Endpoint ;
+            rdf:rest ( <https://schema.example.org/se/runtime#RuntimeService> ) ] .
+
+network:qosClass a owl:ObjectProperty ;
+    rdfs:label "Qos Class"@en ;
+    rdfs:comment "QoS class."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first network:Endpoint ;
+            rdf:rest ( network:NetworkPolicy ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:range network:QoSClass .
+
+network:routeDestination a owl:ObjectProperty ;
+    rdfs:label "Route Destination"@en ;
+    rdfs:comment "Destination."@en ;
+    rdfs:domain network:Route ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first network:CIDRBlock ;
+            rdf:rest ( network:Subnet ) ] .
+
+network:routeNextHop a owl:ObjectProperty ;
+    rdfs:label "Route Next Hop"@en ;
+    rdfs:comment "Next hop."@en ;
+    rdfs:domain network:Route ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first network:Endpoint ;
+            rdf:rest ( network:IPAddress network:NetworkInterface ) ] .
+
+network:sourceAddress a owl:ObjectProperty ;
+    rdfs:label "Source Address"@en ;
+    rdfs:comment "Source."@en ;
+    rdfs:domain network:FirewallRule ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first network:CIDRBlock ;
+            rdf:rest ( network:IPAddress network:NetworkSegment ) ] .
+
+network:usesMACAddress a owl:ObjectProperty ;
+    rdfs:label "Uses MACAddress"@en ;
+    rdfs:comment "MAC address."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first network:NetworkInterface ;
+            rdf:rest ( <https://schema.example.org/se/hardware#NetworkInterfaceCard> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:range network:MACAddress .
+
+network:usesProtocol a owl:ObjectProperty ;
+    rdfs:label "Uses Protocol"@en ;
+    rdfs:comment "Protocol."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first network:Endpoint ;
+            rdf:rest ( network:Port network:FirewallRule ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first network:NetworkProtocolSpec ;
+            rdf:rest ( <https://schema.example.org/se/technology#Protocol> ) ] .
+
+network:usesServiceMesh a owl:ObjectProperty ;
+    rdfs:label "Uses Service Mesh"@en ;
+    rdfs:comment "Service mesh."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/core#Artifact> ;
+            rdf:rest ( <https://schema.example.org/se/deploy#Cluster> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:range network:ServiceMesh .
+
+network:usesTunnel a owl:ObjectProperty ;
+    rdfs:label "Uses Tunnel"@en ;
+    rdfs:comment "Tunnel."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first network:VPN ;
+            rdf:rest ( network:TopologyLink ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/network> ;
+    rdfs:range network:Tunnel .
+

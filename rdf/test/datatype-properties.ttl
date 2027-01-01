@@ -1,0 +1,103 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix test: <https://schema.example.org/se/test#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+test:actualOutcome a owl:DatatypeProperty ;
+    rdfs:label "Actual Outcome"@en ;
+    rdfs:comment "Actual outcome."@en ;
+    rdfs:domain test:VerificationEvidence ;
+    rdfs:isDefinedBy <https://schema.example.org/se/test> ;
+    rdfs:range rdf:langString .
+
+test:coverageValue a owl:DatatypeProperty ;
+    rdfs:label "Coverage Value"@en ;
+    rdfs:comment "Coverage value."@en ;
+    rdfs:domain test:TestCoverage ;
+    rdfs:isDefinedBy <https://schema.example.org/se/test> ;
+    rdfs:range xsd:decimal .
+
+test:executionDuration a owl:DatatypeProperty ;
+    rdfs:label "Execution Duration"@en ;
+    rdfs:comment "Duration."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first test:TestRun ;
+            rdf:rest ( test:TestResult ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/test> ;
+    rdfs:range xsd:duration .
+
+test:expectedBehavior a owl:DatatypeProperty ;
+    rdfs:label "Expected Behavior"@en ;
+    rdfs:comment "Expected behavior."@en ;
+    rdfs:domain test:VerificationEvidence ;
+    rdfs:isDefinedBy <https://schema.example.org/se/test> ;
+    rdfs:range rdf:langString .
+
+test:failed a owl:DatatypeProperty ;
+    rdfs:label "Failed"@en ;
+    rdfs:comment "Failed flag."@en ;
+    rdfs:domain test:TestResult ;
+    rdfs:isDefinedBy <https://schema.example.org/se/test> ;
+    rdfs:range xsd:boolean .
+
+test:flakyRate a owl:DatatypeProperty ;
+    rdfs:label "Flaky Rate"@en ;
+    rdfs:comment "Observed flaky rate."@en ;
+    rdfs:domain test:FlakyTestRecord ;
+    rdfs:isDefinedBy <https://schema.example.org/se/test> ;
+    rdfs:range xsd:decimal .
+
+test:hasActualResult a owl:DatatypeProperty ;
+    rdfs:label "Has Actual Result"@en ;
+    rdfs:comment "Actual outcome."@en ;
+    rdfs:domain test:TestResult ;
+    rdfs:isDefinedBy <https://schema.example.org/se/test> ;
+    rdfs:range xsd:string .
+
+test:hasExpectedResult a owl:DatatypeProperty ;
+    rdfs:label "Has Expected Result"@en ;
+    rdfs:comment "Expected outcome."@en ;
+    rdfs:domain test:TestCase ;
+    rdfs:isDefinedBy <https://schema.example.org/se/test> ;
+    rdfs:range xsd:string .
+
+test:inputCondition a owl:DatatypeProperty ;
+    rdfs:label "Input Condition"@en ;
+    rdfs:comment "Input conditions."@en ;
+    rdfs:domain test:VerificationEvidence ;
+    rdfs:isDefinedBy <https://schema.example.org/se/test> ;
+    rdfs:range rdf:langString .
+
+test:knownLimitation a owl:DatatypeProperty ;
+    rdfs:label "Known Limitation"@en ;
+    rdfs:comment "Known limits of the evidence."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first test:VerificationEvidence ;
+            rdf:rest ( test:TestSuite ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/test> ;
+    rdfs:range rdf:langString .
+
+test:passed a owl:DatatypeProperty ;
+    rdfs:label "Passed"@en ;
+    rdfs:comment "Passed flag."@en ;
+    rdfs:domain test:TestResult ;
+    rdfs:isDefinedBy <https://schema.example.org/se/test> ;
+    rdfs:range xsd:boolean .
+
+test:skipped a owl:DatatypeProperty ;
+    rdfs:label "Skipped"@en ;
+    rdfs:comment "Skipped flag."@en ;
+    rdfs:domain test:TestResult ;
+    rdfs:isDefinedBy <https://schema.example.org/se/test> ;
+    rdfs:range xsd:boolean .
+
+test:timestamp a owl:DatatypeProperty ;
+    rdfs:label "Timestamp"@en ;
+    rdfs:comment "Execution time."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first test:TestRun ;
+            rdf:rest ( test:VerificationEvidence ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/test> ;
+    rdfs:range xsd:dateTime .
+

@@ -1,0 +1,118 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/support#> .
+@prefix support: <https://schema.example.org/se/support#> .
+
+shape:assignedToAgentPropertyShape a sh:NodeShape ;
+    rdfs:label "Assigned To Agent property shape"@en ;
+    rdfs:comment "Checks values of support:assignedToAgent. Assigned agent."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/auth#Principal> ] [ sh:class <https://schema.example.org/se/agent#Agent> ] [ sh:class <https://schema.example.org/se/agent#Role> ] ) ;
+            sh:path support:assignedToAgent ] ;
+    sh:targetSubjectsOf support:assignedToAgent .
+
+shape:escalatesToTierPropertyShape a sh:NodeShape ;
+    rdfs:label "Escalates To Tier property shape"@en ;
+    rdfs:comment "Checks values of support:escalatesToTier. Target tier."@en ;
+    sh:property [ sh:class support:SupportTier ;
+            sh:path support:escalatesToTier ] ;
+    sh:targetSubjectsOf support:escalatesToTier .
+
+shape:hasAssignmentPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Assignment property shape"@en ;
+    rdfs:comment "Checks values of support:hasAssignment. Assignment."@en ;
+    sh:property [ sh:class support:AgentAssignment ;
+            sh:path support:hasAssignment ] ;
+    sh:targetSubjectsOf support:hasAssignment .
+
+shape:hasCasePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Case property shape"@en ;
+    rdfs:comment "Checks values of support:hasCase. Support case."@en ;
+    sh:property [ sh:class support:SupportCase ;
+            sh:path support:hasCase ] ;
+    sh:targetSubjectsOf support:hasCase .
+
+shape:hasEscalationPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Escalation property shape"@en ;
+    rdfs:comment "Checks values of support:hasEscalation. Escalation."@en ;
+    sh:property [ sh:class support:Escalation ;
+            sh:path support:hasEscalation ] ;
+    sh:targetSubjectsOf support:hasEscalation .
+
+shape:hasKnowledgeArticlePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Knowledge Article property shape"@en ;
+    rdfs:comment "Checks values of support:hasKnowledgeArticle. Knowledge article."@en ;
+    sh:property [ sh:class support:KnowledgeArticle ;
+            sh:path support:hasKnowledgeArticle ] ;
+    sh:targetSubjectsOf support:hasKnowledgeArticle .
+
+shape:hasMacroPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Macro property shape"@en ;
+    rdfs:comment "Checks values of support:hasMacro. Macro."@en ;
+    sh:property [ sh:class support:Macro ;
+            sh:path support:hasMacro ] ;
+    sh:targetSubjectsOf support:hasMacro .
+
+shape:hasPriorityPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Priority property shape"@en ;
+    rdfs:comment "Checks values of support:hasPriority. Priority."@en ;
+    sh:property [ sh:class support:CasePriority ;
+            sh:path support:hasPriority ] ;
+    sh:targetSubjectsOf support:hasPriority .
+
+shape:hasRootCausePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Root Cause property shape"@en ;
+    rdfs:comment "Checks values of support:hasRootCause. Root cause."@en ;
+    sh:property [ sh:class support:RootCause ;
+            sh:path support:hasRootCause ] ;
+    sh:targetSubjectsOf support:hasRootCause .
+
+shape:hasSLAPropertyShape a sh:NodeShape ;
+    rdfs:label "Has SLA property shape"@en ;
+    rdfs:comment "Checks values of support:hasSLA. Service-level agreement."@en ;
+    sh:property [ sh:or ( [ sh:class support:SLA ] [ sh:class <https://schema.example.org/se/contract#Contract> ] ) ;
+            sh:path support:hasSLA ] ;
+    sh:targetSubjectsOf support:hasSLA .
+
+shape:hasSatisfactionScorePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Satisfaction Score property shape"@en ;
+    rdfs:comment "Checks values of support:hasSatisfactionScore. Satisfaction score."@en ;
+    sh:property [ sh:class support:SatisfactionScore ;
+            sh:path support:hasSatisfactionScore ] ;
+    sh:targetSubjectsOf support:hasSatisfactionScore .
+
+shape:hasTriagePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Triage property shape"@en ;
+    rdfs:comment "Checks values of support:hasTriage. Triage record."@en ;
+    sh:property [ sh:class support:Triage ;
+            sh:path support:hasTriage ] ;
+    sh:targetSubjectsOf support:hasTriage .
+
+shape:inQueuePropertyShape a sh:NodeShape ;
+    rdfs:label "In Queue property shape"@en ;
+    rdfs:comment "Checks values of support:inQueue. Queue membership."@en ;
+    sh:property [ sh:class support:Queue ;
+            sh:path support:inQueue ] ;
+    sh:targetSubjectsOf support:inQueue .
+
+shape:relatesToDefectPropertyShape a sh:NodeShape ;
+    rdfs:label "Relates To Defect property shape"@en ;
+    rdfs:comment "Checks values of support:relatesToDefect. Related defect."@en ;
+    sh:property [ sh:class support:Defect ;
+            sh:path support:relatesToDefect ] ;
+    sh:targetSubjectsOf support:relatesToDefect .
+
+shape:reportedByPropertyShape a sh:NodeShape ;
+    rdfs:label "Reported By property shape"@en ;
+    rdfs:comment "Checks values of support:reportedBy. Reporter."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/auth#Principal> ] [ sh:class <https://schema.example.org/se/domain#BusinessActor> ] ) ;
+            sh:path support:reportedBy ] ;
+    sh:targetSubjectsOf support:reportedBy .
+
+shape:triageOwnerPropertyShape a sh:NodeShape ;
+    rdfs:label "Triage Owner property shape"@en ;
+    rdfs:comment "Checks values of support:triageOwner. Triage owner."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/auth#Principal> ] [ sh:class <https://schema.example.org/se/delivery#Team> ] ) ;
+            sh:path support:triageOwner ] ;
+    sh:targetSubjectsOf support:triageOwner .
+

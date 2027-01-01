@@ -1,0 +1,643 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix security: <https://schema.example.org/se/security#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/security#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:ArtifactAttestationShape a sh:NodeShape ;
+    rdfs:label "Artifact Attestation class shape"@en ;
+    rdfs:comment "Checks label and description on security:ArtifactAttestation instances."@en ;
+    sh:property [ sh:message "Every security:ArtifactAttestation instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every security:ArtifactAttestation instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass security:ArtifactAttestation .
+
+shape:AttackSurfaceShape a sh:NodeShape ;
+    rdfs:label "Attack Surface class shape"@en ;
+    rdfs:comment "Checks label and description on security:AttackSurface instances."@en ;
+    sh:property [ sh:message "Every security:AttackSurface instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every security:AttackSurface instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass security:AttackSurface .
+
+shape:AttackTreeNodeShape a sh:NodeShape ;
+    rdfs:label "Attack Tree Node class shape"@en ;
+    rdfs:comment "Checks label and description on security:AttackTreeNode instances."@en ;
+    sh:property [ sh:message "Every security:AttackTreeNode instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every security:AttackTreeNode instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass security:AttackTreeNode .
+
+shape:AttackTreeShape a sh:NodeShape ;
+    rdfs:label "Attack Tree class shape"@en ;
+    rdfs:comment "Checks label and description on security:AttackTree instances."@en ;
+    sh:property [ sh:message "Every security:AttackTree instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every security:AttackTree instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass security:AttackTree .
+
+shape:BuildEnvironmentShape a sh:NodeShape ;
+    rdfs:label "Build Environment class shape"@en ;
+    rdfs:comment "Checks label and description on security:BuildEnvironment instances."@en ;
+    sh:property [ sh:message "Every security:BuildEnvironment instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every security:BuildEnvironment instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass security:BuildEnvironment .
+
+shape:BuildProvenanceShape a sh:NodeShape ;
+    rdfs:label "Build Provenance class shape"@en ;
+    rdfs:comment "Checks label and description on security:BuildProvenance instances."@en ;
+    sh:property [ sh:message "Every security:BuildProvenance instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every security:BuildProvenance instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass security:BuildProvenance .
+
+shape:CertificateAuthorityShape a sh:NodeShape ;
+    rdfs:label "Certificate Authority class shape"@en ;
+    rdfs:comment "Checks label and description on security:CertificateAuthority instances."@en ;
+    sh:property [ sh:message "Every security:CertificateAuthority instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every security:CertificateAuthority instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass security:CertificateAuthority .
+
+shape:CipherSuiteShape a sh:NodeShape ;
+    rdfs:label "Cipher Suite class shape"@en ;
+    rdfs:comment "Checks label and description on security:CipherSuite instances."@en ;
+    sh:property [ sh:message "Every security:CipherSuite instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every security:CipherSuite instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass security:CipherSuite .
+
+shape:ComplianceMappingShape a sh:NodeShape ;
+    rdfs:label "Compliance Mapping class shape"@en ;
+    rdfs:comment "Checks label and description on security:ComplianceMapping instances."@en ;
+    sh:property [ sh:message "Every security:ComplianceMapping instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every security:ComplianceMapping instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass security:ComplianceMapping .
+
+shape:ControlFamilyShape a sh:NodeShape ;
+    rdfs:label "Control Family class shape"@en ;
+    rdfs:comment "Checks label and description on security:ControlFamily instances."@en ;
+    sh:property [ sh:message "Every security:ControlFamily instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every security:ControlFamily instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass security:ControlFamily .
+
+shape:CryptographicKeyShape a sh:NodeShape ;
+    rdfs:label "Cryptographic Key class shape"@en ;
+    rdfs:comment "Checks label and description on security:CryptographicKey instances."@en ;
+    sh:property [ sh:message "Every security:CryptographicKey instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every security:CryptographicKey instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass security:CryptographicKey .
+
+shape:DependencyRiskShape a sh:NodeShape ;
+    rdfs:label "Dependency Risk class shape"@en ;
+    rdfs:comment "Checks label and description on security:DependencyRisk instances."@en ;
+    sh:property [ sh:message "Every security:DependencyRisk instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every security:DependencyRisk instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass security:DependencyRisk .
+
+shape:DependencyUpdateShape a sh:NodeShape ;
+    rdfs:label "Dependency Update class shape"@en ;
+    rdfs:comment "Checks label and description on security:DependencyUpdate instances."@en ;
+    sh:property [ sh:message "Every security:DependencyUpdate instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every security:DependencyUpdate instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass security:DependencyUpdate .
+
+shape:IncidentShape a sh:NodeShape ;
+    rdfs:label "Incident class shape"@en ;
+    rdfs:comment "Checks label and description on security:Incident instances."@en ;
+    sh:property [ sh:message "Every security:Incident instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every security:Incident instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass security:Incident .
+
+shape:KeyManagementSystemShape a sh:NodeShape ;
+    rdfs:label "Key Management System class shape"@en ;
+    rdfs:comment "Checks label and description on security:KeyManagementSystem instances."@en ;
+    sh:property [ sh:message "Every security:KeyManagementSystem instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every security:KeyManagementSystem instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass security:KeyManagementSystem .
+
+shape:KeyRotationPolicyShape a sh:NodeShape ;
+    rdfs:label "Key Rotation Policy class shape"@en ;
+    rdfs:comment "Checks label and description on security:KeyRotationPolicy instances."@en ;
+    sh:property [ sh:message "Every security:KeyRotationPolicy instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every security:KeyRotationPolicy instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass security:KeyRotationPolicy .
+
+shape:KnownVulnerabilityShape a sh:NodeShape ;
+    rdfs:label "Known Vulnerability class shape"@en ;
+    rdfs:comment "Checks label and description on security:KnownVulnerability instances."@en ;
+    sh:property [ sh:message "Every security:KnownVulnerability instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every security:KnownVulnerability instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass security:KnownVulnerability .
+
+shape:LicenseObligationShape a sh:NodeShape ;
+    rdfs:label "License Obligation class shape"@en ;
+    rdfs:comment "Checks label and description on security:LicenseObligation instances."@en ;
+    sh:property [ sh:message "Every security:LicenseObligation instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every security:LicenseObligation instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass security:LicenseObligation .
+
+shape:MitigationShape a sh:NodeShape ;
+    rdfs:label "Mitigation class shape"@en ;
+    rdfs:comment "Checks label and description on security:Mitigation instances."@en ;
+    sh:property [ sh:message "Every security:Mitigation instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every security:Mitigation instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass security:Mitigation .
+
+shape:OpenSourceLicenseShape a sh:NodeShape ;
+    rdfs:label "Open Source License class shape"@en ;
+    rdfs:comment "Checks label and description on security:OpenSourceLicense instances."@en ;
+    sh:property [ sh:message "Every security:OpenSourceLicense instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every security:OpenSourceLicense instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass security:OpenSourceLicense .
+
+shape:PatchShape a sh:NodeShape ;
+    rdfs:label "Patch class shape"@en ;
+    rdfs:comment "Checks label and description on security:Patch instances."@en ;
+    sh:property [ sh:message "Every security:Patch instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every security:Patch instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass security:Patch .
+
+shape:RedTeamFindingShape a sh:NodeShape ;
+    rdfs:label "Red Team Finding class shape"@en ;
+    rdfs:comment "Checks label and description on security:RedTeamFinding instances."@en ;
+    sh:property [ sh:message "Every security:RedTeamFinding instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every security:RedTeamFinding instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass security:RedTeamFinding .
+
+shape:RedTeamTestShape a sh:NodeShape ;
+    rdfs:label "Red Team Test class shape"@en ;
+    rdfs:comment "Checks label and description on security:RedTeamTest instances."@en ;
+    sh:property [ sh:message "Every security:RedTeamTest instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every security:RedTeamTest instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass security:RedTeamTest .
+
+shape:ReleaseArtifactShape a sh:NodeShape ;
+    rdfs:label "Release Artifact class shape"@en ;
+    rdfs:comment "Checks label and description on security:ReleaseArtifact instances."@en ;
+    sh:property [ sh:message "Every security:ReleaseArtifact instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every security:ReleaseArtifact instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass security:ReleaseArtifact .
+
+shape:RemediationShape a sh:NodeShape ;
+    rdfs:label "Remediation class shape"@en ;
+    rdfs:comment "Checks label and description on security:Remediation instances."@en ;
+    sh:property [ sh:message "Every security:Remediation instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every security:Remediation instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass security:Remediation .
+
+shape:RiskShape a sh:NodeShape ;
+    rdfs:label "Risk class shape"@en ;
+    rdfs:comment "Checks label and description on security:Risk instances."@en ;
+    sh:property [ sh:message "Every security:Risk instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every security:Risk instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass security:Risk .
+
+shape:SLSAComplianceShape a sh:NodeShape ;
+    rdfs:label "SLSACompliance class shape"@en ;
+    rdfs:comment "Checks label and description on security:SLSACompliance instances."@en ;
+    sh:property [ sh:message "Every security:SLSACompliance instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every security:SLSACompliance instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass security:SLSACompliance .
+
+shape:SecurityAdvisoryShape a sh:NodeShape ;
+    rdfs:label "Security Advisory class shape"@en ;
+    rdfs:comment "Checks label and description on security:SecurityAdvisory instances."@en ;
+    sh:property [ sh:message "Every security:SecurityAdvisory instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every security:SecurityAdvisory instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass security:SecurityAdvisory .
+
+shape:SecurityAssumptionShape a sh:NodeShape ;
+    rdfs:label "Security Assumption class shape"@en ;
+    rdfs:comment "Checks label and description on security:SecurityAssumption instances."@en ;
+    sh:property [ sh:message "Every security:SecurityAssumption instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every security:SecurityAssumption instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass security:SecurityAssumption .
+
+shape:SecurityContextShape a sh:NodeShape ;
+    rdfs:label "Security Context class shape"@en ;
+    rdfs:comment "Checks label and description on security:SecurityContext instances."@en ;
+    sh:property [ sh:message "Every security:SecurityContext instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every security:SecurityContext instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass security:SecurityContext .
+
+shape:SecurityControlShape a sh:NodeShape ;
+    rdfs:label "Security Control class shape"@en ;
+    rdfs:comment "Checks label and description on security:SecurityControl instances."@en ;
+    sh:property [ sh:message "Every security:SecurityControl instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every security:SecurityControl instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass security:SecurityControl .
+
+shape:SecurityFindingShape a sh:NodeShape ;
+    rdfs:label "Security Finding class shape"@en ;
+    rdfs:comment "Checks label and description on security:SecurityFinding instances."@en ;
+    sh:property [ sh:message "Every security:SecurityFinding instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every security:SecurityFinding instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass security:SecurityFinding .
+
+shape:SecurityPolicyShape a sh:NodeShape ;
+    rdfs:label "Security Policy class shape"@en ;
+    rdfs:comment "Checks label and description on security:SecurityPolicy instances."@en ;
+    sh:property [ sh:message "Every security:SecurityPolicy instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every security:SecurityPolicy instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass security:SecurityPolicy .
+
+shape:SecurityRequirementShape a sh:NodeShape ;
+    rdfs:label "Security Requirement class shape"@en ;
+    rdfs:comment "Checks label and description on security:SecurityRequirement instances."@en ;
+    sh:property [ sh:message "Every security:SecurityRequirement instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every security:SecurityRequirement instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass security:SecurityRequirement .
+
+shape:SecurityReviewShape a sh:NodeShape ;
+    rdfs:label "Security Review class shape"@en ;
+    rdfs:comment "Checks label and description on security:SecurityReview instances."@en ;
+    sh:property [ sh:message "Every security:SecurityReview instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every security:SecurityReview instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass security:SecurityReview .
+
+shape:SecurityTestShape a sh:NodeShape ;
+    rdfs:label "Security Test class shape"@en ;
+    rdfs:comment "Checks label and description on security:SecurityTest instances."@en ;
+    sh:property [ sh:message "Every security:SecurityTest instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every security:SecurityTest instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass security:SecurityTest .
+
+shape:SigningIdentityShape a sh:NodeShape ;
+    rdfs:label "Signing Identity class shape"@en ;
+    rdfs:comment "Checks label and description on security:SigningIdentity instances."@en ;
+    sh:property [ sh:message "Every security:SigningIdentity instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every security:SigningIdentity instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass security:SigningIdentity .
+
+shape:SoftwareBillOfMaterialsShape a sh:NodeShape ;
+    rdfs:label "Software Bill Of Materials class shape"@en ;
+    rdfs:comment "Checks label and description on security:SoftwareBillOfMaterials instances."@en ;
+    sh:property [ sh:message "Every security:SoftwareBillOfMaterials instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every security:SoftwareBillOfMaterials instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass security:SoftwareBillOfMaterials .
+
+shape:SpecSecurityRequirementShape a sh:NodeShape ;
+    rdfs:label "SecurityRequirementShape"@en ;
+    rdfs:comment "Specification shape for security:SecurityRequirement."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/test#VerificationMethod> ;
+            sh:message "security:SecurityRequirement requires requirement:verificationMethod."@en ;
+            sh:minCount 1 ;
+            sh:path <https://schema.example.org/se/requirement#verificationMethod> ],
+        [ sh:datatype xsd:string ;
+            sh:message "security:SecurityRequirement requires requirement:acceptanceMethod."@en ;
+            sh:minCount 1 ;
+            sh:path <https://schema.example.org/se/requirement#acceptanceMethod> ] ;
+    sh:targetClass security:SecurityRequirement .
+
+shape:StrideCategoryShape a sh:NodeShape ;
+    rdfs:label "Stride Category class shape"@en ;
+    rdfs:comment "Checks label and description on security:StrideCategory instances."@en ;
+    sh:property [ sh:message "Every security:StrideCategory instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every security:StrideCategory instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass security:StrideCategory .
+
+shape:ThirdPartyComponentShape a sh:NodeShape ;
+    rdfs:label "Third Party Component class shape"@en ;
+    rdfs:comment "Checks label and description on security:ThirdPartyComponent instances."@en ;
+    sh:property [ sh:message "Every security:ThirdPartyComponent instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every security:ThirdPartyComponent instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass security:ThirdPartyComponent .
+
+shape:ThreatActorShape a sh:NodeShape ;
+    rdfs:label "Threat Actor class shape"@en ;
+    rdfs:comment "Checks label and description on security:ThreatActor instances."@en ;
+    sh:property [ sh:message "Every security:ThreatActor instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every security:ThreatActor instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass security:ThreatActor .
+
+shape:ThreatModelShape a sh:NodeShape ;
+    rdfs:label "Threat Model class shape"@en ;
+    rdfs:comment "Checks label and description on security:ThreatModel instances."@en ;
+    sh:property [ sh:message "Every security:ThreatModel instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every security:ThreatModel instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass security:ThreatModel .
+
+shape:ThreatShape a sh:NodeShape ;
+    rdfs:label "Threat class shape"@en ;
+    rdfs:comment "Checks label and description on security:Threat instances."@en ;
+    sh:property [ sh:message "Every security:Threat instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every security:Threat instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass security:Threat .
+
+shape:TransparencyLogEntryShape a sh:NodeShape ;
+    rdfs:label "Transparency Log Entry class shape"@en ;
+    rdfs:comment "Checks label and description on security:TransparencyLogEntry instances."@en ;
+    sh:property [ sh:message "Every security:TransparencyLogEntry instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every security:TransparencyLogEntry instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass security:TransparencyLogEntry .
+
+shape:TrustBoundaryShape a sh:NodeShape ;
+    rdfs:label "Trust Boundary class shape"@en ;
+    rdfs:comment "Checks label and description on security:TrustBoundary instances."@en ;
+    sh:property [ sh:message "Every security:TrustBoundary instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every security:TrustBoundary instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass security:TrustBoundary .
+
+shape:VEXStatementShape a sh:NodeShape ;
+    rdfs:label "VEXStatement class shape"@en ;
+    rdfs:comment "Checks label and description on security:VEXStatement instances."@en ;
+    sh:property [ sh:message "Every security:VEXStatement instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every security:VEXStatement instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass security:VEXStatement .
+
+shape:VulnerabilityAssessmentShape a sh:NodeShape ;
+    rdfs:label "Vulnerability Assessment class shape"@en ;
+    rdfs:comment "Checks label and description on security:VulnerabilityAssessment instances."@en ;
+    sh:property [ sh:message "Every security:VulnerabilityAssessment instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every security:VulnerabilityAssessment instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass security:VulnerabilityAssessment .
+
+shape:VulnerabilityShape a sh:NodeShape ;
+    rdfs:label "Vulnerability class shape"@en ;
+    rdfs:comment "Checks label and description on security:Vulnerability instances."@en ;
+    sh:property [ sh:message "Every security:Vulnerability instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every security:Vulnerability instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass security:Vulnerability .
+

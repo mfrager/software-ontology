@@ -1,0 +1,55 @@
+@prefix agent: <https://schema.example.org/se/agent#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+agent:guardrailPassed a owl:DatatypeProperty ;
+    rdfs:label "Guardrail Passed"@en ;
+    rdfs:comment "Pass flag."@en ;
+    rdfs:domain agent:GuardrailOutcome ;
+    rdfs:isDefinedBy <https://schema.example.org/se/agent> ;
+    rdfs:range xsd:boolean .
+
+agent:performanceValue a owl:DatatypeProperty ;
+    rdfs:label "Performance Value"@en ;
+    rdfs:comment "Measured value."@en ;
+    rdfs:domain agent:PromptPerformanceRecord ;
+    rdfs:isDefinedBy <https://schema.example.org/se/agent> ;
+    rdfs:range xsd:decimal .
+
+agent:purpose a owl:DatatypeProperty ;
+    rdfs:label "Purpose"@en ;
+    rdfs:comment "Why the role exists."@en ;
+    rdfs:domain agent:Role ;
+    rdfs:isDefinedBy <https://schema.example.org/se/agent> ;
+    rdfs:range rdf:langString .
+
+agent:responsibilities a owl:DatatypeProperty ;
+    rdfs:label "Responsibilities"@en ;
+    rdfs:comment "Responsibilities."@en ;
+    rdfs:domain agent:Role ;
+    rdfs:isDefinedBy <https://schema.example.org/se/agent> ;
+    rdfs:range rdf:langString .
+
+agent:scope a owl:DatatypeProperty ;
+    rdfs:label "Scope"@en ;
+    rdfs:comment "Scope."@en ;
+    rdfs:domain agent:Role ;
+    rdfs:isDefinedBy <https://schema.example.org/se/agent> ;
+    rdfs:range rdf:langString .
+
+agent:toolCallInput a owl:DatatypeProperty ;
+    rdfs:label "Tool Call Input"@en ;
+    rdfs:comment "Input summary."@en ;
+    rdfs:domain agent:ToolCallLog ;
+    rdfs:isDefinedBy <https://schema.example.org/se/agent> ;
+    rdfs:range xsd:string .
+
+agent:toolCallOutput a owl:DatatypeProperty ;
+    rdfs:label "Tool Call Output"@en ;
+    rdfs:comment "Output summary."@en ;
+    rdfs:domain agent:ToolCallLog ;
+    rdfs:isDefinedBy <https://schema.example.org/se/agent> ;
+    rdfs:range xsd:string .
+

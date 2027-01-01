@@ -1,0 +1,20 @@
+@prefix i18n: <https://schema.example.org/se/i18n#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/i18n#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:supportsPluralizationPropertyShape a sh:NodeShape ;
+    rdfs:label "Supports Pluralization property shape"@en ;
+    rdfs:comment "Checks values of i18n:supportsPluralization. Pluralization support."@en ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:path i18n:supportsPluralization ] ;
+    sh:targetSubjectsOf i18n:supportsPluralization .
+
+shape:translationValuePropertyShape a sh:NodeShape ;
+    rdfs:label "Translation Value property shape"@en ;
+    rdfs:comment "Checks values of i18n:translationValue. Text."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path i18n:translationValue ] ;
+    sh:targetSubjectsOf i18n:translationValue .
+

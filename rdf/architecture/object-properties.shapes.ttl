@@ -1,0 +1,295 @@
+@prefix architecture: <https://schema.example.org/se/architecture#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/architecture#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+shape:affectedArtifactPropertyShape a sh:NodeShape ;
+    rdfs:label "Affected Artifact property shape"@en ;
+    rdfs:comment "Checks values of architecture:affectedArtifact. Artifact affected."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#Artifact> ;
+            sh:path architecture:affectedArtifact ] ;
+    sh:targetSubjectsOf architecture:affectedArtifact .
+
+shape:chosenAlternativePropertyShape a sh:NodeShape ;
+    rdfs:label "Chosen Alternative property shape"@en ;
+    rdfs:comment "Checks values of architecture:chosenAlternative. Selected option."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#KnowledgeObject> ;
+            sh:path architecture:chosenAlternative ] ;
+    sh:targetSubjectsOf architecture:chosenAlternative .
+
+shape:connectsToPropertyShape a sh:NodeShape ;
+    rdfs:label "Connects To property shape"@en ;
+    rdfs:comment "Checks values of architecture:connectsTo. Channel connection."@en ;
+    sh:property [ sh:class architecture:Channel ;
+            sh:path architecture:connectsTo ] ;
+    sh:targetSubjectsOf architecture:connectsTo .
+
+shape:consideredAlternativePropertyShape a sh:NodeShape ;
+    rdfs:label "Considered Alternative property shape"@en ;
+    rdfs:comment "Checks values of architecture:consideredAlternative. Option considered."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#KnowledgeObject> ;
+            sh:path architecture:consideredAlternative ] ;
+    sh:targetSubjectsOf architecture:consideredAlternative .
+
+shape:containsLayerPropertyShape a sh:NodeShape ;
+    rdfs:label "Contains Layer property shape"@en ;
+    rdfs:comment "Checks values of architecture:containsLayer. Layer membership."@en ;
+    sh:property [ sh:class architecture:Layer ;
+            sh:path architecture:containsLayer ] ;
+    sh:targetSubjectsOf architecture:containsLayer .
+
+shape:containsModulePropertyShape a sh:NodeShape ;
+    rdfs:label "Contains Module property shape"@en ;
+    rdfs:comment "Checks values of architecture:containsModule. Containment."@en ;
+    sh:property [ sh:class architecture:Module ;
+            sh:path architecture:containsModule ] ;
+    sh:targetSubjectsOf architecture:containsModule .
+
+shape:containsSubsystemPropertyShape a sh:NodeShape ;
+    rdfs:label "Contains Subsystem property shape"@en ;
+    rdfs:comment "Checks values of architecture:containsSubsystem. Containment."@en ;
+    sh:property [ sh:class architecture:Subsystem ;
+            sh:path architecture:containsSubsystem ] ;
+    sh:targetSubjectsOf architecture:containsSubsystem .
+
+shape:contextRelationshipPropertyShape a sh:NodeShape ;
+    rdfs:label "Context Relationship property shape"@en ;
+    rdfs:comment "Checks values of architecture:contextRelationship. Relationship type such as shared kernel, customer-supplier, or anti-corruption layer."@en ;
+    sh:property [ sh:class skos:Concept ;
+            sh:path architecture:contextRelationship ] ;
+    sh:targetSubjectsOf architecture:contextRelationship .
+
+shape:decisionOwnerPropertyShape a sh:NodeShape ;
+    rdfs:label "Decision Owner property shape"@en ;
+    rdfs:comment "Checks values of architecture:decisionOwner. Owner."@en ;
+    sh:property [ sh:class prov:Agent ;
+            sh:path architecture:decisionOwner ] ;
+    sh:targetSubjectsOf architecture:decisionOwner .
+
+shape:definesTermPropertyShape a sh:NodeShape ;
+    rdfs:label "Defines Term property shape"@en ;
+    rdfs:comment "Checks values of architecture:definesTerm. Defined term."@en ;
+    sh:property [ sh:class architecture:UbiquitousTerm ;
+            sh:path architecture:definesTerm ] ;
+    sh:targetSubjectsOf architecture:definesTerm .
+
+shape:dependsOnPropertyShape a sh:NodeShape ;
+    rdfs:label "Depends On property shape"@en ;
+    rdfs:comment "Checks values of architecture:dependsOn. Dependency."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#KnowledgeObject> ;
+            sh:path architecture:dependsOn ] ;
+    sh:targetSubjectsOf architecture:dependsOn .
+
+shape:governedByPropertyShape a sh:NodeShape ;
+    rdfs:label "Governed By property shape"@en ;
+    rdfs:comment "Checks values of architecture:governedBy. Constraint."@en ;
+    sh:property [ sh:or ( [ sh:class architecture:DependencyRule ] [ sh:class architecture:LayeringRule ] [ sh:class architecture:BoundaryInvariant ] ) ;
+            sh:path architecture:governedBy ] ;
+    sh:targetSubjectsOf architecture:governedBy .
+
+shape:hasBoundaryPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Boundary property shape"@en ;
+    rdfs:comment "Checks values of architecture:hasBoundary. Boundary."@en ;
+    sh:property [ sh:or ( [ sh:class architecture:SystemBoundary ] [ sh:class architecture:BoundedContext ] ) ;
+            sh:path architecture:hasBoundary ] ;
+    sh:targetSubjectsOf architecture:hasBoundary .
+
+shape:hasC4LevelPropertyShape a sh:NodeShape ;
+    rdfs:label "Has C4 Level property shape"@en ;
+    rdfs:comment "Checks values of architecture:hasC4Level. C4 level."@en ;
+    sh:property [ sh:class architecture:C4Level ;
+            sh:path architecture:hasC4Level ] ;
+    sh:targetSubjectsOf architecture:hasC4Level .
+
+shape:hasContextMapPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Context Map property shape"@en ;
+    rdfs:comment "Checks values of architecture:hasContextMap. Context map."@en ;
+    sh:property [ sh:class architecture:ContextMap ;
+            sh:path architecture:hasContextMap ] ;
+    sh:targetSubjectsOf architecture:hasContextMap .
+
+shape:hasDecisionPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Decision property shape"@en ;
+    rdfs:comment "Checks values of architecture:hasDecision. Associated decision."@en ;
+    sh:property [ sh:class architecture:ArchitecturalDecision ;
+            sh:path architecture:hasDecision ] ;
+    sh:targetSubjectsOf architecture:hasDecision .
+
+shape:hasQualityScenarioPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Quality Scenario property shape"@en ;
+    rdfs:comment "Checks values of architecture:hasQualityScenario. Quality scenario."@en ;
+    sh:property [ sh:class architecture:QualityAttributeScenario ;
+            sh:path architecture:hasQualityScenario ] ;
+    sh:targetSubjectsOf architecture:hasQualityScenario .
+
+shape:hasRiskThemePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Risk Theme property shape"@en ;
+    rdfs:comment "Checks values of architecture:hasRiskTheme. Risk theme."@en ;
+    sh:property [ sh:class architecture:RiskTheme ;
+            sh:path architecture:hasRiskTheme ] ;
+    sh:targetSubjectsOf architecture:hasRiskTheme .
+
+shape:hasSensitivityPointPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Sensitivity Point property shape"@en ;
+    rdfs:comment "Checks values of architecture:hasSensitivityPoint. Sensitivity point."@en ;
+    sh:property [ sh:class architecture:SensitivityPoint ;
+            sh:path architecture:hasSensitivityPoint ] ;
+    sh:targetSubjectsOf architecture:hasSensitivityPoint .
+
+shape:hasTacticPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Tactic property shape"@en ;
+    rdfs:comment "Checks values of architecture:hasTactic. Applied tactic."@en ;
+    sh:property [ sh:class architecture:ArchitectureTactic ;
+            sh:path architecture:hasTactic ] ;
+    sh:targetSubjectsOf architecture:hasTactic .
+
+shape:hasTradeoffPointPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Tradeoff Point property shape"@en ;
+    rdfs:comment "Checks values of architecture:hasTradeoffPoint. Tradeoff point."@en ;
+    sh:property [ sh:class architecture:TradeoffPoint ;
+            sh:path architecture:hasTradeoffPoint ] ;
+    sh:targetSubjectsOf architecture:hasTradeoffPoint .
+
+shape:hasTrustBoundaryPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Trust Boundary property shape"@en ;
+    rdfs:comment "Checks values of architecture:hasTrustBoundary. Trust boundary."@en ;
+    sh:property [ sh:class architecture:TrustBoundary ;
+            sh:path architecture:hasTrustBoundary ] ;
+    sh:targetSubjectsOf architecture:hasTrustBoundary .
+
+shape:hasViewPropertyShape a sh:NodeShape ;
+    rdfs:label "Has View property shape"@en ;
+    rdfs:comment "Checks values of architecture:hasView. Associated architecture view."@en ;
+    sh:property [ sh:class architecture:ArchitectureView ;
+            sh:path architecture:hasView ] ;
+    sh:targetSubjectsOf architecture:hasView .
+
+shape:improvesAttributePropertyShape a sh:NodeShape ;
+    rdfs:label "Improves Attribute property shape"@en ;
+    rdfs:comment "Checks values of architecture:improvesAttribute. Quality attribute improved."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/quality#QualityAttribute> ;
+            sh:path architecture:improvesAttribute ] ;
+    sh:targetSubjectsOf architecture:improvesAttribute .
+
+shape:integratesPropertyShape a sh:NodeShape ;
+    rdfs:label "Integrates property shape"@en ;
+    rdfs:comment "Checks values of architecture:integrates. External integration."@en ;
+    sh:property [ sh:class architecture:ExternalSystem ;
+            sh:path architecture:integrates ] ;
+    sh:targetSubjectsOf architecture:integrates .
+
+shape:mapsToContextPropertyShape a sh:NodeShape ;
+    rdfs:label "Maps To Context property shape"@en ;
+    rdfs:comment "Checks values of architecture:mapsToContext. Target context."@en ;
+    sh:property [ sh:class architecture:BoundedContext ;
+            sh:path architecture:mapsToContext ] ;
+    sh:targetSubjectsOf architecture:mapsToContext .
+
+shape:participantPropertyShape a sh:NodeShape ;
+    rdfs:label "Participant property shape"@en ;
+    rdfs:comment "Checks values of architecture:participant. Participating role or component."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#KnowledgeObject> ;
+            sh:path architecture:participant ] ;
+    sh:targetSubjectsOf architecture:participant .
+
+shape:realizesPatternPropertyShape a sh:NodeShape ;
+    rdfs:label "Realizes Pattern property shape"@en ;
+    rdfs:comment "Checks values of architecture:realizesPattern. Pattern realization."@en ;
+    sh:property [ sh:class architecture:ArchitecturePattern ;
+            sh:path architecture:realizesPattern ] ;
+    sh:targetSubjectsOf architecture:realizesPattern .
+
+shape:rejectedAlternativePropertyShape a sh:NodeShape ;
+    rdfs:label "Rejected Alternative property shape"@en ;
+    rdfs:comment "Checks values of architecture:rejectedAlternative. Rejected option."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#KnowledgeObject> ;
+            sh:path architecture:rejectedAlternative ] ;
+    sh:targetSubjectsOf architecture:rejectedAlternative .
+
+shape:relatedRequirementPropertyShape a sh:NodeShape ;
+    rdfs:label "Related Requirement property shape"@en ;
+    rdfs:comment "Checks values of architecture:relatedRequirement. Requirement driving decision."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/requirement#Requirement> ;
+            sh:path architecture:relatedRequirement ] ;
+    sh:targetSubjectsOf architecture:relatedRequirement .
+
+shape:runsOnPropertyShape a sh:NodeShape ;
+    rdfs:label "Runs On property shape"@en ;
+    rdfs:comment "Checks values of architecture:runsOn. Hosting."@en ;
+    sh:property [ sh:or ( [ sh:class architecture:Node ] [ sh:class <https://schema.example.org/se/deploy#Node> ] ) ;
+            sh:path architecture:runsOn ] ;
+    sh:targetSubjectsOf architecture:runsOn .
+
+shape:scenarioArtifactPropertyShape a sh:NodeShape ;
+    rdfs:label "Scenario Artifact property shape"@en ;
+    rdfs:comment "Checks values of architecture:scenarioArtifact. Stimulated artifact."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#Artifact> ;
+            sh:path architecture:scenarioArtifact ] ;
+    sh:targetSubjectsOf architecture:scenarioArtifact .
+
+shape:scenarioSourcePropertyShape a sh:NodeShape ;
+    rdfs:label "Scenario Source property shape"@en ;
+    rdfs:comment "Checks values of architecture:scenarioSource. Source of stimulus."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#KnowledgeObject> ;
+            sh:path architecture:scenarioSource ] ;
+    sh:targetSubjectsOf architecture:scenarioSource .
+
+shape:sensitiveToPropertyShape a sh:NodeShape ;
+    rdfs:label "Sensitive To property shape"@en ;
+    rdfs:comment "Checks values of architecture:sensitiveTo. Affected quality attribute."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/quality#QualityAttribute> ;
+            sh:path architecture:sensitiveTo ] ;
+    sh:targetSubjectsOf architecture:sensitiveTo .
+
+shape:structurePropertyShape a sh:NodeShape ;
+    rdfs:label "Structure property shape"@en ;
+    rdfs:comment "Checks values of architecture:structure. Structural specification or diagram."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#KnowledgeObject> ;
+            sh:path architecture:structure ] ;
+    sh:targetSubjectsOf architecture:structure .
+
+shape:supersededByPropertyShape a sh:NodeShape ;
+    rdfs:label "Superseded By property shape"@en ;
+    rdfs:comment "Checks values of architecture:supersededBy. Replacement decision."@en ;
+    sh:property [ sh:class architecture:ArchitecturalDecision ;
+            sh:path architecture:supersededBy ] ;
+    sh:targetSubjectsOf architecture:supersededBy .
+
+shape:tradeoffAtPropertyShape a sh:NodeShape ;
+    rdfs:label "Tradeoff At property shape"@en ;
+    rdfs:comment "Checks values of architecture:tradeoffAt. Affected quality attribute."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/quality#QualityAttribute> ;
+            sh:path architecture:tradeoffAt ] ;
+    sh:targetSubjectsOf architecture:tradeoffAt .
+
+shape:tradeoffPropertyShape a sh:NodeShape ;
+    rdfs:label "Tradeoff property shape"@en ;
+    rdfs:comment "Checks values of architecture:tradeoff. Tradeoff involved."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/knowledge#Tradeoff> ;
+            sh:path architecture:tradeoff ] ;
+    sh:targetSubjectsOf architecture:tradeoff .
+
+shape:usesTopologyPropertyShape a sh:NodeShape ;
+    rdfs:label "Uses Topology property shape"@en ;
+    rdfs:comment "Checks values of architecture:usesTopology. Topology."@en ;
+    sh:property [ sh:class architecture:Topology ;
+            sh:path architecture:usesTopology ] ;
+    sh:targetSubjectsOf architecture:usesTopology .
+
+shape:usesUbiquitousLanguagePropertyShape a sh:NodeShape ;
+    rdfs:label "Uses Ubiquitous Language property shape"@en ;
+    rdfs:comment "Checks values of architecture:usesUbiquitousLanguage. Language used by context."@en ;
+    sh:property [ sh:class architecture:UbiquitousLanguage ;
+            sh:path architecture:usesUbiquitousLanguage ] ;
+    sh:targetSubjectsOf architecture:usesUbiquitousLanguage .
+
+shape:viewOfPropertyShape a sh:NodeShape ;
+    rdfs:label "View Of property shape"@en ;
+    rdfs:comment "Checks values of architecture:viewOf. Represented architecture."@en ;
+    sh:property [ sh:or ( [ sh:class architecture:Architecture ] [ sh:class architecture:System ] ) ;
+            sh:path architecture:viewOf ] ;
+    sh:targetSubjectsOf architecture:viewOf .
+

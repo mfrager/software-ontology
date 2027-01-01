@@ -1,0 +1,196 @@
+@prefix knowledge: <https://schema.example.org/se/knowledge#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+knowledge:applicableTo a owl:ObjectProperty ;
+    rdfs:label "Applicable To"@en ;
+    rdfs:comment "Scope where knowledge applies."@en ;
+    rdfs:domain <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/knowledge> ;
+    rdfs:range <https://schema.example.org/se/core#KnowledgeObject> .
+
+knowledge:assertedBy a owl:ObjectProperty ;
+    rdfs:label "Asserted By"@en ;
+    rdfs:comment "Who made the claim."@en ;
+    rdfs:domain knowledge:Claim ;
+    rdfs:isDefinedBy <https://schema.example.org/se/knowledge> ;
+    rdfs:range prov:Agent .
+
+knowledge:basedOn a owl:ObjectProperty ;
+    rdfs:label "Based On"@en ;
+    rdfs:comment "Foundation of a claim or design."@en ;
+    rdfs:domain <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/knowledge> ;
+    rdfs:range <https://schema.example.org/se/core#KnowledgeObject> .
+
+knowledge:broaderThan a owl:ObjectProperty ;
+    rdfs:label "Broader Than"@en ;
+    rdfs:comment "Taxonomic generalization; map to `skos:broader`."@en ;
+    rdfs:domain knowledge:Concept ;
+    rdfs:isDefinedBy <https://schema.example.org/se/knowledge> ;
+    rdfs:range knowledge:Concept .
+
+knowledge:constrains a owl:ObjectProperty ;
+    rdfs:label "Constrains"@en ;
+    rdfs:comment "Applies a limit."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first knowledge:Rule ;
+            rdf:rest ( knowledge:Principle ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/knowledge> ;
+    rdfs:range <https://schema.example.org/se/core#KnowledgeObject> .
+
+knowledge:contradicts a owl:ObjectProperty ;
+    rdfs:label "Contradicts"@en ;
+    rdfs:comment "Opposite assertion."@en ;
+    rdfs:domain knowledge:Claim ;
+    rdfs:isDefinedBy <https://schema.example.org/se/knowledge> ;
+    rdfs:range knowledge:Claim .
+
+knowledge:defines a owl:ObjectProperty ;
+    rdfs:label "Defines"@en ;
+    rdfs:comment "Provides the definition or meaning."@en ;
+    rdfs:domain <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/knowledge> ;
+    rdfs:range <https://schema.example.org/se/core#KnowledgeObject> .
+
+knowledge:describes a owl:ObjectProperty ;
+    rdfs:label "Describes"@en ;
+    rdfs:comment "Gives a description."@en ;
+    rdfs:domain <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/knowledge> ;
+    rdfs:range <https://schema.example.org/se/core#KnowledgeObject> .
+
+knowledge:disputedBy a owl:ObjectProperty ;
+    rdfs:label "Disputed By"@en ;
+    rdfs:comment "What challenges the claim."@en ;
+    rdfs:domain knowledge:Claim ;
+    rdfs:isDefinedBy <https://schema.example.org/se/knowledge> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first knowledge:Claim ;
+            rdf:rest ( prov:Agent ) ] .
+
+knowledge:exemplifies a owl:ObjectProperty ;
+    rdfs:label "Exemplifies"@en ;
+    rdfs:comment "Object is an instance of the pattern or principle."@en ;
+    rdfs:domain <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/knowledge> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first knowledge:Pattern ;
+            rdf:rest ( knowledge:Principle ) ] .
+
+knowledge:explains a owl:ObjectProperty ;
+    rdfs:label "Explains"@en ;
+    rdfs:comment "Gives explanatory material."@en ;
+    rdfs:domain <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/knowledge> ;
+    rdfs:range <https://schema.example.org/se/core#KnowledgeObject> .
+
+knowledge:generalizes a owl:ObjectProperty ;
+    rdfs:label "Generalizes"@en ;
+    rdfs:comment "Broader concept; subproperty of `core:generalizes`."@en ;
+    rdfs:domain knowledge:Concept ;
+    rdfs:isDefinedBy <https://schema.example.org/se/knowledge> ;
+    rdfs:range knowledge:Concept ;
+    rdfs:subPropertyOf <https://schema.example.org/se/core#generalizes> .
+
+knowledge:hasPart a owl:ObjectProperty ;
+    rdfs:label "Has Part"@en ;
+    rdfs:comment "Knowledge containment."@en ;
+    rdfs:domain <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/knowledge> ;
+    rdfs:range <https://schema.example.org/se/core#KnowledgeObject> .
+
+knowledge:illustrates a owl:ObjectProperty ;
+    rdfs:label "Illustrates"@en ;
+    rdfs:comment "Example shows the object."@en ;
+    rdfs:domain knowledge:Example ;
+    rdfs:isDefinedBy <https://schema.example.org/se/knowledge> ;
+    rdfs:range <https://schema.example.org/se/core#KnowledgeObject> .
+
+knowledge:inferredBy a owl:ObjectProperty ;
+    rdfs:label "Inferred By"@en ;
+    rdfs:comment "Inference process that produced it."@en ;
+    rdfs:domain knowledge:Claim ;
+    rdfs:isDefinedBy <https://schema.example.org/se/knowledge> ;
+    rdfs:range prov:Activity .
+
+knowledge:motivates a owl:ObjectProperty ;
+    rdfs:label "Motivates"@en ;
+    rdfs:comment "Gives reason for an object or decision."@en ;
+    rdfs:domain <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/knowledge> ;
+    rdfs:range <https://schema.example.org/se/core#KnowledgeObject> .
+
+knowledge:narrowerThan a owl:ObjectProperty ;
+    rdfs:label "Narrower Than"@en ;
+    rdfs:comment "Taxonomic specialization; map to `skos:narrower`."@en ;
+    rdfs:domain knowledge:Concept ;
+    rdfs:isDefinedBy <https://schema.example.org/se/knowledge> ;
+    rdfs:range knowledge:Concept .
+
+knowledge:notApplicableTo a owl:ObjectProperty ;
+    rdfs:label "Not Applicable To"@en ;
+    rdfs:comment "Explicit exclusion."@en ;
+    rdfs:domain <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/knowledge> ;
+    rdfs:range <https://schema.example.org/se/core#KnowledgeObject> .
+
+knowledge:requires a owl:ObjectProperty ;
+    rdfs:label "Requires"@en ;
+    rdfs:comment "Knowledge prerequisite."@en ;
+    rdfs:domain <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/knowledge> ;
+    rdfs:range <https://schema.example.org/se/core#KnowledgeObject> .
+
+knowledge:specializes a owl:ObjectProperty ;
+    rdfs:label "Specializes"@en ;
+    rdfs:comment "Narrower concept; subproperty of `core:specializes`."@en ;
+    rdfs:domain knowledge:Concept ;
+    rdfs:isDefinedBy <https://schema.example.org/se/knowledge> ;
+    rdfs:range knowledge:Concept ;
+    rdfs:subPropertyOf <https://schema.example.org/se/core#specializes> .
+
+knowledge:supersedes a owl:ObjectProperty ;
+    rdfs:label "Supersedes"@en ;
+    rdfs:comment "Replaces an older claim or object."@en ;
+    rdfs:domain <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/knowledge> ;
+    rdfs:range <https://schema.example.org/se/core#KnowledgeObject> .
+
+knowledge:supports a owl:ObjectProperty ;
+    rdfs:label "Supports"@en ;
+    rdfs:comment "Provides support."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first knowledge:Claim ;
+            rdf:rest ( <https://schema.example.org/se/test#VerificationEvidence> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/knowledge> ;
+    rdfs:range knowledge:Claim .
+
+knowledge:validDuring a owl:ObjectProperty ;
+    rdfs:label "Valid During"@en ;
+    rdfs:comment "Temporal applicability."@en ;
+    rdfs:domain <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/knowledge> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first prov:Interval ;
+            rdf:rest ( <https://schema.example.org/se/time#ProperInterval> ) ] .
+
+knowledge:validForVersion a owl:ObjectProperty ;
+    rdfs:label "Valid For Version"@en ;
+    rdfs:comment "Software versions to which it applies."@en ;
+    rdfs:domain <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/knowledge> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/core#Version> ;
+            rdf:rest ( <https://schema.example.org/se/technology#VersionRange> ) ] .
+
+knowledge:verifiedBy a owl:ObjectProperty ;
+    rdfs:label "Verified By"@en ;
+    rdfs:comment "Evidence supporting the claim; subproperty of `core:verifiedBy`."@en ;
+    rdfs:domain knowledge:Claim ;
+    rdfs:isDefinedBy <https://schema.example.org/se/knowledge> ;
+    rdfs:range <https://schema.example.org/se/test#VerificationEvidence> ;
+    rdfs:subPropertyOf <https://schema.example.org/se/core#verifiedBy> .
+

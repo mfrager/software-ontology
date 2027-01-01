@@ -1,0 +1,87 @@
+@prefix ex: <https://schema.example.org/examples/search#> .
+@prefix ns1: <https://schema.example.org/se/source#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix search: <https://schema.example.org/se/search#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:ex11_SearchIndex a search:SearchIndex ;
+    rdfs:label "Example Search Index"@en ;
+    rdfs:comment "Example instance of search:SearchIndex."@en ;
+    search:hasFacet ex:ex3_Facet ;
+    search:hasGoldenQuerySet ex:ex4_GoldenQuerySet ;
+    search:hasIndexedField ex:ex5_IndexedField ;
+    search:hasRankingRule ex:ex7_RankingRule ;
+    search:hasSynonymSet ex:ex13_SynonymSet ;
+    search:indexType "example"^^xsd:string ;
+    search:indexesDocument ex:ex15_Source .
+
+ex:ex12_SearchQuery a search:SearchQuery ;
+    rdfs:label "Example Search Query"@en ;
+    rdfs:comment "Example instance of search:SearchQuery."@en ;
+    search:inPipeline ex:ex10_RetrievalPipeline .
+
+ex:ex14_KnowledgeObject a <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:label "Example Knowledge Object"@en ;
+    rdfs:comment "Example instance of core:KnowledgeObject."@en ;
+    search:chunkedBy ex:ex2_ChunkingStrategy .
+
+ex:ex8_RelevanceJudgment a search:RelevanceJudgment ;
+    rdfs:label "Example Relevance Judgment"@en ;
+    rdfs:comment "Example instance of search:RelevanceJudgment."@en ;
+    search:judgedRelevant ex:ex6_QueryResult ;
+    search:relevanceScore 0.5 .
+
+ex:ex13_SynonymSet a search:SynonymSet ;
+    rdfs:label "Example Synonym Set"@en ;
+    rdfs:comment "Example instance of search:SynonymSet."@en .
+
+ex:ex15_Source a ns1:Source ;
+    rdfs:label "Example Source"@en ;
+    rdfs:comment "Example instance of source:Source."@en ;
+    search:hasChunk ex:ex1_Chunk ;
+    ns1:authorityLevel ex:ex16_SourceAuthority ;
+    ns1:retrievedAt "2026-01-01T00:00:00+00:00"^^xsd:dateTime ;
+    ns1:sourceURL "https://example.org/resource"^^xsd:anyURI .
+
+ex:ex16_SourceAuthority a ns1:SourceAuthority ;
+    rdfs:label "Example Source Authority"@en ;
+    rdfs:comment "Example instance of source:SourceAuthority."@en .
+
+ex:ex1_Chunk a search:Chunk ;
+    rdfs:label "Example Chunk"@en ;
+    rdfs:comment "Example instance of search:Chunk."@en ;
+    search:retrievedBy ex:ex10_RetrievalPipeline .
+
+ex:ex2_ChunkingStrategy a search:ChunkingStrategy ;
+    rdfs:label "Example Chunking Strategy"@en ;
+    rdfs:comment "Example instance of search:ChunkingStrategy."@en .
+
+ex:ex3_Facet a search:Facet ;
+    rdfs:label "Example Facet"@en ;
+    rdfs:comment "Example instance of search:Facet."@en .
+
+ex:ex4_GoldenQuerySet a search:GoldenQuerySet ;
+    rdfs:label "Example Golden Query Set"@en ;
+    rdfs:comment "Example instance of search:GoldenQuerySet."@en .
+
+ex:ex5_IndexedField a search:IndexedField ;
+    rdfs:label "Example Indexed Field"@en ;
+    rdfs:comment "Example instance of search:IndexedField."@en .
+
+ex:ex6_QueryResult a search:QueryResult ;
+    rdfs:label "Example Query Result"@en ;
+    rdfs:comment "Example instance of search:QueryResult."@en ;
+    search:rerankedBy ex:ex9_Reranker .
+
+ex:ex7_RankingRule a search:RankingRule ;
+    rdfs:label "Example Ranking Rule"@en ;
+    rdfs:comment "Example instance of search:RankingRule."@en .
+
+ex:ex9_Reranker a search:Reranker ;
+    rdfs:label "Example Reranker"@en ;
+    rdfs:comment "Example instance of search:Reranker."@en .
+
+ex:ex10_RetrievalPipeline a search:RetrievalPipeline ;
+    rdfs:label "Example Retrieval Pipeline"@en ;
+    rdfs:comment "Example instance of search:RetrievalPipeline."@en .
+

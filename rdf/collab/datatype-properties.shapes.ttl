@@ -1,0 +1,13 @@
+@prefix collab: <https://schema.example.org/se/collab#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/collab#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:presenceStatePropertyShape a sh:NodeShape ;
+    rdfs:label "Presence State property shape"@en ;
+    rdfs:comment "Checks values of collab:presenceState. Online, away, busy, or offline."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path collab:presenceState ] ;
+    sh:targetSubjectsOf collab:presenceState .
+

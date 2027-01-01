@@ -1,0 +1,97 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix requirement: <https://schema.example.org/se/requirement#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+requirement:acceptanceMethod a owl:DatatypeProperty ;
+    rdfs:label "Acceptance Method"@en ;
+    rdfs:comment "How acceptance is judged."@en ;
+    rdfs:domain requirement:Requirement ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:range xsd:string .
+
+requirement:changeFrequency a owl:DatatypeProperty ;
+    rdfs:label "Change Frequency"@en ;
+    rdfs:comment "Expected rate of change."@en ;
+    rdfs:domain requirement:Requirement ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:range xsd:string .
+
+requirement:criticality a owl:DatatypeProperty ;
+    rdfs:label "Criticality"@en ;
+    rdfs:comment "Criticality rating."@en ;
+    rdfs:domain requirement:Requirement ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:range xsd:string .
+
+requirement:given a owl:DatatypeProperty ;
+    rdfs:label "Given"@en ;
+    rdfs:comment "Precondition text."@en ;
+    rdfs:domain requirement:GivenWhenThenStep ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:range xsd:string .
+
+requirement:mandatory a owl:DatatypeProperty ;
+    rdfs:label "Mandatory"@en ;
+    rdfs:comment "Mandatory flag."@en ;
+    rdfs:domain requirement:Requirement ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:range xsd:boolean .
+
+requirement:priority a owl:DatatypeProperty ;
+    rdfs:label "Priority"@en ;
+    rdfs:comment "Priority, e.g. `requirement:Critical`."@en ;
+    rdfs:domain requirement:Requirement ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:range rdfs:Literal .
+
+requirement:rationale a owl:DatatypeProperty ;
+    rdfs:label "Rationale"@en ;
+    rdfs:comment "Why the requirement exists."@en ;
+    rdfs:domain requirement:Requirement ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:range rdf:langString .
+
+requirement:riskIfUnmet a owl:DatatypeProperty ;
+    rdfs:label "Risk If Unmet"@en ;
+    rdfs:comment "Consequence of failure."@en ;
+    rdfs:domain requirement:Requirement ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:range rdf:langString .
+
+requirement:scope a owl:DatatypeProperty ;
+    rdfs:label "Scope"@en ;
+    rdfs:comment "Scope boundary."@en ;
+    rdfs:domain requirement:Requirement ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:range rdf:langString .
+
+requirement:then a owl:DatatypeProperty ;
+    rdfs:label "Then"@en ;
+    rdfs:comment "Expected outcome text."@en ;
+    rdfs:domain requirement:GivenWhenThenStep ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:range xsd:string .
+
+requirement:verificationMethod a owl:DatatypeProperty ;
+    rdfs:label "Verification Method"@en ;
+    rdfs:comment "How to verify."@en ;
+    rdfs:domain requirement:Requirement ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:range <https://schema.example.org/se/test#VerificationMethod> .
+
+requirement:volatility a owl:DatatypeProperty ;
+    rdfs:label "Volatility"@en ;
+    rdfs:comment "Stability measure."@en ;
+    rdfs:domain requirement:Requirement ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:range xsd:decimal .
+
+requirement:when a owl:DatatypeProperty ;
+    rdfs:label "When"@en ;
+    rdfs:comment "Action text."@en ;
+    rdfs:domain requirement:GivenWhenThenStep ;
+    rdfs:isDefinedBy <https://schema.example.org/se/requirement> ;
+    rdfs:range xsd:string .
+

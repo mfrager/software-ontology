@@ -1,0 +1,103 @@
+@prefix delivery: <https://schema.example.org/se/delivery#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/delivery#> .
+
+shape:assignedToPersonPropertyShape a sh:NodeShape ;
+    rdfs:label "Assigned To Person property shape"@en ;
+    rdfs:comment "Checks values of delivery:assignedToPerson. Assignee."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/auth#Principal> ;
+            sh:path delivery:assignedToPerson ] ;
+    sh:targetSubjectsOf delivery:assignedToPerson .
+
+shape:assignedToTeamPropertyShape a sh:NodeShape ;
+    rdfs:label "Assigned To Team property shape"@en ;
+    rdfs:comment "Checks values of delivery:assignedToTeam. Assigned team."@en ;
+    sh:property [ sh:class delivery:Team ;
+            sh:path delivery:assignedToTeam ] ;
+    sh:targetSubjectsOf delivery:assignedToTeam .
+
+shape:backlogItemPropertyShape a sh:NodeShape ;
+    rdfs:label "Backlog Item property shape"@en ;
+    rdfs:comment "Checks values of delivery:backlogItem. Ordered work item."@en ;
+    sh:property [ sh:class delivery:WorkItem ;
+            sh:path delivery:backlogItem ] ;
+    sh:targetSubjectsOf delivery:backlogItem .
+
+shape:belongsToProjectPropertyShape a sh:NodeShape ;
+    rdfs:label "Belongs To Project property shape"@en ;
+    rdfs:comment "Checks values of delivery:belongsToProject. Project membership."@en ;
+    sh:property [ sh:class delivery:Project ;
+            sh:path delivery:belongsToProject ] ;
+    sh:targetSubjectsOf delivery:belongsToProject .
+
+shape:dependsOnWorkItemPropertyShape a sh:NodeShape ;
+    rdfs:label "Depends On Work Item property shape"@en ;
+    rdfs:comment "Checks values of delivery:dependsOnWorkItem. Dependency target."@en ;
+    sh:property [ sh:class delivery:WorkItem ;
+            sh:path delivery:dependsOnWorkItem ] ;
+    sh:targetSubjectsOf delivery:dependsOnWorkItem .
+
+shape:hasBoardPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Board property shape"@en ;
+    rdfs:comment "Checks values of delivery:hasBoard. Delivery board."@en ;
+    sh:property [ sh:class delivery:DeliveryBoard ;
+            sh:path delivery:hasBoard ] ;
+    sh:targetSubjectsOf delivery:hasBoard .
+
+shape:hasBurndownPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Burndown property shape"@en ;
+    rdfs:comment "Checks values of delivery:hasBurndown. Burndown chart."@en ;
+    sh:property [ sh:class delivery:Burndown ;
+            sh:path delivery:hasBurndown ] ;
+    sh:targetSubjectsOf delivery:hasBurndown .
+
+shape:hasCapacityPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Capacity property shape"@en ;
+    rdfs:comment "Checks values of delivery:hasCapacity. Capacity."@en ;
+    sh:property [ sh:class delivery:Capacity ;
+            sh:path delivery:hasCapacity ] ;
+    sh:targetSubjectsOf delivery:hasCapacity .
+
+shape:hasDependencyLinkPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Dependency Link property shape"@en ;
+    rdfs:comment "Checks values of delivery:hasDependencyLink. Dependency."@en ;
+    sh:property [ sh:class delivery:DependencyLink ;
+            sh:path delivery:hasDependencyLink ] ;
+    sh:targetSubjectsOf delivery:hasDependencyLink .
+
+shape:hasEstimatePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Estimate property shape"@en ;
+    rdfs:comment "Checks values of delivery:hasEstimate. Estimate."@en ;
+    sh:property [ sh:class delivery:Estimate ;
+            sh:path delivery:hasEstimate ] ;
+    sh:targetSubjectsOf delivery:hasEstimate .
+
+shape:hasMilestonePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Milestone property shape"@en ;
+    rdfs:comment "Checks values of delivery:hasMilestone. Milestone."@en ;
+    sh:property [ sh:class delivery:Milestone ;
+            sh:path delivery:hasMilestone ] ;
+    sh:targetSubjectsOf delivery:hasMilestone .
+
+shape:hasWorkItemPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Work Item property shape"@en ;
+    rdfs:comment "Checks values of delivery:hasWorkItem. Work item."@en ;
+    sh:property [ sh:class delivery:WorkItem ;
+            sh:path delivery:hasWorkItem ] ;
+    sh:targetSubjectsOf delivery:hasWorkItem .
+
+shape:inSprintPropertyShape a sh:NodeShape ;
+    rdfs:label "In Sprint property shape"@en ;
+    rdfs:comment "Checks values of delivery:inSprint. Sprint membership."@en ;
+    sh:property [ sh:class delivery:Sprint ;
+            sh:path delivery:inSprint ] ;
+    sh:targetSubjectsOf delivery:inSprint .
+
+shape:parentWorkItemPropertyShape a sh:NodeShape ;
+    rdfs:label "Parent Work Item property shape"@en ;
+    rdfs:comment "Checks values of delivery:parentWorkItem. Parent item."@en ;
+    sh:property [ sh:class delivery:WorkItem ;
+            sh:path delivery:parentWorkItem ] ;
+    sh:targetSubjectsOf delivery:parentWorkItem .
+

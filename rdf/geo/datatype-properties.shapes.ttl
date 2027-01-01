@@ -1,0 +1,34 @@
+@prefix geo1: <https://schema.example.org/se/geo#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/geo#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:isResidencyZonePropertyShape a sh:NodeShape ;
+    rdfs:label "Is Residency Zone property shape"@en ;
+    rdfs:comment "Checks values of geo:isResidencyZone. Residency flag."@en ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:path geo1:isResidencyZone ] ;
+    sh:targetSubjectsOf geo1:isResidencyZone .
+
+shape:latitudePropertyShape a sh:NodeShape ;
+    rdfs:label "Latitude property shape"@en ;
+    rdfs:comment "Checks values of geo:latitude. Latitude."@en ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:path geo1:latitude ] ;
+    sh:targetSubjectsOf geo1:latitude .
+
+shape:longitudePropertyShape a sh:NodeShape ;
+    rdfs:label "Longitude property shape"@en ;
+    rdfs:comment "Checks values of geo:longitude. Longitude."@en ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:path geo1:longitude ] ;
+    sh:targetSubjectsOf geo1:longitude .
+
+shape:postalCodePropertyShape a sh:NodeShape ;
+    rdfs:label "Postal Code property shape"@en ;
+    rdfs:comment "Checks values of geo:postalCode. Postal code."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path geo1:postalCode ] ;
+    sh:targetSubjectsOf geo1:postalCode .
+

@@ -1,0 +1,100 @@
+@prefix decision: <https://schema.example.org/se/decision#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+decision:appliesToEntity a owl:ObjectProperty ;
+    rdfs:label "Applies To Entity"@en ;
+    rdfs:comment "Target entity."@en ;
+    rdfs:domain decision:DecisionModel ;
+    rdfs:isDefinedBy <https://schema.example.org/se/decision> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/data#Entity> ;
+            rdf:rest ( <https://schema.example.org/se/domain#BusinessEntity> ) ] .
+
+decision:explainedBy a owl:ObjectProperty ;
+    rdfs:label "Explained By"@en ;
+    rdfs:comment "Explanation."@en ;
+    rdfs:domain decision:OutputDecision ;
+    rdfs:isDefinedBy <https://schema.example.org/se/decision> ;
+    rdfs:range decision:DecisionExplanation .
+
+decision:hasExpression a owl:ObjectProperty ;
+    rdfs:label "Has Expression"@en ;
+    rdfs:comment "Rule expression."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/knowledge#Rule> ;
+            rdf:rest ( <https://schema.example.org/se/domain#BusinessRule> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/decision> ;
+    rdfs:range decision:RuleExpression .
+
+decision:hasHitPolicy a owl:ObjectProperty ;
+    rdfs:label "Has Hit Policy"@en ;
+    rdfs:comment "Hit policy."@en ;
+    rdfs:domain decision:DecisionTable ;
+    rdfs:isDefinedBy <https://schema.example.org/se/decision> ;
+    rdfs:range decision:HitPolicy .
+
+decision:hasInput a owl:ObjectProperty ;
+    rdfs:label "Has Input"@en ;
+    rdfs:comment "Decision input."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first decision:DecisionModel ;
+            rdf:rest ( decision:DecisionTable ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/decision> ;
+    rdfs:range decision:InputData .
+
+decision:hasOutput a owl:ObjectProperty ;
+    rdfs:label "Has Output"@en ;
+    rdfs:comment "Decision output."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first decision:DecisionModel ;
+            rdf:rest ( decision:DecisionTable ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/decision> ;
+    rdfs:range decision:OutputDecision .
+
+decision:hasRule a owl:ObjectProperty ;
+    rdfs:label "Has Rule"@en ;
+    rdfs:comment "Rule."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first decision:RuleSet ;
+            rdf:rest ( decision:DecisionTable ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/decision> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/knowledge#Rule> ;
+            rdf:rest ( decision:RuleExpression <https://schema.example.org/se/domain#BusinessRule> ) ] .
+
+decision:hasRuleSet a owl:ObjectProperty ;
+    rdfs:label "Has Rule Set"@en ;
+    rdfs:comment "Rule set."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first decision:DecisionModel ;
+            rdf:rest ( decision:DecisionTable ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/decision> ;
+    rdfs:range decision:RuleSet .
+
+decision:hasRuleVersion a owl:ObjectProperty ;
+    rdfs:label "Has Rule Version"@en ;
+    rdfs:comment "Version."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first decision:DecisionModel ;
+            rdf:rest ( decision:RuleSet ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/decision> ;
+    rdfs:range decision:RuleVersion .
+
+decision:producesDecision a owl:ObjectProperty ;
+    rdfs:label "Produces Decision"@en ;
+    rdfs:comment "Output."@en ;
+    rdfs:domain decision:DecisionModel ;
+    rdfs:isDefinedBy <https://schema.example.org/se/decision> ;
+    rdfs:range decision:OutputDecision .
+
+decision:testedByDecisionTest a owl:ObjectProperty ;
+    rdfs:label "Tested By Decision Test"@en ;
+    rdfs:comment "Test."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first decision:DecisionModel ;
+            rdf:rest ( decision:RuleSet ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/decision> ;
+    rdfs:range decision:DecisionTest .
+

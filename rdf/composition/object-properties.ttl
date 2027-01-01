@@ -1,0 +1,235 @@
+@prefix composition: <https://schema.example.org/se/composition#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+composition:adapter a owl:ObjectProperty ;
+    rdfs:label "Adapter"@en ;
+    rdfs:comment "Intermediate adapter."@en ;
+    rdfs:domain composition:Connection ;
+    rdfs:isDefinedBy <https://schema.example.org/se/composition> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first composition:Adapter ;
+            rdf:rest ( <https://schema.example.org/se/artifact#AdapterTemplate> ) ] .
+
+composition:alternativeTo a owl:ObjectProperty ;
+    rdfs:label "Alternative To"@en ;
+    rdfs:comment "Subproperty of `core:alternativeTo`."@en ;
+    rdfs:domain <https://schema.example.org/se/core#Artifact> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/composition> ;
+    rdfs:range <https://schema.example.org/se/core#Artifact> ;
+    rdfs:subPropertyOf <https://schema.example.org/se/core#alternativeTo> .
+
+composition:conflictsWith a owl:ObjectProperty ;
+    rdfs:label "Conflicts With"@en ;
+    rdfs:comment "Conflict."@en ;
+    rdfs:domain composition:Composition ;
+    rdfs:isDefinedBy <https://schema.example.org/se/composition> ;
+    rdfs:range composition:CompositionConflict .
+
+composition:dataContract a owl:ObjectProperty ;
+    rdfs:label "Data Contract"@en ;
+    rdfs:comment "Contract carried by the link."@en ;
+    rdfs:domain composition:Connection ;
+    rdfs:isDefinedBy <https://schema.example.org/se/composition> ;
+    rdfs:range <https://schema.example.org/se/contract#DataContract> .
+
+composition:errorPolicy a owl:ObjectProperty ;
+    rdfs:label "Error Policy"@en ;
+    rdfs:comment "Error behavior."@en ;
+    rdfs:domain composition:Connection ;
+    rdfs:isDefinedBy <https://schema.example.org/se/composition> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/event#RetryPolicy> ;
+            rdf:rest ( <https://schema.example.org/se/contract#ErrorContract> ) ] .
+
+composition:fillsSlot a owl:ObjectProperty ;
+    rdfs:label "Fills Slot"@en ;
+    rdfs:comment "Slot filler."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/core#Artifact> ;
+            rdf:rest ( composition:Binding ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/composition> ;
+    rdfs:range composition:CompositionSlot .
+
+composition:hasAlternative a owl:ObjectProperty ;
+    rdfs:label "Has Alternative"@en ;
+    rdfs:comment "Alternative path."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first composition:CompositionRecipe ;
+            rdf:rest ( composition:CompositionStep ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/composition> ;
+    rdfs:range <https://schema.example.org/se/core#KnowledgeObject> .
+
+composition:hasBinding a owl:ObjectProperty ;
+    rdfs:label "Has Binding"@en ;
+    rdfs:comment "Binding."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first composition:Composition ;
+            rdf:rest ( composition:CompositionRecipe ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/composition> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first composition:Binding ;
+            rdf:rest ( composition:ConfigurationBinding ) ] .
+
+composition:hasConnection a owl:ObjectProperty ;
+    rdfs:label "Has Connection"@en ;
+    rdfs:comment "Connection membership."@en ;
+    rdfs:domain composition:Composition ;
+    rdfs:isDefinedBy <https://schema.example.org/se/composition> ;
+    rdfs:range composition:Connection .
+
+composition:hasRecipeStep a owl:ObjectProperty ;
+    rdfs:label "Has Recipe Step"@en ;
+    rdfs:comment "Ordered or dependent step."@en ;
+    rdfs:domain composition:CompositionRecipe ;
+    rdfs:isDefinedBy <https://schema.example.org/se/composition> ;
+    rdfs:range composition:CompositionStep .
+
+composition:hasSlot a owl:ObjectProperty ;
+    rdfs:label "Has Slot"@en ;
+    rdfs:comment "Available slot."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first composition:CompositionRecipe ;
+            rdf:rest ( composition:Composition ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/composition> ;
+    rdfs:range composition:CompositionSlot .
+
+composition:hasStepConstraint a owl:ObjectProperty ;
+    rdfs:label "Has Step Constraint"@en ;
+    rdfs:comment "Step constraint."@en ;
+    rdfs:domain composition:CompositionStep ;
+    rdfs:isDefinedBy <https://schema.example.org/se/composition> ;
+    rdfs:range <https://schema.example.org/se/core#Constraint> .
+
+composition:hasValidation a owl:ObjectProperty ;
+    rdfs:label "Has Validation"@en ;
+    rdfs:comment "Validation record."@en ;
+    rdfs:domain composition:Composition ;
+    rdfs:isDefinedBy <https://schema.example.org/se/composition> ;
+    rdfs:range composition:CompositionValidation .
+
+composition:producesArtifact a owl:ObjectProperty ;
+    rdfs:label "Produces Artifact"@en ;
+    rdfs:comment "Produced artifact."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first composition:CompositionRecipe ;
+            rdf:rest ( composition:CompositionStep ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/composition> ;
+    rdfs:range <https://schema.example.org/se/core#Artifact> .
+
+composition:protocol a owl:ObjectProperty ;
+    rdfs:label "Protocol"@en ;
+    rdfs:comment "Protocol."@en ;
+    rdfs:domain composition:Connection ;
+    rdfs:isDefinedBy <https://schema.example.org/se/composition> ;
+    rdfs:range <https://schema.example.org/se/contract#Protocol> .
+
+composition:requiresArtifact a owl:ObjectProperty ;
+    rdfs:label "Requires Artifact"@en ;
+    rdfs:comment "Required artifact."@en ;
+    rdfs:domain composition:CompositionRecipe ;
+    rdfs:isDefinedBy <https://schema.example.org/se/composition> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/core#Artifact> ;
+            rdf:rest ( <https://schema.example.org/se/core#Template> ) ] .
+
+composition:requiresCapability a owl:ObjectProperty ;
+    rdfs:label "Requires Capability"@en ;
+    rdfs:comment "Subproperty of `core:requiresCapability`."@en ;
+    rdfs:domain <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/composition> ;
+    rdfs:range <https://schema.example.org/se/core#Capability> ;
+    rdfs:subPropertyOf <https://schema.example.org/se/core#requiresCapability> .
+
+composition:requiresVerification a owl:ObjectProperty ;
+    rdfs:label "Requires Verification"@en ;
+    rdfs:comment "Required verification."@en ;
+    rdfs:domain composition:CompositionRecipe ;
+    rdfs:isDefinedBy <https://schema.example.org/se/composition> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/test#TestSuite> ;
+            rdf:rest ( <https://schema.example.org/se/test#TestSpecification> ) ] .
+
+composition:resolvedBy a owl:ObjectProperty ;
+    rdfs:label "Resolved By"@en ;
+    rdfs:comment "Resolution."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/core#Dependency> ;
+            rdf:rest ( composition:CompositionConflict ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/composition> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/core#Artifact> ;
+            rdf:rest ( composition:ResolutionStrategy ) ] .
+
+composition:securityContext a owl:ObjectProperty ;
+    rdfs:label "Security Context"@en ;
+    rdfs:comment "Security context."@en ;
+    rdfs:domain composition:Connection ;
+    rdfs:isDefinedBy <https://schema.example.org/se/composition> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/security#SecurityContext> ;
+            rdf:rest ( <https://schema.example.org/se/auth#AccessContext> ) ] .
+
+composition:sourceComponent a owl:ObjectProperty ;
+    rdfs:label "Source Component"@en ;
+    rdfs:comment "Source artifact."@en ;
+    rdfs:domain composition:Connection ;
+    rdfs:isDefinedBy <https://schema.example.org/se/composition> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/core#Artifact> ;
+            rdf:rest ( <https://schema.example.org/se/core#Template> ) ] .
+
+composition:sourcePort a owl:ObjectProperty ;
+    rdfs:label "Source Port"@en ;
+    rdfs:comment "Source port."@en ;
+    rdfs:domain composition:Connection ;
+    rdfs:isDefinedBy <https://schema.example.org/se/composition> ;
+    rdfs:range <https://schema.example.org/se/core#Port> .
+
+composition:stepDependsOn a owl:ObjectProperty ;
+    rdfs:label "Step Depends On"@en ;
+    rdfs:comment "Step dependency."@en ;
+    rdfs:domain composition:CompositionStep ;
+    rdfs:isDefinedBy <https://schema.example.org/se/composition> ;
+    rdfs:range composition:CompositionStep .
+
+composition:substitutes a owl:ObjectProperty ;
+    rdfs:label "Substitutes"@en ;
+    rdfs:comment "Replacement."@en ;
+    rdfs:domain composition:Substitution ;
+    rdfs:isDefinedBy <https://schema.example.org/se/composition> ;
+    rdfs:range <https://schema.example.org/se/core#Artifact> .
+
+composition:targetComponent a owl:ObjectProperty ;
+    rdfs:label "Target Component"@en ;
+    rdfs:comment "Target artifact."@en ;
+    rdfs:domain composition:Connection ;
+    rdfs:isDefinedBy <https://schema.example.org/se/composition> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/core#Artifact> ;
+            rdf:rest ( <https://schema.example.org/se/core#Template> ) ] .
+
+composition:targetPort a owl:ObjectProperty ;
+    rdfs:label "Target Port"@en ;
+    rdfs:comment "Target port."@en ;
+    rdfs:domain composition:Connection ;
+    rdfs:isDefinedBy <https://schema.example.org/se/composition> ;
+    rdfs:range <https://schema.example.org/se/core#Port> .
+
+composition:transformation a owl:ObjectProperty ;
+    rdfs:label "Transformation"@en ;
+    rdfs:comment "Transformation applied."@en ;
+    rdfs:domain composition:Connection ;
+    rdfs:isDefinedBy <https://schema.example.org/se/composition> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/lineage#DataTransformation> ;
+            rdf:rest ( <https://schema.example.org/se/code#Function> ) ] .
+
+composition:versionConstraint a owl:ObjectProperty ;
+    rdfs:label "Version Constraint"@en ;
+    rdfs:comment "Version constraint."@en ;
+    rdfs:domain composition:Connection ;
+    rdfs:isDefinedBy <https://schema.example.org/se/composition> ;
+    rdfs:range <https://schema.example.org/se/contract#DependencyConstraint> .
+

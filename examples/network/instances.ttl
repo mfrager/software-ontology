@@ -1,0 +1,192 @@
+@prefix ex: <https://schema.example.org/examples/network#> .
+@prefix network: <https://schema.example.org/se/network#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:ex11_IPRange a network:IPRange ;
+    rdfs:label "Example IPRange"@en ;
+    rdfs:comment "Example instance of network:IPRange."@en .
+
+ex:ex17_Network a network:Network ;
+    rdfs:label "Example Network"@en ;
+    rdfs:comment "Example instance of network:Network."@en ;
+    network:hasEgress ex:ex7_Egress ;
+    network:hasEndpoint ex:ex8_Endpoint ;
+    network:hasIngress ex:ex12_Ingress ;
+    network:hasLatencySpecification ex:ex13_LatencySpecification ;
+    network:hasLoadBalancer ex:ex14_LoadBalancer ;
+    network:hasNATRule ex:ex16_NATRule ;
+    network:hasRoutingTable ex:ex28_RoutingTable ;
+    network:hasSegment ex:ex21_NetworkSegment ;
+    network:hasSubnet ex:ex30_Subnet ;
+    network:hasTopologyLink ex:ex31_TopologyLink ;
+    network:hasVPN ex:ex34_VPN .
+
+ex:ex1_ACLRule a network:ACLRule ;
+    rdfs:label "Example ACLRule"@en ;
+    rdfs:comment "Example instance of network:ACLRule."@en .
+
+ex:ex22_NetworkSpecification a network:NetworkSpecification ;
+    rdfs:label "Example Network Specification"@en ;
+    rdfs:comment "Example instance of network:NetworkSpecification."@en .
+
+ex:ex26_ReverseProxy a network:ReverseProxy ;
+    rdfs:label "Example Reverse Proxy"@en ;
+    rdfs:comment "Example instance of network:ReverseProxy."@en .
+
+ex:ex35_PhysicalServer a <https://schema.example.org/se/hardware#PhysicalServer> ;
+    rdfs:label "Example Physical Server"@en ;
+    rdfs:comment "Example instance of hardware:PhysicalServer."@en ;
+    network:hasNetworkInterface ex:ex18_NetworkInterface .
+
+ex:ex36_Artifact a <https://schema.example.org/se/core#Artifact> ;
+    rdfs:label "Example Artifact"@en ;
+    rdfs:comment "Example instance of core:Artifact."@en ;
+    network:hasNetworkPolicy ex:ex19_NetworkPolicy ;
+    network:usesServiceMesh ex:ex29_ServiceMesh .
+
+ex:ex5_DNSResolver a network:DNSResolver ;
+    rdfs:label "Example DNSResolver"@en ;
+    rdfs:comment "Example instance of network:DNSResolver."@en .
+
+ex:ex6_DNSZone a network:DNSZone ;
+    rdfs:label "Example DNSZone"@en ;
+    rdfs:comment "Example instance of network:DNSZone."@en ;
+    network:hasDNSRecord ex:ex4_DNSRecord .
+
+ex:ex10_IPAddress a network:IPAddress ;
+    rdfs:label "Example IPAddress"@en ;
+    rdfs:comment "Example instance of network:IPAddress."@en ;
+    network:ipAddressValue "example"^^xsd:string .
+
+ex:ex12_Ingress a network:Ingress ;
+    rdfs:label "Example Ingress"@en ;
+    rdfs:comment "Example instance of network:Ingress."@en .
+
+ex:ex13_LatencySpecification a network:LatencySpecification ;
+    rdfs:label "Example Latency Specification"@en ;
+    rdfs:comment "Example instance of network:LatencySpecification."@en ;
+    network:latencyValue "PT1H"^^xsd:duration .
+
+ex:ex14_LoadBalancer a network:LoadBalancer ;
+    rdfs:label "Example Load Balancer"@en ;
+    rdfs:comment "Example instance of network:LoadBalancer."@en ;
+    network:loadBalancesTo ex:ex8_Endpoint .
+
+ex:ex15_MACAddress a network:MACAddress ;
+    rdfs:label "Example MACAddress"@en ;
+    rdfs:comment "Example instance of network:MACAddress."@en .
+
+ex:ex16_NATRule a network:NATRule ;
+    rdfs:label "Example NATRule"@en ;
+    rdfs:comment "Example instance of network:NATRule."@en .
+
+ex:ex18_NetworkInterface a network:NetworkInterface ;
+    rdfs:label "Example Network Interface"@en ;
+    rdfs:comment "Example instance of network:NetworkInterface."@en ;
+    network:connectsTo ex:ex8_Endpoint ;
+    network:usesMACAddress ex:ex15_MACAddress .
+
+ex:ex19_NetworkPolicy a network:NetworkPolicy ;
+    rdfs:label "Example Network Policy"@en ;
+    rdfs:comment "Example instance of network:NetworkPolicy."@en .
+
+ex:ex20_NetworkProtocolSpec a network:NetworkProtocolSpec ;
+    rdfs:label "Example Network Protocol Spec"@en ;
+    rdfs:comment "Example instance of network:NetworkProtocolSpec."@en .
+
+ex:ex21_NetworkSegment a network:NetworkSegment ;
+    rdfs:label "Example Network Segment"@en ;
+    rdfs:comment "Example instance of network:NetworkSegment."@en ;
+    network:hasFirewallRule ex:ex9_FirewallRule ;
+    network:hasNetworkZone ex:ex23_NetworkZone .
+
+ex:ex23_NetworkZone a network:NetworkZone ;
+    rdfs:label "Example Network Zone"@en ;
+    rdfs:comment "Example instance of network:NetworkZone."@en .
+
+ex:ex24_Port a network:Port ;
+    rdfs:label "Example Port"@en ;
+    rdfs:comment "Example instance of network:Port."@en ;
+    network:portNumber 1 .
+
+ex:ex25_QoSClass a network:QoSClass ;
+    rdfs:label "Example Qo SClass"@en ;
+    rdfs:comment "Example instance of network:QoSClass."@en .
+
+ex:ex27_Route a network:Route ;
+    rdfs:label "Example Route"@en ;
+    rdfs:comment "Example instance of network:Route."@en ;
+    network:routeDestination ex:ex3_CIDRBlock ;
+    network:routeNextHop ex:ex8_Endpoint .
+
+ex:ex28_RoutingTable a network:RoutingTable ;
+    rdfs:label "Example Routing Table"@en ;
+    rdfs:comment "Example instance of network:RoutingTable."@en ;
+    network:hasRoute ex:ex27_Route .
+
+ex:ex29_ServiceMesh a network:ServiceMesh ;
+    rdfs:label "Example Service Mesh"@en ;
+    rdfs:comment "Example instance of network:ServiceMesh."@en .
+
+ex:ex2_Bandwidth a network:Bandwidth ;
+    rdfs:label "Example Bandwidth"@en ;
+    rdfs:comment "Example instance of network:Bandwidth."@en .
+
+ex:ex30_Subnet a network:Subnet ;
+    rdfs:label "Example Subnet"@en ;
+    rdfs:comment "Example instance of network:Subnet."@en ;
+    network:hasCIDR ex:ex3_CIDRBlock ;
+    network:hasIPAddress ex:ex10_IPAddress ;
+    network:inVLAN ex:ex33_VLAN .
+
+ex:ex31_TopologyLink a network:TopologyLink ;
+    rdfs:label "Example Topology Link"@en ;
+    rdfs:comment "Example instance of network:TopologyLink."@en ;
+    network:bandwidthValue ex:ex2_Bandwidth ;
+    network:linkFrom ex:ex8_Endpoint ;
+    network:linkTo ex:ex8_Endpoint .
+
+ex:ex32_Tunnel a network:Tunnel ;
+    rdfs:label "Example Tunnel"@en ;
+    rdfs:comment "Example instance of network:Tunnel."@en .
+
+ex:ex33_VLAN a network:VLAN ;
+    rdfs:label "Example VLAN"@en ;
+    rdfs:comment "Example instance of network:VLAN."@en .
+
+ex:ex34_VPN a network:VPN ;
+    rdfs:label "Example VPN"@en ;
+    rdfs:comment "Example instance of network:VPN."@en ;
+    network:usesTunnel ex:ex32_Tunnel .
+
+ex:ex4_DNSRecord a network:DNSRecord ;
+    rdfs:label "Example DNSRecord"@en ;
+    rdfs:comment "Example instance of network:DNSRecord."@en ;
+    network:dnsName "example"^^xsd:string ;
+    network:dnsRecordType "example"^^xsd:string ;
+    network:dnsValue "example"^^xsd:string .
+
+ex:ex7_Egress a network:Egress ;
+    rdfs:label "Example Egress"@en ;
+    rdfs:comment "Example instance of network:Egress."@en .
+
+ex:ex9_FirewallRule a network:FirewallRule ;
+    rdfs:label "Example Firewall Rule"@en ;
+    rdfs:comment "Example instance of network:FirewallRule."@en ;
+    network:destinationAddress ex:ex3_CIDRBlock ;
+    network:firewallAction "example"^^xsd:string ;
+    network:sourceAddress ex:ex3_CIDRBlock .
+
+ex:ex3_CIDRBlock a network:CIDRBlock ;
+    rdfs:label "Example CIDRBlock"@en ;
+    rdfs:comment "Example instance of network:CIDRBlock."@en ;
+    network:cidrNotation "example"^^xsd:string .
+
+ex:ex8_Endpoint a network:Endpoint ;
+    rdfs:label "Example Endpoint"@en ;
+    rdfs:comment "Example instance of network:Endpoint."@en ;
+    network:endpointPort ex:ex24_Port ;
+    network:qosClass ex:ex25_QoSClass ;
+    network:usesProtocol ex:ex20_NetworkProtocolSpec .
+

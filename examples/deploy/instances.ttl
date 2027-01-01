@@ -1,0 +1,241 @@
+@prefix deploy: <https://schema.example.org/se/deploy#> .
+@prefix ex: <https://schema.example.org/examples/deploy#> .
+@prefix ns1: <https://schema.example.org/se/auth#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:ex10_DatabaseInstance a deploy:DatabaseInstance ;
+    rdfs:label "Example Database Instance"@en ;
+    rdfs:comment "Example instance of deploy:DatabaseInstance."@en ;
+    deploy:hasBackup ex:ex1_Backup ;
+    deploy:hasBackupPolicy ex:ex2_BackupPolicy ;
+    deploy:restoresFrom ex:ex36_RestorePoint .
+
+ex:ex11_Deployment a deploy:Deployment ;
+    rdfs:label "Example Deployment"@en ;
+    rdfs:comment "Example instance of deploy:Deployment."@en ;
+    deploy:deploysArtifact ex:ex42_Artifact ;
+    deploy:deploysTo ex:ex18_Environment ;
+    deploy:hasConfigurationProfile ex:ex7_ConfigurationProfile ;
+    deploy:hasEnvironment ex:ex18_Environment ;
+    deploy:hasMaintenanceWindow ex:ex26_MaintenanceWindow ;
+    deploy:triggersDeploymentEvent ex:ex13_DeploymentEvent .
+
+ex:ex12_DeploymentConstraint a deploy:DeploymentConstraint ;
+    rdfs:label "Example Deployment Constraint"@en ;
+    rdfs:comment "Example instance of deploy:DeploymentConstraint."@en .
+
+ex:ex14_DeploymentPipeline a deploy:DeploymentPipeline ;
+    rdfs:label "Example Deployment Pipeline"@en ;
+    rdfs:comment "Example instance of deploy:DeploymentPipeline."@en ;
+    deploy:hasPromotionPath ex:ex30_PromotionPath .
+
+ex:ex15_DeploymentPlan a deploy:DeploymentPlan ;
+    rdfs:label "Example Deployment Plan"@en ;
+    rdfs:comment "Example instance of deploy:DeploymentPlan."@en ;
+    deploy:startupOrder 1 .
+
+ex:ex21_Gateway a deploy:Gateway ;
+    rdfs:label "Example Gateway"@en ;
+    rdfs:comment "Example instance of deploy:Gateway."@en .
+
+ex:ex24_LivenessProbe a deploy:LivenessProbe ;
+    rdfs:label "Example Liveness Probe"@en ;
+    rdfs:comment "Example instance of deploy:LivenessProbe."@en .
+
+ex:ex25_LoadBalancer a deploy:LoadBalancer ;
+    rdfs:label "Example Load Balancer"@en ;
+    rdfs:comment "Example instance of deploy:LoadBalancer."@en .
+
+ex:ex27_MessageBrokerInstance a deploy:MessageBrokerInstance ;
+    rdfs:label "Example Message Broker Instance"@en ;
+    rdfs:comment "Example instance of deploy:MessageBrokerInstance."@en .
+
+ex:ex28_Network a deploy:Network ;
+    rdfs:label "Example Network"@en ;
+    rdfs:comment "Example instance of deploy:Network."@en ;
+    deploy:networkPolicy ex:ex44_SecurityPolicy .
+
+ex:ex29_Node a deploy:Node ;
+    rdfs:label "Example Node"@en ;
+    rdfs:comment "Example instance of deploy:Node."@en ;
+    deploy:availabilityZone "example"^^xsd:string ;
+    deploy:region "example"^^xsd:string .
+
+ex:ex31_ReadinessProbe a deploy:ReadinessProbe ;
+    rdfs:label "Example Readiness Probe"@en ;
+    rdfs:comment "Example instance of deploy:ReadinessProbe."@en .
+
+ex:ex33_Release a deploy:Release ;
+    rdfs:label "Example Release"@en ;
+    rdfs:comment "Example instance of deploy:Release."@en ;
+    deploy:containsRelease ex:ex34_ReleaseArtifact ;
+    deploy:hasRollbackPlan ex:ex37_RollbackPlan .
+
+ex:ex35_Replication a deploy:Replication ;
+    rdfs:label "Example Replication"@en ;
+    rdfs:comment "Example instance of deploy:Replication."@en ;
+    deploy:replicatesTo ex:ex16_DeploymentTarget ;
+    deploy:replicationSource ex:ex16_DeploymentTarget .
+
+ex:ex3_BuildDefinition a deploy:BuildDefinition ;
+    rdfs:label "Example Build Definition"@en ;
+    rdfs:comment "Example instance of deploy:BuildDefinition."@en .
+
+ex:ex40_ServiceDeployment a deploy:ServiceDeployment ;
+    rdfs:label "Example Service Deployment"@en ;
+    rdfs:comment "Example instance of deploy:ServiceDeployment."@en ;
+    deploy:cpuLimit "example"^^xsd:string ;
+    deploy:cpuRequest "example"^^xsd:string ;
+    deploy:hasScalingPolicy ex:ex38_ScalingPolicy ;
+    deploy:memoryLimit "example"^^xsd:string ;
+    deploy:memoryRequest "example"^^xsd:string ;
+    deploy:replicas 1 ;
+    deploy:usesHealthCheck ex:ex22_HealthCheck .
+
+ex:ex41_StorageVolume a deploy:StorageVolume ;
+    rdfs:label "Example Storage Volume"@en ;
+    rdfs:comment "Example instance of deploy:StorageVolume."@en ;
+    deploy:storageCapacity "example"^^xsd:string .
+
+ex:ex43_System a <https://schema.example.org/se/architecture#System> ;
+    rdfs:label "Example System"@en ;
+    rdfs:comment "Example instance of architecture:System."@en ;
+    deploy:hasRecoveryPlan ex:ex17_DisasterRecoveryPlan .
+
+ex:ex4_CacheInstance a deploy:CacheInstance ;
+    rdfs:label "Example Cache Instance"@en ;
+    rdfs:comment "Example instance of deploy:CacheInstance."@en .
+
+ex:ex5_Certificate a deploy:Certificate ;
+    rdfs:label "Example Certificate"@en ;
+    rdfs:comment "Example instance of deploy:Certificate."@en .
+
+ex:ex6_Cluster a deploy:Cluster ;
+    rdfs:label "Example Cluster"@en ;
+    rdfs:comment "Example instance of deploy:Cluster."@en .
+
+ex:ex8_Container a deploy:Container ;
+    rdfs:label "Example Container"@en ;
+    rdfs:comment "Example instance of deploy:Container."@en ;
+    deploy:runsContainerImage ex:ex9_ContainerImage .
+
+ex:ex13_DeploymentEvent a deploy:DeploymentEvent ;
+    rdfs:label "Example Deployment Event"@en ;
+    rdfs:comment "Example instance of deploy:DeploymentEvent."@en .
+
+ex:ex17_DisasterRecoveryPlan a deploy:DisasterRecoveryPlan ;
+    rdfs:label "Example Disaster Recovery Plan"@en ;
+    rdfs:comment "Example instance of deploy:DisasterRecoveryPlan."@en .
+
+ex:ex19_EnvironmentVariable a deploy:EnvironmentVariable ;
+    rdfs:label "Example Environment Variable"@en ;
+    rdfs:comment "Example instance of deploy:EnvironmentVariable."@en .
+
+ex:ex1_Backup a deploy:Backup ;
+    rdfs:label "Example Backup"@en ;
+    rdfs:comment "Example instance of deploy:Backup."@en ;
+    deploy:producesRestorePoint ex:ex36_RestorePoint .
+
+ex:ex20_FailoverPlan a deploy:FailoverPlan ;
+    rdfs:label "Example Failover Plan"@en ;
+    rdfs:comment "Example instance of deploy:FailoverPlan."@en ;
+    deploy:failoverTo ex:ex16_DeploymentTarget .
+
+ex:ex22_HealthCheck a deploy:HealthCheck ;
+    rdfs:label "Example Health Check"@en ;
+    rdfs:comment "Example instance of deploy:HealthCheck."@en ;
+    deploy:healthCheckPath "example"^^xsd:string .
+
+ex:ex23_InfrastructureResource a deploy:InfrastructureResource ;
+    rdfs:label "Example Infrastructure Resource"@en ;
+    rdfs:comment "Example instance of deploy:InfrastructureResource."@en .
+
+ex:ex26_MaintenanceWindow a deploy:MaintenanceWindow ;
+    rdfs:label "Example Maintenance Window"@en ;
+    rdfs:comment "Example instance of deploy:MaintenanceWindow."@en ;
+    deploy:maintenanceEnd "2026-01-01T00:00:00+00:00"^^xsd:dateTime ;
+    deploy:maintenanceStart "2026-01-01T00:00:00+00:00"^^xsd:dateTime .
+
+ex:ex2_BackupPolicy a deploy:BackupPolicy ;
+    rdfs:label "Example Backup Policy"@en ;
+    rdfs:comment "Example instance of deploy:BackupPolicy."@en .
+
+ex:ex30_PromotionPath a deploy:PromotionPath ;
+    rdfs:label "Example Promotion Path"@en ;
+    rdfs:comment "Example instance of deploy:PromotionPath."@en ;
+    deploy:promotionStage ex:ex18_Environment .
+
+ex:ex32_RecoveryObjective a deploy:RecoveryObjective ;
+    rdfs:label "Example Recovery Objective"@en ;
+    rdfs:comment "Example instance of deploy:RecoveryObjective."@en ;
+    deploy:objectiveType "example"^^xsd:string ;
+    deploy:objectiveValue "PT1H"^^xsd:duration .
+
+ex:ex34_ReleaseArtifact a deploy:ReleaseArtifact ;
+    rdfs:label "Example Release Artifact"@en ;
+    rdfs:comment "Example instance of deploy:ReleaseArtifact."@en .
+
+ex:ex37_RollbackPlan a deploy:RollbackPlan ;
+    rdfs:label "Example Rollback Plan"@en ;
+    rdfs:comment "Example instance of deploy:RollbackPlan."@en .
+
+ex:ex38_ScalingPolicy a deploy:ScalingPolicy ;
+    rdfs:label "Example Scaling Policy"@en ;
+    rdfs:comment "Example instance of deploy:ScalingPolicy."@en ;
+    deploy:scalingMaximum 1 ;
+    deploy:scalingMinimum 1 .
+
+ex:ex39_Secret a deploy:Secret ;
+    rdfs:label "Example Secret"@en ;
+    rdfs:comment "Example instance of deploy:Secret."@en .
+
+ex:ex42_Artifact a <https://schema.example.org/se/core#Artifact> ;
+    rdfs:label "Example Artifact"@en ;
+    rdfs:comment "Example instance of core:Artifact."@en ;
+    deploy:hasRecoveryObjective ex:ex32_RecoveryObjective .
+
+ex:ex44_SecurityPolicy a <https://schema.example.org/se/security#SecurityPolicy> ;
+    rdfs:label "Example Security Policy"@en ;
+    rdfs:comment "Example instance of security:SecurityPolicy."@en ;
+    ns1:appliesTo ex:ex45_Resource ;
+    ns1:requiresCondition ex:ex47_Condition ;
+    ns1:requiresPermission ex:ex46_Permission .
+
+ex:ex45_Resource a ns1:Resource ;
+    rdfs:label "Example Resource"@en ;
+    rdfs:comment "Example instance of auth:Resource."@en .
+
+ex:ex46_Permission a ns1:Permission ;
+    rdfs:label "Example Permission"@en ;
+    rdfs:comment "Example instance of auth:Permission."@en .
+
+ex:ex47_Condition a ns1:Condition ;
+    rdfs:label "Example Condition"@en ;
+    rdfs:comment "Example instance of auth:Condition."@en .
+
+ex:ex7_ConfigurationProfile a deploy:ConfigurationProfile ;
+    rdfs:label "Example Configuration Profile"@en ;
+    rdfs:comment "Example instance of deploy:ConfigurationProfile."@en ;
+    deploy:hasEnvironmentVariable ex:ex19_EnvironmentVariable ;
+    deploy:referencesSecret ex:ex39_Secret .
+
+ex:ex9_ContainerImage a deploy:ContainerImage ;
+    rdfs:label "Example Container Image"@en ;
+    rdfs:comment "Example instance of deploy:ContainerImage."@en .
+
+ex:ex36_RestorePoint a deploy:RestorePoint ;
+    rdfs:label "Example Restore Point"@en ;
+    rdfs:comment "Example instance of deploy:RestorePoint."@en .
+
+ex:ex16_DeploymentTarget a deploy:DeploymentTarget ;
+    rdfs:label "Example Deployment Target"@en ;
+    rdfs:comment "Example instance of deploy:DeploymentTarget."@en .
+
+ex:ex18_Environment a deploy:Environment ;
+    rdfs:label "Example Environment"@en ;
+    rdfs:comment "Example instance of deploy:Environment."@en ;
+    deploy:environmentType "example"^^xsd:string ;
+    deploy:hasFailoverPlan ex:ex20_FailoverPlan ;
+    deploy:hasResource ex:ex23_InfrastructureResource .
+

@@ -1,0 +1,16 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://schema.example.org/se/agent> a owl:Ontology ;
+    rdfs:label "Agent engineering"@en ;
+    dct:description "Represent reusable engineering capabilities as versioned roles, not only persistent agents. A role instance never owns durable knowledge."@en ;
+    dct:title "Agent engineering"@en ;
+    rdfs:comment "Represent reusable engineering capabilities as versioned roles, not only persistent agents. A role instance never owns durable knowledge."@en ;
+    owl:imports <https://schema.example.org/se/contract>,
+        <https://schema.example.org/se/core>,
+        <https://schema.example.org/se/governance>,
+        <https://schema.example.org/se/quality> ;
+    owl:versionIRI <https://schema.example.org/se/agent/1.0.0> ;
+    owl:versionInfo "1.0.0" .
+

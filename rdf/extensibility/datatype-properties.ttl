@@ -1,0 +1,12 @@
+@prefix extensibility: <https://schema.example.org/se/extensibility#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+extensibility:sandboxLimit a owl:DatatypeProperty ;
+    rdfs:label "Sandbox Limit"@en ;
+    rdfs:comment "Time, memory, or network limit."@en ;
+    rdfs:domain extensibility:SandboxPolicy ;
+    rdfs:isDefinedBy <https://schema.example.org/se/extensibility> ;
+    rdfs:range xsd:string .
+

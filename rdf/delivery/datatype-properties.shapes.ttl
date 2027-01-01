@@ -1,0 +1,20 @@
+@prefix delivery: <https://schema.example.org/se/delivery#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/delivery#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:capacityValuePropertyShape a sh:NodeShape ;
+    rdfs:label "Capacity Value property shape"@en ;
+    rdfs:comment "Checks values of delivery:capacityValue. Capacity value."@en ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:path delivery:capacityValue ] ;
+    sh:targetSubjectsOf delivery:capacityValue .
+
+shape:estimateValuePropertyShape a sh:NodeShape ;
+    rdfs:label "Estimate Value property shape"@en ;
+    rdfs:comment "Checks values of delivery:estimateValue. Estimate value."@en ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:path delivery:estimateValue ] ;
+    sh:targetSubjectsOf delivery:estimateValue .
+

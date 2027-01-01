@@ -1,0 +1,118 @@
+@prefix license: <https://schema.example.org/se/license#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+license:compatibleWithLicense a owl:ObjectProperty,
+        owl:SymmetricProperty ;
+    rdfs:label "Compatible With License"@en ;
+    rdfs:comment "Compatibility."@en ;
+    rdfs:domain license:License ;
+    rdfs:isDefinedBy <https://schema.example.org/se/license> ;
+    rdfs:range license:License .
+
+license:copyrightHolder a owl:ObjectProperty ;
+    rdfs:label "Copyright Holder"@en ;
+    rdfs:comment "Holder."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first license:License ;
+            rdf:rest ( license:ContentAsset ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/license> ;
+    rdfs:range license:CopyrightHolder .
+
+license:derivedFrom a owl:ObjectProperty ;
+    rdfs:label "Derived From"@en ;
+    rdfs:comment "Source; subproperty of `core:derivedFrom`."@en ;
+    rdfs:domain license:DerivedArtifact ;
+    rdfs:isDefinedBy <https://schema.example.org/se/license> ;
+    rdfs:range <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:subPropertyOf <https://schema.example.org/se/core#derivedFrom> .
+
+license:grantsPermission a owl:ObjectProperty ;
+    rdfs:label "Grants Permission"@en ;
+    rdfs:comment "Permission."@en ;
+    rdfs:domain license:License ;
+    rdfs:isDefinedBy <https://schema.example.org/se/license> ;
+    rdfs:range license:LicensePermission .
+
+license:hasCompatibility a owl:ObjectProperty ;
+    rdfs:label "Has Compatibility"@en ;
+    rdfs:comment "Assessment."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first license:License ;
+            rdf:rest ( <https://schema.example.org/se/core#Artifact> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/license> ;
+    rdfs:range license:LicenseCompatibility .
+
+license:hasConflict a owl:ObjectProperty ;
+    rdfs:label "Has Conflict"@en ;
+    rdfs:comment "Conflict."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first license:LicenseCompatibility ;
+            rdf:rest ( <https://schema.example.org/se/composition#Composition> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/license> ;
+    rdfs:range license:LicenseConflict .
+
+license:hasPatentNotice a owl:ObjectProperty ;
+    rdfs:label "Has Patent Notice"@en ;
+    rdfs:comment "Patent notice."@en ;
+    rdfs:domain license:License ;
+    rdfs:isDefinedBy <https://schema.example.org/se/license> ;
+    rdfs:range license:PatentNotice .
+
+license:hasTrademark a owl:ObjectProperty ;
+    rdfs:label "Has Trademark"@en ;
+    rdfs:comment "Trademark."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first license:License ;
+            rdf:rest ( <https://schema.example.org/se/core#Artifact> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/license> ;
+    rdfs:range license:Trademark .
+
+license:incompatibleWithLicense a owl:ObjectProperty,
+        owl:SymmetricProperty ;
+    rdfs:label "Incompatible With License"@en ;
+    rdfs:comment "Incompatibility."@en ;
+    rdfs:domain license:License ;
+    rdfs:isDefinedBy <https://schema.example.org/se/license> ;
+    rdfs:range license:License .
+
+license:licenseVersion a owl:ObjectProperty ;
+    rdfs:label "License Version"@en ;
+    rdfs:comment "Version."@en ;
+    rdfs:domain license:License ;
+    rdfs:isDefinedBy <https://schema.example.org/se/license> ;
+    rdfs:range license:LicenseVersion .
+
+license:licensedUnder a owl:ObjectProperty ;
+    rdfs:label "Licensed Under"@en ;
+    rdfs:comment "License."@en ;
+    rdfs:domain <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/license> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first license:License ;
+            rdf:rest ( license:LicenseVersion ) ] .
+
+license:prohibitsUse a owl:ObjectProperty ;
+    rdfs:label "Prohibits Use"@en ;
+    rdfs:comment "Prohibition."@en ;
+    rdfs:domain license:License ;
+    rdfs:isDefinedBy <https://schema.example.org/se/license> ;
+    rdfs:range license:LicenseRestriction .
+
+license:requiresAttribution a owl:ObjectProperty ;
+    rdfs:label "Requires Attribution"@en ;
+    rdfs:comment "Attribution."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first license:License ;
+            rdf:rest ( license:DerivedArtifact ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/license> ;
+    rdfs:range license:AttributionRequirement .
+
+license:requiresDisclosure a owl:ObjectProperty ;
+    rdfs:label "Requires Disclosure"@en ;
+    rdfs:comment "Disclosure obligation."@en ;
+    rdfs:domain license:License ;
+    rdfs:isDefinedBy <https://schema.example.org/se/license> ;
+    rdfs:range license:LicenseObligation .
+

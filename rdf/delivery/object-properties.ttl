@@ -1,0 +1,115 @@
+@prefix delivery: <https://schema.example.org/se/delivery#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+delivery:assignedToPerson a owl:ObjectProperty ;
+    rdfs:label "Assigned To Person"@en ;
+    rdfs:comment "Assignee."@en ;
+    rdfs:domain delivery:WorkItem ;
+    rdfs:isDefinedBy <https://schema.example.org/se/delivery> ;
+    rdfs:range <https://schema.example.org/se/auth#Principal> .
+
+delivery:assignedToTeam a owl:ObjectProperty ;
+    rdfs:label "Assigned To Team"@en ;
+    rdfs:comment "Assigned team."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first delivery:WorkItem ;
+            rdf:rest ( delivery:Project ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/delivery> ;
+    rdfs:range delivery:Team .
+
+delivery:backlogItem a owl:ObjectProperty ;
+    rdfs:label "Backlog Item"@en ;
+    rdfs:comment "Ordered work item."@en ;
+    rdfs:domain delivery:Backlog ;
+    rdfs:isDefinedBy <https://schema.example.org/se/delivery> ;
+    rdfs:range delivery:WorkItem .
+
+delivery:belongsToProject a owl:ObjectProperty ;
+    rdfs:label "Belongs To Project"@en ;
+    rdfs:comment "Project membership."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first delivery:WorkItem ;
+            rdf:rest ( delivery:Sprint delivery:Milestone ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/delivery> ;
+    rdfs:range delivery:Project .
+
+delivery:dependsOnWorkItem a owl:ObjectProperty ;
+    rdfs:label "Depends On Work Item"@en ;
+    rdfs:comment "Dependency target."@en ;
+    rdfs:domain delivery:DependencyLink ;
+    rdfs:isDefinedBy <https://schema.example.org/se/delivery> ;
+    rdfs:range delivery:WorkItem .
+
+delivery:hasBoard a owl:ObjectProperty ;
+    rdfs:label "Has Board"@en ;
+    rdfs:comment "Delivery board."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first delivery:Project ;
+            rdf:rest ( delivery:Sprint ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/delivery> ;
+    rdfs:range delivery:DeliveryBoard .
+
+delivery:hasBurndown a owl:ObjectProperty ;
+    rdfs:label "Has Burndown"@en ;
+    rdfs:comment "Burndown chart."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first delivery:Sprint ;
+            rdf:rest ( delivery:Project ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/delivery> ;
+    rdfs:range delivery:Burndown .
+
+delivery:hasCapacity a owl:ObjectProperty ;
+    rdfs:label "Has Capacity"@en ;
+    rdfs:comment "Capacity."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first delivery:Team ;
+            rdf:rest ( delivery:Sprint ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/delivery> ;
+    rdfs:range delivery:Capacity .
+
+delivery:hasDependencyLink a owl:ObjectProperty ;
+    rdfs:label "Has Dependency Link"@en ;
+    rdfs:comment "Dependency."@en ;
+    rdfs:domain delivery:WorkItem ;
+    rdfs:isDefinedBy <https://schema.example.org/se/delivery> ;
+    rdfs:range delivery:DependencyLink .
+
+delivery:hasEstimate a owl:ObjectProperty ;
+    rdfs:label "Has Estimate"@en ;
+    rdfs:comment "Estimate."@en ;
+    rdfs:domain delivery:WorkItem ;
+    rdfs:isDefinedBy <https://schema.example.org/se/delivery> ;
+    rdfs:range delivery:Estimate .
+
+delivery:hasMilestone a owl:ObjectProperty ;
+    rdfs:label "Has Milestone"@en ;
+    rdfs:comment "Milestone."@en ;
+    rdfs:domain delivery:Project ;
+    rdfs:isDefinedBy <https://schema.example.org/se/delivery> ;
+    rdfs:range delivery:Milestone .
+
+delivery:hasWorkItem a owl:ObjectProperty ;
+    rdfs:label "Has Work Item"@en ;
+    rdfs:comment "Work item."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first delivery:Project ;
+            rdf:rest ( delivery:Epic delivery:Sprint delivery:Backlog ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/delivery> ;
+    rdfs:range delivery:WorkItem .
+
+delivery:inSprint a owl:ObjectProperty ;
+    rdfs:label "In Sprint"@en ;
+    rdfs:comment "Sprint membership."@en ;
+    rdfs:domain delivery:WorkItem ;
+    rdfs:isDefinedBy <https://schema.example.org/se/delivery> ;
+    rdfs:range delivery:Sprint .
+
+delivery:parentWorkItem a owl:ObjectProperty ;
+    rdfs:label "Parent Work Item"@en ;
+    rdfs:comment "Parent item."@en ;
+    rdfs:domain delivery:WorkItem ;
+    rdfs:isDefinedBy <https://schema.example.org/se/delivery> ;
+    rdfs:range delivery:WorkItem .
+

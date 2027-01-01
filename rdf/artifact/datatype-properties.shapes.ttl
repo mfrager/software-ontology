@@ -1,0 +1,27 @@
+@prefix artifact: <https://schema.example.org/se/artifact#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/artifact#> .
+
+shape:hasConcurrencyModelPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Concurrency Model property shape"@en ;
+    rdfs:comment "Checks values of artifact:hasConcurrencyModel. Concurrency behavior."@en ;
+    sh:property [ sh:datatype rdf:langString ;
+            sh:path artifact:hasConcurrencyModel ] ;
+    sh:targetSubjectsOf artifact:hasConcurrencyModel .
+
+shape:hasFailureModePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Failure Mode property shape"@en ;
+    rdfs:comment "Checks values of artifact:hasFailureMode. Failure mode."@en ;
+    sh:property [ sh:datatype rdf:langString ;
+            sh:path artifact:hasFailureMode ] ;
+    sh:targetSubjectsOf artifact:hasFailureMode .
+
+shape:hasSideEffectPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Side Effect property shape"@en ;
+    rdfs:comment "Checks values of artifact:hasSideEffect. Observable side effect."@en ;
+    sh:property [ sh:datatype rdf:langString ;
+            sh:path artifact:hasSideEffect ] ;
+    sh:targetSubjectsOf artifact:hasSideEffect .
+

@@ -1,0 +1,17 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://schema.example.org/se/documentation> a owl:Ontology ;
+    rdfs:label "Documentation delivery"@en ;
+    dct:description "Keep generated documentation connected to the artifacts, requirements, APIs, and decisions it describes."@en ;
+    dct:title "Documentation delivery"@en ;
+    rdfs:comment "Keep generated documentation connected to the artifacts, requirements, APIs, and decisions it describes."@en ;
+    owl:imports <https://schema.example.org/se/api>,
+        <https://schema.example.org/se/architecture>,
+        <https://schema.example.org/se/core>,
+        <https://schema.example.org/se/knowledge>,
+        <https://schema.example.org/se/requirement> ;
+    owl:versionIRI <https://schema.example.org/se/documentation/1.0.0> ;
+    owl:versionInfo "1.0.0" .
+

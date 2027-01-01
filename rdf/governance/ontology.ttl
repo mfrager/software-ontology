@@ -1,0 +1,15 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://schema.example.org/se/governance> a owl:Ontology ;
+    rdfs:label "Governance"@en ;
+    dct:description "Manage the library's own lifecycle, ownership, review, approval, publication, and maturity."@en ;
+    dct:title "Governance"@en ;
+    rdfs:comment "Manage the library's own lifecycle, ownership, review, approval, publication, and maturity."@en ;
+    owl:imports <https://schema.example.org/se/auth>,
+        <https://schema.example.org/se/core>,
+        <https://schema.example.org/se/test> ;
+    owl:versionIRI <https://schema.example.org/se/governance/1.0.0> ;
+    owl:versionInfo "1.0.0" .
+

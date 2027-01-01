@@ -1,0 +1,151 @@
+@prefix commerce: <https://schema.example.org/se/commerce#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+commerce:appliesTaxRule a owl:ObjectProperty ;
+    rdfs:label "Applies Tax Rule"@en ;
+    rdfs:comment "Tax rule."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first commerce:Price ;
+            rdf:rest ( commerce:Invoice ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/commerce> ;
+    rdfs:range commerce:TaxRule .
+
+commerce:entitlesCapability a owl:ObjectProperty ;
+    rdfs:label "Entitles Capability"@en ;
+    rdfs:comment "Enabled capability or feature."@en ;
+    rdfs:domain commerce:Entitlement ;
+    rdfs:isDefinedBy <https://schema.example.org/se/commerce> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/core#Capability> ;
+            rdf:rest ( <https://schema.example.org/se/experiment#FeatureFlag> ) ] .
+
+commerce:grantsEntitlement a owl:ObjectProperty ;
+    rdfs:label "Grants Entitlement"@en ;
+    rdfs:comment "Entitlement."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first commerce:Subscription ;
+            rdf:rest ( commerce:Plan ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/commerce> ;
+    rdfs:range commerce:Entitlement .
+
+commerce:hasBillingAccount a owl:ObjectProperty ;
+    rdfs:label "Has Billing Account"@en ;
+    rdfs:comment "Billing account."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/tenancy#Tenant> ;
+            rdf:rest ( <https://schema.example.org/se/auth#Principal> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/commerce> ;
+    rdfs:range commerce:BillingAccount .
+
+commerce:hasInvoice a owl:ObjectProperty ;
+    rdfs:label "Has Invoice"@en ;
+    rdfs:comment "Invoice."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first commerce:BillingAccount ;
+            rdf:rest ( commerce:Subscription ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/commerce> ;
+    rdfs:range commerce:Invoice .
+
+commerce:hasPlan a owl:ObjectProperty ;
+    rdfs:label "Has Plan"@en ;
+    rdfs:comment "Product plan."@en ;
+    rdfs:domain commerce:Product ;
+    rdfs:isDefinedBy <https://schema.example.org/se/commerce> ;
+    rdfs:range commerce:Plan .
+
+commerce:hasPrice a owl:ObjectProperty ;
+    rdfs:label "Has Price"@en ;
+    rdfs:comment "Price."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first commerce:Product ;
+            rdf:rest ( commerce:Plan commerce:PriceBook ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/commerce> ;
+    rdfs:range commerce:Price .
+
+commerce:hasQuota a owl:ObjectProperty ;
+    rdfs:label "Has Quota"@en ;
+    rdfs:comment "Quota."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first commerce:Entitlement ;
+            rdf:rest ( commerce:Plan ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/commerce> ;
+    rdfs:range commerce:Quota .
+
+commerce:hasSubscription a owl:ObjectProperty ;
+    rdfs:label "Has Subscription"@en ;
+    rdfs:comment "Subscription."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first commerce:BillingAccount ;
+            rdf:rest ( <https://schema.example.org/se/tenancy#Tenant> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/commerce> ;
+    rdfs:range commerce:Subscription .
+
+commerce:invoiceTotal a owl:ObjectProperty ;
+    rdfs:label "Invoice Total"@en ;
+    rdfs:comment "Invoice total."@en ;
+    rdfs:domain commerce:Invoice ;
+    rdfs:isDefinedBy <https://schema.example.org/se/commerce> ;
+    rdfs:range <https://schema.example.org/se/measure#MoneyAmount> .
+
+commerce:measuredByMeter a owl:ObjectProperty ;
+    rdfs:label "Measured By Meter"@en ;
+    rdfs:comment "Meter."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first commerce:Entitlement ;
+            rdf:rest ( <https://schema.example.org/se/core#Capability> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/commerce> ;
+    rdfs:range commerce:Meter .
+
+commerce:paidBy a owl:ObjectProperty ;
+    rdfs:label "Paid By"@en ;
+    rdfs:comment "Payment."@en ;
+    rdfs:domain commerce:Invoice ;
+    rdfs:isDefinedBy <https://schema.example.org/se/commerce> ;
+    rdfs:range commerce:Payment .
+
+commerce:paymentAmount a owl:ObjectProperty ;
+    rdfs:label "Payment Amount"@en ;
+    rdfs:comment "Paid amount."@en ;
+    rdfs:domain commerce:Payment ;
+    rdfs:isDefinedBy <https://schema.example.org/se/commerce> ;
+    rdfs:range <https://schema.example.org/se/measure#MoneyAmount> .
+
+commerce:priceAmount a owl:ObjectProperty ;
+    rdfs:label "Price Amount"@en ;
+    rdfs:comment "Amount."@en ;
+    rdfs:domain commerce:Price ;
+    rdfs:isDefinedBy <https://schema.example.org/se/commerce> ;
+    rdfs:range <https://schema.example.org/se/measure#MoneyAmount> .
+
+commerce:recordsUsage a owl:ObjectProperty ;
+    rdfs:label "Records Usage"@en ;
+    rdfs:comment "Usage record."@en ;
+    rdfs:domain commerce:Meter ;
+    rdfs:isDefinedBy <https://schema.example.org/se/commerce> ;
+    rdfs:range commerce:UsageRecord .
+
+commerce:refunds a owl:ObjectProperty ;
+    rdfs:label "Refunds"@en ;
+    rdfs:comment "Refunded payment."@en ;
+    rdfs:domain commerce:Refund ;
+    rdfs:isDefinedBy <https://schema.example.org/se/commerce> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first commerce:Payment ;
+            rdf:rest ( commerce:Invoice ) ] .
+
+commerce:subscribesToPlan a owl:ObjectProperty ;
+    rdfs:label "Subscribes To Plan"@en ;
+    rdfs:comment "Subscribed plan."@en ;
+    rdfs:domain commerce:Subscription ;
+    rdfs:isDefinedBy <https://schema.example.org/se/commerce> ;
+    rdfs:range commerce:Plan .
+
+commerce:usageQuantity a owl:ObjectProperty ;
+    rdfs:label "Usage Quantity"@en ;
+    rdfs:comment "Usage amount."@en ;
+    rdfs:domain commerce:UsageRecord ;
+    rdfs:isDefinedBy <https://schema.example.org/se/commerce> ;
+    rdfs:range <https://schema.example.org/se/measure#Quantity> .
+

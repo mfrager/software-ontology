@@ -1,0 +1,118 @@
+@prefix code: <https://schema.example.org/se/code#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/code#> .
+
+shape:callsPropertyShape a sh:NodeShape ;
+    rdfs:label "Calls property shape"@en ;
+    rdfs:comment "Checks values of code:calls. Calls."@en ;
+    sh:property [ sh:or ( [ sh:class code:Function ] [ sh:class code:Method ] ) ;
+            sh:path code:calls ] ;
+    sh:targetSubjectsOf code:calls .
+
+shape:containsSymbolPropertyShape a sh:NodeShape ;
+    rdfs:label "Contains Symbol property shape"@en ;
+    rdfs:comment "Checks values of code:containsSymbol. Contains symbol."@en ;
+    sh:property [ sh:class code:Symbol ;
+            sh:path code:containsSymbol ] ;
+    sh:targetSubjectsOf code:containsSymbol .
+
+shape:declaresPropertyShape a sh:NodeShape ;
+    rdfs:label "Declares property shape"@en ;
+    rdfs:comment "Checks values of code:declares. Declares symbol."@en ;
+    sh:property [ sh:class code:Symbol ;
+            sh:path code:declares ] ;
+    sh:targetSubjectsOf code:declares .
+
+shape:exportsPropertyShape a sh:NodeShape ;
+    rdfs:label "Exports property shape"@en ;
+    rdfs:comment "Checks values of code:exports. Exports."@en ;
+    sh:property [ sh:or ( [ sh:class code:Export ] [ sh:class code:Symbol ] ) ;
+            sh:path code:exports ] ;
+    sh:targetSubjectsOf code:exports .
+
+shape:generatedFromPropertyShape a sh:NodeShape ;
+    rdfs:label "Generated From property shape"@en ;
+    rdfs:comment "Checks values of code:generatedFrom. Origin of generated code."@en ;
+    sh:property [ sh:or ( [ sh:class code:CodeTemplate ] [ sh:class <https://schema.example.org/se/core#Template> ] [ sh:class <https://schema.example.org/se/core#KnowledgeObject> ] ) ;
+            sh:path code:generatedFrom ] ;
+    sh:targetSubjectsOf code:generatedFrom .
+
+shape:implementsInterfacePropertyShape a sh:NodeShape ;
+    rdfs:label "Implements Interface property shape"@en ;
+    rdfs:comment "Checks values of code:implementsInterface. Implements."@en ;
+    sh:property [ sh:or ( [ sh:class code:Interface ] [ sh:class <https://schema.example.org/se/core#Interface> ] ) ;
+            sh:path code:implementsInterface ] ;
+    sh:targetSubjectsOf code:implementsInterface .
+
+shape:importsPropertyShape a sh:NodeShape ;
+    rdfs:label "Imports property shape"@en ;
+    rdfs:comment "Checks values of code:imports. Imports."@en ;
+    sh:property [ sh:or ( [ sh:class code:Import ] [ sh:class code:Namespace ] [ sh:class code:Symbol ] ) ;
+            sh:path code:imports ] ;
+    sh:targetSubjectsOf code:imports .
+
+shape:inheritsFromPropertyShape a sh:NodeShape ;
+    rdfs:label "Inherits From property shape"@en ;
+    rdfs:comment "Checks values of code:inheritsFrom. Inheritance."@en ;
+    sh:property [ sh:or ( [ sh:class code:Class ] [ sh:class code:Type ] ) ;
+            sh:path code:inheritsFrom ] ;
+    sh:targetSubjectsOf code:inheritsFrom .
+
+shape:instantiatesPropertyShape a sh:NodeShape ;
+    rdfs:label "Instantiates property shape"@en ;
+    rdfs:comment "Checks values of code:instantiates. Instantiates."@en ;
+    sh:property [ sh:class code:Class ;
+            sh:path code:instantiates ] ;
+    sh:targetSubjectsOf code:instantiates .
+
+shape:languagePropertyShape a sh:NodeShape ;
+    rdfs:label "Language property shape"@en ;
+    rdfs:comment "Checks values of code:language. Language."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/technology#ProgrammingLanguage> ;
+            sh:path code:language ] ;
+    sh:targetSubjectsOf code:language .
+
+shape:overridesPropertyShape a sh:NodeShape ;
+    rdfs:label "Overrides property shape"@en ;
+    rdfs:comment "Checks values of code:overrides. Overrides."@en ;
+    sh:property [ sh:class code:Method ;
+            sh:path code:overrides ] ;
+    sh:targetSubjectsOf code:overrides .
+
+shape:protectedByPropertyShape a sh:NodeShape ;
+    rdfs:label "Protected By property shape"@en ;
+    rdfs:comment "Checks values of code:protectedBy. Policy protecting code path."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/auth#Policy> ;
+            sh:path code:protectedBy ] ;
+    sh:targetSubjectsOf code:protectedBy .
+
+shape:readsFromPropertyShape a sh:NodeShape ;
+    rdfs:label "Reads From property shape"@en ;
+    rdfs:comment "Checks values of code:readsFrom. Data read."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/data#Table> ] [ sh:class <https://schema.example.org/se/data#Entity> ] ) ;
+            sh:path code:readsFrom ] ;
+    sh:targetSubjectsOf code:readsFrom .
+
+shape:referencesSymbolPropertyShape a sh:NodeShape ;
+    rdfs:label "References Symbol property shape"@en ;
+    rdfs:comment "Checks values of code:referencesSymbol. References code symbol."@en ;
+    sh:property [ sh:class code:Symbol ;
+            sh:path code:referencesSymbol ] ;
+    sh:targetSubjectsOf code:referencesSymbol .
+
+shape:testedByPropertyShape a sh:NodeShape ;
+    rdfs:label "Tested By property shape"@en ;
+    rdfs:comment "Checks values of code:testedBy. Tests covering code."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/test#TestSuite> ] [ sh:class <https://schema.example.org/se/test#TestCase> ] ) ;
+            sh:path code:testedBy ] ;
+    sh:targetSubjectsOf code:testedBy .
+
+shape:writesToPropertyShape a sh:NodeShape ;
+    rdfs:label "Writes To property shape"@en ;
+    rdfs:comment "Checks values of code:writesTo. Data written."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/data#Table> ] [ sh:class <https://schema.example.org/se/data#Entity> ] ) ;
+            sh:path code:writesTo ] ;
+    sh:targetSubjectsOf code:writesTo .
+

@@ -1,0 +1,16 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://schema.example.org/se/search> a owl:Ontology ;
+    rdfs:label "Search and retrieval"@en ;
+    dct:description "Model search indexes, chunks, retrieval pipelines, ranking, relevance, and evaluation."@en ;
+    dct:title "Search and retrieval"@en ;
+    rdfs:comment "Model search indexes, chunks, retrieval pipelines, ranking, relevance, and evaluation."@en ;
+    owl:imports <https://schema.example.org/se/core>,
+        <https://schema.example.org/se/documentation>,
+        <https://schema.example.org/se/source>,
+        <https://schema.example.org/se/test> ;
+    owl:versionIRI <https://schema.example.org/se/search/1.0.0> ;
+    owl:versionInfo "1.0.0" .
+

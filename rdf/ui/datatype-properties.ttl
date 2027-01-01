@@ -1,0 +1,167 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix ui: <https://schema.example.org/se/ui#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ui:columnOrder a owl:DatatypeProperty ;
+    rdfs:label "Column Order"@en ;
+    rdfs:comment "Column order."@en ;
+    rdfs:domain ui:ColumnModel ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:range xsd:integer .
+
+ui:columnSpan a owl:DatatypeProperty ;
+    rdfs:label "Column Span"@en ;
+    rdfs:comment "Grid column span."@en ;
+    rdfs:domain ui:Region ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:range xsd:integer .
+
+ui:direction a owl:DatatypeProperty ;
+    rdfs:label "Direction"@en ;
+    rdfs:comment "Row, column, or other."@en ;
+    rdfs:domain ui:Layout ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:range xsd:string .
+
+ui:distribution a owl:DatatypeProperty ;
+    rdfs:label "Distribution"@en ;
+    rdfs:comment "Space distribution."@en ;
+    rdfs:domain ui:Layout ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:range xsd:string .
+
+ui:gap a owl:DatatypeProperty ;
+    rdfs:label "Gap"@en ;
+    rdfs:comment "Gap token or value."@en ;
+    rdfs:domain ui:Layout ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:range xsd:string .
+
+ui:gridColumns a owl:DatatypeProperty ;
+    rdfs:label "Grid Columns"@en ;
+    rdfs:comment "Column definition."@en ;
+    rdfs:domain ui:GridLayout ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:range xsd:string .
+
+ui:gridRows a owl:DatatypeProperty ;
+    rdfs:label "Grid Rows"@en ;
+    rdfs:comment "Row definition."@en ;
+    rdfs:domain ui:GridLayout ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:range xsd:string .
+
+ui:height a owl:DatatypeProperty ;
+    rdfs:label "Height"@en ;
+    rdfs:comment "Height."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first ui:Region ;
+            rdf:rest ( ui:Layout ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:range xsd:string .
+
+ui:margin a owl:DatatypeProperty ;
+    rdfs:label "Margin"@en ;
+    rdfs:comment "Margin token or value."@en ;
+    rdfs:domain ui:Layout ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:range xsd:string .
+
+ui:maxHeight a owl:DatatypeProperty ;
+    rdfs:label "Max Height"@en ;
+    rdfs:comment "Maximum height."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first ui:Region ;
+            rdf:rest ( ui:Layout ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:range xsd:string .
+
+ui:maxWidth a owl:DatatypeProperty ;
+    rdfs:label "Max Width"@en ;
+    rdfs:comment "Maximum width."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first ui:Region ;
+            rdf:rest ( ui:Layout ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:range xsd:string .
+
+ui:minHeight a owl:DatatypeProperty ;
+    rdfs:label "Min Height"@en ;
+    rdfs:comment "Minimum height."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first ui:Region ;
+            rdf:rest ( ui:Layout ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:range xsd:string .
+
+ui:minWidth a owl:DatatypeProperty ;
+    rdfs:label "Min Width"@en ;
+    rdfs:comment "Minimum width."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first ui:Region ;
+            rdf:rest ( ui:Layout ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:range xsd:string .
+
+ui:overflow a owl:DatatypeProperty ;
+    rdfs:label "Overflow"@en ;
+    rdfs:comment "Overflow mode."@en ;
+    rdfs:domain ui:Region ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:range xsd:string .
+
+ui:padding a owl:DatatypeProperty ;
+    rdfs:label "Padding"@en ;
+    rdfs:comment "Padding token or value."@en ;
+    rdfs:domain ui:Layout ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:range xsd:string .
+
+ui:rowSpan a owl:DatatypeProperty ;
+    rdfs:label "Row Span"@en ;
+    rdfs:comment "Grid row span."@en ;
+    rdfs:domain ui:Region ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:range xsd:integer .
+
+ui:sticky a owl:DatatypeProperty ;
+    rdfs:label "Sticky"@en ;
+    rdfs:comment "Sticky flag."@en ;
+    rdfs:domain ui:Region ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:range xsd:boolean .
+
+ui:supportsKeyboard a owl:DatatypeProperty ;
+    rdfs:label "Supports Keyboard"@en ;
+    rdfs:comment "Keyboard support."@en ;
+    rdfs:domain ui:Component ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:range xsd:boolean .
+
+ui:supportsResponsiveLayout a owl:DatatypeProperty ;
+    rdfs:label "Supports Responsive Layout"@en ;
+    rdfs:comment "Responsive support."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first ui:Component ;
+            rdf:rest ( ui:View ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:range xsd:boolean .
+
+ui:visibility a owl:DatatypeProperty ;
+    rdfs:label "Visibility"@en ;
+    rdfs:comment "Visibility condition."@en ;
+    rdfs:domain ui:Region ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:range xsd:string .
+
+ui:width a owl:DatatypeProperty ;
+    rdfs:label "Width"@en ;
+    rdfs:comment "Width."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first ui:Region ;
+            rdf:rest ( ui:Layout ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> ;
+    rdfs:range xsd:string .
+

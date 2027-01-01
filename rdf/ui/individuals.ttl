@@ -1,0 +1,1086 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix ui: <https://schema.example.org/se/ui#> .
+
+ui:ActivityFeed a owl:NamedIndividual,
+        ui:RealTimeComponent ;
+    rdfs:label "Activity Feed"@en ;
+    rdfs:comment "UI real-time component: Activity Feed."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:ActivityStream a owl:NamedIndividual,
+        ui:ViewFamily ;
+    rdfs:label "Activity Stream"@en ;
+    rdfs:comment "UI view family (Temporal): Activity Stream."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:ActivityTimeline a owl:NamedIndividual,
+        ui:DetailComponent ;
+    rdfs:label "Activity Timeline"@en ;
+    rdfs:comment "UI detail component: Activity Timeline."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:AlertDialog a owl:NamedIndividual,
+        ui:OverlayComponent ;
+    rdfs:label "Alert Dialog"@en ;
+    rdfs:comment "UI overlay component: Alert Dialog."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:AreaChart a owl:NamedIndividual,
+        ui:AnalyticalComponent ;
+    rdfs:label "Area Chart"@en ;
+    rdfs:comment "UI analytical component: Area Chart."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:AssociationPicker a owl:NamedIndividual,
+        ui:RelationshipComponent ;
+    rdfs:label "Association Picker"@en ;
+    rdfs:comment "UI relationship component: Association Picker."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:AuditHistory a owl:NamedIndividual,
+        ui:ViewFamily ;
+    rdfs:label "Audit History"@en ;
+    rdfs:comment "UI view family (Temporal): Audit History."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:AuditPanel a owl:NamedIndividual,
+        ui:DetailComponent ;
+    rdfs:label "Audit Panel"@en ;
+    rdfs:comment "UI detail component: Audit Panel."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:Autocomplete a owl:NamedIndividual,
+        ui:InputComponent ;
+    rdfs:label "Autocomplete"@en ;
+    rdfs:comment "UI input component: Autocomplete."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:Avatar a owl:NamedIndividual,
+        ui:PrimitiveComponent ;
+    rdfs:label "Avatar"@en ;
+    rdfs:comment "UI primitive component: Avatar."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:BackStackNavigation a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Back Stack Navigation"@en ;
+    rdfs:comment "UI navigation pattern: Back Stack Navigation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:Badge a owl:NamedIndividual,
+        ui:PrimitiveComponent ;
+    rdfs:label "Badge"@en ;
+    rdfs:comment "UI primitive component: Badge."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:BarChart a owl:NamedIndividual,
+        ui:AnalyticalComponent ;
+    rdfs:label "Bar Chart"@en ;
+    rdfs:comment "UI analytical component: Bar Chart."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:Board a owl:NamedIndividual,
+        ui:ViewFamily ;
+    rdfs:label "Board"@en ;
+    rdfs:comment "UI view family (Collection-oriented): Board."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:BoardPlusDetail a owl:NamedIndividual,
+        ui:ViewFamily ;
+    rdfs:label "Board Plus Detail"@en ;
+    rdfs:comment "UI view family (Hybrid): Board Plus Detail."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:Breadcrumb a owl:NamedIndividual,
+        ui:NavigationComponent ;
+    rdfs:label "Breadcrumb"@en ;
+    rdfs:comment "UI navigation component: Breadcrumb."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:BreadcrumbNavigation a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Breadcrumb Navigation"@en ;
+    rdfs:comment "UI navigation pattern: Breadcrumb Navigation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:BulkActionToolbar a owl:NamedIndividual,
+        ui:CollectionComponent ;
+    rdfs:label "Bulk Action Toolbar"@en ;
+    rdfs:comment "UI collection component: Bulk Action Toolbar."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:Button a owl:NamedIndividual,
+        ui:PrimitiveComponent ;
+    rdfs:label "Button"@en ;
+    rdfs:comment "UI primitive component: Button."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:Calendar a owl:NamedIndividual,
+        ui:ViewFamily ;
+    rdfs:label "Calendar"@en ;
+    rdfs:comment "UI view family (Temporal): Calendar."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:CardGrid a owl:NamedIndividual,
+        ui:CollectionComponent,
+        ui:ViewFamily ;
+    rdfs:label "Card Grid"@en ;
+    rdfs:comment "UI collection component: Card Grid."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:Chart a owl:NamedIndividual,
+        ui:ViewFamily ;
+    rdfs:label "Chart"@en ;
+    rdfs:comment "UI view family (Analytical): Chart."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:Checkbox a owl:NamedIndividual,
+        ui:InputComponent ;
+    rdfs:label "Checkbox"@en ;
+    rdfs:comment "UI input component: Checkbox."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:CodeEditor a owl:NamedIndividual,
+        ui:InputComponent ;
+    rdfs:label "Code Editor"@en ;
+    rdfs:comment "UI input component: Code Editor."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:CohortAnalysis a owl:NamedIndividual,
+        ui:ViewFamily ;
+    rdfs:label "Cohort Analysis"@en ;
+    rdfs:comment "UI view family (Analytical): Cohort Analysis."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:CollectionPlusTimeline a owl:NamedIndividual,
+        ui:ViewFamily ;
+    rdfs:label "Collection Plus Timeline"@en ;
+    rdfs:comment "UI view family (Hybrid): Collection Plus Timeline."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:ColorPicker a owl:NamedIndividual,
+        ui:InputComponent ;
+    rdfs:label "Color Picker"@en ;
+    rdfs:comment "UI input component: Color Picker."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:ColumnSelector a owl:NamedIndividual,
+        ui:CollectionComponent ;
+    rdfs:label "Column Selector"@en ;
+    rdfs:comment "UI collection component: Column Selector."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:Combobox a owl:NamedIndividual,
+        ui:InputComponent ;
+    rdfs:label "Combobox"@en ;
+    rdfs:comment "UI input component: Combobox."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:CommandCenter a owl:NamedIndividual,
+        ui:ViewFamily ;
+    rdfs:label "Command Center"@en ;
+    rdfs:comment "UI view family (Operational): Command Center."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:CommandOverlay a owl:NamedIndividual,
+        ui:OverlayComponent ;
+    rdfs:label "Command Overlay"@en ;
+    rdfs:comment "UI overlay component: Command Overlay."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:CommandPalette a owl:NamedIndividual,
+        ui:NavigationComponent ;
+    rdfs:label "Command Palette"@en ;
+    rdfs:comment "UI navigation component: Command Palette."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:CommandPaletteNavigation a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Command Palette Navigation"@en ;
+    rdfs:comment "UI navigation pattern: Command Palette Navigation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:Comparison a owl:NamedIndividual,
+        ui:ViewFamily ;
+    rdfs:label "Comparison"@en ;
+    rdfs:comment "UI view family (Analytical): Comparison."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:ComparisonCard a owl:NamedIndividual,
+        ui:AnalyticalComponent ;
+    rdfs:label "Comparison Card"@en ;
+    rdfs:comment "UI analytical component: Comparison Card."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:ConfirmationDialog a owl:NamedIndividual,
+        ui:OverlayComponent ;
+    rdfs:label "Confirmation Dialog"@en ;
+    rdfs:comment "UI overlay component: Confirmation Dialog."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:ConnectionStatus a owl:NamedIndividual,
+        ui:RealTimeComponent ;
+    rdfs:label "Connection Status"@en ;
+    rdfs:comment "UI real-time component: Connection Status."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:ContextMenu a owl:NamedIndividual,
+        ui:NavigationComponent ;
+    rdfs:label "Context Menu"@en ;
+    rdfs:comment "UI navigation component: Context Menu."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:ContextualNavigation a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Contextual Navigation"@en ;
+    rdfs:comment "UI navigation pattern: Contextual Navigation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:Create a owl:NamedIndividual,
+        ui:ViewFamily ;
+    rdfs:label "Create"@en ;
+    rdfs:comment "UI view family (Record-oriented): Create."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:Dashboard a owl:NamedIndividual,
+        ui:ViewFamily ;
+    rdfs:label "Dashboard"@en ;
+    rdfs:comment "UI view family (Analytical): Dashboard."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:DashboardWorkspace a owl:NamedIndividual,
+        ui:ViewFamily ;
+    rdfs:label "Dashboard Workspace"@en ;
+    rdfs:comment "UI view family (Hybrid): Dashboard Workspace."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:DataTable a owl:NamedIndividual,
+        ui:CollectionComponent ;
+    rdfs:label "Data Table"@en ;
+    rdfs:comment "UI collection component: Data Table."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:DatePicker a owl:NamedIndividual,
+        ui:InputComponent ;
+    rdfs:label "Date Picker"@en ;
+    rdfs:comment "UI input component: Date Picker."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:DateRangePicker a owl:NamedIndividual,
+        ui:InputComponent ;
+    rdfs:label "Date Range Picker"@en ;
+    rdfs:comment "UI input component: Date Range Picker."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:DeepLinking a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Deep Linking"@en ;
+    rdfs:comment "UI navigation pattern: Deep Linking."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:DependencyGraph a owl:NamedIndividual,
+        ui:RelationshipComponent ;
+    rdfs:label "Dependency Graph"@en ;
+    rdfs:comment "UI relationship component: Dependency Graph."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:DependencyMap a owl:NamedIndividual,
+        ui:ViewFamily ;
+    rdfs:label "Dependency Map"@en ;
+    rdfs:comment "UI view family (Relationship): Dependency Map."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:Detail a owl:NamedIndividual,
+        ui:ViewFamily ;
+    rdfs:label "Detail"@en ;
+    rdfs:comment "UI view family (Record-oriented): Detail."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:DetailSection a owl:NamedIndividual,
+        ui:DetailComponent ;
+    rdfs:label "Detail Section"@en ;
+    rdfs:comment "UI detail component: Detail Section."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:Dialog a owl:NamedIndividual,
+        ui:OverlayComponent ;
+    rdfs:label "Dialog"@en ;
+    rdfs:comment "UI overlay component: Dialog."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:Divider a owl:NamedIndividual,
+        ui:PrimitiveComponent ;
+    rdfs:label "Divider"@en ;
+    rdfs:comment "UI primitive component: Divider."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:DonutChart a owl:NamedIndividual,
+        ui:AnalyticalComponent ;
+    rdfs:label "Donut Chart"@en ;
+    rdfs:comment "UI analytical component: Donut Chart."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:Drawer a owl:NamedIndividual,
+        ui:OverlayComponent ;
+    rdfs:label "Drawer"@en ;
+    rdfs:comment "UI overlay component: Drawer."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:DropdownMenu a owl:NamedIndividual,
+        ui:NavigationComponent ;
+    rdfs:label "Dropdown Menu"@en ;
+    rdfs:comment "UI navigation component: Dropdown Menu."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:Edit a owl:NamedIndividual,
+        ui:ViewFamily ;
+    rdfs:label "Edit"@en ;
+    rdfs:comment "UI view family (Record-oriented): Edit."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:EntityAssociationExplorer a owl:NamedIndividual,
+        ui:ViewFamily ;
+    rdfs:label "Entity Association Explorer"@en ;
+    rdfs:comment "UI view family (Relationship): Entity Association Explorer."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:EntityGraph a owl:NamedIndividual,
+        ui:RelationshipComponent ;
+    rdfs:label "Entity Graph"@en ;
+    rdfs:comment "UI relationship component: Entity Graph."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:EventInspector a owl:NamedIndividual,
+        ui:RealTimeComponent ;
+    rdfs:label "Event Inspector"@en ;
+    rdfs:comment "UI real-time component: Event Inspector."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:EventStream a owl:NamedIndividual,
+        ui:RealTimeComponent ;
+    rdfs:label "Event Stream"@en ;
+    rdfs:comment "UI real-time component: Event Stream."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:ExecutionInspector a owl:NamedIndividual,
+        ui:ViewFamily ;
+    rdfs:label "Execution Inspector"@en ;
+    rdfs:comment "UI view family (Operational): Execution Inspector."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:ExecutionLog a owl:NamedIndividual,
+        ui:RealTimeComponent ;
+    rdfs:label "Execution Log"@en ;
+    rdfs:comment "UI real-time component: Execution Log."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:ExpandableSection a owl:NamedIndividual,
+        ui:DetailComponent ;
+    rdfs:label "Expandable Section"@en ;
+    rdfs:comment "UI detail component: Expandable Section."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:ExpressionEditor a owl:NamedIndividual,
+        ui:InputComponent ;
+    rdfs:label "Expression Editor"@en ;
+    rdfs:comment "UI input component: Expression Editor."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:FieldGroup a owl:NamedIndividual,
+        ui:DetailComponent ;
+    rdfs:label "Field Group"@en ;
+    rdfs:comment "UI detail component: Field Group."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:FileUpload a owl:NamedIndividual,
+        ui:InputComponent ;
+    rdfs:label "File Upload"@en ;
+    rdfs:comment "UI input component: File Upload."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:FilterBuilder a owl:NamedIndividual,
+        ui:CollectionComponent ;
+    rdfs:label "Filter Builder"@en ;
+    rdfs:comment "UI collection component: Filter Builder."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:FloorPlan a owl:NamedIndividual,
+        ui:ViewFamily ;
+    rdfs:label "Floor Plan"@en ;
+    rdfs:comment "UI view family (Spatial): Floor Plan."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:Forecast a owl:NamedIndividual,
+        ui:ViewFamily ;
+    rdfs:label "Forecast"@en ;
+    rdfs:comment "UI view family (Analytical): Forecast."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:Funnel a owl:NamedIndividual,
+        ui:ViewFamily ;
+    rdfs:label "Funnel"@en ;
+    rdfs:comment "UI view family (Analytical): Funnel."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:FunnelChart a owl:NamedIndividual,
+        ui:AnalyticalComponent ;
+    rdfs:label "Funnel Chart"@en ;
+    rdfs:comment "UI analytical component: Funnel Chart."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:Gallery a owl:NamedIndividual,
+        ui:CollectionComponent,
+        ui:ViewFamily ;
+    rdfs:label "Gallery"@en ;
+    rdfs:comment "UI collection component: Gallery."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:Gantt a owl:NamedIndividual,
+        ui:ViewFamily ;
+    rdfs:label "Gantt"@en ;
+    rdfs:comment "UI view family (Temporal): Gantt."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:Gauge a owl:NamedIndividual,
+        ui:AnalyticalComponent ;
+    rdfs:label "Gauge"@en ;
+    rdfs:comment "UI analytical component: Gauge."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:GeospatialCollection a owl:NamedIndividual,
+        ui:ViewFamily ;
+    rdfs:label "Geospatial Collection"@en ;
+    rdfs:comment "UI view family (Spatial): Geospatial Collection."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:Graph a owl:NamedIndividual,
+        ui:ViewFamily ;
+    rdfs:label "Graph"@en ;
+    rdfs:comment "UI view family (Relationship): Graph."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:GraphPlusDetail a owl:NamedIndividual,
+        ui:ViewFamily ;
+    rdfs:label "Graph Plus Detail"@en ;
+    rdfs:comment "UI view family (Hybrid): Graph Plus Detail."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:GroupedCollection a owl:NamedIndividual,
+        ui:CollectionComponent ;
+    rdfs:label "Grouped Collection"@en ;
+    rdfs:comment "UI collection component: Grouped Collection."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:GroupedList a owl:NamedIndividual,
+        ui:ViewFamily ;
+    rdfs:label "Grouped List"@en ;
+    rdfs:comment "UI view family (Collection-oriented): Grouped List."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:Heatmap a owl:NamedIndividual,
+        ui:AnalyticalComponent,
+        ui:ViewFamily ;
+    rdfs:label "Heatmap"@en ;
+    rdfs:comment "UI analytical component: Heatmap."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:Hierarchy a owl:NamedIndividual,
+        ui:ViewFamily ;
+    rdfs:label "Hierarchy"@en ;
+    rdfs:comment "UI view family (Relationship): Hierarchy."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:HierarchyViewer a owl:NamedIndividual,
+        ui:RelationshipComponent ;
+    rdfs:label "Hierarchy Viewer"@en ;
+    rdfs:comment "UI relationship component: Hierarchy Viewer."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:Icon a owl:NamedIndividual,
+        ui:PrimitiveComponent ;
+    rdfs:label "Icon"@en ;
+    rdfs:comment "UI primitive component: Icon."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:Inbox a owl:NamedIndividual,
+        ui:ViewFamily ;
+    rdfs:label "Inbox"@en ;
+    rdfs:comment "UI view family (Operational): Inbox."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:InfiniteScroll a owl:NamedIndividual,
+        ui:CollectionComponent ;
+    rdfs:label "Infinite Scroll"@en ;
+    rdfs:comment "UI collection component: Infinite Scroll."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:InlineEditor a owl:NamedIndividual,
+        ui:DetailComponent ;
+    rdfs:label "Inline Editor"@en ;
+    rdfs:comment "UI detail component: Inline Editor."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:KPIOverview a owl:NamedIndividual,
+        ui:ViewFamily ;
+    rdfs:label "KPIOverview"@en ;
+    rdfs:comment "UI view family (Analytical): KPIOverview."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:KanbanBoard a owl:NamedIndividual,
+        ui:CollectionComponent ;
+    rdfs:label "Kanban Board"@en ;
+    rdfs:comment "UI collection component: Kanban Board."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:Label a owl:NamedIndividual,
+        ui:PrimitiveComponent ;
+    rdfs:label "Label"@en ;
+    rdfs:comment "UI primitive component: Label."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:LineChart a owl:NamedIndividual,
+        ui:AnalyticalComponent ;
+    rdfs:label "Line Chart"@en ;
+    rdfs:comment "UI analytical component: Line Chart."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:Link a owl:NamedIndividual,
+        ui:PrimitiveComponent ;
+    rdfs:label "Link"@en ;
+    rdfs:comment "UI primitive component: Link."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:LinkNavigator a owl:NamedIndividual,
+        ui:RelationshipComponent ;
+    rdfs:label "Link Navigator"@en ;
+    rdfs:comment "UI relationship component: Link Navigator."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:List a owl:NamedIndividual,
+        ui:CollectionComponent,
+        ui:ViewFamily ;
+    rdfs:label "List"@en ;
+    rdfs:comment "UI collection component: List."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:LiveCollaborationCursor a owl:NamedIndividual,
+        ui:RealTimeComponent ;
+    rdfs:label "Live Collaboration Cursor"@en ;
+    rdfs:comment "UI real-time component: Live Collaboration Cursor."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:LiveStatusIndicator a owl:NamedIndividual,
+        ui:RealTimeComponent ;
+    rdfs:label "Live Status Indicator"@en ;
+    rdfs:comment "UI real-time component: Live Status Indicator."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:Map a owl:NamedIndividual,
+        ui:ViewFamily ;
+    rdfs:label "Map"@en ;
+    rdfs:comment "UI view family (Spatial): Map."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:MasterDetail a owl:NamedIndividual,
+        ui:ViewFamily ;
+    rdfs:label "Master Detail"@en ;
+    rdfs:comment "UI view family (Hybrid): Master Detail."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:MasterDetailNavigation a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Master Detail Navigation"@en ;
+    rdfs:comment "UI navigation pattern: Master Detail Navigation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:MetricCard a owl:NamedIndividual,
+        ui:AnalyticalComponent ;
+    rdfs:label "Metric Card"@en ;
+    rdfs:comment "UI analytical component: Metric Card."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:Modal a owl:NamedIndividual,
+        ui:OverlayComponent ;
+    rdfs:label "Modal"@en ;
+    rdfs:comment "UI overlay component: Modal."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:ModalNavigation a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Modal Navigation"@en ;
+    rdfs:comment "UI navigation pattern: Modal Navigation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:MonitoringConsole a owl:NamedIndividual,
+        ui:ViewFamily ;
+    rdfs:label "Monitoring Console"@en ;
+    rdfs:comment "UI view family (Operational): Monitoring Console."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:MultiPanelWorkbench a owl:NamedIndividual,
+        ui:ViewFamily ;
+    rdfs:label "Multi Panel Workbench"@en ;
+    rdfs:comment "UI view family (Hybrid): Multi Panel Workbench."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:MultiSelect a owl:NamedIndividual,
+        ui:InputComponent ;
+    rdfs:label "Multi Select"@en ;
+    rdfs:comment "UI input component: Multi Select."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:NavigationTree a owl:NamedIndividual,
+        ui:NavigationComponent ;
+    rdfs:label "Navigation Tree"@en ;
+    rdfs:comment "UI navigation component: Navigation Tree."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:NestedCollection a owl:NamedIndividual,
+        ui:ViewFamily ;
+    rdfs:label "Nested Collection"@en ;
+    rdfs:comment "UI view family (Collection-oriented): Nested Collection."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:NestedRoutes a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Nested Routes"@en ;
+    rdfs:comment "UI navigation pattern: Nested Routes."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:Network a owl:NamedIndividual,
+        ui:ViewFamily ;
+    rdfs:label "Network"@en ;
+    rdfs:comment "UI view family (Relationship): Network."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:NetworkExplorer a owl:NamedIndividual,
+        ui:RelationshipComponent ;
+    rdfs:label "Network Explorer"@en ;
+    rdfs:comment "UI relationship component: Network Explorer."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:NotificationBadge a owl:NamedIndividual,
+        ui:RealTimeComponent ;
+    rdfs:label "Notification Badge"@en ;
+    rdfs:comment "UI real-time component: Notification Badge."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:NotificationCenter a owl:NamedIndividual,
+        ui:OverlayComponent ;
+    rdfs:label "Notification Center"@en ;
+    rdfs:comment "UI overlay component: Notification Center."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:NumberInput a owl:NamedIndividual,
+        ui:InputComponent ;
+    rdfs:label "Number Input"@en ;
+    rdfs:comment "UI input component: Number Input."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:OrgChart a owl:NamedIndividual,
+        ui:RelationshipComponent,
+        ui:ViewFamily ;
+    rdfs:label "Org Chart"@en ;
+    rdfs:comment "UI relationship component: Org Chart."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:Pagination a owl:NamedIndividual,
+        ui:CollectionComponent ;
+    rdfs:label "Pagination"@en ;
+    rdfs:comment "UI collection component: Pagination."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:PaginationNavigation a owl:NamedIndividual,
+        ui:NavigationComponent ;
+    rdfs:label "Pagination Navigation"@en ;
+    rdfs:comment "UI navigation component: Pagination Navigation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:PieChart a owl:NamedIndividual,
+        ui:AnalyticalComponent ;
+    rdfs:label "Pie Chart"@en ;
+    rdfs:comment "UI analytical component: Pie Chart."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:PivotTable a owl:NamedIndividual,
+        ui:AnalyticalComponent,
+        ui:ViewFamily ;
+    rdfs:label "Pivot Table"@en ;
+    rdfs:comment "UI analytical component: Pivot Table."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:Popover a owl:NamedIndividual,
+        ui:OverlayComponent ;
+    rdfs:label "Popover"@en ;
+    rdfs:comment "UI overlay component: Popover."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:PresenceIndicator a owl:NamedIndividual,
+        ui:RealTimeComponent ;
+    rdfs:label "Presence Indicator"@en ;
+    rdfs:comment "UI real-time component: Presence Indicator."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:Profile a owl:NamedIndividual,
+        ui:ViewFamily ;
+    rdfs:label "Profile"@en ;
+    rdfs:comment "UI view family (Record-oriented): Profile."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:ProgressIndicator a owl:NamedIndividual,
+        ui:PrimitiveComponent ;
+    rdfs:label "Progress Indicator"@en ;
+    rdfs:comment "UI primitive component: Progress Indicator."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:ProgressStream a owl:NamedIndividual,
+        ui:RealTimeComponent ;
+    rdfs:label "Progress Stream"@en ;
+    rdfs:comment "UI real-time component: Progress Stream."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:PropertyGrid a owl:NamedIndividual,
+        ui:DetailComponent ;
+    rdfs:label "Property Grid"@en ;
+    rdfs:comment "UI detail component: Property Grid."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:Queue a owl:NamedIndividual,
+        ui:ViewFamily ;
+    rdfs:label "Queue"@en ;
+    rdfs:comment "UI view family (Operational): Queue."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:RadioGroup a owl:NamedIndividual,
+        ui:InputComponent ;
+    rdfs:label "Radio Group"@en ;
+    rdfs:comment "UI input component: Radio Group."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:ReadOnlySummary a owl:NamedIndividual,
+        ui:ViewFamily ;
+    rdfs:label "Read Only Summary"@en ;
+    rdfs:comment "UI view family (Record-oriented): Read Only Summary."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:RecordHeader a owl:NamedIndividual,
+        ui:DetailComponent ;
+    rdfs:label "Record Header"@en ;
+    rdfs:comment "UI detail component: Record Header."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:RelatedRecordCollection a owl:NamedIndividual,
+        ui:DetailComponent ;
+    rdfs:label "Related Record Collection"@en ;
+    rdfs:comment "UI detail component: Related Record Collection."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:RelationshipDetail a owl:NamedIndividual,
+        ui:ViewFamily ;
+    rdfs:label "Relationship Detail"@en ;
+    rdfs:comment "UI view family (Record-oriented): Relationship Detail."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:RelationshipEditor a owl:NamedIndividual,
+        ui:RelationshipComponent ;
+    rdfs:label "Relationship Editor"@en ;
+    rdfs:comment "UI relationship component: Relationship Editor."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:RelationshipMatrix a owl:NamedIndividual,
+        ui:ViewFamily ;
+    rdfs:label "Relationship Matrix"@en ;
+    rdfs:comment "UI view family (Relationship): Relationship Matrix."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:RelationshipPanel a owl:NamedIndividual,
+        ui:DetailComponent ;
+    rdfs:label "Relationship Panel"@en ;
+    rdfs:comment "UI detail component: Relationship Panel."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:RichTextEditor a owl:NamedIndividual,
+        ui:InputComponent ;
+    rdfs:label "Rich Text Editor"@en ;
+    rdfs:comment "UI input component: Rich Text Editor."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:RouteOutlet a owl:NamedIndividual,
+        ui:NavigationComponent ;
+    rdfs:label "Route Outlet"@en ;
+    rdfs:comment "UI navigation component: Route Outlet."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:RouteView a owl:NamedIndividual,
+        ui:ViewFamily ;
+    rdfs:label "Route View"@en ;
+    rdfs:comment "UI view family (Spatial): Route View."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:Sankey a owl:NamedIndividual,
+        ui:AnalyticalComponent ;
+    rdfs:label "Sankey"@en ;
+    rdfs:comment "UI analytical component: Sankey."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:SavedCollection a owl:NamedIndividual,
+        ui:ViewFamily ;
+    rdfs:label "Saved Collection"@en ;
+    rdfs:comment "UI view family (Collection-oriented): Saved Collection."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:SavedViewSelector a owl:NamedIndividual,
+        ui:CollectionComponent ;
+    rdfs:label "Saved View Selector"@en ;
+    rdfs:comment "UI collection component: Saved View Selector."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:ScatterPlot a owl:NamedIndividual,
+        ui:AnalyticalComponent ;
+    rdfs:label "Scatter Plot"@en ;
+    rdfs:comment "UI analytical component: Scatter Plot."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:Schedule a owl:NamedIndividual,
+        ui:ViewFamily ;
+    rdfs:label "Schedule"@en ;
+    rdfs:comment "UI view family (Temporal): Schedule."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:SearchInput a owl:NamedIndividual,
+        ui:InputComponent ;
+    rdfs:label "Search Input"@en ;
+    rdfs:comment "UI input component: Search Input."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:SearchResults a owl:NamedIndividual,
+        ui:ViewFamily ;
+    rdfs:label "Search Results"@en ;
+    rdfs:comment "UI view family (Collection-oriented): Search Results."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:Select a owl:NamedIndividual,
+        ui:InputComponent ;
+    rdfs:label "Select"@en ;
+    rdfs:comment "UI input component: Select."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:SelectionManager a owl:NamedIndividual,
+        ui:CollectionComponent ;
+    rdfs:label "Selection Manager"@en ;
+    rdfs:comment "UI collection component: Selection Manager."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:Separator a owl:NamedIndividual,
+        ui:PrimitiveComponent ;
+    rdfs:label "Separator"@en ;
+    rdfs:comment "UI primitive component: Separator."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:Sheet a owl:NamedIndividual,
+        ui:OverlayComponent ;
+    rdfs:label "Sheet"@en ;
+    rdfs:comment "UI overlay component: Sheet."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:Sidebar a owl:NamedIndividual,
+        ui:NavigationComponent ;
+    rdfs:label "Sidebar"@en ;
+    rdfs:comment "UI navigation component: Sidebar."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:SidebarNavigation a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Sidebar Navigation"@en ;
+    rdfs:comment "UI navigation pattern: Sidebar Navigation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:Skeleton a owl:NamedIndividual,
+        ui:PrimitiveComponent ;
+    rdfs:label "Skeleton"@en ;
+    rdfs:comment "UI primitive component: Skeleton."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:Slider a owl:NamedIndividual,
+        ui:InputComponent ;
+    rdfs:label "Slider"@en ;
+    rdfs:comment "UI input component: Slider."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:SortBuilder a owl:NamedIndividual,
+        ui:CollectionComponent ;
+    rdfs:label "Sort Builder"@en ;
+    rdfs:comment "UI collection component: Sort Builder."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:Spacer a owl:NamedIndividual,
+        ui:PrimitiveComponent ;
+    rdfs:label "Spacer"@en ;
+    rdfs:comment "UI primitive component: Spacer."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:Spinner a owl:NamedIndividual,
+        ui:PrimitiveComponent ;
+    rdfs:label "Spinner"@en ;
+    rdfs:comment "UI primitive component: Spinner."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:SplitPaneNavigation a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Split Pane Navigation"@en ;
+    rdfs:comment "UI navigation pattern: Split Pane Navigation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:SplitView a owl:NamedIndividual,
+        ui:ViewFamily ;
+    rdfs:label "Split View"@en ;
+    rdfs:comment "UI view family (Hybrid): Split View."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:Stepper a owl:NamedIndividual,
+        ui:NavigationComponent ;
+    rdfs:label "Stepper"@en ;
+    rdfs:comment "UI navigation component: Stepper."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:SummaryCard a owl:NamedIndividual,
+        ui:DetailComponent ;
+    rdfs:label "Summary Card"@en ;
+    rdfs:comment "UI detail component: Summary Card."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:TabBar a owl:NamedIndividual,
+        ui:NavigationComponent ;
+    rdfs:label "Tab Bar"@en ;
+    rdfs:comment "UI navigation component: Tab Bar."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:TabNavigation a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Tab Navigation"@en ;
+    rdfs:comment "UI navigation pattern: Tab Navigation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:TabbedDetail a owl:NamedIndividual,
+        ui:DetailComponent ;
+    rdfs:label "Tabbed Detail"@en ;
+    rdfs:comment "UI detail component: Tabbed Detail."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:Table a owl:NamedIndividual,
+        ui:ViewFamily ;
+    rdfs:label "Table"@en ;
+    rdfs:comment "UI view family (Collection-oriented): Table."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:Tabs a owl:NamedIndividual,
+        ui:NavigationComponent ;
+    rdfs:label "Tabs"@en ;
+    rdfs:comment "UI navigation component: Tabs."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:TaskWorkspace a owl:NamedIndividual,
+        ui:ViewFamily ;
+    rdfs:label "Task Workspace"@en ;
+    rdfs:comment "UI view family (Operational): Task Workspace."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:Text a owl:NamedIndividual,
+        ui:PrimitiveComponent ;
+    rdfs:label "Text"@en ;
+    rdfs:comment "UI primitive component: Text."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:TextInput a owl:NamedIndividual,
+        ui:InputComponent ;
+    rdfs:label "Text Input"@en ;
+    rdfs:comment "UI input component: Text Input."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:Textarea a owl:NamedIndividual,
+        ui:InputComponent ;
+    rdfs:label "Textarea"@en ;
+    rdfs:comment "UI input component: Textarea."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:TimePicker a owl:NamedIndividual,
+        ui:InputComponent ;
+    rdfs:label "Time Picker"@en ;
+    rdfs:comment "UI input component: Time Picker."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:Timeline a owl:NamedIndividual,
+        ui:ViewFamily ;
+    rdfs:label "Timeline"@en ;
+    rdfs:comment "UI view family (Temporal): Timeline."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:Toast a owl:NamedIndividual,
+        ui:OverlayComponent ;
+    rdfs:label "Toast"@en ;
+    rdfs:comment "UI overlay component: Toast."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:Toggle a owl:NamedIndividual,
+        ui:InputComponent ;
+    rdfs:label "Toggle"@en ;
+    rdfs:comment "UI input component: Toggle."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:TokenInput a owl:NamedIndividual,
+        ui:InputComponent ;
+    rdfs:label "Token Input"@en ;
+    rdfs:comment "UI input component: Token Input."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:Tooltip a owl:NamedIndividual,
+        ui:PrimitiveComponent ;
+    rdfs:label "Tooltip"@en ;
+    rdfs:comment "UI primitive component: Tooltip."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:TopNavigation a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Top Navigation"@en ;
+    rdfs:comment "UI navigation pattern: Top Navigation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:Tree a owl:NamedIndividual,
+        ui:CollectionComponent,
+        ui:ViewFamily ;
+    rdfs:label "Tree"@en ;
+    rdfs:comment "UI collection component: Tree."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:TreeTable a owl:NamedIndividual,
+        ui:CollectionComponent ;
+    rdfs:label "Tree Table"@en ;
+    rdfs:comment "UI collection component: Tree Table."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:TrendIndicator a owl:NamedIndividual,
+        ui:AnalyticalComponent ;
+    rdfs:label "Trend Indicator"@en ;
+    rdfs:comment "UI analytical component: Trend Indicator."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:VirtualizedTable a owl:NamedIndividual,
+        ui:CollectionComponent ;
+    rdfs:label "Virtualized Table"@en ;
+    rdfs:comment "UI collection component: Virtualized Table."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:Workbench a owl:NamedIndividual,
+        ui:ViewFamily ;
+    rdfs:label "Workbench"@en ;
+    rdfs:comment "UI view family (Operational): Workbench."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+
+ui:WorkflowEditor a owl:NamedIndividual,
+        ui:ViewFamily ;
+    rdfs:label "Workflow Editor"@en ;
+    rdfs:comment "UI view family (Operational): Workflow Editor."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/ui> .
+

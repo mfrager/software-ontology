@@ -1,0 +1,35 @@
+@prefix quality: <https://schema.example.org/se/quality#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/quality#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:assessmentResultPropertyShape a sh:NodeShape ;
+    rdfs:label "Assessment Result property shape"@en ;
+    rdfs:comment "Checks values of quality:assessmentResult. Pass, fail, or partial."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path quality:assessmentResult ] ;
+    sh:targetSubjectsOf quality:assessmentResult .
+
+shape:measuredValuePropertyShape a sh:NodeShape ;
+    rdfs:label "Measured Value property shape"@en ;
+    rdfs:comment "Checks values of quality:measuredValue. Measured value."@en ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:path quality:measuredValue ] ;
+    sh:targetSubjectsOf quality:measuredValue .
+
+shape:qualityScorePropertyShape a sh:NodeShape ;
+    rdfs:label "Quality Score property shape"@en ;
+    rdfs:comment "Checks values of quality:qualityScore. Overall score; subproperty of `core:qualityScore`."@en ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:path quality:qualityScore ] ;
+    sh:targetSubjectsOf quality:qualityScore .
+
+shape:thresholdValuePropertyShape a sh:NodeShape ;
+    rdfs:label "Threshold Value property shape"@en ;
+    rdfs:comment "Checks values of quality:thresholdValue. Threshold value."@en ;
+    sh:property [ sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:string ] ) ;
+            sh:path quality:thresholdValue ] ;
+    sh:targetSubjectsOf quality:thresholdValue .
+

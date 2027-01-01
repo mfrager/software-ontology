@@ -1,0 +1,76 @@
+@prefix observe: <https://schema.example.org/se/observe#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+observe:Alert a owl:Class ;
+    rdfs:label "Alert"@en ;
+    rdfs:comment "Triggered alert."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/observe> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+observe:ErrorBudget a owl:Class ;
+    rdfs:label "Error Budget"@en ;
+    rdfs:comment "Allowed error budget."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/observe> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+observe:LogEvent a owl:Class ;
+    rdfs:label "Log Event"@en ;
+    rdfs:comment "Log record."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/observe> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+observe:MetricSeries a owl:Class ;
+    rdfs:label "Metric Series"@en ;
+    rdfs:comment "Time series of a metric."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/observe> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+observe:ObservabilityContract a owl:Class ;
+    rdfs:label "Observability Contract"@en ;
+    rdfs:comment "Logs, metrics, traces, and attribute contract."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/observe> ;
+    rdfs:subClassOf <https://schema.example.org/se/contract#Contract> .
+
+observe:ObservabilityRule a owl:Class ;
+    rdfs:label "Observability Rule"@en ;
+    rdfs:comment "Telemetry or alerting rule."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/observe> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Constraint> .
+
+observe:OperationalDashboard a owl:Class ;
+    rdfs:label "Operational Dashboard"@en ;
+    rdfs:comment "Dashboard for operations."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/observe> ;
+    rdfs:subClassOf <https://schema.example.org/se/bi#Dashboard> .
+
+observe:SLI a owl:Class ;
+    rdfs:label "SLI"@en ;
+    rdfs:comment "Service-level indicator."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/observe> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+observe:SLO a owl:Class ;
+    rdfs:label "SLO"@en ;
+    rdfs:comment "Service-level objective."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/observe> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+observe:Span a owl:Class ;
+    rdfs:label "Span"@en ;
+    rdfs:comment "Span in a trace."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/observe> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+observe:TelemetryAttribute a owl:Class ;
+    rdfs:label "Telemetry Attribute"@en ;
+    rdfs:comment "Semantic-convention attribute."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/observe> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+observe:Trace a owl:Class ;
+    rdfs:label "Trace"@en ;
+    rdfs:comment "Distributed trace."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/observe> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+

@@ -1,0 +1,326 @@
+@prefix agent: <https://schema.example.org/se/agent#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+agent:callsTool a owl:ObjectProperty ;
+    rdfs:label "Calls Tool"@en ;
+    rdfs:comment "Called tool."@en ;
+    rdfs:domain agent:ToolCallLog ;
+    rdfs:isDefinedBy <https://schema.example.org/se/agent> ;
+    rdfs:range agent:RoleTool .
+
+agent:capabilities a owl:ObjectProperty ;
+    rdfs:label "Capabilities"@en ;
+    rdfs:comment "Capabilities."@en ;
+    rdfs:domain agent:Role ;
+    rdfs:isDefinedBy <https://schema.example.org/se/agent> ;
+    rdfs:range agent:RoleCapability .
+
+agent:collaboratesWith a owl:ObjectProperty ;
+    rdfs:label "Collaborates With"@en ;
+    rdfs:comment "Collaboration."@en ;
+    rdfs:domain agent:Role ;
+    rdfs:isDefinedBy <https://schema.example.org/se/agent> ;
+    rdfs:range agent:Role .
+
+agent:consumesArtifact a owl:ObjectProperty ;
+    rdfs:label "Consumes Artifact"@en ;
+    rdfs:comment "Input artifact."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first agent:Role ;
+            rdf:rest ( agent:RoleInstance ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/agent> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/core#Artifact> ;
+            rdf:rest ( <https://schema.example.org/se/core#Specification> ) ] .
+
+agent:costProfile a owl:ObjectProperty ;
+    rdfs:label "Cost Profile"@en ;
+    rdfs:comment "Cost characteristics."@en ;
+    rdfs:domain agent:Role ;
+    rdfs:isDefinedBy <https://schema.example.org/se/agent> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/quality#QualityProfile> ;
+            rdf:rest ( <https://schema.example.org/se/core#KnowledgeObject> ) ] .
+
+agent:delegatesTo a owl:ObjectProperty ;
+    rdfs:label "Delegates To"@en ;
+    rdfs:comment "Delegation."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first agent:Role ;
+            rdf:rest ( agent:Agent ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/agent> ;
+    rdfs:range agent:Role .
+
+agent:evaluates a owl:ObjectProperty ;
+    rdfs:label "Evaluates"@en ;
+    rdfs:comment "Evaluation target."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first agent:Role ;
+            rdf:rest ( agent:RoleEvaluation ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/agent> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first agent:Role ;
+            rdf:rest ( <https://schema.example.org/se/core#KnowledgeObject> ) ] .
+
+agent:hasBenchmark a owl:ObjectProperty ;
+    rdfs:label "Has Benchmark"@en ;
+    rdfs:comment "Benchmark."@en ;
+    rdfs:domain agent:Role ;
+    rdfs:isDefinedBy <https://schema.example.org/se/agent> ;
+    rdfs:range agent:RoleBenchmark .
+
+agent:hasCapability a owl:ObjectProperty ;
+    rdfs:label "Has Capability"@en ;
+    rdfs:comment "Role capability."@en ;
+    rdfs:domain agent:Role ;
+    rdfs:isDefinedBy <https://schema.example.org/se/agent> ;
+    rdfs:range agent:RoleCapability .
+
+agent:hasContract a owl:ObjectProperty ;
+    rdfs:label "Has Contract"@en ;
+    rdfs:comment "Input/output contract."@en ;
+    rdfs:domain agent:Role ;
+    rdfs:isDefinedBy <https://schema.example.org/se/agent> ;
+    rdfs:range agent:RoleContract .
+
+agent:hasCriterion a owl:ObjectProperty ;
+    rdfs:label "Has Criterion"@en ;
+    rdfs:comment "Rubric criterion."@en ;
+    rdfs:domain agent:EvaluationRubric ;
+    rdfs:isDefinedBy <https://schema.example.org/se/agent> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/core#Constraint> ;
+            rdf:rest ( <https://schema.example.org/se/core#KnowledgeObject> ) ] .
+
+agent:hasEvaluation a owl:ObjectProperty ;
+    rdfs:label "Has Evaluation"@en ;
+    rdfs:comment "Evaluation."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first agent:Role ;
+            rdf:rest ( agent:RoleVersion ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/agent> ;
+    rdfs:range agent:RoleEvaluation .
+
+agent:hasFailureCategory a owl:ObjectProperty ;
+    rdfs:label "Has Failure Category"@en ;
+    rdfs:comment "Failure category."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first agent:RoleEvaluation ;
+            rdf:rest ( agent:RoleInstance agent:FailureTaxonomy ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/agent> ;
+    rdfs:range agent:FailureCategory .
+
+agent:hasFailureTaxonomy a owl:ObjectProperty ;
+    rdfs:label "Has Failure Taxonomy"@en ;
+    rdfs:comment "Failure taxonomy."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first agent:RoleEvaluation ;
+            rdf:rest ( <https://schema.example.org/se/quality#QualityAssessment> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/agent> ;
+    rdfs:range agent:FailureTaxonomy .
+
+agent:hasGuardrailOutcome a owl:ObjectProperty ;
+    rdfs:label "Has Guardrail Outcome"@en ;
+    rdfs:comment "Guardrail result."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first agent:RoleInstance ;
+            rdf:rest ( agent:ToolCallLog <https://schema.example.org/se/ai#InferenceRun> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/agent> ;
+    rdfs:range agent:GuardrailOutcome .
+
+agent:hasPrompt a owl:ObjectProperty ;
+    rdfs:label "Has Prompt"@en ;
+    rdfs:comment "Prompt definition."@en ;
+    rdfs:domain agent:Role ;
+    rdfs:isDefinedBy <https://schema.example.org/se/agent> ;
+    rdfs:range agent:RolePrompt .
+
+agent:hasRoleRelationship a owl:ObjectProperty ;
+    rdfs:label "Has Role Relationship"@en ;
+    rdfs:comment "Role relation."@en ;
+    rdfs:domain agent:Role ;
+    rdfs:isDefinedBy <https://schema.example.org/se/agent> ;
+    rdfs:range agent:RoleRelationship .
+
+agent:hasRubric a owl:ObjectProperty ;
+    rdfs:label "Has Rubric"@en ;
+    rdfs:comment "Evaluation rubric."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first agent:RoleEvaluation ;
+            rdf:rest ( agent:RoleBenchmark ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/agent> ;
+    rdfs:range agent:EvaluationRubric .
+
+agent:hasVersion a owl:ObjectProperty ;
+    rdfs:label "Has Version"@en ;
+    rdfs:comment "Role version."@en ;
+    rdfs:domain agent:Role ;
+    rdfs:isDefinedBy <https://schema.example.org/se/agent> ;
+    rdfs:range agent:RoleVersion .
+
+agent:hasWorkflow a owl:ObjectProperty ;
+    rdfs:label "Has Workflow"@en ;
+    rdfs:comment "Internal DAG."@en ;
+    rdfs:domain agent:Role ;
+    rdfs:isDefinedBy <https://schema.example.org/se/agent> ;
+    rdfs:range agent:RoleWorkflow .
+
+agent:inheritsCapabilityFrom a owl:ObjectProperty ;
+    rdfs:label "Inherits Capability From"@en ;
+    rdfs:comment "Inheritance."@en ;
+    rdfs:domain agent:Role ;
+    rdfs:isDefinedBy <https://schema.example.org/se/agent> ;
+    rdfs:range agent:Role .
+
+agent:inputContract a owl:ObjectProperty ;
+    rdfs:label "Input Contract"@en ;
+    rdfs:comment "Input contract."@en ;
+    rdfs:domain agent:Role ;
+    rdfs:isDefinedBy <https://schema.example.org/se/agent> ;
+    rdfs:range agent:RoleContract .
+
+agent:instantiatedAs a owl:ObjectProperty ;
+    rdfs:label "Instantiated As"@en ;
+    rdfs:comment "Runtime invocation."@en ;
+    rdfs:domain agent:Role ;
+    rdfs:isDefinedBy <https://schema.example.org/se/agent> ;
+    rdfs:range agent:RoleInstance .
+
+agent:latencyProfile a owl:ObjectProperty ;
+    rdfs:label "Latency Profile"@en ;
+    rdfs:comment "Latency characteristics."@en ;
+    rdfs:domain agent:Role ;
+    rdfs:isDefinedBy <https://schema.example.org/se/agent> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/quality#QualityProfile> ;
+            rdf:rest ( <https://schema.example.org/se/core#KnowledgeObject> ) ] .
+
+agent:outputContract a owl:ObjectProperty ;
+    rdfs:label "Output Contract"@en ;
+    rdfs:comment "Output contract."@en ;
+    rdfs:domain agent:Role ;
+    rdfs:isDefinedBy <https://schema.example.org/se/agent> ;
+    rdfs:range agent:RoleContract .
+
+agent:performanceMetric a owl:ObjectProperty ;
+    rdfs:label "Performance Metric"@en ;
+    rdfs:comment "Metric used."@en ;
+    rdfs:domain agent:PromptPerformanceRecord ;
+    rdfs:isDefinedBy <https://schema.example.org/se/agent> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/evolution#FitnessMetric> ;
+            rdf:rest ( <https://schema.example.org/se/quality#QualityMetric> ) ] .
+
+agent:producesArtifact a owl:ObjectProperty ;
+    rdfs:label "Produces Artifact"@en ;
+    rdfs:comment "Output artifact."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first agent:Role ;
+            rdf:rest ( agent:RoleInstance ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/agent> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/core#Artifact> ;
+            rdf:rest ( <https://schema.example.org/se/core#Specification> ) ] .
+
+agent:promptPerformanceFor a owl:ObjectProperty ;
+    rdfs:label "Prompt Performance For"@en ;
+    rdfs:comment "Measured prompt."@en ;
+    rdfs:domain agent:PromptPerformanceRecord ;
+    rdfs:isDefinedBy <https://schema.example.org/se/agent> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first agent:RolePrompt ;
+            rdf:rest ( agent:RoleVersion ) ] .
+
+agent:promptVersion a owl:ObjectProperty ;
+    rdfs:label "Prompt Version"@en ;
+    rdfs:comment "Prompt version."@en ;
+    rdfs:domain agent:RoleVersion ;
+    rdfs:isDefinedBy <https://schema.example.org/se/agent> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/core#Version> ;
+            rdf:rest ( agent:RolePrompt ) ] .
+
+agent:proposesRole a owl:ObjectProperty ;
+    rdfs:label "Proposes Role"@en ;
+    rdfs:comment "Proposed role."@en ;
+    rdfs:domain agent:RoleProposal ;
+    rdfs:isDefinedBy <https://schema.example.org/se/agent> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first agent:Role ;
+            rdf:rest ( agent:RoleVersion ) ] .
+
+agent:reliabilityProfile a owl:ObjectProperty ;
+    rdfs:label "Reliability Profile"@en ;
+    rdfs:comment "Reliability characteristics."@en ;
+    rdfs:domain agent:Role ;
+    rdfs:isDefinedBy <https://schema.example.org/se/agent> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/quality#QualityProfile> ;
+            rdf:rest ( <https://schema.example.org/se/core#KnowledgeObject> ) ] .
+
+agent:requiresContext a owl:ObjectProperty ;
+    rdfs:label "Requires Context"@en ;
+    rdfs:comment "Context needs."@en ;
+    rdfs:domain agent:Role ;
+    rdfs:isDefinedBy <https://schema.example.org/se/agent> ;
+    rdfs:range <https://schema.example.org/se/context#ContextRequirement> .
+
+agent:roleState a owl:ObjectProperty ;
+    rdfs:label "Role State"@en ;
+    rdfs:comment "Role lifecycle state."@en ;
+    rdfs:domain agent:Role ;
+    rdfs:isDefinedBy <https://schema.example.org/se/agent> ;
+    rdfs:range <https://schema.example.org/se/governance#LifecycleState> .
+
+agent:specializesIn a owl:ObjectProperty ;
+    rdfs:label "Specializes In"@en ;
+    rdfs:comment "Domain focus."@en ;
+    rdfs:domain agent:Role ;
+    rdfs:isDefinedBy <https://schema.example.org/se/agent> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/core#Capability> ;
+            rdf:rest ( <https://schema.example.org/se/core#EngineeringDomain> ) ] .
+
+agent:supervises a owl:ObjectProperty ;
+    rdfs:label "Supervises"@en ;
+    rdfs:comment "Supervision."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first agent:Role ;
+            rdf:rest ( agent:Agent ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/agent> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first agent:Role ;
+            rdf:rest ( agent:RoleInstance ) ] .
+
+agent:toolCallIn a owl:ObjectProperty ;
+    rdfs:label "Tool Call In"@en ;
+    rdfs:comment "Execution context."@en ;
+    rdfs:domain agent:ToolCallLog ;
+    rdfs:isDefinedBy <https://schema.example.org/se/agent> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first agent:RoleInstance ;
+            rdf:rest ( <https://schema.example.org/se/context#ContextPackage> ) ] .
+
+agent:toolSet a owl:ObjectProperty ;
+    rdfs:label "Tool Set"@en ;
+    rdfs:comment "Tool set."@en ;
+    rdfs:domain agent:RoleVersion ;
+    rdfs:isDefinedBy <https://schema.example.org/se/agent> ;
+    rdfs:range agent:RoleTool .
+
+agent:usesAgent a owl:ObjectProperty ;
+    rdfs:label "Uses Agent"@en ;
+    rdfs:comment "Executing agent."@en ;
+    rdfs:domain agent:RoleInstance ;
+    rdfs:isDefinedBy <https://schema.example.org/se/agent> ;
+    rdfs:range agent:Agent .
+
+agent:usesTool a owl:ObjectProperty ;
+    rdfs:label "Uses Tool"@en ;
+    rdfs:comment "Tool use."@en ;
+    rdfs:domain agent:Role ;
+    rdfs:isDefinedBy <https://schema.example.org/se/agent> ;
+    rdfs:range agent:RoleTool .
+

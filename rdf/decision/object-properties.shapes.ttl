@@ -1,0 +1,83 @@
+@prefix decision: <https://schema.example.org/se/decision#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/decision#> .
+
+shape:appliesToEntityPropertyShape a sh:NodeShape ;
+    rdfs:label "Applies To Entity property shape"@en ;
+    rdfs:comment "Checks values of decision:appliesToEntity. Target entity."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/data#Entity> ] [ sh:class <https://schema.example.org/se/domain#BusinessEntity> ] ) ;
+            sh:path decision:appliesToEntity ] ;
+    sh:targetSubjectsOf decision:appliesToEntity .
+
+shape:explainedByPropertyShape a sh:NodeShape ;
+    rdfs:label "Explained By property shape"@en ;
+    rdfs:comment "Checks values of decision:explainedBy. Explanation."@en ;
+    sh:property [ sh:class decision:DecisionExplanation ;
+            sh:path decision:explainedBy ] ;
+    sh:targetSubjectsOf decision:explainedBy .
+
+shape:hasExpressionPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Expression property shape"@en ;
+    rdfs:comment "Checks values of decision:hasExpression. Rule expression."@en ;
+    sh:property [ sh:class decision:RuleExpression ;
+            sh:path decision:hasExpression ] ;
+    sh:targetSubjectsOf decision:hasExpression .
+
+shape:hasHitPolicyPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Hit Policy property shape"@en ;
+    rdfs:comment "Checks values of decision:hasHitPolicy. Hit policy."@en ;
+    sh:property [ sh:class decision:HitPolicy ;
+            sh:path decision:hasHitPolicy ] ;
+    sh:targetSubjectsOf decision:hasHitPolicy .
+
+shape:hasInputPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Input property shape"@en ;
+    rdfs:comment "Checks values of decision:hasInput. Decision input."@en ;
+    sh:property [ sh:class decision:InputData ;
+            sh:path decision:hasInput ] ;
+    sh:targetSubjectsOf decision:hasInput .
+
+shape:hasOutputPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Output property shape"@en ;
+    rdfs:comment "Checks values of decision:hasOutput. Decision output."@en ;
+    sh:property [ sh:class decision:OutputDecision ;
+            sh:path decision:hasOutput ] ;
+    sh:targetSubjectsOf decision:hasOutput .
+
+shape:hasRulePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Rule property shape"@en ;
+    rdfs:comment "Checks values of decision:hasRule. Rule."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/knowledge#Rule> ] [ sh:class decision:RuleExpression ] [ sh:class <https://schema.example.org/se/domain#BusinessRule> ] ) ;
+            sh:path decision:hasRule ] ;
+    sh:targetSubjectsOf decision:hasRule .
+
+shape:hasRuleSetPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Rule Set property shape"@en ;
+    rdfs:comment "Checks values of decision:hasRuleSet. Rule set."@en ;
+    sh:property [ sh:class decision:RuleSet ;
+            sh:path decision:hasRuleSet ] ;
+    sh:targetSubjectsOf decision:hasRuleSet .
+
+shape:hasRuleVersionPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Rule Version property shape"@en ;
+    rdfs:comment "Checks values of decision:hasRuleVersion. Version."@en ;
+    sh:property [ sh:class decision:RuleVersion ;
+            sh:path decision:hasRuleVersion ] ;
+    sh:targetSubjectsOf decision:hasRuleVersion .
+
+shape:producesDecisionPropertyShape a sh:NodeShape ;
+    rdfs:label "Produces Decision property shape"@en ;
+    rdfs:comment "Checks values of decision:producesDecision. Output."@en ;
+    sh:property [ sh:class decision:OutputDecision ;
+            sh:path decision:producesDecision ] ;
+    sh:targetSubjectsOf decision:producesDecision .
+
+shape:testedByDecisionTestPropertyShape a sh:NodeShape ;
+    rdfs:label "Tested By Decision Test property shape"@en ;
+    rdfs:comment "Checks values of decision:testedByDecisionTest. Test."@en ;
+    sh:property [ sh:class decision:DecisionTest ;
+            sh:path decision:testedByDecisionTest ] ;
+    sh:targetSubjectsOf decision:testedByDecisionTest .
+

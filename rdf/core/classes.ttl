@@ -1,0 +1,119 @@
+@prefix core: <https://schema.example.org/se/core#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+core:AbstractionLevel a owl:Class ;
+    rdfs:label "Abstraction Level"@en ;
+    rdfs:comment "Class whose individuals classify conceptual granularity."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/core> .
+
+core:Capability a owl:Class ;
+    rdfs:label "Capability"@en ;
+    rdfs:comment "Behavior or function an artifact can provide."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/core> ;
+    rdfs:subClassOf core:KnowledgeObject .
+
+core:Composition a owl:Class ;
+    rdfs:label "Composition"@en ;
+    rdfs:comment "Explicit assembly of artifacts and connections."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/core> ;
+    rdfs:subClassOf core:Artifact .
+
+core:CompositionRecipe a owl:Class ;
+    rdfs:label "Composition Recipe"@en ;
+    rdfs:comment "Parameterized strategy for constructing a larger capability."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/core> ;
+    rdfs:subClassOf core:Specification .
+
+core:Contract a owl:Class ;
+    rdfs:label "Contract"@en ;
+    rdfs:comment "Machine-checkable interface or behavioral obligation."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/core> ;
+    rdfs:subClassOf core:Specification .
+
+core:Dependency a owl:Class ;
+    rdfs:label "Dependency"@en ;
+    rdfs:comment "Required capability, artifact, or package."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/core> ;
+    rdfs:subClassOf core:KnowledgeObject .
+
+core:EngineeringDecision a owl:Class ;
+    rdfs:label "Engineering Decision"@en ;
+    rdfs:comment "Record of a chosen engineering option."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/core> ;
+    rdfs:subClassOf core:KnowledgeObject .
+
+core:EngineeringDomain a owl:Class ;
+    rdfs:label "Engineering Domain"@en ;
+    rdfs:comment "Class whose individuals classify subject area."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/core> ;
+    rdfs:subClassOf skos:Concept .
+
+core:Implementation a owl:Class ;
+    rdfs:label "Implementation"@en ;
+    rdfs:comment "Actual realization of a specification or template."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/core> ;
+    rdfs:subClassOf core:Artifact .
+
+core:Interface a owl:Class ;
+    rdfs:label "Interface"@en ;
+    rdfs:comment "Boundary exposed or consumed by an artifact."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/core> ;
+    rdfs:subClassOf core:KnowledgeObject .
+
+core:Invariant a owl:Class ;
+    rdfs:label "Invariant"@en ;
+    rdfs:comment "Property that must remain true."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/core> ;
+    rdfs:subClassOf core:Constraint .
+
+core:Parameter a owl:Class ;
+    rdfs:label "Parameter"@en ;
+    rdfs:comment "Configurable property of a template or artifact."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/core> ;
+    rdfs:subClassOf core:KnowledgeObject .
+
+core:Port a owl:Class ;
+    rdfs:label "Port"@en ;
+    rdfs:comment "Input or output connection point."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/core> ;
+    rdfs:subClassOf core:KnowledgeObject .
+
+core:Template a owl:Class ;
+    rdfs:label "Template"@en ;
+    rdfs:comment "Parameterized reusable construction definition."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/core> ;
+    rdfs:subClassOf core:Artifact .
+
+core:Version a owl:Class ;
+    rdfs:label "Version"@en ;
+    rdfs:comment "Versioned state of a logical artifact."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/core> ;
+    rdfs:subClassOf core:KnowledgeObject .
+
+core:Constraint a owl:Class ;
+    rdfs:label "Constraint"@en ;
+    rdfs:comment "Condition that must be satisfied."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/core> ;
+    rdfs:subClassOf core:KnowledgeObject .
+
+core:Specification a owl:Class ;
+    rdfs:label "Specification"@en ;
+    rdfs:comment "Description of required behavior or structure."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/core> ;
+    rdfs:subClassOf core:KnowledgeObject .
+
+core:Artifact a owl:Class ;
+    rdfs:label "Artifact"@en ;
+    rdfs:comment "Concrete or reusable engineering artifact."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/core> ;
+    rdfs:subClassOf core:KnowledgeObject .
+
+core:KnowledgeObject a owl:Class ;
+    rdfs:label "Knowledge Object"@en ;
+    rdfs:comment "Root of every library resource."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/core> ;
+    rdfs:subClassOf prov:Entity .
+
