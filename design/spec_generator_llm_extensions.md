@@ -1,7 +1,7 @@
 # Design Specification Generator — LLM, Provenance, and Plan Extensions
 
 **Status:** Proposed extension to `design/spec_generator_overview.md`  
-**Scope:** Natural-language requirement input, LLM generation with PROV-O provenance, RDF prompt and tool exchange models, DSPy flow and optimization representation, generalized plans with Markdown round-trip, and LLM-assisted design analysis with RDF extraction  
+**Scope:** Natural-language requirement input, LLM generation with PROV-O provenance, RDF prompt and tool exchange models, DSPy flow and optimization representation, generalized plans with Markdown round-trip, LLM-assisted design analysis with RDF extraction, and Laurus ontology hybrid search with schema association  
 **Companion documents:** `design/spec_generator_overview.md`, `design/spec_generator_plan.md`, `design/templating_system_overview.md`, `design/templating_system_plan.md`
 
 ## 1. Purpose
@@ -15,13 +15,14 @@ This document extends the program so that it can also:
 3. Record prompts, messages, tools, structured outputs, DSPy flows, and DSPy optimization runs as RDF, and reuse content nodes when messages or message prefixes repeat.
 4. Represent plans with a portable RDF/OWL planning model compatible with PDDL, Web-PDDL, ANML, and HDDL, use Unified Planning as the solver-independent Python abstraction, generate delivery plans as Markdown with an LLM, decode plan Markdown back to RDF, and render plans inside the design specification.
 5. Analyze all or part of the design schema as Markdown, ask an LLM to enumerate proposed requirements, design elements, layouts, themes, and software or hardware platform elements, extract those proposals as RDF instances, and template them into the design specification.
+6. Build a Laurus hybrid-search index of the full ontology, filter queries by optional section attributes, embed descriptions with a standard local model, and use search as an additional mode to decode free-form LLM planning data and associate it with RDF schemas.
 
-The generator remains deterministic. LLM calls happen during input, analysis, generation, and extraction operations. The normal `build` operation reads stored RDF and stored provenance metadata only. It never calls an LLM.
+The generator remains deterministic. LLM calls happen during input, analysis, generation, and extraction operations. Search index builds and schema association use Laurus and the fixed embedding model only when requested. The normal `build` operation reads stored RDF and stored provenance metadata only. It never calls an LLM, opens a search index, or runs an embedding model.
 
 ## 2. Design goals and boundaries
 
 - **Agno is the only Python LLM interface.** All direct model calls use `agno.agent.Agent`. Do not add another LLM client library or call a model provider SDK directly. Agno is an optional dependency; the core CLI and deterministic build must work without it.
-- **`output_schema=` is for RDF extraction only.** When the program needs typed RDF instance data from an LLM, pass a Pydantic model with Agno `output_schema=`. Do not pass `output_schema=` when generating text or Markdown. Markdown plan generation, prose analysis, and Markdown design text are plain text calls.
+- **`output_schema=` is for structured RDF extraction only.** When the program needs typed RDF instance data through a pre-structured DTO, pass a Pydantic model with Agno `output_schema=`. Do not pass `output_schema=` when generating text or Markdown. Markdown plan generation, prose analysis, and Markdown design text are plain text calls. The Laurus search association mode in Section 10 reads plain text output and does not use `output_schema=`.
 - **The LLM does not write Turtle or mutate RDF directly.** For extraction, the LLM returns data that matches a Pydantic schema. A deterministic converter validates that data and turns it into RDF instances. Every write uses the normal project validation and atomic save path.
 - **PROV-O is the provenance base.** Generated text, structured results, messages, prompts, runs, and extracted instances link with standard PROV-O terms. A small internal `llm:` vocabulary adds concepts that PROV-O does not model, such as message arrays, tool calls, DSPy flows, and structured output schemas.
 - **Content reuse is explicit.** Immutable messages, tool specs, tool calls, tool results, schemas, and message arrays use content-addressed nodes. Duplicate entries and shared conversation prefixes reuse the same nodes.
@@ -30,7 +31,8 @@ The generator remains deterministic. LLM calls happen during input, analysis, ge
 - **Candidate output is marked.** LLM-produced design data starts as a proposal. It is stored as normal typed RDF with proposal metadata and provenance. Existing accepted design data is not overwritten without an explicit promotion step.
 - **Build determinism is unchanged.** Rendered provenance uses stored resource IDs, model names, and content digests. No current time, random ID, or unordered graph iteration is added to generated Markdown.
 - **Planning is portable and solver-independent.** The portable RDF/OWL planning model is the source of truth. PDDL, Web-PDDL, ANML, and HDDL are import and export formats. Unified Planning models problems, compiles them, validates plans, and solves problems through operation modes. Feature loss is never silent; an export or solve that needs an unsupported feature fails with a diagnostic.
-- **Core dependencies stay small.** `rdflib` remains the core runtime dependency. Add an optional `llm` extra for Agno. Add an optional `dspy` extra for DSPy execution and import. DSPy representation in RDF does not require the DSPy package. Add an optional `planning` extra for `unified-planning`. Planning engines are installed separately. The portable RDF schema, delivery-plan Markdown, and deterministic build do not require Unified Planning.
+- **Ontology search is optional and derived.** Laurus builds a derived hybrid-search index of the full ontology. The RDF store remains the source of truth. The search mode decodes free-form LLM output into proposed RDF associations with provenance. It does not replace pre-structured `output_schema=` extraction, and it never promotes candidates automatically.
+- **Core dependencies stay small.** `rdflib` remains the core runtime dependency. Add an optional `llm` extra for Agno. Add an optional `dspy` extra for DSPy execution and import. DSPy representation in RDF does not require the DSPy package. Add an optional `planning` extra for `unified-planning`. Planning engines are installed separately. Add an optional `search` extra for the `laurus` Python package. The portable RDF schema, delivery-plan Markdown, structured extraction, and deterministic build do not require Unified Planning or Laurus.
 
 ## 3. Capability overview
 
@@ -43,6 +45,7 @@ The generator remains deterministic. LLM calls happen during input, analysis, ge
 | DSPy flows and optimization | DSPy signatures, modules, datasets, metrics, optimizer settings | `llm:DSPyFlow`, `llm:Signature`, `llm:OptimizationRun`, `llm:CompiledFlow` | Flow model, compiled artifact, and trace |
 | Planning and plans | Portable planning model, PDDL/Web-PDDL/ANML/HDDL files, or Markdown plan | Portable `plan:` model, `plan:Plan`, delivery nodes, `plan:PlanningRun`, `plan:PlanResult` | Portable planning RDF, format import/export, solved plans, delivery-plan RDF, and templated Markdown |
 | Design analysis | Markdown packet for all or part of the project | `llm:DesignAnalysisPacket`, analysis run, candidate instances | Analysis Markdown and proposed RDF instances |
+| Ontology search and association | Ontology RDF, section metadata, and free-form LLM output | `search:SearchIndex`, `llm:SchemaAssociationRun`, `llm:matchedTerm`, `llm:associationMode`, query and result links | Laurus hybrid-indexed ontology, filtered search results, and proposed RDF associations |
 
 ## 4. Natural-language requirement input
 
@@ -137,8 +140,8 @@ The adapter exposes two main operations:
 The rule is strict:
 
 - Do not pass `output_schema=` to any text or Markdown generation call.
-- Do pass `output_schema=` to every call that extracts RDF instances.
-- Do not ask the model to return raw Turtle, raw JSON-LD, or RDF patches unless a text explanation explicitly asks for them. The extraction call returns a validated Pydantic object. The converter writes RDF.
+- Do pass `output_schema=` to every Agno call that returns a structured extraction DTO for RDF instances.
+- Do not ask the model to return raw Turtle, raw JSON-LD, or RDF patches unless a text explanation explicitly asks for them. The structured extraction call returns a validated Pydantic object. The converter writes RDF. The separate search association mode in Section 10 reads plain text output and does not use `output_schema=`.
 
 Model selection can use an Agno model name or configured model object. Store the provider, model identifier, model version when known, sampling parameters, and token usage in the run record. Keep API keys in environment variables or the host credential store. Never store keys in project RDF, generated Markdown, or prompt logs.
 
@@ -176,7 +179,7 @@ Use PROV-O for the general provenance graph. The internal `llm:` vocabulary adds
 | Model and parameters | `llm:usedModel`, `llm:modelVersion`, `ai:usesSamplingParameters` | Model identity and settings. |
 | Usage | `ai:hasTokenUsage`, `llm:finishReason`, `llm:providerRequestId` | Call metadata. |
 
-The existing `provenance:ProvenanceRecord`, `core:generatedBy`, and `core:derivedFrom` terms stay valid. New `llm:` properties refine them where needed.
+The existing `provenance:ProvenanceRecord`, `core:generatedBy`, and `core:derivedFrom` terms stay valid. New `llm:` properties refine them where needed. Section 10.3 adds the search-index and schema-association terms.
 
 ### 6.2 Internal `llm:` terms for provenance
 
@@ -830,6 +833,7 @@ Decode rules:
 5. Validate tree rules, disjoint kinds, dependency targets, and cycles before saving.
 6. Store the plan in the `plans` section. A decode of Markdown with node comments updates the matching plan after explicit `--replace` or matching plan ID; it never silently overwrites a different plan.
 7. Link the decoded plan to the raw Markdown input with `prov:wasDerivedFrom`. When the input is LLM output, also link the plan to the generation run and text output.
+8. With `--associate`, run the ontology-search association from Section 10.3 and add `plan:mapsTo` links or other association metadata. Search association does not change the plan tree parse rules.
 
 ```bash
 se-design plan decode --project . \
@@ -873,6 +877,8 @@ The analysis input is a Markdown packet built deterministically from the project
 The packet is saved as an `llm:DesignAnalysisPacket` snapshot with `prov:Entity`, `source:SourceSnapshot` when the source is a stored artifact, `llm:contentDigest`, and a link to the selected scope resource. The analysis run links to the packet with `prov:used`. Later edits to the project do not change the saved packet.
 
 ### 9.2 Two-step analysis and extraction
+
+This section describes the structured extraction mode: Agno returns a typed `DesignAnalysisExtraction` object with `output_schema=`, and a deterministic converter writes RDF. Section 10 adds the ontology-search mode for free-form LLM output.
 
 **Step 1 — Markdown analysis, no output schema.**
 
@@ -983,9 +989,137 @@ The generated RDF instances use the same project store as manually entered data,
 
 A custom template can include only accepted items or can render a full "LLM Proposals" appendix. The single-document and split modes keep the same omission and deterministic ordering rules.
 
-## 10. Schema, template, storage, and CLI extensions
+## 10. Ontology search and schema association
 
-### 10.1 Project schema additions
+### 10.1 Laurus index of the full ontology
+
+Use Laurus as an optional search engine through its Python bindings. Add a `search` extra for the PyPI package `laurus` (`laurus-python`). The index is derived data. It never replaces the RDF store, and the rest of the tool works without Laurus.
+
+The index covers the full ontology built from the ontology specification and generated RDF artifacts: classes, object and datatype properties, individuals, labels, alternative labels, definitions, comments, domain and range terms, SHACL shape metadata, `skos/ontology-scheme.ttl` concepts, `skos/project-spec-scheme.ttl` sections and fields, and the internal `llm:` and `plan:` terms. Each RDF term or schema section gets one Laurus document. The document ID is the term IRI for ontology terms and `section:<path>` for schema sections.
+
+The Laurus schema uses these fields:
+
+| Field | Laurus field type | Content |
+| --- | --- | --- |
+| `iri` | Text with `keyword` analyzer, stored | Term or section IRI. |
+| `term` | Text with `keyword` analyzer | Local term name. |
+| `termKind` | Text with `keyword` analyzer, multi-valued | `class`, `objectProperty`, `datatypeProperty`, `individual`, `shape`, or `section`. |
+| `label` | Text with standard or `english` analyzer, multi-valued | Preferred label, title, or section name. |
+| `altLabels` | Text with standard or `english` analyzer, multi-valued | Alternative labels and synonyms. |
+| `description` | Text with standard or `english` analyzer | Definition, comment, or description. |
+| `sectionKey` | Text with `keyword` analyzer, multi-valued | Top-level section key, such as `plan`, `plans`, `planning`, `requirements`, `design`, or `layout`. |
+| `sectionPath` | Text with `keyword` analyzer, multi-valued | Dotted schema path, such as `plan.delivery`, `plan.planning`, `plans.items`, or `design.layouts`. |
+| `sectionLabel` | Text with `keyword` analyzer, multi-valued | Readable section label. |
+| `module` | Text with `keyword` analyzer, multi-valued | Ontology module identifier or project schema section. |
+| `schemaScope` | Text with `keyword` analyzer, multi-valued | `ontology`, `project`, `llm`, or `plan`. |
+| `domain`, `range` | Text with `keyword` analyzer, multi-valued | Property domain and range IRIs or labels. |
+| `ontologyDigest` | Text with `keyword` analyzer, stored | Digest of the source ontology graph. |
+| `description_vec` | HNSW vector, 384 dimensions, cosine | Vector built from the `description` text. |
+
+Section attributes are the `sectionKey`, `sectionPath`, `sectionLabel`, `module`, and `schemaScope` fields. They are indexed with the exact-match `keyword` analyzer and may be multi-valued because one term can appear in several sections. A query filter uses these attributes only. The filter is optional. When it is absent, the query searches all sections. Filters combine with AND, and a term matches when any value of a multi-valued section field matches. Section documents make schema sections searchable too.
+
+Use the standard `sentence-transformers/all-MiniLM-L6-v2` model to embed descriptions. The default Laurus embedder uses the local `candle_bert` type. It produces 384-dimensional vectors, needs no API key, and uses cosine distance:
+
+```python
+schema = laurus.Schema()
+schema.add_text_field("label", multi_valued=True)
+schema.add_text_field("altLabels", multi_valued=True)
+schema.add_text_field("description")
+schema.add_text_field("sectionKey", analyzer="keyword", multi_valued=True)
+schema.add_text_field("sectionPath", analyzer="keyword", multi_valued=True)
+schema.add_text_field("sectionLabel", analyzer="keyword", multi_valued=True)
+schema.add_text_field("module", analyzer="keyword", multi_valued=True)
+schema.add_text_field("schemaScope", analyzer="keyword", multi_valued=True)
+schema.add_text_field("termKind", analyzer="keyword", multi_valued=True)
+schema.add_embedder(
+    "description_embedder",
+    {"type": "candle_bert", "model": "sentence-transformers/all-MiniLM-L6-v2"},
+)
+schema.add_hnsw_field(
+    "description_vec",
+    dimension=384,
+    distance="cosine",
+    embedder="description_embedder",
+)
+```
+
+Index and query rules:
+
+- The adapter passes description text to `description_vec`. Laurus embeds it with the registered model at index time and embeds query text with the same model for `VectorTextQuery`. If a term has no description, use a deterministic fallback made from its label and alternative labels. Do not store an empty vector.
+- Record the model name, model revision when pinned, dimension, and ontology digest in the index manifest. A model or dimension change requires a full rebuild. Never compare vectors from different models.
+- The default index path is `<project>/.se-design/search/ontology-index/`. Laurus stores `schema.toml` and `store/` there. `manifest.json` beside the index stores the ontology digest, model identity, field names, filter fields, schema version, and document counts.
+- Build the index in a temporary sibling directory, write all documents, call `commit()`, validate the manifest and counts, then replace the old index. A failed build leaves the previous index usable.
+- Rebuild the index when the ontology digest or embedding model changes. `--rebuild` forces a full rebuild. Indexing uses a single writer and explicit `commit()` calls.
+- The local embedding model can download on first use. If the model or the required Laurus embedder is unavailable, the command returns exit code 2 with a clear error. It does not switch to a different model silently.
+- Store index metadata as a `search:SearchIndex` resource in the `urn:se-design:graph:search` named graph in `provenance.ttl`. Reuse existing `search:` terms where they fit. Add these internal `llm:` terms: `llm:ontologyDigest`, `llm:embeddingModel`, `llm:embeddingModelRevision`, `llm:embeddingDimension`, `llm:fusionMethod`, `llm:filterField`, and `llm:indexedTermCount`.
+
+### 10.2 Hybrid search
+
+`ontology search` runs hybrid search by default. Build a lexical query and a vector query, fuse them with Reciprocal Rank Fusion, and apply optional section filters.
+
+Query construction:
+
+1. Build a lexical query over `label`, `altLabels`, `term`, `description`, and `sectionLabel`. Give exact `label` and `term` matches higher weight than description matches. Use Laurus boolean query objects or the Laurus query DSL.
+2. Build a vector query with `laurus.VectorTextQuery("description_vec", query_text)`. The configured description embedder embeds the query text.
+3. If filters are present, build a `filter_query` with `laurus.BooleanQuery` and `laurus.TermQuery` over `sectionKey`, `sectionPath`, `sectionLabel`, `module`, `schemaScope`, and `termKind`. For example, `--section plan` adds `TermQuery("sectionKey", "plan")`; repeated `--section-path` filters combine with AND. Reject any filter field that is not an indexed section attribute or `termKind`.
+4. Pass both queries to `laurus.SearchRequest(lexical_query=..., vector_query=..., filter_query=..., fusion=laurus.RRF(k=60.0), limit=...)`. `RRF(k=60)` is the default. `WeightedSum` is optional only when the caller sets explicit weights; record the fusion method and weights in the run.
+5. Snap ties by IRI in ascending lexical order. This keeps result order stable for equal scores.
+
+Results include `iri`, `term`, `termKind`, `label`, `description`, `sectionPath`, and `score`. `limit` defaults to 10 and has a configurable upper bound. `--json` returns the stable result object. Search alone is read-only and does not write project RDF. Search-mode association records its queries and results in provenance as described in Section 10.3.
+
+Do not apply an absolute score threshold to RRF scores. RRF scores depend on rank and list size. Association uses exact IRI or label matches, allowed kind checks, section filters, and a relative top-1 versus top-2 margin. An absolute `--min-score` applies only to normalized `WeightedSum` results.
+
+### 10.3 Schema association modes for LLM output
+
+The program supports explicit schema association modes. Pre-structured outputs remain the first mode:
+
+| Mode | Input | Decoding method | RDF result |
+| --- | --- | --- | --- |
+| `structured-output` | Agno `output_schema=` result | Pydantic validation and deterministic converter | Typed candidate RDF, as in Section 9. |
+| `ontology-search` | Free-form Markdown or text from an LLM, such as plan Markdown or analysis prose | Laurus hybrid search for each decoded unit, then deterministic validation | Proposed RDF with matched term, query, score, rank, and review status. |
+| `direct-reference` | Explicit IRI, ULID, or project path | Exact lookup in the project store | Normal RDF links. |
+
+`ontology-search` is an additional mode, not a replacement for `structured-output`. Use `structured-output` when Agno returns a DTO with known fields. Use `ontology-search` when the LLM returns free-form planning data or design text that names concepts without exact schema identifiers or with synonyms.
+
+The `ontology-search` mode works as follows:
+
+1. **Resolve the target schema.** The command scope selects the allowed project sections and RDF classes or properties. Convert that scope into `sectionKey`, `sectionPath`, and `termKind` filters. A planning-data association defaults to planning sections such as `plan.delivery` and `plan.planning`. A design association uses the selected `design`, `requirements`, `platform`, or `layout` sections. Never match outside the allowed target sections.
+2. **Split input into association units.** Parse Markdown headings, labeled bullets `- **Field:** value`, list items, table rows, and paragraphs into units. Each unit keeps its source path, line range, label, text, and surrounding section context. For plan Markdown, the parser reuses the plan grammar from Section 8.5.
+3. **Search for classes and properties.** For a node title or item name, query class terms in the allowed sections. For a field label such as `Owner`, `Depends on`, or `Entry criteria`, query property terms in the allowed sections. Validate candidate domain, range, and value type against the mapped parent class or project section. Use hybrid search from Section 10.2, with a default of five candidates.
+4. **Decide the match.** Accept a candidate when the IRI, local name, or preferred label matches exactly, or when one candidate passes the kind, section, domain, and range checks and exceeds the second candidate by the configured relative margin. Mark a close group as `ambiguous`. Mark no acceptable candidate as `unmatched`. Record the top candidates for review in both cases.
+5. **Write proposed RDF.** A matched class or property becomes a proposed RDF resource or property value. For delivery plan nodes, a matched action or task can add `plan:mapsTo`. A matched property can fill a proposal field when its value type fits. Preserve the original label, text, and source line in the candidate record.
+6. **Preserve unmatched text.** Unmatched or ambiguous units stay as `plan:note`, a proposal candidate with `llm:matchStatus "unmatched"` or `"ambiguous"`, or a review item. Never discard the LLM text silently.
+7. **Record provenance.** Create one `llm:SchemaAssociationRun` per command. Link it with `prov:used` to the LLM text output or input file, `llm:ontologyIndex` to the `search:SearchIndex`, `llm:associationMode "ontology-search"`, `llm:sectionFilter`, `llm:fusionMethod`, and `llm:embeddingModel`. Store queries as `search:SearchQuery` and hits as `search:QueryResult`. Each proposed candidate links with `llm:matchedTerm`, `llm:associationScore`, `llm:associationRank`, `llm:matchStatus`, `prov:wasDerivedFrom`, and `llm:proposalStatus "proposed"`.
+
+Association rules:
+
+- Modes are explicit. Do not fall back from `ontology-search` to `structured-output` or the reverse. If Laurus or the embedding model is unavailable, the search mode fails with exit code 2 while the structured mode still works.
+- Search association never promotes a proposal to `accepted` and never overwrites accepted RDF. A user promotes or edits candidates through the normal review path.
+- Search association makes no LLM call. It parses existing LLM output and calls Laurus and the fixed embedding model only.
+- `plan decode --associate` keeps the deterministic plan tree parse from Section 8.7 and adds search-mode links and provenance. It does not change titles, order, nesting, or node ULIDs.
+- If a structured DTO is available from Agno, use `structured-output`. Search mode is for free-form output. Do not ask the LLM for Turtle or force free-form planning text into a synthetic DTO just to use Laurus.
+
+Reuse the existing `search:` terms where they fit: `search:SearchIndex`, `search:IndexedField`, `search:SearchQuery`, `search:QueryResult`, and `search:relevanceScore`. Add these internal `llm:` terms:
+
+| Term | Kind | Meaning |
+| --- | --- | --- |
+| `llm:SchemaAssociationRun` | Class, `prov:Activity` | One search-mode decoding and association run. |
+| `llm:ontologyIndex` | Object | Run → `search:SearchIndex`. |
+| `llm:associationMode` | Datatype | `structured-output`, `ontology-search`, or `direct-reference`. |
+| `llm:sectionFilter` | Datatype | One `field=value` section filter used by a query. |
+| `llm:matchedTerm` | Object | Proposed candidate → matched ontology or schema term IRI. |
+| `llm:associationScore` | Datatype | Fused search score for the matched term. |
+| `llm:associationRank` | Datatype | Rank of the matched term in the query result. |
+| `llm:matchStatus` | Datatype | `matched`, `ambiguous`, or `unmatched`. |
+| `llm:ontologyDigest` | Datatype | Digest of the ontology graph used to build the index. |
+| `llm:embeddingModel`, `llm:embeddingModelRevision`, `llm:embeddingDimension` | Datatype | Embedding model identity, pinned revision, and vector size. |
+| `llm:fusionMethod` | Datatype | `rrf` or `weighted-sum`, with parameters. |
+| `llm:filterField` | Datatype | Indexed section attribute that accepts optional query filtering. |
+| `llm:indexedTermCount` | Datatype | Number of indexed RDF terms and sections. |
+
+## 11. Schema, template, storage, and CLI extensions
+
+### 11.1 Project schema additions
 
 Add these top-level sections to `skos/project-spec-scheme.ttl` and update its version:
 
@@ -999,25 +1133,30 @@ Add these top-level sections to `skos/project-spec-scheme.ttl` and update its ve
 
 Add optional candidate metadata fields to requirement and element item shapes where they do not already exist: `status`, `origin`, `confidence`, `rationale`, and `evidence`. Map each field to an existing ontology term or an `llm:` term.
 
-### 10.2 CLI additions
+The Laurus index is derived data. Do not add a project JSON section for it. Store index metadata and schema-association runs in the `urn:se-design:graph:search` named graph in `provenance.ttl`. Proposed associated instances live in the normal project store.
+
+### 11.2 CLI additions
 
 | Command | Purpose |
 | --- | --- |
 | `require (--text TEXT or --file FILE) [--scope PATH] [--title TITLE] [--language LANG] [--split paragraphs]` | Store one or more natural-language requirement inputs. |
 | `plan generate --scope PATH --goal TEXT --output FILE` | Generate delivery plan Markdown with Agno `generate_text` and no `output_schema=`. |
-| `plan decode --input FILE [--replace]` | Parse delivery plan Markdown into validated `plan:Plan` RDF. |
+| `plan decode --input FILE [--replace] [--associate]` | Parse delivery plan Markdown into validated `plan:Plan` RDF. With `--associate`, add search-mode ontology associations. |
 | `plan render --plan ID [--output FILE]` | Render stored delivery plan RDF as canonical Markdown with node markers. |
 | `plan import --format pddl, web-pddl, anml, or hddl [--domain FILE] [--problem FILE] [--input FILE...] [--name NAME]` | Import a source planning model into validated portable `plan:` RDF and keep source digests. |
 | `plan export --problem ID --format pddl, web-pddl, anml, or hddl --output PATH [--ontology-only]` | Export a portable planning model through Unified Planning or the Web-PDDL bridge. Fail on unsupported constructs. |
 | `plan solve --problem ID [--engine NAME] [--anytime] [--output FILE]` | Solve with Unified Planning `OneshotPlanner` or `AnytimePlanner`. Store a `plan:PlanningRun` and `plan:PlanResult`. |
 | `plan validate --problem ID --result ID [--engine NAME]` | Validate a stored plan with Unified Planning `PlanValidator` and store the validation result. |
+| `ontology index [--rebuild] [--index PATH]` | Build or refresh the Laurus hybrid index of the full ontology and project schema. |
+| `ontology search QUERY [--section KEY] [--section-path PATH] [--module NAME] [--kind KIND] [--limit N] [--json]` | Run hybrid ontology search with optional section attributes. |
 | `llm analyze --scope PATH --output FILE` | Build the Markdown packet and generate analysis Markdown with no `output_schema=`. |
 | `llm extract --analysis FILE --scope PATH [--replace-proposals]` | Call Agno with `output_schema=` and save validated candidate RDF. |
-| `llm trace [--resource IRI] [--json]` | Inspect prompt, run, output, tool, and extraction provenance. |
+| `llm associate --input FILE --scope PATH [--section KEY] [--section-path PATH] [--json]` | Decode free-form LLM output with the `ontology-search` association mode and save proposed RDF links with provenance. |
+| `llm trace [--resource IRI] [--json]` | Inspect prompt, run, output, tool, extraction, and schema-association provenance. |
 
-All commands accept `--project`. Data errors return exit code 2 and leave existing design files intact. Planning commands other than `plan generate`, `plan decode`, and `plan render` do not call an LLM. PDDL, ANML, and HDDL import or export, solve, and validation need the `planning` extra. The portable schema, Web-PDDL ontology bridge, delivery plan Markdown, and deterministic build do not need Unified Planning. `build` gains no new LLM or planning-engine dependency.
+All commands accept `--project`. Data errors return exit code 2 and leave existing design files intact. `llm analyze` and `llm extract` call Agno. `llm associate` does not call an LLM; it reads existing output and calls Laurus and the fixed embedding model only. PDDL, ANML, and HDDL import or export, solve, and validation need the `planning` extra. `ontology index`, `ontology search`, `llm associate`, and `plan decode --associate` need the `search` extra. The portable schema, Web-PDDL ontology bridge, structured extraction, delivery plan Markdown, normal plan decode, and deterministic build do not need Laurus. `build` gains no new LLM, planning-engine, or search dependency.
 
-### 10.3 Files and named graphs
+### 11.3 Files and named graphs
 
 A project with LLM or planning features adds:
 
@@ -1032,25 +1171,34 @@ A project with LLM or planning features adds:
   planning/
     sources/              Imported PDDL, Web-PDDL, ANML, or HDDL files
     plans/                Exported or solved plan files
+  .se-design/
+    search/
+      ontology-index/
+        schema.toml       Laurus schema
+        store/            Laurus index data
+        manifest.json     Ontology digest, model identity, counts, and filter fields
   design/                 Generated design specification, unchanged output contract
 ```
 
-`provenance.ttl` uses named graphs for `urn:se-design:graph:prompts`, `urn:se-design:graph:runs`, `urn:se-design:graph:outputs`, `urn:se-design:graph:candidates`, and `urn:se-design:graph:planning`. Portable domains, problems, and results live in the project store. Planning runs, source digests, engine versions, and links to imported files live in the `urn:se-design:graph:planning` graph. The provenance file links to project instance IRIs.
+`provenance.ttl` uses named graphs for `urn:se-design:graph:prompts`, `urn:se-design:graph:runs`, `urn:se-design:graph:outputs`, `urn:se-design:graph:candidates`, `urn:se-design:graph:planning`, and `urn:se-design:graph:search`. Portable domains, problems, and results live in the project store. Planning runs, source digests, engine versions, and links to imported files live in the `urn:se-design:graph:planning` graph. Search index metadata, association runs, search queries, and search results live in the `urn:se-design:graph:search` graph. Associated proposals live in the normal project store. The provenance file links to project instance IRIs.
 
-### 10.4 Determinism and integrity
+### 11.4 Determinism and integrity
 
-- `build` reads only stored project RDF, templates, and stored provenance values. It never calls Agno or a model. It never imports Unified Planning or starts a planning engine.
+- `build` reads only stored project RDF, templates, and stored provenance values. It never calls Agno or a model. It never imports Unified Planning or starts a planning engine. It never imports Laurus, opens a search index, or runs an embedding model.
 - Two builds from the same files produce equal Markdown and manifest bytes.
 - Generation and planning timestamps, provider IDs, engine names, and engine versions live in provenance and do not appear in Markdown unless a template selects them.
 - Message arrays, schemas, prompts, and outputs keep stable content-addressed IRIs.
 - LLM and planning commands use the same validation, atomic save, and cleanup rules as other data commands. A failed call, failed import, failed export, or failed solve cannot corrupt `instances.ttl` or previous design output.
 - Planning conversion uses ordered RDF lists, stable source symbols, and canonical problem digests. Feature gaps fail with a list of unsupported constructs. Do not write lossy PDDL, Web-PDDL, ANML, or HDDL files.
 - Unified Planning conversion checks types, references, intervals, task networks, and `ProblemKind`. A writer or engine that cannot support a used feature stops the operation before output.
-- Ontology additions for `llm:` and `plan:` need labels, comments, domains, ranges, and SHACL shapes. Rebuild RDF, SKOS, and examples with `python3 tools/build_ontology.py`. `python3 -m se_ontology_lib verify` must pass.
+- Search index builds use fixed document IDs, field values, section attributes, and manifest content. Laurus segment bytes are implementation details of the engine and are not part of the deterministic build contract. The manifest records the ontology digest and model identity.
+- The embedding model name, revision, and dimension are fixed per index. A model change requires a full rebuild. Do not mix vectors from different models. If the model cannot load, the operation fails with a clear error.
+- Search-mode association is atomic. A failed query, failed validation, or Laurus error leaves `instances.ttl` and accepted RDF unchanged. Association writes only proposed candidates and provenance.
+- Ontology additions for `llm:` and `plan:` need labels, comments, domains, ranges, and SHACL shapes. Include the search metadata and association terms. Rebuild RDF, SKOS, and examples with `python3 tools/build_ontology.py`. `python3 -m se_ontology_lib verify` must pass.
 - Packaged copies of the project-spec scheme and template graph must match their source files, as in the existing template system.
 - Logs, secrets, and full hidden reasoning must not enter rendered specifications. Store only the messages needed for the recorded call, with configured redaction.
 
-## 11. End-to-end example
+## 12. End-to-end example
 
 A complete flow for a new project is:
 
@@ -1069,9 +1217,19 @@ A complete flow for a new project is:
 7. `se-design build --project .`  
    Renders project data, requirement inputs, proposed design and platform entries, delivery plans, and stored planning results from RDF. The build is deterministic and makes no LLM or planning-engine call.
 
+Search-mode association uses the same generated plan without a new LLM call:
+
+```bash
+se-design ontology index --project .
+se-design ontology search --project . "shared task step" --section plan --section-path plan.delivery --json
+se-design llm associate --project . --input llm/plans/delivery-plan.md --scope plans
+```
+
+The search returns ontology candidates from the allowed section. The association run records the matched terms, queries, scores, ranks, and proposed links. Unmatched or ambiguous text stays in the review output. Structured `llm extract` still uses `output_schema=` and does not need the Laurus index.
+
 The stored prompt arrays for the analysis and extraction steps share duplicate system prompt messages. When an extraction retries with an added correction message, the new message array appends one message to the prior array state and reuses the shared prefix and unchanged messages.
 
-## 12. References
+## 13. References
 
 - PDDL: McDermott, D. et al. *PDDL — The Planning Domain Definition Language, Version 1.2*, 1998; Fox, M. and Long, D. *PDDL2.1: An Extension to PDDL for Expressing Temporal Planning Domains*, 2003.
 - Web-PDDL: Dou, D. *The Formal Syntax and Semantics of Web-PDDL*, University of Oregon. https://ix.cs.uoregon.edu/~dou/research/papers/web-pddl.pdf
@@ -1079,3 +1237,6 @@ The stored prompt arrays for the analysis and extraction steps share duplicate s
 - HDDL: Höller, D. et al. *HDDL: An Extension to PDDL for Expressing Hierarchical Planning Problems*, AAAI 2020. https://doi.org/10.1609/aaai.v34i06.6542
 - Unified Planning: Micheli, A. et al. *Unified Planning: Modeling, manipulating and solving AI planning problems in Python*, SoftwareX 29 (2025) 102012. https://doi.org/10.1016/j.softx.2024.102012
 - Unified Planning library and I/O support: https://github.com/aiplan4eu/unified-planning and https://unified-planning.readthedocs.io/en/latest/interoperability.html
+- Laurus search engine: documentation https://mosuka.github.io/laurus/ and repository https://github.com/mosuka/laurus
+- Laurus Python bindings: https://mosuka.github.io/laurus/laurus-python.html and https://github.com/mosuka/laurus/tree/main/laurus-python
+- Embedding model: `sentence-transformers/all-MiniLM-L6-v2`, https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2
