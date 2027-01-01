@@ -16,6 +16,7 @@ This document is an overview of the design. It describes responsibilities, data 
 - **JSON at the CLI boundary.** JSON is the input and output format for data operations. JSON is projected from RDF, and RDF is generated from JSON, with a lossless round trip for supported tree data.
 - **Tree-aware editing.** The CLI reads a SKOS concept scheme that defines the project-spec tree. It uses this tree for validation, path resolution, listing, array handling, and rendering order.
 - **Dictionary and array nodes.** The tree supports dictionary nodes (JSON objects), array nodes (ordered JSON arrays), and value nodes (scalars). Arrays can hold scalar values or resource dictionaries, including nested arrays.
+- **Lowercase ULID instance identifiers.** Every project data instance uses a 26-character lowercase Crockford Base32 ULID as its `id`. Names, titles, slugs, and file names remain readable. Cross-references use target ULIDs.
 - **Ontology reuse.** Project elements use ontology classes and properties. Gaps found during review are added to the ontology design instead of being hidden in the tool.
 - **Explicit modularity when used.** Modules are optional. When a project defines modules, each module has an identifier, responsibility, public interface, allowed dependencies, owned data, and optional nested submodules. Validation checks module identifiers, dependency targets, and dependency cycles.
 - **Fine-grained hierarchy.** The `elements` section is a recursive tree of design elements with any depth. Each element can hold a kind, summary, description, status, priority, owner, tags, references, key-value details, and sub-elements. Modules also nest recursively through `submodules`.
@@ -134,7 +135,7 @@ The renderer chooses split mode for large projects. `design/manifest.json` recor
 }
 ```
 
-The project IRI identifies the `delivery:Project` resource. Other project resources use the same base IRI with readable, deterministic local names such as `architecture`, `requirements-fr-01`, and `list-requirements-1`.
+The project IRI identifies the `delivery:Project` resource. A top-level section resource may use a readable path local name such as `architecture`, and RDF collection helper nodes use deterministic `list-...` names. Every project data instance with an `id` field uses a lowercase ULID as its RDF local name.
 
 ## 6. Project data model
 
@@ -166,7 +167,7 @@ JSON mirrors the SKOS tree:
   },
   "requirements": [
     {
-      "id": "FR-01",
+      "id": "01mb4pay0000014d2pf28aqkff",
       "title": "Create tasks",
       "description": "Users can create a task.",
       "priority": "high",
@@ -178,25 +179,25 @@ JSON mirrors the SKOS tree:
   ],
   "modules": [
     {
-      "id": "billing",
+      "id": "01mb4payz800026hb7h6gvsqr0",
       "name": "Billing",
       "responsibility": "Owns invoices and payments.",
       "publicInterface": "billing API and BillingEvents",
-      "dependsOn": ["core"],
-      "ownedData": ["invoice", "payment"],
+      "dependsOn": ["01mb4pb0xr0004asw9nf1xy092"],
+      "ownedData": ["01mb4pb1x00005cy4tqkaf04hk", "01mb4pb2w80006f2dbsqk028t4"],
       "submodules": [
-        {"id": "billing-invoicing", "name": "Invoicing", "dependsOn": ["core"]}
+        {"id": "01mb4pazyg00038nkrkascvw0h", "name": "Invoicing", "dependsOn": ["01mb4pb0xr0004asw9nf1xy092"]}
       ]
     }
   ],
   "elements": [
     {
-      "id": "E-1",
+      "id": "01mb4pb3vg0007h6nwvvvh4d2n",
       "name": "Billing",
       "kind": "module",
       "details": [{"key": "owner", "value": "Payments team"}],
       "children": [
-        {"id": "E-1-1", "name": "Invoice", "kind": "entity", "children": []}
+        {"id": "01mb4pb4tr0008kaydy0426hb6", "name": "Invoice", "kind": "entity", "children": []}
       ]
     }
   ],
@@ -218,6 +219,7 @@ Dictionaries become JSON objects, arrays become JSON arrays, and values become s
 - Resource IRIs are derived from the tree path and the item identity (`id`, `name`, or `title`), so they are stable and readable.
 - RDF to JSON follows schema order for fields and list order for arrays. Missing optional fields are omitted; present empty arrays remain empty arrays.
 - Duplicate `id` or `name` values inside one array are rejected. Array items can be selected by identity or by numeric index.
+- Resource IRIs for instances with an `id` use the lowercase ULID directly. Validation rejects uppercase ULIDs, wrong lengths, and characters outside Crockford Base32 (I, L, O, and U are excluded). The CLI generates a new lowercase ULID when an ingress payload omits an `id` for an identified resource. `build` never generates new IDs.
 - Recursive shapes, such as `ElementItem.children` pointing back to `ElementItem` and `ModuleItem.submodules` pointing back to `ModuleItem`, convert to finite RDF trees because the JSON data is finite. The converter and path resolver handle any practical depth.
 
 ## 7. SKOS project-spec tree
@@ -251,23 +253,33 @@ Each concept describes one JSON node shape:
 
 The root has twenty fields: `project`, `goals`, `requirements`, `architecture`, `modules`, `elements`, `domain`, `data`, `apis`, `events`, `workflows`, `views`, `security`, `quality`, `tests`, `deployment`, `bootstrap`, `build`, `openQuestions`, and `glossary`. Nested dictionaries and arrays cover acceptance criteria, architecture components and decisions, domain rules, entities and attributes, data stores, workflow steps, view components, security controls, quality attributes, deployment environments, bootstrap steps, and build commands. `modules` and `elements` are recursive.
 
+### 7.3 Instance identifiers
+
+Every instance identifier is a lowercase ULID: a 26-character string from Crockford Base32, with pattern `^[0-7][0-9a-hjkmnp-tv-z]{25}$`. The first 10 characters encode a 48-bit Unix millisecond timestamp. The last 16 characters encode 80 random bits. The alphabet excludes `i`, `l`, `o`, and `u`.
+
+- The `id` field of a module, element, requirement, decision, or other identified resource is the instance ID. Readable values stay in `name`, `title`, `label`, and similar fields.
+- `dependsOn`, `ownedData`, and `references` store target instance IDs, not target names.
+- The CLI generates a new lowercase ULID when an import or add payload omits an `id` for a resource that needs identity. Explicit IDs are validated and must already be lowercase ULIDs.
+- Instance IDs are assigned once, never reused, and never derived from names or paths. Array order still controls display and build order; ULID sort order is not a substitute for array order.
+- Existing data with readable IDs such as `FR-01`, `E-1`, or `billing` must be migrated to lowercase ULIDs before it passes full validation. The migration maps each old ID to a new ULID and rewrites all references.
+
 The CLI loads this scheme at runtime. It does not hard-code the field list. A change to the SKOS scheme changes the accepted paths, validation, listing, and Markdown section order together.
 
 ### 7.4 Modularity and fine-grained hierarchy
 
 Modularity is optional but first-class when a project uses it. A module item has these fields: `id`, `name`, `responsibility`, `publicInterface`, `technology`, `dependsOn[]`, `ownedData[]`, and `submodules[]`. Submodules use the same shape, so a module tree can be several levels deep. Build validation checks that module identifiers are unique across the project, every dependency names a known module, and the dependency graph has no cycle.
 
-The `elements` section is a general hierarchy for designs that need more detail than the named sections. An element has `id`, `name`, `kind`, `summary`, `description`, `status`, `priority`, `owner`, `tags[]`, `references[]`, `details[]`, and `children[]`. `details[]` holds key-value pairs. `children[]` repeats the element shape without a fixed depth limit. This lets a project model a design breakdown down to interfaces, fields, rules, test cases, tasks, or any other fine-grained unit. Element identifiers must be unique across the whole element tree. Element paths use repeated `children` selectors, for example `elements/E-1/children/E-1-1/children/E-1-1-1`.
+The `elements` section is a general hierarchy for designs that need more detail than the named sections. An element has `id`, `name`, `kind`, `summary`, `description`, `status`, `priority`, `owner`, `tags[]`, `references[]`, `details[]`, and `children[]`. `details[]` holds key-value pairs. `children[]` repeats the element shape without a fixed depth limit. This lets a project model a design breakdown down to interfaces, fields, rules, test cases, tasks, or any other fine-grained unit. Element identifiers must be unique across the whole element tree. Element paths use repeated `children` selectors, for example `elements/01mb4pb3vg0007h6nwvvvh4d2n/children/01mb4pb4tr0008kaydy0426hb6/children/01mb4pb5t00009nf6z04ck8nkq`.
 
-### 7.3 Tree-aware path syntax
+### 7.5 Tree-aware path syntax
 
 Paths use slash-separated keys. An array consumes the next segment as either an item identity or a zero-based index:
 
 ```text
 project/version
 requirements
-requirements/FR-01
-requirements/FR-01/acceptanceCriteria/1
+requirements/01mb4pay0000014d2pf28aqkff
+requirements/01mb4pay0000014d2pf28aqkff/acceptanceCriteria/1
 architecture/components/API
 build/commands/0
 ```
@@ -298,13 +310,13 @@ Examples:
 ```bash
 se-design init projects/task-manager --name "Task Manager"
 se-design add requirements --project projects/task-manager --json @requirement.json
-se-design update requirements/FR-01 --project projects/task-manager --json '{"priority":"critical"}'
+se-design update requirements/01mb4pay0000014d2pf28aqkff --project projects/task-manager --json '{"priority":"critical"}'
 se-design list requirements --project projects/task-manager --json
-se-design remove requirements/FR-01 --project projects/task-manager
+se-design remove requirements/01mb4pay0000014d2pf28aqkff --project projects/task-manager
 se-design add modules --project projects/task-manager --json @module.json
 se-design add elements --project projects/task-manager --json @element.json
-se-design update elements/E-1/children/E-1-1 --project projects/task-manager --json '{"status":"accepted"}'
-se-design list elements/E-1/children --project projects/task-manager --offset 0 --limit 50 --json
+se-design update elements/01mb4pb3vg0007h6nwvvvh4d2n/children/01mb4pb4tr0008kaydy0426hb6 --project projects/task-manager --json '{"status":"accepted"}'
+se-design list elements/01mb4pb3vg0007h6nwvvvh4d2n/children --project projects/task-manager --offset 0 --limit 50 --json
 se-design list requirements --project projects/task-manager --offset 200 --limit 50 --json
 se-design export --project projects/task-manager --output project-data.json
 se-design convert --from json --to rdf --project projects/task-manager --input project-data.json --output instances.ttl
