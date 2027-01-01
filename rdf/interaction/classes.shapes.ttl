@@ -7,53 +7,53 @@
 shape:ActionSequenceShape a sh:NodeShape ;
     rdfs:label "Action Sequence class shape"@en ;
     rdfs:comment "Checks label and description on interaction:ActionSequence instances."@en ;
-    sh:property [ sh:message "Every interaction:ActionSequence instance needs a comment."@en ;
+    sh:property [ sh:message "Every interaction:ActionSequence instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every interaction:ActionSequence instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every interaction:ActionSequence instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass interaction:ActionSequence .
 
 shape:AnimationShape a sh:NodeShape ;
     rdfs:label "Animation class shape"@en ;
     rdfs:comment "Checks label and description on interaction:Animation instances."@en ;
-    sh:property [ sh:message "Every interaction:Animation instance needs a label."@en ;
+    sh:property [ sh:message "Every interaction:Animation instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every interaction:Animation instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every interaction:Animation instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass interaction:Animation .
 
 shape:ErrorRecoveryShape a sh:NodeShape ;
     rdfs:label "Error Recovery class shape"@en ;
     rdfs:comment "Checks label and description on interaction:ErrorRecovery instances."@en ;
-    sh:property [ sh:message "Every interaction:ErrorRecovery instance needs a comment."@en ;
+    sh:property [ sh:message "Every interaction:ErrorRecovery instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every interaction:ErrorRecovery instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every interaction:ErrorRecovery instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass interaction:ErrorRecovery .
 
 shape:FeedbackShape a sh:NodeShape ;
     rdfs:label "Feedback class shape"@en ;
     rdfs:comment "Checks label and description on interaction:Feedback instances."@en ;
-    sh:property [ sh:message "Every interaction:Feedback instance needs a comment."@en ;
+    sh:property [ sh:message "Every interaction:Feedback instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every interaction:Feedback instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every interaction:Feedback instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass interaction:Feedback .
 
 shape:FocusTransitionShape a sh:NodeShape ;
@@ -72,14 +72,14 @@ shape:FocusTransitionShape a sh:NodeShape ;
 shape:GestureShape a sh:NodeShape ;
     rdfs:label "Gesture class shape"@en ;
     rdfs:comment "Checks label and description on interaction:Gesture instances."@en ;
-    sh:property [ sh:message "Every interaction:Gesture instance needs a comment."@en ;
+    sh:property [ sh:message "Every interaction:Gesture instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every interaction:Gesture instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every interaction:Gesture instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass interaction:Gesture .
 
 shape:GuardShape a sh:NodeShape ;
@@ -98,14 +98,14 @@ shape:GuardShape a sh:NodeShape ;
 shape:InteractionContextShape a sh:NodeShape ;
     rdfs:label "Interaction Context class shape"@en ;
     rdfs:comment "Checks label and description on interaction:InteractionContext instances."@en ;
-    sh:property [ sh:message "Every interaction:InteractionContext instance needs a label."@en ;
+    sh:property [ sh:message "Every interaction:InteractionContext instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every interaction:InteractionContext instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every interaction:InteractionContext instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass interaction:InteractionContext .
 
 shape:InteractionPatternShape a sh:NodeShape ;
@@ -124,27 +124,27 @@ shape:InteractionPatternShape a sh:NodeShape ;
 shape:InteractionShape a sh:NodeShape ;
     rdfs:label "Interaction class shape"@en ;
     rdfs:comment "Checks label and description on interaction:Interaction instances."@en ;
-    sh:property [ sh:message "Every interaction:Interaction instance needs a comment."@en ;
+    sh:property [ sh:message "Every interaction:Interaction instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every interaction:Interaction instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every interaction:Interaction instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass interaction:Interaction .
 
 shape:InteractionSpecificationShape a sh:NodeShape ;
     rdfs:label "Interaction Specification class shape"@en ;
     rdfs:comment "Checks label and description on interaction:InteractionSpecification instances."@en ;
-    sh:property [ sh:message "Every interaction:InteractionSpecification instance needs a comment."@en ;
+    sh:property [ sh:message "Every interaction:InteractionSpecification instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every interaction:InteractionSpecification instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every interaction:InteractionSpecification instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass interaction:InteractionSpecification .
 
 shape:KeyboardBindingShape a sh:NodeShape ;
@@ -163,44 +163,44 @@ shape:KeyboardBindingShape a sh:NodeShape ;
 shape:OptimisticOperationShape a sh:NodeShape ;
     rdfs:label "Optimistic Operation class shape"@en ;
     rdfs:comment "Checks label and description on interaction:OptimisticOperation instances."@en ;
-    sh:property [ sh:message "Every interaction:OptimisticOperation instance needs a comment."@en ;
+    sh:property [ sh:message "Every interaction:OptimisticOperation instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every interaction:OptimisticOperation instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every interaction:OptimisticOperation instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass interaction:OptimisticOperation .
 
 shape:SideEffectShape a sh:NodeShape ;
     rdfs:label "Side Effect class shape"@en ;
     rdfs:comment "Checks label and description on interaction:SideEffect instances."@en ;
-    sh:property [ sh:message "Every interaction:SideEffect instance needs a label."@en ;
+    sh:property [ sh:message "Every interaction:SideEffect instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every interaction:SideEffect instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every interaction:SideEffect instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass interaction:SideEffect .
 
 shape:SpecInteractionShape a sh:NodeShape ;
     rdfs:label "InteractionShape"@en ;
     rdfs:comment "Specification shape for interaction:InteractionPattern."@en ;
     sh:property [ sh:class interaction:State ;
+            sh:message "interaction:InteractionPattern requires interaction:hasState."@en ;
+            sh:minCount 1 ;
+            sh:path interaction:hasState ],
+        [ sh:class interaction:State ;
             sh:message "interaction:InteractionPattern requires interaction:hasInitialState."@en ;
             sh:minCount 1 ;
             sh:path interaction:hasInitialState ],
         [ sh:class interaction:Transition ;
             sh:message "interaction:InteractionPattern requires interaction:hasTransition."@en ;
             sh:minCount 1 ;
-            sh:path interaction:hasTransition ],
-        [ sh:class interaction:State ;
-            sh:message "interaction:InteractionPattern requires interaction:hasState."@en ;
-            sh:minCount 1 ;
-            sh:path interaction:hasState ] ;
+            sh:path interaction:hasTransition ] ;
     sh:targetClass interaction:InteractionPattern .
 
 shape:StateMachineShape a sh:NodeShape ;
@@ -258,14 +258,14 @@ shape:TriggerShape a sh:NodeShape ;
 shape:UndoOperationShape a sh:NodeShape ;
     rdfs:label "Undo Operation class shape"@en ;
     rdfs:comment "Checks label and description on interaction:UndoOperation instances."@en ;
-    sh:property [ sh:message "Every interaction:UndoOperation instance needs a comment."@en ;
+    sh:property [ sh:message "Every interaction:UndoOperation instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every interaction:UndoOperation instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every interaction:UndoOperation instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass interaction:UndoOperation .
 
 shape:UserActionShape a sh:NodeShape ;

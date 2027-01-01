@@ -10,10 +10,10 @@ shape:CardinalityIndividualShape a sh:NodeShape ;
     rdfs:comment "Checks label and description on data:Cardinality individuals."@en ;
     sh:property [ sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
+            sh:path rdfs:comment ],
         [ sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass data:Cardinality .
 
 shape:ConceptIndividualShape a sh:NodeShape ;
@@ -21,9 +21,9 @@ shape:ConceptIndividualShape a sh:NodeShape ;
     rdfs:comment "Checks label and description on skos:Concept individuals."@en ;
     sh:property [ sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
+            sh:path rdfs:comment ],
         [ sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass skos:Concept .
 

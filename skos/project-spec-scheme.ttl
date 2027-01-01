@@ -211,7 +211,7 @@ ps:RequirementId a skos:Concept ;
     ps:order "1"^^xsd:integer ;
     ps:rdfProperty core:id ;
     skos:broader ps:RequirementItem ;
-    skos:definition "Stable requirement identifier, such as FR-01."@en ;
+    skos:definition "Stable lowercase ULID requirement identifier."@en ;
     skos:inScheme ps:ProjectSpecScheme ;
     skos:prefLabel "Identifier"@en .
 
@@ -369,7 +369,7 @@ ps:DecisionId a skos:Concept ;
     ps:order "1"^^xsd:integer ;
     ps:rdfProperty core:id ;
     skos:broader ps:DecisionItem ;
-    skos:definition "Stable decision identifier, such as ADR-01."@en ;
+    skos:definition "Stable lowercase ULID decision identifier."@en ;
     skos:inScheme ps:ProjectSpecScheme ;
     skos:prefLabel "Identifier"@en .
 
@@ -460,7 +460,7 @@ ps:DomainRuleId a skos:Concept ;
     ps:order "1"^^xsd:integer ;
     ps:rdfProperty core:id ;
     skos:broader ps:DomainRuleItem ;
-    skos:definition "Stable rule identifier."@en ;
+    skos:definition "Stable lowercase ULID rule identifier."@en ;
     skos:inScheme ps:ProjectSpecScheme ;
     skos:prefLabel "Identifier"@en .
 
@@ -539,6 +539,17 @@ ps:AttributeItem a skos:Concept ;
     skos:narrower ps:AttributeDataType ;
     skos:narrower ps:AttributeDescription .
 
+ps:EntityId a skos:Concept ;
+    ps:datatype xsd:string ;
+    ps:key "id" ;
+    ps:nodeKind "value" ;
+    ps:order "0"^^xsd:integer ;
+    ps:rdfProperty core:id ;
+    skos:broader ps:EntityItem ;
+    skos:definition "Stable lowercase ULID identifier."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "ID"@en .
+
 ps:EntityName a skos:Concept ;
     ps:datatype xsd:string ;
     ps:key "name" ;
@@ -578,9 +589,21 @@ ps:EntityItem a skos:Concept ;
     skos:definition "A domain entity with persistent identity."@en ;
     skos:inScheme ps:ProjectSpecScheme ;
     skos:prefLabel "Entity"@en ;
+    skos:narrower ps:EntityId ;
     skos:narrower ps:EntityName ;
     skos:narrower ps:EntityDescription ;
     skos:narrower ps:EntityAttributes .
+
+ps:StoreId a skos:Concept ;
+    ps:datatype xsd:string ;
+    ps:key "id" ;
+    ps:nodeKind "value" ;
+    ps:order "0"^^xsd:integer ;
+    ps:rdfProperty core:id ;
+    skos:broader ps:StoreItem ;
+    skos:definition "Stable lowercase ULID identifier."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "ID"@en .
 
 ps:StoreName a skos:Concept ;
     ps:datatype xsd:string ;
@@ -621,6 +644,7 @@ ps:StoreItem a skos:Concept ;
     skos:definition "A database, cache, queue, or file store."@en ;
     skos:inScheme ps:ProjectSpecScheme ;
     skos:prefLabel "Data Store"@en ;
+    skos:narrower ps:StoreId ;
     skos:narrower ps:StoreName ;
     skos:narrower ps:StoreDescription ;
     skos:narrower ps:StoreRetention .
@@ -1069,7 +1093,7 @@ ps:OpenQuestionId a skos:Concept ;
     ps:order "1"^^xsd:integer ;
     ps:rdfProperty core:id ;
     skos:broader ps:OpenQuestionItem ;
-    skos:definition "Stable question identifier."@en ;
+    skos:definition "Stable lowercase ULID question identifier."@en ;
     skos:inScheme ps:ProjectSpecScheme ;
     skos:prefLabel "Identifier"@en .
 
@@ -1143,7 +1167,7 @@ ps:ModuleId a skos:Concept ;
     ps:order "1"^^xsd:integer ;
     ps:rdfProperty core:id ;
     skos:broader ps:ModuleItem ;
-    skos:definition "Stable module identifier, such as billing-domain."@en ;
+    skos:definition "Stable lowercase ULID module identifier."@en ;
     skos:inScheme ps:ProjectSpecScheme ;
     skos:prefLabel "Identifier"@en .
 
@@ -1277,7 +1301,7 @@ ps:ElementId a skos:Concept ;
     ps:order "1"^^xsd:integer ;
     ps:rdfProperty core:id ;
     skos:broader ps:ElementItem ;
-    skos:definition "Stable element identifier, unique in the project."@en ;
+    skos:definition "Stable lowercase ULID element identifier, unique in the project."@en ;
     skos:inScheme ps:ProjectSpecScheme ;
     skos:prefLabel "Identifier"@en .
 

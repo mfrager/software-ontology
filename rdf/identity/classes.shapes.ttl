@@ -7,14 +7,14 @@
 shape:AccessTokenShape a sh:NodeShape ;
     rdfs:label "Access Token class shape"@en ;
     rdfs:comment "Checks label and description on identity:AccessToken instances."@en ;
-    sh:property [ sh:message "Every identity:AccessToken instance needs a label."@en ;
+    sh:property [ sh:message "Every identity:AccessToken instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every identity:AccessToken instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every identity:AccessToken instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass identity:AccessToken .
 
 shape:AuthFactorShape a sh:NodeShape ;
@@ -46,14 +46,14 @@ shape:AuthenticationEventShape a sh:NodeShape ;
 shape:CredentialShape a sh:NodeShape ;
     rdfs:label "Credential class shape"@en ;
     rdfs:comment "Checks label and description on identity:Credential instances."@en ;
-    sh:property [ sh:message "Every identity:Credential instance needs a label."@en ;
+    sh:property [ sh:message "Every identity:Credential instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every identity:Credential instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every identity:Credential instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass identity:Credential .
 
 shape:FederationShape a sh:NodeShape ;
@@ -85,40 +85,40 @@ shape:IdentityLinkShape a sh:NodeShape ;
 shape:IdentityProviderShape a sh:NodeShape ;
     rdfs:label "Identity Provider class shape"@en ;
     rdfs:comment "Checks label and description on identity:IdentityProvider instances."@en ;
-    sh:property [ sh:message "Every identity:IdentityProvider instance needs a label."@en ;
+    sh:property [ sh:message "Every identity:IdentityProvider instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every identity:IdentityProvider instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every identity:IdentityProvider instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass identity:IdentityProvider .
 
 shape:MFAEnrollmentShape a sh:NodeShape ;
     rdfs:label "MFAEnrollment class shape"@en ;
     rdfs:comment "Checks label and description on identity:MFAEnrollment instances."@en ;
-    sh:property [ sh:message "Every identity:MFAEnrollment instance needs a label."@en ;
+    sh:property [ sh:message "Every identity:MFAEnrollment instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every identity:MFAEnrollment instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every identity:MFAEnrollment instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass identity:MFAEnrollment .
 
 shape:PasswordPolicyShape a sh:NodeShape ;
     rdfs:label "Password Policy class shape"@en ;
     rdfs:comment "Checks label and description on identity:PasswordPolicy instances."@en ;
-    sh:property [ sh:message "Every identity:PasswordPolicy instance needs a label."@en ;
+    sh:property [ sh:message "Every identity:PasswordPolicy instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every identity:PasswordPolicy instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every identity:PasswordPolicy instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass identity:PasswordPolicy .
 
 shape:RecoveryMethodShape a sh:NodeShape ;
@@ -137,14 +137,14 @@ shape:RecoveryMethodShape a sh:NodeShape ;
 shape:RefreshTokenShape a sh:NodeShape ;
     rdfs:label "Refresh Token class shape"@en ;
     rdfs:comment "Checks label and description on identity:RefreshToken instances."@en ;
-    sh:property [ sh:message "Every identity:RefreshToken instance needs a comment."@en ;
+    sh:property [ sh:message "Every identity:RefreshToken instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every identity:RefreshToken instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every identity:RefreshToken instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass identity:RefreshToken .
 
 shape:SSOConnectionShape a sh:NodeShape ;
@@ -163,14 +163,14 @@ shape:SSOConnectionShape a sh:NodeShape ;
 shape:ServiceAccountShape a sh:NodeShape ;
     rdfs:label "Service Account class shape"@en ;
     rdfs:comment "Checks label and description on identity:ServiceAccount instances."@en ;
-    sh:property [ sh:message "Every identity:ServiceAccount instance needs a label."@en ;
+    sh:property [ sh:message "Every identity:ServiceAccount instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every identity:ServiceAccount instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every identity:ServiceAccount instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass identity:ServiceAccount .
 
 shape:SessionShape a sh:NodeShape ;
@@ -189,26 +189,26 @@ shape:SessionShape a sh:NodeShape ;
 shape:SubjectShape a sh:NodeShape ;
     rdfs:label "Subject class shape"@en ;
     rdfs:comment "Checks label and description on identity:Subject instances."@en ;
-    sh:property [ sh:message "Every identity:Subject instance needs a label."@en ;
+    sh:property [ sh:message "Every identity:Subject instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every identity:Subject instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every identity:Subject instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass identity:Subject .
 
 shape:UserAccountShape a sh:NodeShape ;
     rdfs:label "User Account class shape"@en ;
     rdfs:comment "Checks label and description on identity:UserAccount instances."@en ;
-    sh:property [ sh:message "Every identity:UserAccount instance needs a label."@en ;
+    sh:property [ sh:message "Every identity:UserAccount instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every identity:UserAccount instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every identity:UserAccount instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass identity:UserAccount .
 

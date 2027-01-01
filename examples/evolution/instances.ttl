@@ -1,7 +1,7 @@
 @prefix evolution: <https://schema.example.org/se/evolution#> .
 @prefix ex: <https://schema.example.org/examples/evolution#> .
-@prefix ns1: <https://schema.example.org/se/contract#> .
-@prefix ns2: <https://schema.example.org/se/agent#> .
+@prefix ns1: <https://schema.example.org/se/agent#> .
+@prefix ns2: <https://schema.example.org/se/contract#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
 ex:ex11_Mutation a evolution:Mutation ;
@@ -88,15 +88,15 @@ ex:ex28_EvolutionProposal a <https://schema.example.org/se/governance#EvolutionP
     rdfs:label "Example Evolution Proposal"@en ;
     rdfs:comment "Example instance of governance:EvolutionProposal."@en .
 
-ex:ex30_RoleVersion a ns2:RoleVersion ;
+ex:ex30_RoleVersion a ns1:RoleVersion ;
     rdfs:label "Example Role Version"@en ;
     rdfs:comment "Example instance of agent:RoleVersion."@en .
 
-ex:ex31_InputPort a ns1:InputPort ;
+ex:ex31_InputPort a ns2:InputPort ;
     rdfs:label "Example Input Port"@en ;
     rdfs:comment "Example instance of contract:InputPort."@en .
 
-ex:ex32_OutputPort a ns1:OutputPort ;
+ex:ex32_OutputPort a ns2:OutputPort ;
     rdfs:label "Example Output Port"@en ;
     rdfs:comment "Example instance of contract:OutputPort."@en .
 
@@ -125,21 +125,21 @@ ex:ex8_FeedbackRecord a evolution:FeedbackRecord ;
     rdfs:label "Example Feedback Record"@en ;
     rdfs:comment "Example instance of evolution:FeedbackRecord."@en .
 
-ex:ex26_Role a ns2:Role ;
+ex:ex26_Role a ns1:Role ;
     rdfs:label "Example Role"@en ;
     rdfs:comment "Example instance of agent:Role."@en ;
-    ns2:hasVersion ex:ex30_RoleVersion ;
-    ns2:inputContract ex:ex29_RoleContract ;
-    ns2:outputContract ex:ex29_RoleContract ;
+    ns1:hasVersion ex:ex30_RoleVersion ;
+    ns1:inputContract ex:ex29_RoleContract ;
+    ns1:outputContract ex:ex29_RoleContract ;
     evolution:mergedFrom ex:ex26_Role ;
     evolution:splitFrom ex:ex26_Role .
 
-ex:ex29_RoleContract a ns2:RoleContract ;
+ex:ex29_RoleContract a ns1:RoleContract ;
     rdfs:label "Example Role Contract"@en ;
     rdfs:comment "Example instance of agent:RoleContract."@en ;
-    ns1:contractVersion ex:ex25_Version ;
-    ns1:inputPort ex:ex31_InputPort ;
-    ns1:outputPort ex:ex32_OutputPort .
+    ns2:contractVersion ex:ex25_Version ;
+    ns2:inputPort ex:ex31_InputPort ;
+    ns2:outputPort ex:ex32_OutputPort .
 
 ex:ex9_FitnessMetric a evolution:FitnessMetric ;
     rdfs:label "Example Fitness Metric"@en ;

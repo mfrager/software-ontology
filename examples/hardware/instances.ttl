@@ -1,7 +1,7 @@
 @prefix ex: <https://schema.example.org/examples/hardware#> .
 @prefix hardware: <https://schema.example.org/se/hardware#> .
-@prefix ns1: <https://schema.example.org/se/contract#> .
-@prefix ns2: <https://schema.example.org/se/test#> .
+@prefix ns1: <https://schema.example.org/se/test#> .
+@prefix ns2: <https://schema.example.org/se/contract#> .
 @prefix ns3: <https://schema.example.org/se/core#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -139,9 +139,9 @@ ex:ex32_StorageInterface a hardware:StorageInterface ;
 ex:ex34_SupportContract a hardware:SupportContract ;
     rdfs:label "Example Support Contract"@en ;
     rdfs:comment "Example instance of hardware:SupportContract."@en ;
-    ns1:contractVersion ex:ex42_Version ;
-    ns1:inputPort ex:ex40_InputPort ;
-    ns1:outputPort ex:ex41_OutputPort .
+    ns2:contractVersion ex:ex42_Version ;
+    ns2:inputPort ex:ex40_InputPort ;
+    ns2:outputPort ex:ex41_OutputPort .
 
 ex:ex35_SystemSpecification a hardware:SystemSpecification ;
     rdfs:label "Example System Specification"@en ;
@@ -167,23 +167,23 @@ ex:ex38_Agent a prov:Agent ;
     rdfs:label "Example Agent"@en ;
     rdfs:comment "Example instance of prov:Agent."@en .
 
-ex:ex40_InputPort a ns1:InputPort ;
+ex:ex40_InputPort a ns2:InputPort ;
     rdfs:label "Example Input Port"@en ;
     rdfs:comment "Example instance of contract:InputPort."@en .
 
-ex:ex41_OutputPort a ns1:OutputPort ;
+ex:ex41_OutputPort a ns2:OutputPort ;
     rdfs:label "Example Output Port"@en ;
     rdfs:comment "Example instance of contract:OutputPort."@en .
 
-ex:ex43_VerificationEvidence a ns2:VerificationEvidence ;
+ex:ex43_VerificationEvidence a ns1:VerificationEvidence ;
     rdfs:label "Example Verification Evidence"@en ;
     rdfs:comment "Example instance of test:VerificationEvidence."@en ;
-    ns2:actualOutcome "Example text"@en ;
-    ns2:artifactVersion ex:ex42_Version ;
-    ns2:testedConfiguration ex:ex44_TestedConfiguration ;
-    ns2:timestamp "2026-01-01T00:00:00+00:00"^^xsd:dateTime .
+    ns1:actualOutcome "Example text"@en ;
+    ns1:artifactVersion ex:ex42_Version ;
+    ns1:testedConfiguration ex:ex44_TestedConfiguration ;
+    ns1:timestamp "2026-01-01T00:00:00+00:00"^^xsd:dateTime .
 
-ex:ex44_TestedConfiguration a ns2:TestedConfiguration ;
+ex:ex44_TestedConfiguration a ns1:TestedConfiguration ;
     rdfs:label "Example Tested Configuration"@en ;
     rdfs:comment "Example instance of test:TestedConfiguration."@en .
 

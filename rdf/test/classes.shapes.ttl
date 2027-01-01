@@ -8,14 +8,14 @@
 shape:AccessibilityTestShape a sh:NodeShape ;
     rdfs:label "Accessibility Test class shape"@en ;
     rdfs:comment "Checks label and description on test:AccessibilityTest instances."@en ;
-    sh:property [ sh:message "Every test:AccessibilityTest instance needs a label."@en ;
+    sh:property [ sh:message "Every test:AccessibilityTest instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every test:AccessibilityTest instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every test:AccessibilityTest instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass test:AccessibilityTest .
 
 shape:AssertionShape a sh:NodeShape ;
@@ -60,14 +60,14 @@ shape:ConcurrencyTestShape a sh:NodeShape ;
 shape:ContractTestShape a sh:NodeShape ;
     rdfs:label "Contract Test class shape"@en ;
     rdfs:comment "Checks label and description on test:ContractTest instances."@en ;
-    sh:property [ sh:message "Every test:ContractTest instance needs a comment."@en ;
+    sh:property [ sh:message "Every test:ContractTest instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every test:ContractTest instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every test:ContractTest instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass test:ContractTest .
 
 shape:CoverageKindShape a sh:NodeShape ;
@@ -99,53 +99,53 @@ shape:EndToEndTestShape a sh:NodeShape ;
 shape:EvidenceRecordShape a sh:NodeShape ;
     rdfs:label "Evidence Record class shape"@en ;
     rdfs:comment "Checks label and description on test:EvidenceRecord instances."@en ;
-    sh:property [ sh:message "Every test:EvidenceRecord instance needs a comment."@en ;
+    sh:property [ sh:message "Every test:EvidenceRecord instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every test:EvidenceRecord instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every test:EvidenceRecord instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass test:EvidenceRecord .
 
 shape:FakeShape a sh:NodeShape ;
     rdfs:label "Fake class shape"@en ;
     rdfs:comment "Checks label and description on test:Fake instances."@en ;
-    sh:property [ sh:message "Every test:Fake instance needs a label."@en ;
+    sh:property [ sh:message "Every test:Fake instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every test:Fake instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every test:Fake instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass test:Fake .
 
 shape:FlakyTestRecordShape a sh:NodeShape ;
     rdfs:label "Flaky Test Record class shape"@en ;
     rdfs:comment "Checks label and description on test:FlakyTestRecord instances."@en ;
-    sh:property [ sh:message "Every test:FlakyTestRecord instance needs a comment."@en ;
+    sh:property [ sh:message "Every test:FlakyTestRecord instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every test:FlakyTestRecord instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every test:FlakyTestRecord instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass test:FlakyTestRecord .
 
 shape:FuzzTestShape a sh:NodeShape ;
     rdfs:label "Fuzz Test class shape"@en ;
     rdfs:comment "Checks label and description on test:FuzzTest instances."@en ;
-    sh:property [ sh:message "Every test:FuzzTest instance needs a label."@en ;
+    sh:property [ sh:message "Every test:FuzzTest instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every test:FuzzTest instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every test:FuzzTest instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass test:FuzzTest .
 
 shape:IntegrationTestShape a sh:NodeShape ;
@@ -177,14 +177,14 @@ shape:InteractionReplayShape a sh:NodeShape ;
 shape:LayoutViolationShape a sh:NodeShape ;
     rdfs:label "Layout Violation class shape"@en ;
     rdfs:comment "Checks label and description on test:LayoutViolation instances."@en ;
-    sh:property [ sh:message "Every test:LayoutViolation instance needs a comment."@en ;
+    sh:property [ sh:message "Every test:LayoutViolation instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every test:LayoutViolation instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every test:LayoutViolation instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass test:LayoutViolation .
 
 shape:MigrationTestShape a sh:NodeShape ;
@@ -255,14 +255,14 @@ shape:PropertyBasedTestShape a sh:NodeShape ;
 shape:PropertyGeneratorShape a sh:NodeShape ;
     rdfs:label "Property Generator class shape"@en ;
     rdfs:comment "Checks label and description on test:PropertyGenerator instances."@en ;
-    sh:property [ sh:message "Every test:PropertyGenerator instance needs a label."@en ;
+    sh:property [ sh:message "Every test:PropertyGenerator instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every test:PropertyGenerator instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every test:PropertyGenerator instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass test:PropertyGenerator .
 
 shape:QuarantineRuleShape a sh:NodeShape ;
@@ -294,40 +294,40 @@ shape:RecoveryTestShape a sh:NodeShape ;
 shape:ReferenceImageShape a sh:NodeShape ;
     rdfs:label "Reference Image class shape"@en ;
     rdfs:comment "Checks label and description on test:ReferenceImage instances."@en ;
-    sh:property [ sh:message "Every test:ReferenceImage instance needs a comment."@en ;
+    sh:property [ sh:message "Every test:ReferenceImage instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every test:ReferenceImage instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every test:ReferenceImage instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass test:ReferenceImage .
 
 shape:RenderedPageShape a sh:NodeShape ;
     rdfs:label "Rendered Page class shape"@en ;
     rdfs:comment "Checks label and description on test:RenderedPage instances."@en ;
-    sh:property [ sh:message "Every test:RenderedPage instance needs a label."@en ;
+    sh:property [ sh:message "Every test:RenderedPage instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every test:RenderedPage instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every test:RenderedPage instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass test:RenderedPage .
 
 shape:ResponsiveTestShape a sh:NodeShape ;
     rdfs:label "Responsive Test class shape"@en ;
     rdfs:comment "Checks label and description on test:ResponsiveTest instances."@en ;
-    sh:property [ sh:message "Every test:ResponsiveTest instance needs a label."@en ;
+    sh:property [ sh:message "Every test:ResponsiveTest instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every test:ResponsiveTest instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every test:ResponsiveTest instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass test:ResponsiveTest .
 
 shape:ResultStatusShape a sh:NodeShape ;
@@ -359,48 +359,48 @@ shape:SecurityTestShape a sh:NodeShape ;
 shape:SimulationRunShape a sh:NodeShape ;
     rdfs:label "Simulation Run class shape"@en ;
     rdfs:comment "Checks label and description on test:SimulationRun instances."@en ;
-    sh:property [ sh:message "Every test:SimulationRun instance needs a label."@en ;
+    sh:property [ sh:message "Every test:SimulationRun instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every test:SimulationRun instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every test:SimulationRun instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass test:SimulationRun .
 
 shape:SpecTestEvidenceShape a sh:NodeShape ;
     rdfs:label "TestEvidenceShape"@en ;
     rdfs:comment "Specification shape for test:VerificationEvidence."@en ;
-    sh:property [ sh:class test:TestedConfiguration ;
-            sh:message "test:VerificationEvidence requires test:testedConfiguration."@en ;
+    sh:property [ sh:datatype rdf:langString ;
+            sh:message "test:VerificationEvidence requires test:actualOutcome."@en ;
             sh:minCount 1 ;
-            sh:path test:testedConfiguration ],
-        [ sh:class <https://schema.example.org/se/core#Version> ;
-            sh:message "test:VerificationEvidence requires test:artifactVersion."@en ;
-            sh:minCount 1 ;
-            sh:path test:artifactVersion ],
+            sh:path test:actualOutcome ],
         [ sh:datatype xsd:dateTime ;
             sh:message "test:VerificationEvidence requires test:timestamp."@en ;
             sh:minCount 1 ;
             sh:path test:timestamp ],
-        [ sh:datatype rdf:langString ;
-            sh:message "test:VerificationEvidence requires test:actualOutcome."@en ;
+        [ sh:class <https://schema.example.org/se/core#Version> ;
+            sh:message "test:VerificationEvidence requires test:artifactVersion."@en ;
             sh:minCount 1 ;
-            sh:path test:actualOutcome ] ;
+            sh:path test:artifactVersion ],
+        [ sh:class test:TestedConfiguration ;
+            sh:message "test:VerificationEvidence requires test:testedConfiguration."@en ;
+            sh:minCount 1 ;
+            sh:path test:testedConfiguration ] ;
     sh:targetClass test:VerificationEvidence .
 
 shape:SpyShape a sh:NodeShape ;
     rdfs:label "Spy class shape"@en ;
     rdfs:comment "Checks label and description on test:Spy instances."@en ;
-    sh:property [ sh:message "Every test:Spy instance needs a comment."@en ;
+    sh:property [ sh:message "Every test:Spy instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every test:Spy instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every test:Spy instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass test:Spy .
 
 shape:StubShape a sh:NodeShape ;
@@ -432,27 +432,27 @@ shape:TestCaseShape a sh:NodeShape ;
 shape:TestCoverageShape a sh:NodeShape ;
     rdfs:label "Test Coverage class shape"@en ;
     rdfs:comment "Checks label and description on test:TestCoverage instances."@en ;
-    sh:property [ sh:message "Every test:TestCoverage instance needs a label."@en ;
+    sh:property [ sh:message "Every test:TestCoverage instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every test:TestCoverage instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every test:TestCoverage instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass test:TestCoverage .
 
 shape:TestDataShape a sh:NodeShape ;
     rdfs:label "Test Data class shape"@en ;
     rdfs:comment "Checks label and description on test:TestData instances."@en ;
-    sh:property [ sh:message "Every test:TestData instance needs a label."@en ;
+    sh:property [ sh:message "Every test:TestData instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every test:TestData instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every test:TestData instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass test:TestData .
 
 shape:TestDoubleShape a sh:NodeShape ;
@@ -471,14 +471,14 @@ shape:TestDoubleShape a sh:NodeShape ;
 shape:TestEnvironmentShape a sh:NodeShape ;
     rdfs:label "Test Environment class shape"@en ;
     rdfs:comment "Checks label and description on test:TestEnvironment instances."@en ;
-    sh:property [ sh:message "Every test:TestEnvironment instance needs a label."@en ;
+    sh:property [ sh:message "Every test:TestEnvironment instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every test:TestEnvironment instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every test:TestEnvironment instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass test:TestEnvironment .
 
 shape:TestFixtureShape a sh:NodeShape ;
@@ -562,27 +562,27 @@ shape:TestSelectionRuleShape a sh:NodeShape ;
 shape:TestShape a sh:NodeShape ;
     rdfs:label "Test class shape"@en ;
     rdfs:comment "Checks label and description on test:Test instances."@en ;
-    sh:property [ sh:message "Every test:Test instance needs a comment."@en ;
+    sh:property [ sh:message "Every test:Test instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every test:Test instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every test:Test instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass test:Test .
 
 shape:TestSpecificationShape a sh:NodeShape ;
     rdfs:label "Test Specification class shape"@en ;
     rdfs:comment "Checks label and description on test:TestSpecification instances."@en ;
-    sh:property [ sh:message "Every test:TestSpecification instance needs a comment."@en ;
+    sh:property [ sh:message "Every test:TestSpecification instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every test:TestSpecification instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every test:TestSpecification instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass test:TestSpecification .
 
 shape:TestSuiteShape a sh:NodeShape ;
@@ -627,14 +627,14 @@ shape:TypographyViolationShape a sh:NodeShape ;
 shape:VerificationEvidenceShape a sh:NodeShape ;
     rdfs:label "Verification Evidence class shape"@en ;
     rdfs:comment "Checks label and description on test:VerificationEvidence instances."@en ;
-    sh:property [ sh:message "Every test:VerificationEvidence instance needs a label."@en ;
+    sh:property [ sh:message "Every test:VerificationEvidence instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every test:VerificationEvidence instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every test:VerificationEvidence instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass test:VerificationEvidence .
 
 shape:VerificationMethodShape a sh:NodeShape ;
@@ -653,27 +653,27 @@ shape:VerificationMethodShape a sh:NodeShape ;
 shape:VisualDifferenceShape a sh:NodeShape ;
     rdfs:label "Visual Difference class shape"@en ;
     rdfs:comment "Checks label and description on test:VisualDifference instances."@en ;
-    sh:property [ sh:message "Every test:VisualDifference instance needs a label."@en ;
+    sh:property [ sh:message "Every test:VisualDifference instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every test:VisualDifference instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every test:VisualDifference instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass test:VisualDifference .
 
 shape:VisualRegressionTestShape a sh:NodeShape ;
     rdfs:label "Visual Regression Test class shape"@en ;
     rdfs:comment "Checks label and description on test:VisualRegressionTest instances."@en ;
-    sh:property [ sh:message "Every test:VisualRegressionTest instance needs a comment."@en ;
+    sh:property [ sh:message "Every test:VisualRegressionTest instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every test:VisualRegressionTest instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every test:VisualRegressionTest instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass test:VisualRegressionTest .
 
 shape:VisualSnapshotShape a sh:NodeShape ;

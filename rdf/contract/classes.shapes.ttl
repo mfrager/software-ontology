@@ -7,14 +7,14 @@
 shape:CompatibilityRuleShape a sh:NodeShape ;
     rdfs:label "Compatibility Rule class shape"@en ;
     rdfs:comment "Checks label and description on contract:CompatibilityRule instances."@en ;
-    sh:property [ sh:message "Every contract:CompatibilityRule instance needs a label."@en ;
+    sh:property [ sh:message "Every contract:CompatibilityRule instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every contract:CompatibilityRule instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every contract:CompatibilityRule instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass contract:CompatibilityRule .
 
 shape:ContractAssumptionShape a sh:NodeShape ;
@@ -33,14 +33,14 @@ shape:ContractAssumptionShape a sh:NodeShape ;
 shape:ContractGuaranteeShape a sh:NodeShape ;
     rdfs:label "Contract Guarantee class shape"@en ;
     rdfs:comment "Checks label and description on contract:ContractGuarantee instances."@en ;
-    sh:property [ sh:message "Every contract:ContractGuarantee instance needs a comment."@en ;
+    sh:property [ sh:message "Every contract:ContractGuarantee instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every contract:ContractGuarantee instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every contract:ContractGuarantee instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass contract:ContractGuarantee .
 
 shape:ContractShape a sh:NodeShape ;
@@ -72,40 +72,40 @@ shape:DataContractShape a sh:NodeShape ;
 shape:DependencyConstraintShape a sh:NodeShape ;
     rdfs:label "Dependency Constraint class shape"@en ;
     rdfs:comment "Checks label and description on contract:DependencyConstraint instances."@en ;
-    sh:property [ sh:message "Every contract:DependencyConstraint instance needs a label."@en ;
+    sh:property [ sh:message "Every contract:DependencyConstraint instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every contract:DependencyConstraint instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every contract:DependencyConstraint instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass contract:DependencyConstraint .
 
 shape:ErrorContractShape a sh:NodeShape ;
     rdfs:label "Error Contract class shape"@en ;
     rdfs:comment "Checks label and description on contract:ErrorContract instances."@en ;
-    sh:property [ sh:message "Every contract:ErrorContract instance needs a label."@en ;
+    sh:property [ sh:message "Every contract:ErrorContract instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every contract:ErrorContract instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every contract:ErrorContract instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass contract:ErrorContract .
 
 shape:GuaranteeConditionShape a sh:NodeShape ;
     rdfs:label "Guarantee Condition class shape"@en ;
     rdfs:comment "Checks label and description on contract:GuaranteeCondition instances."@en ;
-    sh:property [ sh:message "Every contract:GuaranteeCondition instance needs a comment."@en ;
+    sh:property [ sh:message "Every contract:GuaranteeCondition instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every contract:GuaranteeCondition instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every contract:GuaranteeCondition instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass contract:GuaranteeCondition .
 
 shape:InputPortShape a sh:NodeShape ;
@@ -150,27 +150,27 @@ shape:InterfaceVersionShape a sh:NodeShape ;
 shape:LivenessObligationShape a sh:NodeShape ;
     rdfs:label "Liveness Obligation class shape"@en ;
     rdfs:comment "Checks label and description on contract:LivenessObligation instances."@en ;
-    sh:property [ sh:message "Every contract:LivenessObligation instance needs a comment."@en ;
+    sh:property [ sh:message "Every contract:LivenessObligation instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every contract:LivenessObligation instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every contract:LivenessObligation instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass contract:LivenessObligation .
 
 shape:OutputPortShape a sh:NodeShape ;
     rdfs:label "Output Port class shape"@en ;
     rdfs:comment "Checks label and description on contract:OutputPort instances."@en ;
-    sh:property [ sh:message "Every contract:OutputPort instance needs a comment."@en ;
+    sh:property [ sh:message "Every contract:OutputPort instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every contract:OutputPort instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every contract:OutputPort instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass contract:OutputPort .
 
 shape:ParameterDefinitionShape a sh:NodeShape ;
@@ -202,53 +202,53 @@ shape:PostconditionShape a sh:NodeShape ;
 shape:PreconditionShape a sh:NodeShape ;
     rdfs:label "Precondition class shape"@en ;
     rdfs:comment "Checks label and description on contract:Precondition instances."@en ;
-    sh:property [ sh:message "Every contract:Precondition instance needs a comment."@en ;
+    sh:property [ sh:message "Every contract:Precondition instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every contract:Precondition instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every contract:Precondition instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass contract:Precondition .
 
 shape:ProtocolShape a sh:NodeShape ;
     rdfs:label "Protocol class shape"@en ;
     rdfs:comment "Checks label and description on contract:Protocol instances."@en ;
-    sh:property [ sh:message "Every contract:Protocol instance needs a comment."@en ;
+    sh:property [ sh:message "Every contract:Protocol instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every contract:Protocol instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every contract:Protocol instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass contract:Protocol .
 
 shape:RefinementLinkShape a sh:NodeShape ;
     rdfs:label "Refinement Link class shape"@en ;
     rdfs:comment "Checks label and description on contract:RefinementLink instances."@en ;
-    sh:property [ sh:message "Every contract:RefinementLink instance needs a label."@en ;
+    sh:property [ sh:message "Every contract:RefinementLink instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every contract:RefinementLink instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every contract:RefinementLink instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass contract:RefinementLink .
 
 shape:SafetyObligationShape a sh:NodeShape ;
     rdfs:label "Safety Obligation class shape"@en ;
     rdfs:comment "Checks label and description on contract:SafetyObligation instances."@en ;
-    sh:property [ sh:message "Every contract:SafetyObligation instance needs a label."@en ;
+    sh:property [ sh:message "Every contract:SafetyObligation instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every contract:SafetyObligation instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every contract:SafetyObligation instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass contract:SafetyObligation .
 
 shape:SchemaPropertyShape a sh:NodeShape ;
@@ -280,30 +280,30 @@ shape:SchemaShape a sh:NodeShape ;
 shape:SpecContractShape a sh:NodeShape ;
     rdfs:label "ContractShape"@en ;
     rdfs:comment "Specification shape for contract:Contract."@en ;
-    sh:property [ sh:class contract:InputPort ;
+    sh:property [ sh:class contract:OutputPort ;
+            sh:message "contract:Contract requires contract:outputPort."@en ;
+            sh:minCount 1 ;
+            sh:path contract:outputPort ],
+        [ sh:class contract:InputPort ;
             sh:message "contract:Contract requires contract:inputPort."@en ;
             sh:minCount 1 ;
             sh:path contract:inputPort ],
         [ sh:class <https://schema.example.org/se/core#Version> ;
             sh:message "contract:Contract requires contract:contractVersion."@en ;
             sh:minCount 1 ;
-            sh:path contract:contractVersion ],
-        [ sh:class contract:OutputPort ;
-            sh:message "contract:Contract requires contract:outputPort."@en ;
-            sh:minCount 1 ;
-            sh:path contract:outputPort ] ;
+            sh:path contract:contractVersion ] ;
     sh:targetClass contract:Contract .
 
 shape:TemporalContractShape a sh:NodeShape ;
     rdfs:label "Temporal Contract class shape"@en ;
     rdfs:comment "Checks label and description on contract:TemporalContract instances."@en ;
-    sh:property [ sh:message "Every contract:TemporalContract instance needs a label."@en ;
+    sh:property [ sh:message "Every contract:TemporalContract instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every contract:TemporalContract instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every contract:TemporalContract instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass contract:TemporalContract .
 

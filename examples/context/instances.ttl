@@ -1,8 +1,8 @@
 @prefix context: <https://schema.example.org/se/context#> .
 @prefix ex: <https://schema.example.org/examples/context#> .
-@prefix ns1: <https://schema.example.org/se/agent#> .
-@prefix ns2: <https://schema.example.org/se/source#> .
-@prefix ns3: <https://schema.example.org/se/contract#> .
+@prefix ns1: <https://schema.example.org/se/source#> .
+@prefix ns2: <https://schema.example.org/se/contract#> .
+@prefix ns3: <https://schema.example.org/se/agent#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
@@ -131,26 +131,26 @@ ex:ex30_TranscriptMutation a context:TranscriptMutation ;
     rdfs:label "Example Transcript Mutation"@en ;
     rdfs:comment "Example instance of context:TranscriptMutation."@en .
 
-ex:ex33_Source a ns2:Source ;
+ex:ex33_Source a ns1:Source ;
     rdfs:label "Example Source"@en ;
     rdfs:comment "Example instance of source:Source."@en ;
-    ns2:authorityLevel ex:ex37_SourceAuthority ;
-    ns2:retrievedAt "2026-01-01T00:00:00+00:00"^^xsd:dateTime ;
-    ns2:sourceURL "https://example.org/resource"^^xsd:anyURI .
+    ns1:authorityLevel ex:ex37_SourceAuthority ;
+    ns1:retrievedAt "2026-01-01T00:00:00+00:00"^^xsd:dateTime ;
+    ns1:sourceURL "https://example.org/resource"^^xsd:anyURI .
 
-ex:ex36_RoleVersion a ns1:RoleVersion ;
+ex:ex36_RoleVersion a ns3:RoleVersion ;
     rdfs:label "Example Role Version"@en ;
     rdfs:comment "Example instance of agent:RoleVersion."@en .
 
-ex:ex37_SourceAuthority a ns2:SourceAuthority ;
+ex:ex37_SourceAuthority a ns1:SourceAuthority ;
     rdfs:label "Example Source Authority"@en ;
     rdfs:comment "Example instance of source:SourceAuthority."@en .
 
-ex:ex38_InputPort a ns3:InputPort ;
+ex:ex38_InputPort a ns2:InputPort ;
     rdfs:label "Example Input Port"@en ;
     rdfs:comment "Example instance of contract:InputPort."@en .
 
-ex:ex39_OutputPort a ns3:OutputPort ;
+ex:ex39_OutputPort a ns2:OutputPort ;
     rdfs:label "Example Output Port"@en ;
     rdfs:comment "Example instance of contract:OutputPort."@en .
 
@@ -194,23 +194,23 @@ ex:ex9_ContextPackage a context:ContextPackage ;
     context:taskId "example"^^xsd:string ;
     context:tokenBudget 1 .
 
-ex:ex32_Role a ns1:Role ;
+ex:ex32_Role a ns3:Role ;
     rdfs:label "Example Role"@en ;
     rdfs:comment "Example instance of agent:Role."@en ;
-    ns1:hasVersion ex:ex36_RoleVersion ;
-    ns1:inputContract ex:ex35_RoleContract ;
-    ns1:outputContract ex:ex35_RoleContract .
+    ns3:hasVersion ex:ex36_RoleVersion ;
+    ns3:inputContract ex:ex35_RoleContract ;
+    ns3:outputContract ex:ex35_RoleContract .
 
 ex:ex34_Version a <https://schema.example.org/se/core#Version> ;
     rdfs:label "Example Version"@en ;
     rdfs:comment "Example instance of core:Version."@en .
 
-ex:ex35_RoleContract a ns1:RoleContract ;
+ex:ex35_RoleContract a ns3:RoleContract ;
     rdfs:label "Example Role Contract"@en ;
     rdfs:comment "Example instance of agent:RoleContract."@en ;
-    ns3:contractVersion ex:ex34_Version ;
-    ns3:inputPort ex:ex38_InputPort ;
-    ns3:outputPort ex:ex39_OutputPort .
+    ns2:contractVersion ex:ex34_Version ;
+    ns2:inputPort ex:ex38_InputPort ;
+    ns2:outputPort ex:ex39_OutputPort .
 
 ex:ex7_ContextFragment a context:ContextFragment ;
     rdfs:label "Example Context Fragment"@en ;

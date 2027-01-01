@@ -1,10 +1,10 @@
 @prefix event: <https://schema.example.org/se/event#> .
 @prefix ex: <https://schema.example.org/examples/event#> .
-@prefix ns1: <https://schema.example.org/se/test#> .
-@prefix ns2: <https://schema.example.org/se/data#> .
+@prefix ns1: <https://schema.example.org/se/contract#> .
+@prefix ns2: <https://schema.example.org/se/test#> .
 @prefix ns3: <https://schema.example.org/se/core#> .
 @prefix ns4: <https://schema.example.org/se/ui#> .
-@prefix ns5: <https://schema.example.org/se/contract#> .
+@prefix ns5: <https://schema.example.org/se/data#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -20,9 +20,9 @@ ex:ex12_EventChannel a event:EventChannel ;
 ex:ex14_EventEnvelope a event:EventEnvelope ;
     rdfs:label "Example Event Envelope"@en ;
     rdfs:comment "Example instance of event:EventEnvelope."@en ;
-    ns5:contractVersion ex:ex56_Version ;
-    ns5:inputPort ex:ex59_InputPort ;
-    ns5:outputPort ex:ex60_OutputPort .
+    ns1:contractVersion ex:ex56_Version ;
+    ns1:inputPort ex:ex59_InputPort ;
+    ns1:outputPort ex:ex60_OutputPort .
 
 ex:ex17_EventProjection a event:EventProjection ;
     rdfs:label "Example Event Projection"@en ;
@@ -245,7 +245,7 @@ ex:ex58_Permission a <https://schema.example.org/se/auth#Permission> ;
     rdfs:label "Example Permission"@en ;
     rdfs:comment "Example instance of auth:Permission."@en .
 
-ex:ex59_InputPort a ns5:InputPort ;
+ex:ex59_InputPort a ns1:InputPort ;
     rdfs:label "Example Input Port"@en ;
     rdfs:comment "Example instance of contract:InputPort."@en .
 
@@ -253,33 +253,33 @@ ex:ex5_DeadLetterQueue a event:DeadLetterQueue ;
     rdfs:label "Example Dead Letter Queue"@en ;
     rdfs:comment "Example instance of event:DeadLetterQueue."@en .
 
-ex:ex60_OutputPort a ns5:OutputPort ;
+ex:ex60_OutputPort a ns1:OutputPort ;
     rdfs:label "Example Output Port"@en ;
     rdfs:comment "Example instance of contract:OutputPort."@en .
 
-ex:ex61_VerificationEvidence a ns1:VerificationEvidence ;
+ex:ex61_VerificationEvidence a ns2:VerificationEvidence ;
     rdfs:label "Example Verification Evidence"@en ;
     rdfs:comment "Example instance of test:VerificationEvidence."@en ;
-    ns1:actualOutcome "Example text"@en ;
-    ns1:artifactVersion ex:ex56_Version ;
-    ns1:testedConfiguration ex:ex64_TestedConfiguration ;
-    ns1:timestamp "2026-01-01T00:00:00+00:00"^^xsd:dateTime .
+    ns2:actualOutcome "Example text"@en ;
+    ns2:artifactVersion ex:ex56_Version ;
+    ns2:testedConfiguration ex:ex64_TestedConfiguration ;
+    ns2:timestamp "2026-01-01T00:00:00+00:00"^^xsd:dateTime .
 
-ex:ex62_Entity a ns2:Entity ;
+ex:ex62_Entity a ns5:Entity ;
     rdfs:label "Example Entity"@en ;
     rdfs:comment "Example instance of data:Entity."@en ;
     ns3:name "example"^^xsd:string ;
-    ns2:hasAttribute ex:ex65_Attribute .
+    ns5:hasAttribute ex:ex65_Attribute .
 
 ex:ex63_Layout a ns4:Layout ;
     rdfs:label "Example Layout"@en ;
     rdfs:comment "Example instance of ui:Layout."@en .
 
-ex:ex64_TestedConfiguration a ns1:TestedConfiguration ;
+ex:ex64_TestedConfiguration a ns2:TestedConfiguration ;
     rdfs:label "Example Tested Configuration"@en ;
     rdfs:comment "Example instance of test:TestedConfiguration."@en .
 
-ex:ex65_Attribute a ns2:Attribute ;
+ex:ex65_Attribute a ns5:Attribute ;
     rdfs:label "Example Attribute"@en ;
     rdfs:comment "Example instance of data:Attribute."@en .
 

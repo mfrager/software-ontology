@@ -20,40 +20,40 @@ shape:DataAccuracyShape a sh:NodeShape ;
 shape:DataAnomalyShape a sh:NodeShape ;
     rdfs:label "Data Anomaly class shape"@en ;
     rdfs:comment "Checks label and description on lineage:DataAnomaly instances."@en ;
-    sh:property [ sh:message "Every lineage:DataAnomaly instance needs a comment."@en ;
+    sh:property [ sh:message "Every lineage:DataAnomaly instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every lineage:DataAnomaly instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every lineage:DataAnomaly instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass lineage:DataAnomaly .
 
 shape:DataCompletenessShape a sh:NodeShape ;
     rdfs:label "Data Completeness class shape"@en ;
     rdfs:comment "Checks label and description on lineage:DataCompleteness instances."@en ;
-    sh:property [ sh:message "Every lineage:DataCompleteness instance needs a label."@en ;
+    sh:property [ sh:message "Every lineage:DataCompleteness instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every lineage:DataCompleteness instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every lineage:DataCompleteness instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass lineage:DataCompleteness .
 
 shape:DataConsistencyShape a sh:NodeShape ;
     rdfs:label "Data Consistency class shape"@en ;
     rdfs:comment "Checks label and description on lineage:DataConsistency instances."@en ;
-    sh:property [ sh:message "Every lineage:DataConsistency instance needs a comment."@en ;
+    sh:property [ sh:message "Every lineage:DataConsistency instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every lineage:DataConsistency instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every lineage:DataConsistency instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass lineage:DataConsistency .
 
 shape:DataDependencyShape a sh:NodeShape ;
@@ -72,14 +72,14 @@ shape:DataDependencyShape a sh:NodeShape ;
 shape:DataFreshnessShape a sh:NodeShape ;
     rdfs:label "Data Freshness class shape"@en ;
     rdfs:comment "Checks label and description on lineage:DataFreshness instances."@en ;
-    sh:property [ sh:message "Every lineage:DataFreshness instance needs a comment."@en ;
+    sh:property [ sh:message "Every lineage:DataFreshness instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every lineage:DataFreshness instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every lineage:DataFreshness instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass lineage:DataFreshness .
 
 shape:DataLineageNodeShape a sh:NodeShape ;
@@ -111,14 +111,14 @@ shape:DataLineageShape a sh:NodeShape ;
 shape:DataQualityAssessmentShape a sh:NodeShape ;
     rdfs:label "Data Quality Assessment class shape"@en ;
     rdfs:comment "Checks label and description on lineage:DataQualityAssessment instances."@en ;
-    sh:property [ sh:message "Every lineage:DataQualityAssessment instance needs a label."@en ;
+    sh:property [ sh:message "Every lineage:DataQualityAssessment instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every lineage:DataQualityAssessment instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every lineage:DataQualityAssessment instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass lineage:DataQualityAssessment .
 
 shape:DataQualityDimensionShape a sh:NodeShape ;

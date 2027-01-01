@@ -7,14 +7,14 @@
 shape:AggregationShape a sh:NodeShape ;
     rdfs:label "Aggregation class shape"@en ;
     rdfs:comment "Checks label and description on bi:Aggregation instances."@en ;
-    sh:property [ sh:message "Every bi:Aggregation instance needs a comment."@en ;
+    sh:property [ sh:message "Every bi:Aggregation instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every bi:Aggregation instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every bi:Aggregation instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass bi:Aggregation .
 
 shape:AlertShape a sh:NodeShape ;
@@ -33,53 +33,53 @@ shape:AlertShape a sh:NodeShape ;
 shape:AnalyticalModelShape a sh:NodeShape ;
     rdfs:label "Analytical Model class shape"@en ;
     rdfs:comment "Checks label and description on bi:AnalyticalModel instances."@en ;
-    sh:property [ sh:message "Every bi:AnalyticalModel instance needs a comment."@en ;
+    sh:property [ sh:message "Every bi:AnalyticalModel instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every bi:AnalyticalModel instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every bi:AnalyticalModel instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass bi:AnalyticalModel .
 
 shape:ChartTypeShape a sh:NodeShape ;
     rdfs:label "Chart Type class shape"@en ;
     rdfs:comment "Checks label and description on bi:ChartType instances."@en ;
-    sh:property [ sh:message "Every bi:ChartType instance needs a label."@en ;
+    sh:property [ sh:message "Every bi:ChartType instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every bi:ChartType instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every bi:ChartType instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass bi:ChartType .
 
 shape:CohortShape a sh:NodeShape ;
     rdfs:label "Cohort class shape"@en ;
     rdfs:comment "Checks label and description on bi:Cohort instances."@en ;
-    sh:property [ sh:message "Every bi:Cohort instance needs a label."@en ;
+    sh:property [ sh:message "Every bi:Cohort instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every bi:Cohort instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every bi:Cohort instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass bi:Cohort .
 
 shape:DashboardShape a sh:NodeShape ;
     rdfs:label "Dashboard class shape"@en ;
     rdfs:comment "Checks label and description on bi:Dashboard instances."@en ;
-    sh:property [ sh:message "Every bi:Dashboard instance needs a comment."@en ;
+    sh:property [ sh:message "Every bi:Dashboard instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every bi:Dashboard instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every bi:Dashboard instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass bi:Dashboard .
 
 shape:DashboardTemplateShape a sh:NodeShape ;
@@ -98,40 +98,40 @@ shape:DashboardTemplateShape a sh:NodeShape ;
 shape:DashboardWidgetShape a sh:NodeShape ;
     rdfs:label "Dashboard Widget class shape"@en ;
     rdfs:comment "Checks label and description on bi:DashboardWidget instances."@en ;
-    sh:property [ sh:message "Every bi:DashboardWidget instance needs a label."@en ;
+    sh:property [ sh:message "Every bi:DashboardWidget instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every bi:DashboardWidget instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every bi:DashboardWidget instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass bi:DashboardWidget .
 
 shape:DataProjectionShape a sh:NodeShape ;
     rdfs:label "Data Projection class shape"@en ;
     rdfs:comment "Checks label and description on bi:DataProjection instances."@en ;
-    sh:property [ sh:message "Every bi:DataProjection instance needs a comment."@en ;
+    sh:property [ sh:message "Every bi:DataProjection instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every bi:DataProjection instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every bi:DataProjection instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass bi:DataProjection .
 
 shape:DimensionHierarchyShape a sh:NodeShape ;
     rdfs:label "Dimension Hierarchy class shape"@en ;
     rdfs:comment "Checks label and description on bi:DimensionHierarchy instances."@en ;
-    sh:property [ sh:message "Every bi:DimensionHierarchy instance needs a label."@en ;
+    sh:property [ sh:message "Every bi:DimensionHierarchy instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every bi:DimensionHierarchy instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every bi:DimensionHierarchy instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass bi:DimensionHierarchy .
 
 shape:DimensionShape a sh:NodeShape ;
@@ -150,14 +150,14 @@ shape:DimensionShape a sh:NodeShape ;
 shape:DimensionTableShape a sh:NodeShape ;
     rdfs:label "Dimension Table class shape"@en ;
     rdfs:comment "Checks label and description on bi:DimensionTable instances."@en ;
-    sh:property [ sh:message "Every bi:DimensionTable instance needs a comment."@en ;
+    sh:property [ sh:message "Every bi:DimensionTable instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every bi:DimensionTable instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every bi:DimensionTable instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass bi:DimensionTable .
 
 shape:DistributionListShape a sh:NodeShape ;
@@ -189,14 +189,14 @@ shape:EmbeddedReportShape a sh:NodeShape ;
 shape:ExportFormatShape a sh:NodeShape ;
     rdfs:label "Export Format class shape"@en ;
     rdfs:comment "Checks label and description on bi:ExportFormat instances."@en ;
-    sh:property [ sh:message "Every bi:ExportFormat instance needs a comment."@en ;
+    sh:property [ sh:message "Every bi:ExportFormat instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every bi:ExportFormat instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every bi:ExportFormat instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass bi:ExportFormat .
 
 shape:FactShape a sh:NodeShape ;
@@ -241,14 +241,14 @@ shape:FilterShape a sh:NodeShape ;
 shape:ForecastModelShape a sh:NodeShape ;
     rdfs:label "Forecast Model class shape"@en ;
     rdfs:comment "Checks label and description on bi:ForecastModel instances."@en ;
-    sh:property [ sh:message "Every bi:ForecastModel instance needs a label."@en ;
+    sh:property [ sh:message "Every bi:ForecastModel instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every bi:ForecastModel instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every bi:ForecastModel instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass bi:ForecastModel .
 
 shape:ForecastShape a sh:NodeShape ;
@@ -280,14 +280,14 @@ shape:GroupingShape a sh:NodeShape ;
 shape:KPIShape a sh:NodeShape ;
     rdfs:label "KPI class shape"@en ;
     rdfs:comment "Checks label and description on bi:KPI instances."@en ;
-    sh:property [ sh:message "Every bi:KPI instance needs a comment."@en ;
+    sh:property [ sh:message "Every bi:KPI instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every bi:KPI instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every bi:KPI instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass bi:KPI .
 
 shape:MeasureShape a sh:NodeShape ;
@@ -306,14 +306,14 @@ shape:MeasureShape a sh:NodeShape ;
 shape:MetricComponentShape a sh:NodeShape ;
     rdfs:label "Metric Component class shape"@en ;
     rdfs:comment "Checks label and description on bi:MetricComponent instances."@en ;
-    sh:property [ sh:message "Every bi:MetricComponent instance needs a comment."@en ;
+    sh:property [ sh:message "Every bi:MetricComponent instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every bi:MetricComponent instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every bi:MetricComponent instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass bi:MetricComponent .
 
 shape:MetricDefinitionShape a sh:NodeShape ;
@@ -332,14 +332,14 @@ shape:MetricDefinitionShape a sh:NodeShape ;
 shape:MetricFormulaShape a sh:NodeShape ;
     rdfs:label "Metric Formula class shape"@en ;
     rdfs:comment "Checks label and description on bi:MetricFormula instances."@en ;
-    sh:property [ sh:message "Every bi:MetricFormula instance needs a comment."@en ;
+    sh:property [ sh:message "Every bi:MetricFormula instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every bi:MetricFormula instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every bi:MetricFormula instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass bi:MetricFormula .
 
 shape:MetricShape a sh:NodeShape ;
@@ -358,14 +358,14 @@ shape:MetricShape a sh:NodeShape ;
 shape:NarrativeAnnotationShape a sh:NodeShape ;
     rdfs:label "Narrative Annotation class shape"@en ;
     rdfs:comment "Checks label and description on bi:NarrativeAnnotation instances."@en ;
-    sh:property [ sh:message "Every bi:NarrativeAnnotation instance needs a label."@en ;
+    sh:property [ sh:message "Every bi:NarrativeAnnotation instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every bi:NarrativeAnnotation instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every bi:NarrativeAnnotation instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass bi:NarrativeAnnotation .
 
 shape:PredicateShape a sh:NodeShape ;
@@ -384,14 +384,14 @@ shape:PredicateShape a sh:NodeShape ;
 shape:QueryDefinitionShape a sh:NodeShape ;
     rdfs:label "Query Definition class shape"@en ;
     rdfs:comment "Checks label and description on bi:QueryDefinition instances."@en ;
-    sh:property [ sh:message "Every bi:QueryDefinition instance needs a comment."@en ;
+    sh:property [ sh:message "Every bi:QueryDefinition instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every bi:QueryDefinition instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every bi:QueryDefinition instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass bi:QueryDefinition .
 
 shape:QueryTemplateShape a sh:NodeShape ;
@@ -410,14 +410,14 @@ shape:QueryTemplateShape a sh:NodeShape ;
 shape:RefreshPolicyShape a sh:NodeShape ;
     rdfs:label "Refresh Policy class shape"@en ;
     rdfs:comment "Checks label and description on bi:RefreshPolicy instances."@en ;
-    sh:property [ sh:message "Every bi:RefreshPolicy instance needs a label."@en ;
+    sh:property [ sh:message "Every bi:RefreshPolicy instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every bi:RefreshPolicy instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every bi:RefreshPolicy instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass bi:RefreshPolicy .
 
 shape:ReportExportShape a sh:NodeShape ;
@@ -501,14 +501,14 @@ shape:SegmentShape a sh:NodeShape ;
 shape:SemanticExpressionShape a sh:NodeShape ;
     rdfs:label "Semantic Expression class shape"@en ;
     rdfs:comment "Checks label and description on bi:SemanticExpression instances."@en ;
-    sh:property [ sh:message "Every bi:SemanticExpression instance needs a label."@en ;
+    sh:property [ sh:message "Every bi:SemanticExpression instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every bi:SemanticExpression instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every bi:SemanticExpression instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass bi:SemanticExpression .
 
 shape:SemanticModelShape a sh:NodeShape ;
@@ -527,14 +527,14 @@ shape:SemanticModelShape a sh:NodeShape ;
 shape:SortingShape a sh:NodeShape ;
     rdfs:label "Sorting class shape"@en ;
     rdfs:comment "Checks label and description on bi:Sorting instances."@en ;
-    sh:property [ sh:message "Every bi:Sorting instance needs a label."@en ;
+    sh:property [ sh:message "Every bi:Sorting instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every bi:Sorting instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every bi:Sorting instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass bi:Sorting .
 
 shape:SpecMetricShape a sh:NodeShape ;
@@ -557,27 +557,27 @@ shape:SpecMetricShape a sh:NodeShape ;
 shape:TargetShape a sh:NodeShape ;
     rdfs:label "Target class shape"@en ;
     rdfs:comment "Checks label and description on bi:Target instances."@en ;
-    sh:property [ sh:message "Every bi:Target instance needs a label."@en ;
+    sh:property [ sh:message "Every bi:Target instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every bi:Target instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every bi:Target instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass bi:Target .
 
 shape:ThresholdShape a sh:NodeShape ;
     rdfs:label "Threshold class shape"@en ;
     rdfs:comment "Checks label and description on bi:Threshold instances."@en ;
-    sh:property [ sh:message "Every bi:Threshold instance needs a label."@en ;
+    sh:property [ sh:message "Every bi:Threshold instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every bi:Threshold instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every bi:Threshold instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass bi:Threshold .
 
 shape:TimeDimensionShape a sh:NodeShape ;
@@ -596,27 +596,27 @@ shape:TimeDimensionShape a sh:NodeShape ;
 shape:TimeGrainShape a sh:NodeShape ;
     rdfs:label "Time Grain class shape"@en ;
     rdfs:comment "Checks label and description on bi:TimeGrain instances."@en ;
-    sh:property [ sh:message "Every bi:TimeGrain instance needs a comment."@en ;
+    sh:property [ sh:message "Every bi:TimeGrain instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every bi:TimeGrain instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every bi:TimeGrain instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass bi:TimeGrain .
 
 shape:TimeWindowShape a sh:NodeShape ;
     rdfs:label "Time Window class shape"@en ;
     rdfs:comment "Checks label and description on bi:TimeWindow instances."@en ;
-    sh:property [ sh:message "Every bi:TimeWindow instance needs a label."@en ;
+    sh:property [ sh:message "Every bi:TimeWindow instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every bi:TimeWindow instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every bi:TimeWindow instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass bi:TimeWindow .
 
 shape:VisualizationShape a sh:NodeShape ;

@@ -8,7 +8,8 @@ from pathlib import Path
 from rdflib import BNode, Graph, Literal, Namespace, RDF, RDFS, URIRef, XSD
 from rdflib.namespace import OWL, SKOS
 
-from .schema import SchemaError, SchemaNode, XSD_NS, _type_name
+from .ids import validate_ulid
+from .schema import SchemaError, SchemaNode, XSD_NS, _type_name, is_identified
 
 PS = Namespace("https://schema.example.org/se/project-spec#")
 MISSING = object()
@@ -48,11 +49,19 @@ def _slug(value) -> str:
     return (text[:60] or "item")
 
 
-def _selector(value, index: int) -> str:
+def _require_identifier(value, node: SchemaNode) -> str:
+    if not isinstance(value, dict) or "id" not in value or value.get("id") is None:
+        raise SchemaError(f"{node.label}: missing id; assign a lowercase ULID before RDF conversion")
+    return validate_ulid(value.get("id"), where=f"{node.label}.id")
+
+
+def _item_selector(value, node: SchemaNode, index: int) -> str:
+    if is_identified(node):
+        return _require_identifier(value, node)
     if isinstance(value, dict):
-        for key in ("id", "name", "title"):
+        for key in ("name", "title"):
             if value.get(key):
-                return _slug(value[key])
+                return f"{index + 1}-{_slug(value[key])}"
     return str(index + 1)
 
 
@@ -129,9 +138,13 @@ def _write_field(g: Graph, node: SchemaNode, value, parent: URIRef, base: str, p
         g.add((parent, node.rdf_property, literal_from_json(value, node.datatype)))
         return
     if node.kind == "dictionary":
-        target = _resource_iri(base, path)
+        resource_path = path
+        if is_identified(node):
+            ident = _require_identifier(value, node)
+            resource_path = (path[:-1] if path else []) + [ident]
+        target = _resource_iri(base, resource_path)
         g.add((parent, node.rdf_property, target))
-        _write_resource(g, node, value, target, base, path)
+        _write_resource(g, node, value, target, base, resource_path)
         return
     if node.kind == "array":
         items = []
@@ -141,7 +154,7 @@ def _write_field(g: Graph, node: SchemaNode, value, parent: URIRef, base: str, p
             if node.item.kind == "value":
                 items.append(literal_from_json(entry, node.item.datatype))
             else:
-                selector = _selector(entry, i)
+                selector = _item_selector(entry, node.item, i)
                 item_path = path + [selector]
                 target = _resource_iri(base, item_path)
                 _write_resource(g, node.item, entry, target, base, item_path)
@@ -188,6 +201,11 @@ def _read_resource(g: Graph, node: SchemaNode, iri) -> dict:
     return out
 
 
+def _first_value(g: Graph, subject, predicate):
+    values = sorted(g.objects(subject, predicate), key=lambda x: (not isinstance(x, URIRef), str(x)))
+    return values[0] if values else None
+
+
 def _read_list(g: Graph, head, item_node: SchemaNode) -> list:
     out = []
     cur = head
@@ -196,14 +214,16 @@ def _read_list(g: Graph, head, item_node: SchemaNode) -> list:
         if cur in seen:
             raise SchemaError("cycle in RDF list for an array field")
         seen.add(cur)
-        first = g.value(cur, RDF.first)
+        first = _first_value(g, cur, RDF.first)
         if first is None:
             raise SchemaError("RDF list is missing rdf:first")
         if item_node.kind == "value":
             out.append(json_from_literal(first))
         else:
             out.append(_read_resource(g, item_node, first))
-        cur = g.value(cur, RDF.rest)
+        cur = _first_value(g, cur, RDF.rest)
+        if cur is None:
+            raise SchemaError("RDF list is missing rdf:rest")
         if len(out) > 100000:
             raise SchemaError("RDF list is too long")
     return out
@@ -213,7 +233,7 @@ def _read_field(g: Graph, node: SchemaNode, parent: URIRef):
     if node.rdf_property is None:
         raise SchemaError(f"tree node {node.local} has no ps:rdfProperty")
     if node.kind == "value":
-        value = g.value(parent, node.rdf_property)
+        value = _first_value(g, parent, node.rdf_property)
         return MISSING if value is None else json_from_literal(value)
     if node.kind == "dictionary":
         target = _first_object(g, parent, node.rdf_property, node.rdf_class)
@@ -221,7 +241,7 @@ def _read_field(g: Graph, node: SchemaNode, parent: URIRef):
             return MISSING
         return _read_resource(g, node, target)
     if node.kind == "array":
-        head = g.value(parent, node.rdf_property)
+        head = _first_value(g, parent, node.rdf_property)
         if head is None:
             return MISSING
         if node.item is None:

@@ -20,27 +20,27 @@ shape:CustomFieldShape a sh:NodeShape ;
 shape:CustomObjectShape a sh:NodeShape ;
     rdfs:label "Custom Object class shape"@en ;
     rdfs:comment "Checks label and description on extensibility:CustomObject instances."@en ;
-    sh:property [ sh:message "Every extensibility:CustomObject instance needs a label."@en ;
+    sh:property [ sh:message "Every extensibility:CustomObject instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every extensibility:CustomObject instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every extensibility:CustomObject instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass extensibility:CustomObject .
 
 shape:ExtensionPermissionShape a sh:NodeShape ;
     rdfs:label "Extension Permission class shape"@en ;
     rdfs:comment "Checks label and description on extensibility:ExtensionPermission instances."@en ;
-    sh:property [ sh:message "Every extensibility:ExtensionPermission instance needs a comment."@en ;
+    sh:property [ sh:message "Every extensibility:ExtensionPermission instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every extensibility:ExtensionPermission instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every extensibility:ExtensionPermission instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass extensibility:ExtensionPermission .
 
 shape:ExtensionPointShape a sh:NodeShape ;

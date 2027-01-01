@@ -20,14 +20,14 @@ shape:AttributionRequirementShape a sh:NodeShape ;
 shape:ContentAssetShape a sh:NodeShape ;
     rdfs:label "Content Asset class shape"@en ;
     rdfs:comment "Checks label and description on license:ContentAsset instances."@en ;
-    sh:property [ sh:message "Every license:ContentAsset instance needs a comment."@en ;
+    sh:property [ sh:message "Every license:ContentAsset instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every license:ContentAsset instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every license:ContentAsset instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass license:ContentAsset .
 
 shape:CopyrightHolderShape a sh:NodeShape ;
@@ -59,14 +59,14 @@ shape:DerivedArtifactShape a sh:NodeShape ;
 shape:LicenseCompatibilityShape a sh:NodeShape ;
     rdfs:label "License Compatibility class shape"@en ;
     rdfs:comment "Checks label and description on license:LicenseCompatibility instances."@en ;
-    sh:property [ sh:message "Every license:LicenseCompatibility instance needs a label."@en ;
+    sh:property [ sh:message "Every license:LicenseCompatibility instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every license:LicenseCompatibility instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every license:LicenseCompatibility instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass license:LicenseCompatibility .
 
 shape:LicenseConflictShape a sh:NodeShape ;
@@ -111,14 +111,14 @@ shape:LicensePermissionShape a sh:NodeShape ;
 shape:LicenseRestrictionShape a sh:NodeShape ;
     rdfs:label "License Restriction class shape"@en ;
     rdfs:comment "Checks label and description on license:LicenseRestriction instances."@en ;
-    sh:property [ sh:message "Every license:LicenseRestriction instance needs a comment."@en ;
+    sh:property [ sh:message "Every license:LicenseRestriction instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every license:LicenseRestriction instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every license:LicenseRestriction instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass license:LicenseRestriction .
 
 shape:LicenseShape a sh:NodeShape ;
@@ -150,27 +150,27 @@ shape:LicenseVersionShape a sh:NodeShape ;
 shape:PatentNoticeShape a sh:NodeShape ;
     rdfs:label "Patent Notice class shape"@en ;
     rdfs:comment "Checks label and description on license:PatentNotice instances."@en ;
-    sh:property [ sh:message "Every license:PatentNotice instance needs a comment."@en ;
+    sh:property [ sh:message "Every license:PatentNotice instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every license:PatentNotice instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every license:PatentNotice instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass license:PatentNotice .
 
 shape:ThirdPartyArtifactShape a sh:NodeShape ;
     rdfs:label "Third Party Artifact class shape"@en ;
     rdfs:comment "Checks label and description on license:ThirdPartyArtifact instances."@en ;
-    sh:property [ sh:message "Every license:ThirdPartyArtifact instance needs a label."@en ;
+    sh:property [ sh:message "Every license:ThirdPartyArtifact instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every license:ThirdPartyArtifact instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every license:ThirdPartyArtifact instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass license:ThirdPartyArtifact .
 
 shape:TrademarkShape a sh:NodeShape ;

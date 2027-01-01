@@ -7,14 +7,14 @@
 shape:CircuitBreakerShape a sh:NodeShape ;
     rdfs:label "Circuit Breaker class shape"@en ;
     rdfs:comment "Checks label and description on runtime:CircuitBreaker instances."@en ;
-    sh:property [ sh:message "Every runtime:CircuitBreaker instance needs a comment."@en ;
+    sh:property [ sh:message "Every runtime:CircuitBreaker instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every runtime:CircuitBreaker instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every runtime:CircuitBreaker instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass runtime:CircuitBreaker .
 
 shape:CircuitBreakerStateShape a sh:NodeShape ;
@@ -46,14 +46,14 @@ shape:EscalationPolicyShape a sh:NodeShape ;
 shape:HealthStatusShape a sh:NodeShape ;
     rdfs:label "Health Status class shape"@en ;
     rdfs:comment "Checks label and description on runtime:HealthStatus instances."@en ;
-    sh:property [ sh:message "Every runtime:HealthStatus instance needs a label."@en ;
+    sh:property [ sh:message "Every runtime:HealthStatus instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every runtime:HealthStatus instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every runtime:HealthStatus instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass runtime:HealthStatus .
 
 shape:IncidentResponseShape a sh:NodeShape ;
@@ -85,14 +85,14 @@ shape:OnCallRotationShape a sh:NodeShape ;
 shape:OnCallScheduleShape a sh:NodeShape ;
     rdfs:label "On Call Schedule class shape"@en ;
     rdfs:comment "Checks label and description on runtime:OnCallSchedule instances."@en ;
-    sh:property [ sh:message "Every runtime:OnCallSchedule instance needs a label."@en ;
+    sh:property [ sh:message "Every runtime:OnCallSchedule instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every runtime:OnCallSchedule instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every runtime:OnCallSchedule instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass runtime:OnCallSchedule .
 
 shape:OperationalIncidentShape a sh:NodeShape ;
@@ -150,14 +150,14 @@ shape:QueueShape a sh:NodeShape ;
 shape:RecoveryActionShape a sh:NodeShape ;
     rdfs:label "Recovery Action class shape"@en ;
     rdfs:comment "Checks label and description on runtime:RecoveryAction instances."@en ;
-    sh:property [ sh:message "Every runtime:RecoveryAction instance needs a label."@en ;
+    sh:property [ sh:message "Every runtime:RecoveryAction instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every runtime:RecoveryAction instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every runtime:RecoveryAction instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass runtime:RecoveryAction .
 
 shape:ResourceRequirementShape a sh:NodeShape ;
@@ -176,14 +176,14 @@ shape:ResourceRequirementShape a sh:NodeShape ;
 shape:RunbookShape a sh:NodeShape ;
     rdfs:label "Runbook class shape"@en ;
     rdfs:comment "Checks label and description on runtime:Runbook instances."@en ;
-    sh:property [ sh:message "Every runtime:Runbook instance needs a label."@en ;
+    sh:property [ sh:message "Every runtime:Runbook instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every runtime:Runbook instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every runtime:Runbook instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass runtime:Runbook .
 
 shape:RuntimeConfigurationShape a sh:NodeShape ;
@@ -202,14 +202,14 @@ shape:RuntimeConfigurationShape a sh:NodeShape ;
 shape:RuntimeDefinitionShape a sh:NodeShape ;
     rdfs:label "Runtime Definition class shape"@en ;
     rdfs:comment "Checks label and description on runtime:RuntimeDefinition instances."@en ;
-    sh:property [ sh:message "Every runtime:RuntimeDefinition instance needs a comment."@en ;
+    sh:property [ sh:message "Every runtime:RuntimeDefinition instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every runtime:RuntimeDefinition instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every runtime:RuntimeDefinition instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass runtime:RuntimeDefinition .
 
 shape:RuntimeDependencyShape a sh:NodeShape ;
@@ -267,14 +267,14 @@ shape:ScheduledJobShape a sh:NodeShape ;
 shape:ServiceDependencyGraphShape a sh:NodeShape ;
     rdfs:label "Service Dependency Graph class shape"@en ;
     rdfs:comment "Checks label and description on runtime:ServiceDependencyGraph instances."@en ;
-    sh:property [ sh:message "Every runtime:ServiceDependencyGraph instance needs a label."@en ;
+    sh:property [ sh:message "Every runtime:ServiceDependencyGraph instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every runtime:ServiceDependencyGraph instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every runtime:ServiceDependencyGraph instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass runtime:ServiceDependencyGraph .
 
 shape:WorkerShape a sh:NodeShape ;

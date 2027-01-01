@@ -59,14 +59,14 @@ shape:GeoCollectionShape a sh:NodeShape ;
 shape:GeoPointShape a sh:NodeShape ;
     rdfs:label "Geo Point class shape"@en ;
     rdfs:comment "Checks label and description on geo:GeoPoint instances."@en ;
-    sh:property [ sh:message "Every geo:GeoPoint instance needs a label."@en ;
+    sh:property [ sh:message "Every geo:GeoPoint instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every geo:GeoPoint instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every geo:GeoPoint instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass geo1:GeoPoint .
 
 shape:JurisdictionShape a sh:NodeShape ;

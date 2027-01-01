@@ -46,14 +46,14 @@ shape:CursorShape a sh:NodeShape ;
 shape:MentionShape a sh:NodeShape ;
     rdfs:label "Mention class shape"@en ;
     rdfs:comment "Checks label and description on collab:Mention instances."@en ;
-    sh:property [ sh:message "Every collab:Mention instance needs a comment."@en ;
+    sh:property [ sh:message "Every collab:Mention instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every collab:Mention instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every collab:Mention instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass collab:Mention .
 
 shape:PresenceShape a sh:NodeShape ;
@@ -98,27 +98,27 @@ shape:ShareLinkShape a sh:NodeShape ;
 shape:SharePermissionShape a sh:NodeShape ;
     rdfs:label "Share Permission class shape"@en ;
     rdfs:comment "Checks label and description on collab:SharePermission instances."@en ;
-    sh:property [ sh:message "Every collab:SharePermission instance needs a label."@en ;
+    sh:property [ sh:message "Every collab:SharePermission instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every collab:SharePermission instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every collab:SharePermission instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass collab:SharePermission .
 
 shape:SubscriptionShape a sh:NodeShape ;
     rdfs:label "Subscription class shape"@en ;
     rdfs:comment "Checks label and description on collab:Subscription instances."@en ;
-    sh:property [ sh:message "Every collab:Subscription instance needs a label."@en ;
+    sh:property [ sh:message "Every collab:Subscription instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every collab:Subscription instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every collab:Subscription instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass collab:Subscription .
 
 shape:ThreadShape a sh:NodeShape ;

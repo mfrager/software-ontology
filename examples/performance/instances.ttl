@@ -1,13 +1,13 @@
 @prefix ex: <https://schema.example.org/examples/performance#> .
 @prefix ns1: <https://schema.example.org/se/contract#> .
-@prefix ns2: <https://schema.example.org/se/requirement#> .
-@prefix ns3: <https://schema.example.org/se/core#> .
-@prefix ns4: <https://schema.example.org/se/test#> .
+@prefix ns2: <https://schema.example.org/se/test#> .
+@prefix ns3: <https://schema.example.org/se/requirement#> .
+@prefix ns4: <https://schema.example.org/se/core#> .
 @prefix performance: <https://schema.example.org/se/performance#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-ex:ex11_Artifact a ns3:Artifact ;
+ex:ex11_Artifact a ns4:Artifact ;
     rdfs:label "Example Artifact"@en ;
     rdfs:comment "Example instance of core:Artifact."@en ;
     performance:hasBaseline ex:ex6_PerformanceBaseline ;
@@ -22,7 +22,7 @@ ex:ex12_System a <https://schema.example.org/se/architecture#System> ;
 ex:ex13_RuntimeInstance a <https://schema.example.org/se/runtime#RuntimeInstance> ;
     rdfs:label "Example Runtime Instance"@en ;
     rdfs:comment "Example instance of runtime:RuntimeInstance."@en ;
-    ns3:verifiedBy ex:ex17_VerificationEvidence ;
+    ns4:verifiedBy ex:ex17_VerificationEvidence ;
     performance:hasResourceUtilization ex:ex8_ResourceUtilization .
 
 ex:ex4_LatencyBudget a performance:LatencyBudget ;
@@ -44,18 +44,18 @@ ex:ex9_ThroughputTarget a performance:ThroughputTarget ;
     rdfs:label "Example Throughput Target"@en ;
     rdfs:comment "Example instance of performance:ThroughputTarget."@en ;
     performance:targetThroughput 0.5 ;
-    ns2:hasAcceptanceCriterion ex:ex18_AcceptanceCriterion ;
-    ns2:verificationMethod ex:ex19_VerificationMethod .
+    ns3:hasAcceptanceCriterion ex:ex18_AcceptanceCriterion ;
+    ns3:verificationMethod ex:ex19_VerificationMethod .
 
 ex:ex10_WorkloadModel a performance:WorkloadModel ;
     rdfs:label "Example Workload Model"@en ;
     rdfs:comment "Example instance of performance:WorkloadModel."@en .
 
-ex:ex14_Requirement a ns2:Requirement ;
+ex:ex14_Requirement a ns3:Requirement ;
     rdfs:label "Example Requirement"@en ;
     rdfs:comment "Example instance of requirement:Requirement."@en ;
-    ns2:hasAcceptanceCriterion ex:ex18_AcceptanceCriterion ;
-    ns2:verificationMethod ex:ex19_VerificationMethod .
+    ns3:hasAcceptanceCriterion ex:ex18_AcceptanceCriterion ;
+    ns3:verificationMethod ex:ex19_VerificationMethod .
 
 ex:ex15_Operation a <https://schema.example.org/se/api#Operation> ;
     rdfs:label "Example Operation"@en ;
@@ -68,13 +68,13 @@ ex:ex16_InfrastructureResource a <https://schema.example.org/se/deploy#Infrastru
     rdfs:label "Example Infrastructure Resource"@en ;
     rdfs:comment "Example instance of deploy:InfrastructureResource."@en .
 
-ex:ex17_VerificationEvidence a ns4:VerificationEvidence ;
+ex:ex17_VerificationEvidence a ns2:VerificationEvidence ;
     rdfs:label "Example Verification Evidence"@en ;
     rdfs:comment "Example instance of test:VerificationEvidence."@en ;
-    ns4:actualOutcome "Example text"@en ;
-    ns4:artifactVersion ex:ex22_Version ;
-    ns4:testedConfiguration ex:ex23_TestedConfiguration ;
-    ns4:timestamp "2026-01-01T00:00:00+00:00"^^xsd:dateTime .
+    ns2:actualOutcome "Example text"@en ;
+    ns2:artifactVersion ex:ex22_Version ;
+    ns2:testedConfiguration ex:ex23_TestedConfiguration ;
+    ns2:timestamp "2026-01-01T00:00:00+00:00"^^xsd:dateTime .
 
 ex:ex1_Benchmark a performance:Benchmark ;
     rdfs:label "Example Benchmark"@en ;
@@ -89,7 +89,7 @@ ex:ex21_OutputPort a ns1:OutputPort ;
     rdfs:label "Example Output Port"@en ;
     rdfs:comment "Example instance of contract:OutputPort."@en .
 
-ex:ex23_TestedConfiguration a ns4:TestedConfiguration ;
+ex:ex23_TestedConfiguration a ns2:TestedConfiguration ;
     rdfs:label "Example Tested Configuration"@en ;
     rdfs:comment "Example instance of test:TestedConfiguration."@en .
 
@@ -111,15 +111,15 @@ ex:ex8_ResourceUtilization a performance:ResourceUtilization ;
     performance:utilizationResource ex:ex16_InfrastructureResource ;
     performance:utilizationValue 0.5 .
 
-ex:ex18_AcceptanceCriterion a ns2:AcceptanceCriterion ;
+ex:ex18_AcceptanceCriterion a ns3:AcceptanceCriterion ;
     rdfs:label "Example Acceptance Criterion"@en ;
     rdfs:comment "Example instance of requirement:AcceptanceCriterion."@en .
 
-ex:ex19_VerificationMethod a ns4:VerificationMethod ;
+ex:ex19_VerificationMethod a ns2:VerificationMethod ;
     rdfs:label "Example Verification Method"@en ;
     rdfs:comment "Example instance of test:VerificationMethod."@en .
 
-ex:ex22_Version a ns3:Version ;
+ex:ex22_Version a ns4:Version ;
     rdfs:label "Example Version"@en ;
     rdfs:comment "Example instance of core:Version."@en .
 

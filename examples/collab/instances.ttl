@@ -1,8 +1,8 @@
 @prefix collab: <https://schema.example.org/se/collab#> .
 @prefix ex: <https://schema.example.org/examples/collab#> .
-@prefix ns1: <https://schema.example.org/se/auth#> .
+@prefix ns1: <https://schema.example.org/se/data#> .
 @prefix ns2: <https://schema.example.org/se/ui#> .
-@prefix ns3: <https://schema.example.org/se/data#> .
+@prefix ns3: <https://schema.example.org/se/auth#> .
 @prefix ns4: <https://schema.example.org/se/core#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -30,19 +30,19 @@ ex:ex10_Thread a collab:Thread ;
     rdfs:comment "Example instance of collab:Thread."@en ;
     collab:hasComment ex:ex2_Comment .
 
-ex:ex16_Resource a ns1:Resource ;
+ex:ex16_Resource a ns3:Resource ;
     rdfs:label "Example Resource"@en ;
     rdfs:comment "Example instance of auth:Resource."@en .
 
-ex:ex17_Permission a ns1:Permission ;
+ex:ex17_Permission a ns3:Permission ;
     rdfs:label "Example Permission"@en ;
     rdfs:comment "Example instance of auth:Permission."@en .
 
-ex:ex18_Condition a ns1:Condition ;
+ex:ex18_Condition a ns3:Condition ;
     rdfs:label "Example Condition"@en ;
     rdfs:comment "Example instance of auth:Condition."@en .
 
-ex:ex19_Attribute a ns3:Attribute ;
+ex:ex19_Attribute a ns1:Attribute ;
     rdfs:label "Example Attribute"@en ;
     rdfs:comment "Example instance of data:Attribute."@en .
 
@@ -85,15 +85,15 @@ ex:ex7_ShareLink a collab:ShareLink ;
 ex:ex8_SharePermission a collab:SharePermission ;
     rdfs:label "Example Share Permission"@en ;
     rdfs:comment "Example instance of collab:SharePermission."@en ;
-    ns1:appliesTo ex:ex16_Resource ;
-    ns1:requiresCondition ex:ex18_Condition ;
-    ns1:requiresPermission ex:ex17_Permission .
+    ns3:appliesTo ex:ex16_Resource ;
+    ns3:requiresCondition ex:ex18_Condition ;
+    ns3:requiresPermission ex:ex17_Permission .
 
-ex:ex14_Entity a ns3:Entity ;
+ex:ex14_Entity a ns1:Entity ;
     rdfs:label "Example Entity"@en ;
     rdfs:comment "Example instance of data:Entity."@en ;
     ns4:name "example"^^xsd:string ;
-    ns3:hasAttribute ex:ex19_Attribute .
+    ns1:hasAttribute ex:ex19_Attribute .
 
 ex:ex15_Layout a ns2:Layout ;
     rdfs:label "Example Layout"@en ;
@@ -104,7 +104,7 @@ ex:ex12_KnowledgeObject a ns4:KnowledgeObject ;
     rdfs:comment "Example instance of core:KnowledgeObject."@en ;
     collab:sharedVia ex:ex7_ShareLink .
 
-ex:ex11_Principal a ns1:Principal ;
+ex:ex11_Principal a ns3:Principal ;
     rdfs:label "Example Principal"@en ;
     rdfs:comment "Example instance of auth:Principal."@en .
 

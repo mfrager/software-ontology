@@ -1,7 +1,7 @@
 @prefix api: <https://schema.example.org/se/api#> .
 @prefix ex: <https://schema.example.org/examples/api#> .
-@prefix ns1: <https://schema.example.org/se/contract#> .
-@prefix ns2: <https://schema.example.org/se/auth#> .
+@prefix ns1: <https://schema.example.org/se/auth#> .
+@prefix ns2: <https://schema.example.org/se/contract#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
@@ -30,9 +30,9 @@ ex:ex1_API a api:API ;
     api:hasWebhook ex:ex30_Webhook ;
     api:usesAuthentication ex:ex6_AuthenticationScheme ;
     api:usesAuthorization ex:ex34_Policy ;
-    ns1:contractVersion ex:ex31_Version ;
-    ns1:inputPort ex:ex35_InputPort ;
-    ns1:outputPort ex:ex36_OutputPort .
+    ns2:contractVersion ex:ex31_Version ;
+    ns2:inputPort ex:ex35_InputPort ;
+    ns2:outputPort ex:ex36_OutputPort .
 
 ex:ex20_PathParameter a api:PathParameter ;
     rdfs:label "Example Path Parameter"@en ;
@@ -91,9 +91,9 @@ ex:ex18_Operation a api:Operation ;
     api:pagination "Example text"@en ;
     api:retryPolicy ex:ex33_RetryPolicy ;
     api:timeout "PT1H"^^xsd:duration ;
-    ns1:contractVersion ex:ex31_Version ;
-    ns1:inputPort ex:ex35_InputPort ;
-    ns1:outputPort ex:ex36_OutputPort .
+    ns2:contractVersion ex:ex31_Version ;
+    ns2:inputPort ex:ex35_InputPort ;
+    ns2:outputPort ex:ex36_OutputPort .
 
 ex:ex19_Parameter a api:Parameter ;
     rdfs:label "Example Parameter"@en ;
@@ -102,9 +102,9 @@ ex:ex19_Parameter a api:Parameter ;
 ex:ex21_Payload a api:Payload ;
     rdfs:label "Example Payload"@en ;
     rdfs:comment "Example instance of api:Payload."@en ;
-    ns1:contractVersion ex:ex31_Version ;
-    ns1:inputPort ex:ex35_InputPort ;
-    ns1:outputPort ex:ex36_OutputPort .
+    ns2:contractVersion ex:ex31_Version ;
+    ns2:inputPort ex:ex35_InputPort ;
+    ns2:outputPort ex:ex36_OutputPort .
 
 ex:ex23_RateLimitPolicy a api:RateLimitPolicy ;
     rdfs:label "Example Rate Limit Policy"@en ;
@@ -113,17 +113,17 @@ ex:ex23_RateLimitPolicy a api:RateLimitPolicy ;
 ex:ex24_Request a api:Request ;
     rdfs:label "Example Request"@en ;
     rdfs:comment "Example instance of api:Request."@en ;
-    ns1:contractVersion ex:ex31_Version ;
-    ns1:inputPort ex:ex35_InputPort ;
-    ns1:outputPort ex:ex36_OutputPort .
+    ns2:contractVersion ex:ex31_Version ;
+    ns2:inputPort ex:ex35_InputPort ;
+    ns2:outputPort ex:ex36_OutputPort .
 
 ex:ex25_Response a api:Response ;
     rdfs:label "Example Response"@en ;
     rdfs:comment "Example instance of api:Response."@en ;
     api:statusCode 1 ;
-    ns1:contractVersion ex:ex31_Version ;
-    ns1:inputPort ex:ex35_InputPort ;
-    ns1:outputPort ex:ex36_OutputPort .
+    ns2:contractVersion ex:ex31_Version ;
+    ns2:inputPort ex:ex35_InputPort ;
+    ns2:outputPort ex:ex36_OutputPort .
 
 ex:ex27_SchemaCompatibility a api:SchemaCompatibility ;
     rdfs:label "Example Schema Compatibility"@en ;
@@ -137,9 +137,9 @@ ex:ex2_APIError a api:APIError ;
     rdfs:label "Example APIError"@en ;
     rdfs:comment "Example instance of api:APIError."@en ;
     api:hasErrorCode ex:ex9_ErrorCode ;
-    ns1:contractVersion ex:ex31_Version ;
-    ns1:inputPort ex:ex35_InputPort ;
-    ns1:outputPort ex:ex36_OutputPort .
+    ns2:contractVersion ex:ex31_Version ;
+    ns2:inputPort ex:ex35_InputPort ;
+    ns2:outputPort ex:ex36_OutputPort .
 
 ex:ex30_Webhook a api:Webhook ;
     rdfs:label "Example Webhook"@en ;
@@ -153,22 +153,22 @@ ex:ex33_RetryPolicy a <https://schema.example.org/se/event#RetryPolicy> ;
     rdfs:label "Example Retry Policy"@en ;
     rdfs:comment "Example instance of event:RetryPolicy."@en .
 
-ex:ex34_Policy a ns2:Policy ;
+ex:ex34_Policy a ns1:Policy ;
     rdfs:label "Example Policy"@en ;
     rdfs:comment "Example instance of auth:Policy."@en ;
-    ns2:appliesTo ex:ex37_Resource ;
-    ns2:requiresCondition ex:ex39_Condition ;
-    ns2:requiresPermission ex:ex38_Permission .
+    ns1:appliesTo ex:ex37_Resource ;
+    ns1:requiresCondition ex:ex39_Condition ;
+    ns1:requiresPermission ex:ex38_Permission .
 
-ex:ex37_Resource a ns2:Resource ;
+ex:ex37_Resource a ns1:Resource ;
     rdfs:label "Example Resource"@en ;
     rdfs:comment "Example instance of auth:Resource."@en .
 
-ex:ex38_Permission a ns2:Permission ;
+ex:ex38_Permission a ns1:Permission ;
     rdfs:label "Example Permission"@en ;
     rdfs:comment "Example instance of auth:Permission."@en .
 
-ex:ex39_Condition a ns2:Condition ;
+ex:ex39_Condition a ns1:Condition ;
     rdfs:label "Example Condition"@en ;
     rdfs:comment "Example instance of auth:Condition."@en .
 
@@ -200,15 +200,15 @@ ex:ex14_Message a api:Message ;
     rdfs:label "Example Message"@en ;
     rdfs:comment "Example instance of api:Message."@en ;
     api:hasPayload ex:ex21_Payload ;
-    ns1:contractVersion ex:ex31_Version ;
-    ns1:inputPort ex:ex35_InputPort ;
-    ns1:outputPort ex:ex36_OutputPort .
+    ns2:contractVersion ex:ex31_Version ;
+    ns2:inputPort ex:ex35_InputPort ;
+    ns2:outputPort ex:ex36_OutputPort .
 
-ex:ex35_InputPort a ns1:InputPort ;
+ex:ex35_InputPort a ns2:InputPort ;
     rdfs:label "Example Input Port"@en ;
     rdfs:comment "Example instance of contract:InputPort."@en .
 
-ex:ex36_OutputPort a ns1:OutputPort ;
+ex:ex36_OutputPort a ns2:OutputPort ;
     rdfs:label "Example Output Port"@en ;
     rdfs:comment "Example instance of contract:OutputPort."@en .
 

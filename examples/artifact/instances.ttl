@@ -1,8 +1,8 @@
 @prefix artifact: <https://schema.example.org/se/artifact#> .
 @prefix ex: <https://schema.example.org/examples/artifact#> .
-@prefix ns1: <https://schema.example.org/se/contract#> .
-@prefix ns2: <https://schema.example.org/se/core#> .
-@prefix ns3: <https://schema.example.org/se/test#> .
+@prefix ns1: <https://schema.example.org/se/core#> .
+@prefix ns2: <https://schema.example.org/se/test#> .
+@prefix ns3: <https://schema.example.org/se/contract#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -11,8 +11,8 @@ ex:ex10_ComponentTemplate a artifact:ComponentTemplate ;
     rdfs:label "Example Component Template"@en ;
     rdfs:comment "Example instance of artifact:ComponentTemplate."@en ;
     artifact:hasImplementation ex:ex44_Implementation ;
-    ns2:hasInterface ex:ex35_Interface ;
-    ns2:providesCapability ex:ex36_Capability .
+    ns1:hasInterface ex:ex35_Interface ;
+    ns1:providesCapability ex:ex36_Capability .
 
 ex:ex11_ConfigurationArtifact a artifact:ConfigurationArtifact ;
     rdfs:label "Example Configuration Artifact"@en ;
@@ -57,7 +57,7 @@ ex:ex1_AdapterArtifact a artifact:AdapterArtifact ;
 ex:ex20_ModuleTemplate a artifact:ModuleTemplate ;
     rdfs:label "Example Module Template"@en ;
     rdfs:comment "Example instance of artifact:ModuleTemplate."@en ;
-    ns2:hasDependency ex:ex39_Dependency .
+    ns1:hasDependency ex:ex39_Dependency .
 
 ex:ex21_PackageArtifact a artifact:PackageArtifact ;
     rdfs:label "Example Package Artifact"@en ;
@@ -115,7 +115,7 @@ ex:ex3_ApplicationArtifact a artifact:ApplicationArtifact ;
     rdfs:label "Example Application Artifact"@en ;
     rdfs:comment "Example instance of artifact:ApplicationArtifact."@en .
 
-ex:ex43_KnowledgeObject a ns2:KnowledgeObject ;
+ex:ex43_KnowledgeObject a ns1:KnowledgeObject ;
     rdfs:label "Example Knowledge Object"@en ;
     rdfs:comment "Example instance of core:KnowledgeObject."@en ;
     artifact:hasImplementation ex:ex44_Implementation .
@@ -124,7 +124,7 @@ ex:ex4_ApplicationTemplate a artifact:ApplicationTemplate ;
     rdfs:label "Example Application Template"@en ;
     rdfs:comment "Example instance of artifact:ApplicationTemplate."@en .
 
-ex:ex55_Template a ns2:Template ;
+ex:ex55_Template a ns1:Template ;
     rdfs:label "Example Template"@en ;
     rdfs:comment "Example instance of core:Template."@en ;
     artifact:hasSlot ex:ex56_Slot .
@@ -147,7 +147,7 @@ ex:ex9_ComponentArtifact a artifact:ComponentArtifact ;
     artifact:componentFamily ex:ex33_Concept ;
     artifact:componentKind ex:ex33_Concept .
 
-ex:ex34_Artifact a ns2:Artifact ;
+ex:ex34_Artifact a ns1:Artifact ;
     rdfs:label "Example Artifact"@en ;
     rdfs:comment "Example instance of core:Artifact."@en ;
     artifact:consumesInterface ex:ex35_Interface ;
@@ -182,7 +182,7 @@ ex:ex37_BuildDefinition a <https://schema.example.org/se/deploy#BuildDefinition>
     rdfs:label "Example Build Definition"@en ;
     rdfs:comment "Example instance of deploy:BuildDefinition."@en .
 
-ex:ex38_Parameter a ns2:Parameter ;
+ex:ex38_Parameter a ns1:Parameter ;
     rdfs:label "Example Parameter"@en ;
     rdfs:comment "Example instance of core:Parameter."@en .
 
@@ -209,9 +209,9 @@ ex:ex48_Lifecycle a <https://schema.example.org/se/data#Lifecycle> ;
 ex:ex49_ObservabilityContract a <https://schema.example.org/se/observe#ObservabilityContract> ;
     rdfs:label "Example Observability Contract"@en ;
     rdfs:comment "Example instance of observe:ObservabilityContract."@en ;
-    ns1:contractVersion ex:ex62_Version ;
-    ns1:inputPort ex:ex60_InputPort ;
-    ns1:outputPort ex:ex61_OutputPort .
+    ns3:contractVersion ex:ex62_Version ;
+    ns3:inputPort ex:ex60_InputPort ;
+    ns3:outputPort ex:ex61_OutputPort .
 
 ex:ex50_Package a <https://schema.example.org/se/code#Package> ;
     rdfs:label "Example Package"@en ;
@@ -241,13 +241,13 @@ ex:ex57_Platform a <https://schema.example.org/se/technology#Platform> ;
     rdfs:label "Example Platform"@en ;
     rdfs:comment "Example instance of technology:Platform."@en .
 
-ex:ex59_VerificationEvidence a ns3:VerificationEvidence ;
+ex:ex59_VerificationEvidence a ns2:VerificationEvidence ;
     rdfs:label "Example Verification Evidence"@en ;
     rdfs:comment "Example instance of test:VerificationEvidence."@en ;
-    ns3:actualOutcome "Example text"@en ;
-    ns3:artifactVersion ex:ex62_Version ;
-    ns3:testedConfiguration ex:ex58_TestedConfiguration ;
-    ns3:timestamp "2026-01-01T00:00:00+00:00"^^xsd:dateTime .
+    ns2:actualOutcome "Example text"@en ;
+    ns2:artifactVersion ex:ex62_Version ;
+    ns2:testedConfiguration ex:ex58_TestedConfiguration ;
+    ns2:timestamp "2026-01-01T00:00:00+00:00"^^xsd:dateTime .
 
 ex:ex7_BinaryArtifact a artifact:BinaryArtifact ;
     rdfs:label "Example Binary Artifact"@en ;
@@ -257,47 +257,47 @@ ex:ex33_Concept a skos:Concept ;
     rdfs:label "Example Concept"@en ;
     rdfs:comment "Example instance of skos:Concept."@en .
 
-ex:ex36_Capability a ns2:Capability ;
+ex:ex36_Capability a ns1:Capability ;
     rdfs:label "Example Capability"@en ;
     rdfs:comment "Example instance of core:Capability."@en .
 
-ex:ex39_Dependency a ns2:Dependency ;
+ex:ex39_Dependency a ns1:Dependency ;
     rdfs:label "Example Dependency"@en ;
     rdfs:comment "Example instance of core:Dependency."@en .
 
-ex:ex44_Implementation a ns2:Implementation ;
+ex:ex44_Implementation a ns1:Implementation ;
     rdfs:label "Example Implementation"@en ;
     rdfs:comment "Example instance of core:Implementation."@en ;
-    ns2:verifiedBy ex:ex59_VerificationEvidence .
+    ns1:verifiedBy ex:ex59_VerificationEvidence .
 
 ex:ex46_SourceFile a <https://schema.example.org/se/code#SourceFile> ;
     rdfs:label "Example Source File"@en ;
     rdfs:comment "Example instance of code:SourceFile."@en .
 
-ex:ex47_DataContract a ns1:DataContract ;
+ex:ex47_DataContract a ns3:DataContract ;
     rdfs:label "Example Data Contract"@en ;
     rdfs:comment "Example instance of contract:DataContract."@en ;
-    ns1:contractVersion ex:ex62_Version ;
-    ns1:inputPort ex:ex60_InputPort ;
-    ns1:outputPort ex:ex61_OutputPort .
+    ns3:contractVersion ex:ex62_Version ;
+    ns3:inputPort ex:ex60_InputPort ;
+    ns3:outputPort ex:ex61_OutputPort .
 
-ex:ex58_TestedConfiguration a ns3:TestedConfiguration ;
+ex:ex58_TestedConfiguration a ns2:TestedConfiguration ;
     rdfs:label "Example Tested Configuration"@en ;
     rdfs:comment "Example instance of test:TestedConfiguration."@en .
 
-ex:ex60_InputPort a ns1:InputPort ;
+ex:ex60_InputPort a ns3:InputPort ;
     rdfs:label "Example Input Port"@en ;
     rdfs:comment "Example instance of contract:InputPort."@en .
 
-ex:ex61_OutputPort a ns1:OutputPort ;
+ex:ex61_OutputPort a ns3:OutputPort ;
     rdfs:label "Example Output Port"@en ;
     rdfs:comment "Example instance of contract:OutputPort."@en .
 
-ex:ex62_Version a ns2:Version ;
+ex:ex62_Version a ns1:Version ;
     rdfs:label "Example Version"@en ;
     rdfs:comment "Example instance of core:Version."@en .
 
-ex:ex35_Interface a ns2:Interface ;
+ex:ex35_Interface a ns1:Interface ;
     rdfs:label "Example Interface"@en ;
     rdfs:comment "Example instance of core:Interface."@en ;
     artifact:hasInput ex:ex47_DataContract ;

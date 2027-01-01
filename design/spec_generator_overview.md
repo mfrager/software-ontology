@@ -100,7 +100,8 @@ These terms are documented in `design/ontology/66-delivery.md`, `design/ontology
 | SKOS schema loader (`se_design/schema.py`) | Load `skos/project-spec-scheme.ttl` into a tree of dictionary, array, and value nodes. Validate payloads against node kinds, keys, datatypes, required fields, and duplicate identities. |
 | Project store (`se_design/project.py`) | Manage `project.json`, load and save `instances.ttl`, resolve tree paths, apply add, update, list, and remove operations, page array listings, and validate module and element hierarchies. |
 | JSON/RDF converter (`se_design/rdfjson.py`) | Convert tree-shaped project JSON to an RDF graph using ontology classes and mapped properties, and project the graph back to JSON in schema order. |
-| Renderer (`se_design/render.py`) | Render deterministic Markdown from project JSON and the SKOS tree. It writes one document for small projects or an index with section and part documents for large projects. |
+| Renderer (`se_design/render.py`) | Load the active RDF template set, resolve composition, validate expressions and external files, and render deterministic Markdown. Document and section templates control title, header, footer, metadata placement, section order, output names, split mode, chunking, and index content. |
+| Template loader (`se_design/templates.py`) | Load, validate, compose, and digest RDF template graphs and optional sandboxed Jinja2 files. Declarative templates need no optional dependency. |
 
 The program does not depend on a database or a running service. It needs Python and `rdflib`. The existing `se_ontology_lib` integrity checks remain available for ontology and example validation.
 
@@ -113,10 +114,12 @@ Each project has its own directory:
   project.json          project config: name, slug, base IRI, project IRI, file paths
   instances.ttl         canonical RDF instance graph for the design specification
   design/
-    design-spec.md      single-document output for small projects
-    index.md            entry point for split output; links every section and part
-    sections/           ordered section documents and large-array part documents
-    manifest.json       generated document map, build mode, schema version, scale stats
+    design-spec.md      default single-document output for small projects
+    index.md            default entry point for split output; links every section and part
+    sections/           default ordered section documents and large-array part documents
+    manifest.json       generated document map, build mode, schema version, scale stats,
+                        output ranges, template identity/version, graph/file digests,
+                        and template warnings
 ```
 
 The renderer chooses split mode for large projects. `design/manifest.json` records every generated document. The next build removes stale files listed in the old manifest before it writes the new document set.
@@ -131,9 +134,13 @@ The renderer chooses split mode for large projects. `design/manifest.json` recor
   "baseIri": "https://schema.example.org/projects/task-manager#",
   "projectIri": "https://schema.example.org/projects/task-manager#project",
   "rdfFile": "instances.ttl",
-  "designDir": "design"
+  "designDir": "design",
+  "template": "templates/custom.ttl",
+  "strictTemplates": false
 }
 ```
+
+`template` (or `templateSet`) selects a project-relative RDF template graph. `strictTemplates` (or `strict`) turns unused-template warnings into build errors. Without a template setting the packaged default template set is used.
 
 The project IRI identifies the `delivery:Project` resource. A top-level section resource may use a readable path local name such as `architecture`, and RDF collection helper nodes use deterministic `list-...` names. Every project data instance with an `id` field uses a lowercase ULID as its RDF local name.
 
@@ -216,7 +223,7 @@ Dictionaries become JSON objects, arrays become JSON arrays, and values become s
 - Dictionary nodes with `ps:rdfClass` become resources of that ontology class.
 - Value nodes become literals with the datatype given by `ps:datatype`. Language-string values use English (`@en`).
 - Array nodes become RDF collections under the property given by `ps:rdfProperty`. The collection order is the JSON array order.
-- Resource IRIs are derived from the tree path and the item identity (`id`, `name`, or `title`), so they are stable and readable.
+- Identified resources use their lowercase ULID as the resource IRI local name. Non-identified resources and RDF list helper nodes use stable readable local names derived from the tree path, item name/title, and index.
 - RDF to JSON follows schema order for fields and list order for arrays. Missing optional fields are omitted; present empty arrays remain empty arrays.
 - Duplicate `id` or `name` values inside one array are rejected. Array items can be selected by identity or by numeric index.
 - Resource IRIs for instances with an `id` use the lowercase ULID directly. Validation rejects uppercase ULIDs, wrong lengths, and characters outside Crockford Base32 (I, L, O, and U are excluded). The CLI generates a new lowercase ULID when an ingress payload omits an `id` for an identified resource. `build` never generates new IDs.
@@ -261,15 +268,15 @@ Every instance identifier is a lowercase ULID: a 26-character string from Crockf
 - `dependsOn`, `ownedData`, and `references` store target instance IDs, not target names.
 - The CLI generates a new lowercase ULID when an import or add payload omits an `id` for a resource that needs identity. Explicit IDs are validated and must already be lowercase ULIDs.
 - Instance IDs are assigned once, never reused, and never derived from names or paths. Array order still controls display and build order; ULID sort order is not a substitute for array order.
-- Existing data with readable IDs such as `FR-01`, `E-1`, or `billing` must be migrated to lowercase ULIDs before it passes full validation. The migration maps each old ID to a new ULID and rewrites all references.
+- Existing data with readable IDs such as `FR-01`, `E-1`, or `billing` must be migrated with `se-design migrate` before it passes full validation. The migration maps each old ID to a new ULID, rewrites all reference fields, preserves the project base IRI and RDF list helper names, and fails without saving when a reference target has no mapping.
 
 The CLI loads this scheme at runtime. It does not hard-code the field list. A change to the SKOS scheme changes the accepted paths, validation, listing, and Markdown section order together.
 
 ### 7.4 Modularity and fine-grained hierarchy
 
-Modularity is optional but first-class when a project uses it. A module item has these fields: `id`, `name`, `responsibility`, `publicInterface`, `technology`, `dependsOn[]`, `ownedData[]`, and `submodules[]`. Submodules use the same shape, so a module tree can be several levels deep. Build validation checks that module identifiers are unique across the project, every dependency names a known module, and the dependency graph has no cycle.
+Modularity is optional but first-class when a project uses it. A module item has these fields: `id`, `name`, `responsibility`, `publicInterface`, `technology`, `dependsOn[]`, `ownedData[]`, and `submodules[]`. Submodules use the same shape, so a module tree can be several levels deep. Build validation checks that module identifiers are unique lowercase ULIDs across the project, every dependency names a known module, and the dependency graph has no cycle. Each `ownedData` value is either a known data entity or store ULID, or a non-empty external reference string.
 
-The `elements` section is a general hierarchy for designs that need more detail than the named sections. An element has `id`, `name`, `kind`, `summary`, `description`, `status`, `priority`, `owner`, `tags[]`, `references[]`, `details[]`, and `children[]`. `details[]` holds key-value pairs. `children[]` repeats the element shape without a fixed depth limit. This lets a project model a design breakdown down to interfaces, fields, rules, test cases, tasks, or any other fine-grained unit. Element identifiers must be unique across the whole element tree. Element paths use repeated `children` selectors, for example `elements/01mb4pb3vg0007h6nwvvvh4d2n/children/01mb4pb4tr0008kaydy0426hb6/children/01mb4pb5t00009nf6z04ck8nkq`.
+The `elements` section is a general hierarchy for designs that need more detail than the named sections. An element has `id`, `name`, `kind`, `summary`, `description`, `status`, `priority`, `owner`, `tags[]`, `references[]`, `details[]`, and `children[]`. `details[]` holds key-value pairs. `children[]` repeats the element shape without a fixed depth limit. This lets a project model a design breakdown down to interfaces, fields, rules, test cases, tasks, or any other fine-grained unit. Element identifiers must be unique across the whole element tree. Element paths use repeated `children` selectors, for example `elements/01mb4pb3vg0007h6nwvvvh4d2n/children/01mb4pb4tr0008kaydy0426hb6/children/01mb4pb5t00009nf6z04ck8nkq`. A `references` value that is a lowercase ULID must name a known project instance. Other non-empty strings are free-form external references.
 
 ### 7.5 Tree-aware path syntax
 
@@ -296,11 +303,14 @@ The entry point is `se-design` (or `python3 -m se_design`). Commands that operat
 | `tree [--path PATH] [--json]` | Show the SKOS project-spec tree, or a subtree. The CLI reads this tree from the scheme file. |
 | `add <path> --json PAYLOAD [--replace]` | Add an array item, a dictionary element, or a scalar value. Prints JSON. |
 | `update <path> --json PAYLOAD [--replace]` | Deep-merge a dictionary payload, replace an array, or replace a scalar. Prints JSON. |
-| `list [path] [--offset N] [--limit N] [--json]` | List sections, array items, or fields at a tree path. For arrays, `--offset` and `--limit` page large collections. JSON output includes total count, offset, limit, returned count, values, and summaries. |
+| `list [path] [--offset N] [--limit N] [--values] [--json]` | List sections, array items, or fields at a tree path. For arrays, `--offset` and `--limit` page large collections. JSON output includes total count, offset, limit, returned count, identity fields, and summaries. `--values` also returns full item values. |
 | `remove <path>` | Remove an array item or a field. Prints JSON with the removed value. |
 | `import --json PAYLOAD` | Replace all project data from a JSON document. |
 | `export [--output FILE]` | Project RDF data to JSON. |
 | `convert --from json|rdf --to rdf|json [--input FILE] [--output FILE]` | Standalone JSON/RDF conversion using the same tree and project config. |
+| `shard [--project DIR]` | Convert the project to one RDF file per populated top-level section plus a shard manifest. |
+| `unshard [--project DIR]` | Convert sharded RDF storage back to one `instances.ttl` file. |
+| `migrate [--project DIR]` | Replace old readable instance IDs with lowercase ULIDs, rewrite references, and report mappings. |
 | `build [--split|--single] [--chunk-size N] [--json]` | Validate hierarchies and render Markdown into `<project>/design/`. Small projects get `design-spec.md`; large projects get `index.md`, section files, part files, and `manifest.json`. |
 
 JSON payload arguments accept a literal JSON string, `@file.json`, or `-` for standard input. `add`, `update`, `remove`, `import`, `export`, and `init` always print JSON. `tree`, `list`, and `build` print readable text by default and JSON when `--json` is given. Data errors print `error: ...` to standard error and return exit code 2.
@@ -340,9 +350,9 @@ se-design build --project projects/large-app --chunk-size 100
 `se-design build` renders Markdown from `instances.ttl` and the SKOS tree. It uses one of two deterministic layouts:
 
 - **Single mode:** writes `<project>/design/design-spec.md`. This is the default for small projects.
-- **Split mode:** writes `<project>/design/index.md`, one document per populated section under `design/sections/`, and `design/manifest.json`. Top-level array sections over the chunk size are split into ordered part files such as `03-requirements-part-001.md`. The index lists scale statistics and links every section and part.
+- **Split mode:** writes `<project>/design/index.md` by default, one document per populated section under `design/sections/`, and `design/manifest.json`. Document template `tmpl:outputName` can set the index and section output paths or safe patterns; top-level array sections over the template chunk size are split into ordered part files such as `03-requirements-part-001.md`. The index lists only documents that exist after omission and assembly. A document template may use Jinja2 to control index content.
 
-Split mode is selected automatically when any top-level array has more than 200 items or the single document would exceed 400,000 bytes. `--split` forces split mode. `--single` forces single mode. `--chunk-size` sets the maximum top-level array items per part file; the default is 100. The manifest records the generated files so the next build removes stale files from an earlier layout.
+Split mode is selected automatically when any top-level array has more than the template `splitThreshold` (default 200) or the single document would exceed 400,000 bytes. Template `splitMode` can be `auto`, `single`, or `split`. `--split` forces split mode. `--single` forces single mode. `--chunk-size` overrides the template `chunkSize` (default 100). The manifest records generated files and output metadata so the next build removes stale files from an earlier layout without touching project or template inputs.
 
 Determinism rules:
 
@@ -351,7 +361,7 @@ Determinism rules:
 - Array order is the RDF collection order, which is the JSON array order.
 - No generation time, random identifier, machine-specific path, or graph-order artifact appears in the Markdown.
 - Missing sections and fields render as `_Not specified._` with stable headings, so the document structure is the same across builds.
-- Definitions come from `skos:definition`; headings use `skos:prefLabel`; array item headings use the item identity and title.
+- Definitions come from `skos:definition`; headings use `skos:prefLabel`; array item headings use readable name, title, term, or question values. A ULID is metadata, not a display title, and becomes a heading only when no readable field exists.
 - Two builds from the same RDF file produce byte-identical Markdown and byte-identical manifests.
 - Part and section file names derive from section order and section key. Part numbers are zero-padded and stable.
 

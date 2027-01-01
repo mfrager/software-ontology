@@ -20,14 +20,14 @@ shape:QualityAssessmentShape a sh:NodeShape ;
 shape:QualityAttributeShape a sh:NodeShape ;
     rdfs:label "Quality Attribute class shape"@en ;
     rdfs:comment "Checks label and description on quality:QualityAttribute instances."@en ;
-    sh:property [ sh:message "Every quality:QualityAttribute instance needs a comment."@en ;
+    sh:property [ sh:message "Every quality:QualityAttribute instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every quality:QualityAttribute instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every quality:QualityAttribute instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass quality:QualityAttribute .
 
 shape:QualityImprovementShape a sh:NodeShape ;
@@ -72,53 +72,53 @@ shape:QualityModelShape a sh:NodeShape ;
 shape:QualityProfileShape a sh:NodeShape ;
     rdfs:label "Quality Profile class shape"@en ;
     rdfs:comment "Checks label and description on quality:QualityProfile instances."@en ;
-    sh:property [ sh:message "Every quality:QualityProfile instance needs a comment."@en ;
+    sh:property [ sh:message "Every quality:QualityProfile instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every quality:QualityProfile instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every quality:QualityProfile instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass quality:QualityProfile .
 
 shape:QualityRequirementShape a sh:NodeShape ;
     rdfs:label "Quality Requirement class shape"@en ;
     rdfs:comment "Checks label and description on quality:QualityRequirement instances."@en ;
-    sh:property [ sh:message "Every quality:QualityRequirement instance needs a label."@en ;
+    sh:property [ sh:message "Every quality:QualityRequirement instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every quality:QualityRequirement instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every quality:QualityRequirement instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass quality:QualityRequirement .
 
 shape:QualityThresholdShape a sh:NodeShape ;
     rdfs:label "Quality Threshold class shape"@en ;
     rdfs:comment "Checks label and description on quality:QualityThreshold instances."@en ;
-    sh:property [ sh:message "Every quality:QualityThreshold instance needs a comment."@en ;
+    sh:property [ sh:message "Every quality:QualityThreshold instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every quality:QualityThreshold instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every quality:QualityThreshold instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass quality:QualityThreshold .
 
 shape:QualityTradeoffShape a sh:NodeShape ;
     rdfs:label "Quality Tradeoff class shape"@en ;
     rdfs:comment "Checks label and description on quality:QualityTradeoff instances."@en ;
-    sh:property [ sh:message "Every quality:QualityTradeoff instance needs a comment."@en ;
+    sh:property [ sh:message "Every quality:QualityTradeoff instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every quality:QualityTradeoff instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every quality:QualityTradeoff instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass quality:QualityTradeoff .
 
 shape:QualityViolationShape a sh:NodeShape ;

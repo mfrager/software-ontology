@@ -7,27 +7,27 @@
 shape:AssignmentShape a sh:NodeShape ;
     rdfs:label "Assignment class shape"@en ;
     rdfs:comment "Checks label and description on experiment:Assignment instances."@en ;
-    sh:property [ sh:message "Every experiment:Assignment instance needs a comment."@en ;
+    sh:property [ sh:message "Every experiment:Assignment instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every experiment:Assignment instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every experiment:Assignment instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass experiment:Assignment .
 
 shape:CanaryReleaseShape a sh:NodeShape ;
     rdfs:label "Canary Release class shape"@en ;
     rdfs:comment "Checks label and description on experiment:CanaryRelease instances."@en ;
-    sh:property [ sh:message "Every experiment:CanaryRelease instance needs a label."@en ;
+    sh:property [ sh:message "Every experiment:CanaryRelease instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every experiment:CanaryRelease instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every experiment:CanaryRelease instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass experiment:CanaryRelease .
 
 shape:ConfigurationSpaceShape a sh:NodeShape ;
@@ -46,14 +46,14 @@ shape:ConfigurationSpaceShape a sh:NodeShape ;
 shape:ExperimentMetricShape a sh:NodeShape ;
     rdfs:label "Experiment Metric class shape"@en ;
     rdfs:comment "Checks label and description on experiment:ExperimentMetric instances."@en ;
-    sh:property [ sh:message "Every experiment:ExperimentMetric instance needs a label."@en ;
+    sh:property [ sh:message "Every experiment:ExperimentMetric instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every experiment:ExperimentMetric instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every experiment:ExperimentMetric instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass experiment:ExperimentMetric .
 
 shape:ExperimentShape a sh:NodeShape ;
@@ -111,14 +111,14 @@ shape:FeatureConstraintShape a sh:NodeShape ;
 shape:FeatureFlagShape a sh:NodeShape ;
     rdfs:label "Feature Flag class shape"@en ;
     rdfs:comment "Checks label and description on experiment:FeatureFlag instances."@en ;
-    sh:property [ sh:message "Every experiment:FeatureFlag instance needs a label."@en ;
+    sh:property [ sh:message "Every experiment:FeatureFlag instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every experiment:FeatureFlag instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every experiment:FeatureFlag instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass experiment:FeatureFlag .
 
 shape:FeatureModelShape a sh:NodeShape ;
@@ -137,27 +137,27 @@ shape:FeatureModelShape a sh:NodeShape ;
 shape:FlagRuleShape a sh:NodeShape ;
     rdfs:label "Flag Rule class shape"@en ;
     rdfs:comment "Checks label and description on experiment:FlagRule instances."@en ;
-    sh:property [ sh:message "Every experiment:FlagRule instance needs a comment."@en ;
+    sh:property [ sh:message "Every experiment:FlagRule instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every experiment:FlagRule instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every experiment:FlagRule instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass experiment:FlagRule .
 
 shape:GuardrailMetricShape a sh:NodeShape ;
     rdfs:label "Guardrail Metric class shape"@en ;
     rdfs:comment "Checks label and description on experiment:GuardrailMetric instances."@en ;
-    sh:property [ sh:message "Every experiment:GuardrailMetric instance needs a comment."@en ;
+    sh:property [ sh:message "Every experiment:GuardrailMetric instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every experiment:GuardrailMetric instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every experiment:GuardrailMetric instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass experiment:GuardrailMetric .
 
 shape:RolloutShape a sh:NodeShape ;
@@ -176,14 +176,14 @@ shape:RolloutShape a sh:NodeShape ;
 shape:TargetSegmentShape a sh:NodeShape ;
     rdfs:label "Target Segment class shape"@en ;
     rdfs:comment "Checks label and description on experiment:TargetSegment instances."@en ;
-    sh:property [ sh:message "Every experiment:TargetSegment instance needs a label."@en ;
+    sh:property [ sh:message "Every experiment:TargetSegment instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every experiment:TargetSegment instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every experiment:TargetSegment instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass experiment:TargetSegment .
 
 shape:ValidConfigurationShape a sh:NodeShape ;

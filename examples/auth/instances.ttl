@@ -1,8 +1,8 @@
 @prefix auth: <https://schema.example.org/se/auth#> .
 @prefix ex: <https://schema.example.org/examples/auth#> .
-@prefix ns1: <https://schema.example.org/se/data#> .
-@prefix ns2: <https://schema.example.org/se/ui#> .
-@prefix ns3: <https://schema.example.org/se/core#> .
+@prefix ns1: <https://schema.example.org/se/ui#> .
+@prefix ns2: <https://schema.example.org/se/core#> .
+@prefix ns3: <https://schema.example.org/se/data#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
@@ -52,12 +52,12 @@ ex:ex28_TenantScope a auth:TenantScope ;
     rdfs:label "Example Tenant Scope"@en ;
     rdfs:comment "Example instance of auth:TenantScope."@en .
 
-ex:ex31_View a ns2:View ;
+ex:ex31_View a ns1:View ;
     rdfs:label "Example View"@en ;
     rdfs:comment "Example instance of ui:View."@en ;
     auth:usesPolicy ex:ex14_Policy ;
-    ns2:representsEntity ex:ex32_Entity ;
-    ns2:usesLayout ex:ex33_Layout .
+    ns1:representsEntity ex:ex32_Entity ;
+    ns1:usesLayout ex:ex33_Layout .
 
 ex:ex3_AgentPrincipal a auth:AgentPrincipal ;
     rdfs:label "Example Agent Principal"@en ;
@@ -116,21 +116,21 @@ ex:ex2_Action a auth:Action ;
     rdfs:label "Example Action"@en ;
     rdfs:comment "Example instance of auth:Action."@en .
 
-ex:ex30_Constraint a ns3:Constraint ;
+ex:ex30_Constraint a ns2:Constraint ;
     rdfs:label "Example Constraint"@en ;
     rdfs:comment "Example instance of core:Constraint."@en .
 
-ex:ex32_Entity a ns1:Entity ;
+ex:ex32_Entity a ns3:Entity ;
     rdfs:label "Example Entity"@en ;
     rdfs:comment "Example instance of data:Entity."@en ;
-    ns3:name "example"^^xsd:string ;
-    ns1:hasAttribute ex:ex34_Attribute .
+    ns2:name "example"^^xsd:string ;
+    ns3:hasAttribute ex:ex34_Attribute .
 
-ex:ex33_Layout a ns2:Layout ;
+ex:ex33_Layout a ns1:Layout ;
     rdfs:label "Example Layout"@en ;
     rdfs:comment "Example instance of ui:Layout."@en .
 
-ex:ex34_Attribute a ns1:Attribute ;
+ex:ex34_Attribute a ns3:Attribute ;
     rdfs:label "Example Attribute"@en ;
     rdfs:comment "Example instance of data:Attribute."@en .
 

@@ -20,14 +20,14 @@ shape:AccessibilityCriterionShape a sh:NodeShape ;
 shape:AccessibilityFindingShape a sh:NodeShape ;
     rdfs:label "Accessibility Finding class shape"@en ;
     rdfs:comment "Checks label and description on accessibility:AccessibilityFinding instances."@en ;
-    sh:property [ sh:message "Every accessibility:AccessibilityFinding instance needs a comment."@en ;
+    sh:property [ sh:message "Every accessibility:AccessibilityFinding instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every accessibility:AccessibilityFinding instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every accessibility:AccessibilityFinding instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass accessibility:AccessibilityFinding .
 
 shape:AccessibilityRequirementShape a sh:NodeShape ;
@@ -59,40 +59,40 @@ shape:AccessibilityStandardShape a sh:NodeShape ;
 shape:AccessibilityTestShape a sh:NodeShape ;
     rdfs:label "Accessibility Test class shape"@en ;
     rdfs:comment "Checks label and description on accessibility:AccessibilityTest instances."@en ;
-    sh:property [ sh:message "Every accessibility:AccessibilityTest instance needs a comment."@en ;
+    sh:property [ sh:message "Every accessibility:AccessibilityTest instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every accessibility:AccessibilityTest instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every accessibility:AccessibilityTest instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass accessibility:AccessibilityTest .
 
 shape:AccessibleNameShape a sh:NodeShape ;
     rdfs:label "Accessible Name class shape"@en ;
     rdfs:comment "Checks label and description on accessibility:AccessibleName instances."@en ;
-    sh:property [ sh:message "Every accessibility:AccessibleName instance needs a label."@en ;
+    sh:property [ sh:message "Every accessibility:AccessibleName instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every accessibility:AccessibleName instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every accessibility:AccessibleName instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass accessibility:AccessibleName .
 
 shape:AccessiblePropertyShape a sh:NodeShape ;
     rdfs:label "Accessible Property class shape"@en ;
     rdfs:comment "Checks label and description on accessibility:AccessibleProperty instances."@en ;
-    sh:property [ sh:message "Every accessibility:AccessibleProperty instance needs a comment."@en ;
+    sh:property [ sh:message "Every accessibility:AccessibleProperty instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every accessibility:AccessibleProperty instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every accessibility:AccessibleProperty instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass accessibility:AccessibleProperty .
 
 shape:AccessibleStateShape a sh:NodeShape ;
@@ -150,14 +150,14 @@ shape:FocusManagementShape a sh:NodeShape ;
 shape:FocusOrderShape a sh:NodeShape ;
     rdfs:label "Focus Order class shape"@en ;
     rdfs:comment "Checks label and description on accessibility:FocusOrder instances."@en ;
-    sh:property [ sh:message "Every accessibility:FocusOrder instance needs a label."@en ;
+    sh:property [ sh:message "Every accessibility:FocusOrder instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every accessibility:FocusOrder instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every accessibility:FocusOrder instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass accessibility:FocusOrder .
 
 shape:KeyboardInteractionShape a sh:NodeShape ;
@@ -202,13 +202,13 @@ shape:ScreenReaderBehaviorShape a sh:NodeShape ;
 shape:SemanticRoleShape a sh:NodeShape ;
     rdfs:label "Semantic Role class shape"@en ;
     rdfs:comment "Checks label and description on accessibility:SemanticRole instances."@en ;
-    sh:property [ sh:message "Every accessibility:SemanticRole instance needs a comment."@en ;
+    sh:property [ sh:message "Every accessibility:SemanticRole instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every accessibility:SemanticRole instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every accessibility:SemanticRole instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass accessibility:SemanticRole .
 

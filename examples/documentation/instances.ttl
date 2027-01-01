@@ -1,7 +1,7 @@
 @prefix documentation: <https://schema.example.org/se/documentation#> .
 @prefix ex: <https://schema.example.org/examples/documentation#> .
-@prefix ns1: <https://schema.example.org/se/contract#> .
-@prefix ns2: <https://schema.example.org/se/requirement#> .
+@prefix ns1: <https://schema.example.org/se/requirement#> .
+@prefix ns2: <https://schema.example.org/se/contract#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
@@ -72,21 +72,21 @@ ex:ex18_Concept a <https://schema.example.org/se/knowledge#Concept> ;
 ex:ex19_API a <https://schema.example.org/se/api#API> ;
     rdfs:label "Example API"@en ;
     rdfs:comment "Example instance of api:API."@en ;
-    ns1:contractVersion ex:ex23_Version ;
-    ns1:inputPort ex:ex21_InputPort ;
-    ns1:outputPort ex:ex22_OutputPort .
+    ns2:contractVersion ex:ex23_Version ;
+    ns2:inputPort ex:ex21_InputPort ;
+    ns2:outputPort ex:ex22_OutputPort .
 
-ex:ex20_Requirement a ns2:Requirement ;
+ex:ex20_Requirement a ns1:Requirement ;
     rdfs:label "Example Requirement"@en ;
     rdfs:comment "Example instance of requirement:Requirement."@en ;
-    ns2:hasAcceptanceCriterion ex:ex24_AcceptanceCriterion ;
-    ns2:verificationMethod ex:ex25_VerificationMethod .
+    ns1:hasAcceptanceCriterion ex:ex24_AcceptanceCriterion ;
+    ns1:verificationMethod ex:ex25_VerificationMethod .
 
-ex:ex21_InputPort a ns1:InputPort ;
+ex:ex21_InputPort a ns2:InputPort ;
     rdfs:label "Example Input Port"@en ;
     rdfs:comment "Example instance of contract:InputPort."@en .
 
-ex:ex22_OutputPort a ns1:OutputPort ;
+ex:ex22_OutputPort a ns2:OutputPort ;
     rdfs:label "Example Output Port"@en ;
     rdfs:comment "Example instance of contract:OutputPort."@en .
 
@@ -94,7 +94,7 @@ ex:ex23_Version a <https://schema.example.org/se/core#Version> ;
     rdfs:label "Example Version"@en ;
     rdfs:comment "Example instance of core:Version."@en .
 
-ex:ex24_AcceptanceCriterion a ns2:AcceptanceCriterion ;
+ex:ex24_AcceptanceCriterion a ns1:AcceptanceCriterion ;
     rdfs:label "Example Acceptance Criterion"@en ;
     rdfs:comment "Example instance of requirement:AcceptanceCriterion."@en .
 

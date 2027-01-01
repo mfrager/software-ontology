@@ -1,0 +1,268 @@
+# Vocabulary for RDF-driven project specification templates.
+# Template sets define presentation for se-design Markdown output.
+# The project-spec SKOS scheme remains the data contract.
+
+@prefix tmpl: <https://schema.example.org/se/template#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://schema.example.org/se/template> a owl:Ontology ;
+    rdfs:label "Project specification template vocabulary"@en ;
+    rdfs:comment "Classes and properties for RDF template sets, declarative Markdown templates, composition, and external template references."@en ;
+    owl:versionInfo "1.0.0" .
+
+# Classes
+
+tmpl:TemplateSet a owl:Class ;
+    rdfs:label "Template set"@en ;
+    rdfs:comment "A complete presentation model that links one or more document templates and template defaults."@en .
+
+tmpl:DocumentTemplate a owl:Class ;
+    rdfs:label "Document template"@en ;
+    rdfs:comment "Defines document heading, title, metadata, output name, split settings, and ordered section templates."@en .
+
+tmpl:SectionTemplate a owl:Class ;
+    rdfs:label "Section template"@en ;
+    rdfs:comment "Binds to a top-level project section and defines its heading, description, and omission behavior."@en .
+
+tmpl:ObjectTemplate a owl:Class ;
+    rdfs:label "Object template"@en ;
+    rdfs:comment "Renders a dictionary resource, such as a requirement, module, or design element, with field templates."@en .
+
+tmpl:FieldTemplate a owl:Class ;
+    rdfs:label "Field template"@en ;
+    rdfs:comment "Renders one field, nested object, or array in a parent template."@en .
+
+tmpl:ItemTemplate a owl:Class ;
+    rdfs:label "Item template"@en ;
+    rdfs:comment "Controls how one item of an array is presented and omitted."@en .
+
+tmpl:BlockTemplate a owl:Class ;
+    rdfs:label "Block template"@en ;
+    rdfs:comment "A named reusable content fragment that can be inserted in a document or section."@en .
+
+tmpl:Slot a owl:Class ;
+    rdfs:label "Template slot"@en ;
+    rdfs:comment "A named insertion point in a document, section, or block template."@en .
+
+tmpl:PartialTemplate a owl:Class ;
+    rdfs:label "Partial template"@en ;
+    rdfs:comment "A named template fragment included by other templates."@en .
+
+tmpl:MacroTemplate a owl:Class ;
+    rdfs:label "Macro template"@en ;
+    rdfs:comment "A named template unit exported for reuse with explicit parameters."@en .
+
+tmpl:Filter a owl:Class ;
+    rdfs:label "Template filter"@en ;
+    rdfs:comment "A named bounded value formatter available to templates."@en .
+
+tmpl:Expression a owl:Class ;
+    rdfs:label "Template expression"@en ;
+    rdfs:comment "A declarative expression for bindings, conditions, sorting, or grouping without embedded code."@en .
+
+# Template set and document properties
+
+tmpl:version a owl:DatatypeProperty ;
+    rdfs:label "Template version"@en ;
+    rdfs:comment "Version string for a template set or template vocabulary."@en ;
+    rdfs:domain tmpl:TemplateSet ;
+    rdfs:range xsd:string .
+
+tmpl:document a owl:ObjectProperty ;
+    rdfs:label "Document template"@en ;
+    rdfs:comment "Links a template set to a document template."@en ;
+    rdfs:domain tmpl:TemplateSet ;
+    rdfs:range tmpl:DocumentTemplate .
+
+tmpl:template a owl:ObjectProperty ;
+    rdfs:label "Template reference"@en ;
+    rdfs:comment "Fallback reference from a template set to its document template."@en ;
+    rdfs:domain tmpl:TemplateSet ;
+    rdfs:range tmpl:DocumentTemplate .
+
+tmpl:section a owl:ObjectProperty ;
+    rdfs:label "Section template"@en ;
+    rdfs:comment "Links a document template to an ordered section template."@en ;
+    rdfs:domain tmpl:DocumentTemplate ;
+    rdfs:range tmpl:SectionTemplate .
+
+tmpl:field a owl:ObjectProperty ;
+    rdfs:label "Field template"@en ;
+    rdfs:comment "Links a parent template to an ordered field or object template."@en ;
+    rdfs:range tmpl:FieldTemplate .
+
+tmpl:block a owl:ObjectProperty ;
+    rdfs:label "Block template"@en ;
+    rdfs:comment "Links a template to an ordered reusable block."@en ;
+    rdfs:range tmpl:BlockTemplate .
+
+tmpl:appliesTo a owl:AnnotationProperty ;
+    rdfs:label "Applies to"@en ;
+    rdfs:comment "Schema node IRI, ontology class IRI, or schema key to which a template applies."@en .
+
+tmpl:binding a owl:DatatypeProperty ;
+    rdfs:label "Data binding"@en ;
+    rdfs:comment "Safe path that selects the value for a template."@en ;
+    rdfs:range xsd:string .
+
+tmpl:iterate a owl:DatatypeProperty ;
+    rdfs:label "Iterate array"@en ;
+    rdfs:comment "True when an array binding repeats the template for each item."@en ;
+    rdfs:range xsd:boolean .
+
+tmpl:condition a owl:AnnotationProperty ;
+    rdfs:label "Template condition"@en ;
+    rdfs:comment "Safe condition expression that enables or disables a template."@en .
+
+tmpl:label a owl:DatatypeProperty ;
+    rdfs:label "Template label"@en ;
+    rdfs:comment "Presentation label that overrides the schema label."@en ;
+    rdfs:range xsd:string .
+
+tmpl:description a owl:DatatypeProperty ;
+    rdfs:label "Template description"@en ;
+    rdfs:comment "Presentation description that overrides the schema definition. An empty value suppresses the description."@en ;
+    rdfs:range xsd:string .
+
+tmpl:headingLevel a owl:DatatypeProperty ;
+    rdfs:label "Heading level"@en ;
+    rdfs:comment "Starting Markdown heading level, from 1 to 6."@en ;
+    rdfs:range xsd:integer .
+
+tmpl:order a owl:DatatypeProperty ;
+    rdfs:label "Order"@en ;
+    rdfs:comment "Non-negative order value among sibling templates."@en ;
+    rdfs:range xsd:integer .
+
+tmpl:requiresData a owl:DatatypeProperty ;
+    rdfs:label "Requires data"@en ;
+    rdfs:comment "True when a template renders only if its binding has present content. Default is true."@en ;
+    rdfs:range xsd:boolean .
+
+tmpl:missingPolicy a owl:DatatypeProperty ;
+    rdfs:label "Missing-value policy"@en ;
+    rdfs:comment "Behavior for absent values: omit, placeholder, or error. Default is omit."@en ;
+    rdfs:range xsd:string .
+
+tmpl:emptyPolicy a owl:DatatypeProperty ;
+    rdfs:label "Empty-content policy"@en ;
+    rdfs:comment "Behavior for empty rendered bodies: omit, placeholder, or error. Default is omit."@en ;
+    rdfs:range xsd:string .
+
+tmpl:separator a owl:DatatypeProperty ;
+    rdfs:label "Separator"@en ;
+    rdfs:comment "Text placed between repeated rendered items."@en ;
+    rdfs:range xsd:string .
+
+tmpl:prefix a owl:DatatypeProperty ;
+    rdfs:label "Prefix"@en ;
+    rdfs:comment "Static text placed before a field value or block."@en ;
+    rdfs:range xsd:string .
+
+tmpl:suffix a owl:DatatypeProperty ;
+    rdfs:label "Suffix"@en ;
+    rdfs:comment "Static text placed after a field value or block."@en ;
+    rdfs:range xsd:string .
+
+tmpl:slot a owl:DatatypeProperty ;
+    rdfs:label "Slot name"@en ;
+    rdfs:comment "Name of an insertion point or slot binding."@en ;
+    rdfs:range xsd:string .
+
+tmpl:extends a owl:ObjectProperty ;
+    rdfs:label "Extends template"@en ;
+    rdfs:comment "Links a template to a base template that it extends."@en ;
+    rdfs:range tmpl:DocumentTemplate, tmpl:SectionTemplate, tmpl:ObjectTemplate, tmpl:FieldTemplate, tmpl:BlockTemplate .
+
+tmpl:include a owl:ObjectProperty ;
+    rdfs:label "Include partial"@en ;
+    rdfs:comment "Includes a partial template at the current point."@en ;
+    rdfs:range tmpl:PartialTemplate .
+
+tmpl:usesMacro a owl:ObjectProperty ;
+    rdfs:label "Uses macro"@en ;
+    rdfs:comment "Imports a named macro template."@en ;
+    rdfs:range tmpl:MacroTemplate .
+
+tmpl:templateFile a owl:DatatypeProperty ;
+    rdfs:label "Template file"@en ;
+    rdfs:comment "Path to an external template file relative to an allowed template root."@en ;
+    rdfs:range xsd:string .
+
+tmpl:engine a owl:DatatypeProperty ;
+    rdfs:label "Template engine"@en ;
+    rdfs:comment "Engine for a template body, such as markdown or jinja2."@en ;
+    rdfs:range xsd:string .
+
+tmpl:outputName a owl:DatatypeProperty ;
+    rdfs:label "Output name"@en ;
+    rdfs:comment "Safe relative output path or path pattern inside the design directory."@en ;
+    rdfs:range xsd:string .
+
+tmpl:splitMode a owl:DatatypeProperty ;
+    rdfs:label "Split mode"@en ;
+    rdfs:comment "Document split mode: auto, single, or split."@en ;
+    rdfs:range xsd:string .
+
+tmpl:splitThreshold a owl:DatatypeProperty ;
+    rdfs:label "Split threshold"@en ;
+    rdfs:comment "Maximum top-level array size before split output is selected automatically."@en ;
+    rdfs:range xsd:integer .
+
+tmpl:chunkSize a owl:DatatypeProperty ;
+    rdfs:label "Chunk size"@en ;
+    rdfs:comment "Maximum number of array items in one split document part."@en ;
+    rdfs:range xsd:integer .
+
+tmpl:title a owl:DatatypeProperty ;
+    rdfs:label "Document title"@en ;
+    rdfs:comment "Title pattern for a document template; supports project, title, slug, version, mode, and role placeholders."@en ;
+    rdfs:domain tmpl:DocumentTemplate ;
+    rdfs:range xsd:string .
+
+tmpl:header a owl:DatatypeProperty ;
+    rdfs:label "Document header"@en ;
+    rdfs:comment "Markdown header or introductory text for a document template."@en ;
+    rdfs:domain tmpl:DocumentTemplate ;
+    rdfs:range xsd:string .
+
+tmpl:indexTitle a owl:DatatypeProperty ;
+    rdfs:label "Index title"@en ;
+    rdfs:comment "Title pattern for the split-document index of a document template."@en ;
+    rdfs:domain tmpl:DocumentTemplate ;
+    rdfs:range xsd:string .
+
+tmpl:indexHeader a owl:DatatypeProperty ;
+    rdfs:label "Index header"@en ;
+    rdfs:comment "Markdown header or introductory text for the split-document index."@en ;
+    rdfs:domain tmpl:DocumentTemplate ;
+    rdfs:range xsd:string .
+
+tmpl:footer a owl:DatatypeProperty ;
+    rdfs:label "Document footer"@en ;
+    rdfs:comment "Markdown footer appended to a generated document or index."@en ;
+    rdfs:domain tmpl:DocumentTemplate ;
+    rdfs:range xsd:string .
+
+tmpl:strict a owl:DatatypeProperty ;
+    rdfs:label "Strict template validation"@en ;
+    rdfs:comment "Treat template validation warnings, such as unused templates, as build errors."@en ;
+    rdfs:domain tmpl:TemplateSet ;
+    rdfs:range xsd:boolean .
+
+tmpl:filter a owl:ObjectProperty ;
+    rdfs:label "Filter"@en ;
+    rdfs:comment "Links a template or expression to a named filter."@en ;
+    rdfs:range tmpl:Filter .
+
+tmpl:sortBy a owl:DatatypeProperty ;
+    rdfs:label "Sort by"@en ;
+    rdfs:comment "Safe expression that orders array items."@en ;
+    rdfs:range xsd:string .
+
+tmpl:groupBy a owl:DatatypeProperty ;
+    rdfs:label "Group by"@en ;
+    rdfs:comment "Safe expression that groups array items."@en ;
+    rdfs:range xsd:string .

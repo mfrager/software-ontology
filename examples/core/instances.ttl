@@ -150,7 +150,7 @@ ex:ex14_KnowledgeObject a core:KnowledgeObject ;
     core:hasLifecycleState ex:ex21_LifecycleState ;
     core:hasMaturityLevel ex:ex22_MaturityLevel ;
     core:hasVersion ex:ex19_Version ;
-    core:id "example"^^xsd:string ;
+    core:id "01mb4pay0000014d2pf28aqkff"^^xsd:string ;
     core:label "Example text"@en ;
     core:limitation "Example text"@en ;
     core:name "example"^^xsd:string ;

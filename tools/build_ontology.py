@@ -1163,6 +1163,8 @@ def write_examples(model: Model, registry):
                 kind, tgt = picked
                 if kind == "class":
                     obj = get_class_instance(tgt)
+                elif e["qn"] == "core:id":
+                    obj = Literal("01mb4pay0000014d2pf28aqkff", datatype=XSD.string)
                 else:
                     obj = literal_for(tgt)
             else:

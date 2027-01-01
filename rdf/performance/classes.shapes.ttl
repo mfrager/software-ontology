@@ -7,53 +7,53 @@
 shape:BenchmarkShape a sh:NodeShape ;
     rdfs:label "Benchmark class shape"@en ;
     rdfs:comment "Checks label and description on performance:Benchmark instances."@en ;
-    sh:property [ sh:message "Every performance:Benchmark instance needs a comment."@en ;
+    sh:property [ sh:message "Every performance:Benchmark instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every performance:Benchmark instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every performance:Benchmark instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass performance:Benchmark .
 
 shape:BottleneckShape a sh:NodeShape ;
     rdfs:label "Bottleneck class shape"@en ;
     rdfs:comment "Checks label and description on performance:Bottleneck instances."@en ;
-    sh:property [ sh:message "Every performance:Bottleneck instance needs a label."@en ;
+    sh:property [ sh:message "Every performance:Bottleneck instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every performance:Bottleneck instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every performance:Bottleneck instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass performance:Bottleneck .
 
 shape:CapacityPlanShape a sh:NodeShape ;
     rdfs:label "Capacity Plan class shape"@en ;
     rdfs:comment "Checks label and description on performance:CapacityPlan instances."@en ;
-    sh:property [ sh:message "Every performance:CapacityPlan instance needs a comment."@en ;
+    sh:property [ sh:message "Every performance:CapacityPlan instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every performance:CapacityPlan instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every performance:CapacityPlan instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass performance:CapacityPlan .
 
 shape:LatencyBudgetShape a sh:NodeShape ;
     rdfs:label "Latency Budget class shape"@en ;
     rdfs:comment "Checks label and description on performance:LatencyBudget instances."@en ;
-    sh:property [ sh:message "Every performance:LatencyBudget instance needs a label."@en ;
+    sh:property [ sh:message "Every performance:LatencyBudget instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every performance:LatencyBudget instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every performance:LatencyBudget instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass performance:LatencyBudget .
 
 shape:LoadProfileShape a sh:NodeShape ;
@@ -72,27 +72,27 @@ shape:LoadProfileShape a sh:NodeShape ;
 shape:PerformanceBaselineShape a sh:NodeShape ;
     rdfs:label "Performance Baseline class shape"@en ;
     rdfs:comment "Checks label and description on performance:PerformanceBaseline instances."@en ;
-    sh:property [ sh:message "Every performance:PerformanceBaseline instance needs a comment."@en ;
+    sh:property [ sh:message "Every performance:PerformanceBaseline instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every performance:PerformanceBaseline instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every performance:PerformanceBaseline instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass performance:PerformanceBaseline .
 
 shape:PerformanceTestRunShape a sh:NodeShape ;
     rdfs:label "Performance Test Run class shape"@en ;
     rdfs:comment "Checks label and description on performance:PerformanceTestRun instances."@en ;
-    sh:property [ sh:message "Every performance:PerformanceTestRun instance needs a comment."@en ;
+    sh:property [ sh:message "Every performance:PerformanceTestRun instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every performance:PerformanceTestRun instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every performance:PerformanceTestRun instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass performance:PerformanceTestRun .
 
 shape:ResourceUtilizationShape a sh:NodeShape ;
@@ -111,26 +111,26 @@ shape:ResourceUtilizationShape a sh:NodeShape ;
 shape:ThroughputTargetShape a sh:NodeShape ;
     rdfs:label "Throughput Target class shape"@en ;
     rdfs:comment "Checks label and description on performance:ThroughputTarget instances."@en ;
-    sh:property [ sh:message "Every performance:ThroughputTarget instance needs a label."@en ;
+    sh:property [ sh:message "Every performance:ThroughputTarget instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every performance:ThroughputTarget instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every performance:ThroughputTarget instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass performance:ThroughputTarget .
 
 shape:WorkloadModelShape a sh:NodeShape ;
     rdfs:label "Workload Model class shape"@en ;
     rdfs:comment "Checks label and description on performance:WorkloadModel instances."@en ;
-    sh:property [ sh:message "Every performance:WorkloadModel instance needs a label."@en ;
+    sh:property [ sh:message "Every performance:WorkloadModel instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every performance:WorkloadModel instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every performance:WorkloadModel instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass performance:WorkloadModel .
 

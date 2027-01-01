@@ -6,7 +6,10 @@ from pathlib import Path
 
 from rdflib import Graph, Literal, Namespace, RDF, SKOS, URIRef, XSD
 
+from .ids import validate_ulid
+
 PS = Namespace("https://schema.example.org/se/project-spec#")
+CORE = Namespace("https://schema.example.org/se/core#")
 XSD_NS = str(XSD)
 
 
@@ -51,10 +54,16 @@ class ProjectSchema:
         return node
 
 
+def is_identified(node: SchemaNode) -> bool:
+    """Return True when a dictionary shape carries an id field mapped to core:id."""
+    return node.kind == "dictionary" and node.child_by_key("id") is not None
+
+
 def default_scheme_path() -> Path:
     here = Path(__file__).resolve()
     candidates = [
         here.parents[1] / "skos" / "project-spec-scheme.ttl",
+        here.parent / "data" / "project-spec-scheme.ttl",
         Path.cwd() / "skos" / "project-spec-scheme.ttl",
     ]
     for path in candidates:
@@ -146,6 +155,21 @@ def load_scheme(path: str | Path | None = None) -> ProjectSchema:
         return node
 
     root = build(top, set())
+    # Every identified resource shape maps its 'id' field to core:id as a string.
+    for node in nodes.values():
+        if node.kind != "dictionary":
+            continue
+        id_node = node.child_by_key("id")
+        if id_node is None:
+            continue
+        if (
+            id_node.kind != "value"
+            or id_node.rdf_property != CORE.id
+            or id_node.datatype not in (None, XSD.string)
+        ):
+            raise SchemaError(
+                f"{node.iri}: 'id' field must be a string value mapped to core:id"
+            )
     version = _text(g, scheme, PS.schemeVersion) if scheme else ""
     return ProjectSchema(root=root, scheme=scheme or top, version=version, nodes=nodes)
 
@@ -195,60 +219,82 @@ def _type_name(datatype: URIRef | None) -> str:
 
 
 def validate_value(node: SchemaNode, value, path: str = "", require_required: bool = False) -> None:
-    """Validate a JSON value against one schema node. Unknown keys and wrong types fail."""
-    where = path or node.local
-    if node.kind == "dictionary":
-        if not isinstance(value, dict):
-            raise SchemaError(f"{where}: expected a JSON object for {node.label}")
-        allowed = {c.key: c for c in node.children}
-        for key in value:
-            if key not in allowed:
-                raise SchemaError(f"{where}: unknown field {key!r}; allowed: {', '.join(sorted(allowed))}")
-        if require_required:
-            for child in node.children:
-                if child.required and (child.key not in value or value[child.key] is None):
-                    raise SchemaError(f"{where}: missing required field {child.key!r}")
-        for child in node.children:
-            if child.key in value and value[child.key] is not None:
-                validate_value(child, value[child.key], f"{where}.{child.key}", require_required)
-        return
-    if node.kind == "array":
-        if not isinstance(value, list):
-            raise SchemaError(f"{where}: expected a JSON array for {node.label}")
-        if node.item is not None:
-            identities: dict[tuple[str, str], int] = {}
-            for i, item in enumerate(value):
-                validate_value(node.item, item, f"{where}[{i}]", require_required)
-                if node.item.kind == "dictionary" and isinstance(item, dict):
-                    for key in ("id", "name"):
-                        raw = item.get(key)
-                        if raw is None or not str(raw).strip():
-                            continue
-                        marker = (key, str(raw).strip())
-                        if marker in identities:
-                            raise SchemaError(
-                                f"{where}: duplicate {key} {raw!r} at items {identities[marker]} and {i}"
-                            )
-                        identities[marker] = i
-        return
-    # value node
-    if value is None:
-        raise SchemaError(f"{where}: null is not a valid value for {node.label}")
-    dtype = _type_name(node.datatype)
-    if dtype == "xsd:boolean":
-        if not isinstance(value, bool):
-            raise SchemaError(f"{where}: expected a boolean")
-    elif dtype == "xsd:integer":
-        if isinstance(value, bool) or not isinstance(value, int):
-            raise SchemaError(f"{where}: expected an integer")
-    elif dtype == "xsd:decimal":
-        if isinstance(value, bool) or not isinstance(value, (int, float)):
-            raise SchemaError(f"{where}: expected a number")
-    else:
-        if not isinstance(value, str):
-            raise SchemaError(f"{where}: expected a string")
-        if dtype == "xsd:duration" and value and not value.startswith("P"):
-            raise SchemaError(f"{where}: expected an ISO 8601 duration that starts with 'P'")
+    """Validate a JSON value against one schema node. Unknown keys and wrong types fail.
+
+    The traversal uses an explicit stack so deep recursive hierarchies do not
+    depend on the Python call stack.
+    """
+    stack = [(node, value, path or node.local)]
+    while stack:
+        current, current_value, where = stack.pop()
+        if current.kind == "dictionary":
+            if not isinstance(current_value, dict):
+                raise SchemaError(f"{where}: expected a JSON object for {current.label}")
+            allowed = {c.key: c for c in current.children}
+            for key in current_value:
+                if key not in allowed:
+                    raise SchemaError(
+                        f"{where}: unknown field {key!r}; allowed: {', '.join(sorted(allowed))}"
+                    )
+            if require_required:
+                for child in current.children:
+                    if child.required and (
+                        child.key not in current_value or current_value[child.key] is None
+                    ):
+                        raise SchemaError(f"{where}: missing required field {child.key!r}")
+            pending = []
+            for child in current.children:
+                if child.key in current_value:
+                    if current_value[child.key] is None:
+                        raise SchemaError(
+                            f"{where}.{child.key}: null is not a valid value for {child.label}"
+                        )
+                    pending.append((child, current_value[child.key], f"{where}.{child.key}"))
+            for entry in reversed(pending):
+                stack.append(entry)
+            continue
+        if current.kind == "array":
+            if not isinstance(current_value, list):
+                raise SchemaError(f"{where}: expected a JSON array for {current.label}")
+            if current.item is not None:
+                identities: dict[tuple[str, str], int] = {}
+                pending = []
+                for i, item in enumerate(current_value):
+                    if current.item.kind == "dictionary" and isinstance(item, dict):
+                        for key in ("id", "name"):
+                            raw = item.get(key)
+                            if raw is None or not str(raw).strip():
+                                continue
+                            marker = (key, str(raw).strip())
+                            if marker in identities:
+                                raise SchemaError(
+                                    f"{where}: duplicate {key} {raw!r} at items "
+                                    f"{identities[marker]} and {i}"
+                                )
+                            identities[marker] = i
+                    pending.append((current.item, item, f"{where}[{i}]"))
+                for entry in reversed(pending):
+                    stack.append(entry)
+            continue
+        if current_value is None:
+            raise SchemaError(f"{where}: null is not a valid value for {current.label}")
+        dtype = _type_name(current.datatype)
+        if dtype == "xsd:boolean":
+            if not isinstance(current_value, bool):
+                raise SchemaError(f"{where}: expected a boolean")
+        elif dtype == "xsd:integer":
+            if isinstance(current_value, bool) or not isinstance(current_value, int):
+                raise SchemaError(f"{where}: expected an integer")
+        elif dtype == "xsd:decimal":
+            if isinstance(current_value, bool) or not isinstance(current_value, (int, float)):
+                raise SchemaError(f"{where}: expected a number")
+        else:
+            if not isinstance(current_value, str):
+                raise SchemaError(f"{where}: expected a string")
+            if dtype == "xsd:duration" and current_value and not current_value.startswith("P"):
+                raise SchemaError(f"{where}: expected an ISO 8601 duration that starts with 'P'")
+        if current.key == "id" or current.rdf_property == CORE.id:
+            validate_ulid(current_value, where=where)
 
 
 def validate_payload(root: SchemaNode, payload) -> None:

@@ -1,6 +1,6 @@
 @prefix ex: <https://schema.example.org/examples/privacy#> .
-@prefix ns1: <https://schema.example.org/se/contract#> .
-@prefix ns2: <https://schema.example.org/se/data#> .
+@prefix ns1: <https://schema.example.org/se/data#> .
+@prefix ns2: <https://schema.example.org/se/contract#> .
 @prefix ns3: <https://schema.example.org/se/core#> .
 @prefix privacy: <https://schema.example.org/se/privacy#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -67,11 +67,11 @@ ex:ex18_Principal a <https://schema.example.org/se/auth#Principal> ;
     rdfs:label "Example Principal"@en ;
     rdfs:comment "Example instance of auth:Principal."@en .
 
-ex:ex20_InputPort a ns1:InputPort ;
+ex:ex20_InputPort a ns2:InputPort ;
     rdfs:label "Example Input Port"@en ;
     rdfs:comment "Example instance of contract:InputPort."@en .
 
-ex:ex21_OutputPort a ns1:OutputPort ;
+ex:ex21_OutputPort a ns2:OutputPort ;
     rdfs:label "Example Output Port"@en ;
     rdfs:comment "Example instance of contract:OutputPort."@en .
 
@@ -90,9 +90,9 @@ ex:ex3_ConsentPurpose a privacy:ConsentPurpose ;
 ex:ex6_DataProcessingAgreement a privacy:DataProcessingAgreement ;
     rdfs:label "Example Data Processing Agreement"@en ;
     rdfs:comment "Example instance of privacy:DataProcessingAgreement."@en ;
-    ns1:contractVersion ex:ex22_Version ;
-    ns1:inputPort ex:ex20_InputPort ;
-    ns1:outputPort ex:ex21_OutputPort .
+    ns2:contractVersion ex:ex22_Version ;
+    ns2:inputPort ex:ex20_InputPort ;
+    ns2:outputPort ex:ex21_OutputPort .
 
 ex:ex7_DataProcessingRecord a privacy:DataProcessingRecord ;
     rdfs:label "Example Data Processing Record"@en ;
@@ -106,15 +106,15 @@ ex:ex19_Jurisdiction a <https://schema.example.org/se/geo#Jurisdiction> ;
     rdfs:label "Example Jurisdiction"@en ;
     rdfs:comment "Example instance of geo:Jurisdiction."@en .
 
-ex:ex16_Attribute a ns2:Attribute ;
+ex:ex16_Attribute a ns1:Attribute ;
     rdfs:label "Example Attribute"@en ;
     rdfs:comment "Example instance of data:Attribute."@en .
 
-ex:ex17_Entity a ns2:Entity ;
+ex:ex17_Entity a ns1:Entity ;
     rdfs:label "Example Entity"@en ;
     rdfs:comment "Example instance of data:Entity."@en ;
     ns3:name "example"^^xsd:string ;
-    ns2:hasAttribute ex:ex16_Attribute ;
+    ns1:hasAttribute ex:ex16_Attribute ;
     privacy:hasLegalHold ex:ex10_LegalHold ;
     privacy:retainedUnder ex:ex15_RetentionRule .
 

@@ -7,40 +7,40 @@
 shape:BillingAccountShape a sh:NodeShape ;
     rdfs:label "Billing Account class shape"@en ;
     rdfs:comment "Checks label and description on commerce:BillingAccount instances."@en ;
-    sh:property [ sh:message "Every commerce:BillingAccount instance needs a comment."@en ;
+    sh:property [ sh:message "Every commerce:BillingAccount instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every commerce:BillingAccount instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every commerce:BillingAccount instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass commerce:BillingAccount .
 
 shape:EntitlementShape a sh:NodeShape ;
     rdfs:label "Entitlement class shape"@en ;
     rdfs:comment "Checks label and description on commerce:Entitlement instances."@en ;
-    sh:property [ sh:message "Every commerce:Entitlement instance needs a label."@en ;
+    sh:property [ sh:message "Every commerce:Entitlement instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every commerce:Entitlement instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every commerce:Entitlement instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass commerce:Entitlement .
 
 shape:InvoiceShape a sh:NodeShape ;
     rdfs:label "Invoice class shape"@en ;
     rdfs:comment "Checks label and description on commerce:Invoice instances."@en ;
-    sh:property [ sh:message "Every commerce:Invoice instance needs a label."@en ;
+    sh:property [ sh:message "Every commerce:Invoice instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every commerce:Invoice instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every commerce:Invoice instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass commerce:Invoice .
 
 shape:MeterShape a sh:NodeShape ;
@@ -85,27 +85,27 @@ shape:PlanShape a sh:NodeShape ;
 shape:PriceBookShape a sh:NodeShape ;
     rdfs:label "Price Book class shape"@en ;
     rdfs:comment "Checks label and description on commerce:PriceBook instances."@en ;
-    sh:property [ sh:message "Every commerce:PriceBook instance needs a label."@en ;
+    sh:property [ sh:message "Every commerce:PriceBook instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every commerce:PriceBook instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every commerce:PriceBook instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass commerce:PriceBook .
 
 shape:PriceShape a sh:NodeShape ;
     rdfs:label "Price class shape"@en ;
     rdfs:comment "Checks label and description on commerce:Price instances."@en ;
-    sh:property [ sh:message "Every commerce:Price instance needs a label."@en ;
+    sh:property [ sh:message "Every commerce:Price instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every commerce:Price instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every commerce:Price instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass commerce:Price .
 
 shape:ProductShape a sh:NodeShape ;
@@ -137,14 +137,14 @@ shape:QuotaShape a sh:NodeShape ;
 shape:RefundShape a sh:NodeShape ;
     rdfs:label "Refund class shape"@en ;
     rdfs:comment "Checks label and description on commerce:Refund instances."@en ;
-    sh:property [ sh:message "Every commerce:Refund instance needs a label."@en ;
+    sh:property [ sh:message "Every commerce:Refund instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every commerce:Refund instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every commerce:Refund instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass commerce:Refund .
 
 shape:SubscriptionShape a sh:NodeShape ;
@@ -176,13 +176,13 @@ shape:TaxRuleShape a sh:NodeShape ;
 shape:UsageRecordShape a sh:NodeShape ;
     rdfs:label "Usage Record class shape"@en ;
     rdfs:comment "Checks label and description on commerce:UsageRecord instances."@en ;
-    sh:property [ sh:message "Every commerce:UsageRecord instance needs a label."@en ;
+    sh:property [ sh:message "Every commerce:UsageRecord instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every commerce:UsageRecord instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every commerce:UsageRecord instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass commerce:UsageRecord .
 

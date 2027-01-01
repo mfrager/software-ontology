@@ -7,14 +7,14 @@
 shape:APIReferenceShape a sh:NodeShape ;
     rdfs:label "APIReference class shape"@en ;
     rdfs:comment "Checks label and description on documentation:APIReference instances."@en ;
-    sh:property [ sh:message "Every documentation:APIReference instance needs a label."@en ;
+    sh:property [ sh:message "Every documentation:APIReference instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every documentation:APIReference instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every documentation:APIReference instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass documentation:APIReference .
 
 shape:ArchitectureDocumentShape a sh:NodeShape ;
@@ -33,14 +33,14 @@ shape:ArchitectureDocumentShape a sh:NodeShape ;
 shape:CodeExampleShape a sh:NodeShape ;
     rdfs:label "Code Example class shape"@en ;
     rdfs:comment "Checks label and description on documentation:CodeExample instances."@en ;
-    sh:property [ sh:message "Every documentation:CodeExample instance needs a label."@en ;
+    sh:property [ sh:message "Every documentation:CodeExample instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every documentation:CodeExample instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every documentation:CodeExample instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass documentation:CodeExample .
 
 shape:DecisionRecordShape a sh:NodeShape ;
@@ -98,40 +98,40 @@ shape:DocumentationCoverageShape a sh:NodeShape ;
 shape:DocumentationGenerationShape a sh:NodeShape ;
     rdfs:label "Documentation Generation class shape"@en ;
     rdfs:comment "Checks label and description on documentation:DocumentationGeneration instances."@en ;
-    sh:property [ sh:message "Every documentation:DocumentationGeneration instance needs a comment."@en ;
+    sh:property [ sh:message "Every documentation:DocumentationGeneration instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every documentation:DocumentationGeneration instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every documentation:DocumentationGeneration instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass documentation:DocumentationGeneration .
 
 shape:DocumentationPageShape a sh:NodeShape ;
     rdfs:label "Documentation Page class shape"@en ;
     rdfs:comment "Checks label and description on documentation:DocumentationPage instances."@en ;
-    sh:property [ sh:message "Every documentation:DocumentationPage instance needs a comment."@en ;
+    sh:property [ sh:message "Every documentation:DocumentationPage instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every documentation:DocumentationPage instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every documentation:DocumentationPage instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass documentation:DocumentationPage .
 
 shape:DocumentationSectionShape a sh:NodeShape ;
     rdfs:label "Documentation Section class shape"@en ;
     rdfs:comment "Checks label and description on documentation:DocumentationSection instances."@en ;
-    sh:property [ sh:message "Every documentation:DocumentationSection instance needs a label."@en ;
+    sh:property [ sh:message "Every documentation:DocumentationSection instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every documentation:DocumentationSection instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every documentation:DocumentationSection instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass documentation:DocumentationSection .
 
 shape:DocumentationSetShape a sh:NodeShape ;
@@ -176,14 +176,14 @@ shape:TroubleshootingGuideShape a sh:NodeShape ;
 shape:TutorialShape a sh:NodeShape ;
     rdfs:label "Tutorial class shape"@en ;
     rdfs:comment "Checks label and description on documentation:Tutorial instances."@en ;
-    sh:property [ sh:message "Every documentation:Tutorial instance needs a label."@en ;
+    sh:property [ sh:message "Every documentation:Tutorial instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every documentation:Tutorial instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every documentation:Tutorial instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass documentation:Tutorial .
 
 shape:UserGuideShape a sh:NodeShape ;

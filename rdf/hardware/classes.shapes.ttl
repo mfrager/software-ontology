@@ -7,27 +7,27 @@
 shape:BaseboardManagementControllerShape a sh:NodeShape ;
     rdfs:label "Baseboard Management Controller class shape"@en ;
     rdfs:comment "Checks label and description on hardware:BaseboardManagementController instances."@en ;
-    sh:property [ sh:message "Every hardware:BaseboardManagementController instance needs a label."@en ;
+    sh:property [ sh:message "Every hardware:BaseboardManagementController instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every hardware:BaseboardManagementController instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every hardware:BaseboardManagementController instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass hardware:BaseboardManagementController .
 
 shape:BladeShape a sh:NodeShape ;
     rdfs:label "Blade class shape"@en ;
     rdfs:comment "Checks label and description on hardware:Blade instances."@en ;
-    sh:property [ sh:message "Every hardware:Blade instance needs a label."@en ;
+    sh:property [ sh:message "Every hardware:Blade instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every hardware:Blade instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every hardware:Blade instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass hardware:Blade .
 
 shape:CPUArchitectureShape a sh:NodeShape ;
@@ -59,14 +59,14 @@ shape:CPUFeatureShape a sh:NodeShape ;
 shape:CPUShape a sh:NodeShape ;
     rdfs:label "CPU class shape"@en ;
     rdfs:comment "Checks label and description on hardware:CPU instances."@en ;
-    sh:property [ sh:message "Every hardware:CPU instance needs a label."@en ;
+    sh:property [ sh:message "Every hardware:CPU instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every hardware:CPU instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every hardware:CPU instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass hardware:CPU .
 
 shape:ChassisShape a sh:NodeShape ;
@@ -85,14 +85,14 @@ shape:ChassisShape a sh:NodeShape ;
 shape:DatacenterShape a sh:NodeShape ;
     rdfs:label "Datacenter class shape"@en ;
     rdfs:comment "Checks label and description on hardware:Datacenter instances."@en ;
-    sh:property [ sh:message "Every hardware:Datacenter instance needs a comment."@en ;
+    sh:property [ sh:message "Every hardware:Datacenter instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every hardware:Datacenter instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every hardware:Datacenter instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass hardware:Datacenter .
 
 shape:DiskDriveShape a sh:NodeShape ;
@@ -111,14 +111,14 @@ shape:DiskDriveShape a sh:NodeShape ;
 shape:FirmwareShape a sh:NodeShape ;
     rdfs:label "Firmware class shape"@en ;
     rdfs:comment "Checks label and description on hardware:Firmware instances."@en ;
-    sh:property [ sh:message "Every hardware:Firmware instance needs a label."@en ;
+    sh:property [ sh:message "Every hardware:Firmware instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every hardware:Firmware instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every hardware:Firmware instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass hardware:Firmware .
 
 shape:FirmwareVersionShape a sh:NodeShape ;
@@ -163,27 +163,27 @@ shape:GPUShape a sh:NodeShape ;
 shape:HardwareAssetShape a sh:NodeShape ;
     rdfs:label "Hardware Asset class shape"@en ;
     rdfs:comment "Checks label and description on hardware:HardwareAsset instances."@en ;
-    sh:property [ sh:message "Every hardware:HardwareAsset instance needs a comment."@en ;
+    sh:property [ sh:message "Every hardware:HardwareAsset instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every hardware:HardwareAsset instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every hardware:HardwareAsset instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass hardware:HardwareAsset .
 
 shape:HardwareComponentShape a sh:NodeShape ;
     rdfs:label "Hardware Component class shape"@en ;
     rdfs:comment "Checks label and description on hardware:HardwareComponent instances."@en ;
-    sh:property [ sh:message "Every hardware:HardwareComponent instance needs a label."@en ;
+    sh:property [ sh:message "Every hardware:HardwareComponent instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every hardware:HardwareComponent instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every hardware:HardwareComponent instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass hardware:HardwareComponent .
 
 shape:HardwareLifecycleShape a sh:NodeShape ;
@@ -228,53 +228,53 @@ shape:HardwareSpecificationShape a sh:NodeShape ;
 shape:InventoryRecordShape a sh:NodeShape ;
     rdfs:label "Inventory Record class shape"@en ;
     rdfs:comment "Checks label and description on hardware:InventoryRecord instances."@en ;
-    sh:property [ sh:message "Every hardware:InventoryRecord instance needs a label."@en ;
+    sh:property [ sh:message "Every hardware:InventoryRecord instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every hardware:InventoryRecord instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every hardware:InventoryRecord instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass hardware:InventoryRecord .
 
 shape:LocationShape a sh:NodeShape ;
     rdfs:label "Location class shape"@en ;
     rdfs:comment "Checks label and description on hardware:Location instances."@en ;
-    sh:property [ sh:message "Every hardware:Location instance needs a comment."@en ;
+    sh:property [ sh:message "Every hardware:Location instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every hardware:Location instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every hardware:Location instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass hardware:Location .
 
 shape:MemoryModuleShape a sh:NodeShape ;
     rdfs:label "Memory Module class shape"@en ;
     rdfs:comment "Checks label and description on hardware:MemoryModule instances."@en ;
-    sh:property [ sh:message "Every hardware:MemoryModule instance needs a comment."@en ;
+    sh:property [ sh:message "Every hardware:MemoryModule instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every hardware:MemoryModule instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every hardware:MemoryModule instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass hardware:MemoryModule .
 
 shape:MemorySpecificationShape a sh:NodeShape ;
     rdfs:label "Memory Specification class shape"@en ;
     rdfs:comment "Checks label and description on hardware:MemorySpecification instances."@en ;
-    sh:property [ sh:message "Every hardware:MemorySpecification instance needs a label."@en ;
+    sh:property [ sh:message "Every hardware:MemorySpecification instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every hardware:MemorySpecification instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every hardware:MemorySpecification instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass hardware:MemorySpecification .
 
 shape:MotherboardShape a sh:NodeShape ;
@@ -293,27 +293,27 @@ shape:MotherboardShape a sh:NodeShape ;
 shape:NetworkInterfaceCardShape a sh:NodeShape ;
     rdfs:label "Network Interface Card class shape"@en ;
     rdfs:comment "Checks label and description on hardware:NetworkInterfaceCard instances."@en ;
-    sh:property [ sh:message "Every hardware:NetworkInterfaceCard instance needs a label."@en ;
+    sh:property [ sh:message "Every hardware:NetworkInterfaceCard instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every hardware:NetworkInterfaceCard instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every hardware:NetworkInterfaceCard instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass hardware:NetworkInterfaceCard .
 
 shape:NetworkInterfaceTypeShape a sh:NodeShape ;
     rdfs:label "Network Interface Type class shape"@en ;
     rdfs:comment "Checks label and description on hardware:NetworkInterfaceType instances."@en ;
-    sh:property [ sh:message "Every hardware:NetworkInterfaceType instance needs a label."@en ;
+    sh:property [ sh:message "Every hardware:NetworkInterfaceType instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every hardware:NetworkInterfaceType instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every hardware:NetworkInterfaceType instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass hardware:NetworkInterfaceType .
 
 shape:PeripheralShape a sh:NodeShape ;
@@ -332,27 +332,27 @@ shape:PeripheralShape a sh:NodeShape ;
 shape:PhysicalServerShape a sh:NodeShape ;
     rdfs:label "Physical Server class shape"@en ;
     rdfs:comment "Checks label and description on hardware:PhysicalServer instances."@en ;
-    sh:property [ sh:message "Every hardware:PhysicalServer instance needs a comment."@en ;
+    sh:property [ sh:message "Every hardware:PhysicalServer instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every hardware:PhysicalServer instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every hardware:PhysicalServer instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass hardware:PhysicalServer .
 
 shape:PowerSpecificationShape a sh:NodeShape ;
     rdfs:label "Power Specification class shape"@en ;
     rdfs:comment "Checks label and description on hardware:PowerSpecification instances."@en ;
-    sh:property [ sh:message "Every hardware:PowerSpecification instance needs a comment."@en ;
+    sh:property [ sh:message "Every hardware:PowerSpecification instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every hardware:PowerSpecification instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every hardware:PowerSpecification instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass hardware:PowerSpecification .
 
 shape:PowerSupplyShape a sh:NodeShape ;
@@ -423,52 +423,52 @@ shape:StorageInterfaceShape a sh:NodeShape ;
 shape:StorageSpecificationShape a sh:NodeShape ;
     rdfs:label "Storage Specification class shape"@en ;
     rdfs:comment "Checks label and description on hardware:StorageSpecification instances."@en ;
-    sh:property [ sh:message "Every hardware:StorageSpecification instance needs a comment."@en ;
+    sh:property [ sh:message "Every hardware:StorageSpecification instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every hardware:StorageSpecification instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every hardware:StorageSpecification instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass hardware:StorageSpecification .
 
 shape:SupportContractShape a sh:NodeShape ;
     rdfs:label "Support Contract class shape"@en ;
     rdfs:comment "Checks label and description on hardware:SupportContract instances."@en ;
-    sh:property [ sh:message "Every hardware:SupportContract instance needs a comment."@en ;
+    sh:property [ sh:message "Every hardware:SupportContract instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every hardware:SupportContract instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every hardware:SupportContract instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass hardware:SupportContract .
 
 shape:SystemSpecificationShape a sh:NodeShape ;
     rdfs:label "System Specification class shape"@en ;
     rdfs:comment "Checks label and description on hardware:SystemSpecification instances."@en ;
-    sh:property [ sh:message "Every hardware:SystemSpecification instance needs a comment."@en ;
+    sh:property [ sh:message "Every hardware:SystemSpecification instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every hardware:SystemSpecification instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every hardware:SystemSpecification instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass hardware:SystemSpecification .
 
 shape:WarrantyShape a sh:NodeShape ;
     rdfs:label "Warranty class shape"@en ;
     rdfs:comment "Checks label and description on hardware:Warranty instances."@en ;
-    sh:property [ sh:message "Every hardware:Warranty instance needs a comment."@en ;
+    sh:property [ sh:message "Every hardware:Warranty instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every hardware:Warranty instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every hardware:Warranty instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass hardware:Warranty .
 

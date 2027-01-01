@@ -7,27 +7,27 @@
 shape:CrossTenantAccessShape a sh:NodeShape ;
     rdfs:label "Cross Tenant Access class shape"@en ;
     rdfs:comment "Checks label and description on tenancy:CrossTenantAccess instances."@en ;
-    sh:property [ sh:message "Every tenancy:CrossTenantAccess instance needs a comment."@en ;
+    sh:property [ sh:message "Every tenancy:CrossTenantAccess instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every tenancy:CrossTenantAccess instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every tenancy:CrossTenantAccess instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass tenancy:CrossTenantAccess .
 
 shape:IsolationModelShape a sh:NodeShape ;
     rdfs:label "Isolation Model class shape"@en ;
     rdfs:comment "Checks label and description on tenancy:IsolationModel instances."@en ;
-    sh:property [ sh:message "Every tenancy:IsolationModel instance needs a label."@en ;
+    sh:property [ sh:message "Every tenancy:IsolationModel instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every tenancy:IsolationModel instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every tenancy:IsolationModel instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass tenancy:IsolationModel .
 
 shape:NoisyNeighborPolicyShape a sh:NodeShape ;
@@ -46,14 +46,14 @@ shape:NoisyNeighborPolicyShape a sh:NodeShape ;
 shape:TenantAdminShape a sh:NodeShape ;
     rdfs:label "Tenant Admin class shape"@en ;
     rdfs:comment "Checks label and description on tenancy:TenantAdmin instances."@en ;
-    sh:property [ sh:message "Every tenancy:TenantAdmin instance needs a comment."@en ;
+    sh:property [ sh:message "Every tenancy:TenantAdmin instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every tenancy:TenantAdmin instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every tenancy:TenantAdmin instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass tenancy:TenantAdmin .
 
 shape:TenantConfigurationShape a sh:NodeShape ;
@@ -98,14 +98,14 @@ shape:TenantMigrationShape a sh:NodeShape ;
 shape:TenantPlanShape a sh:NodeShape ;
     rdfs:label "Tenant Plan class shape"@en ;
     rdfs:comment "Checks label and description on tenancy:TenantPlan instances."@en ;
-    sh:property [ sh:message "Every tenancy:TenantPlan instance needs a label."@en ;
+    sh:property [ sh:message "Every tenancy:TenantPlan instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every tenancy:TenantPlan instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every tenancy:TenantPlan instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass tenancy:TenantPlan .
 
 shape:TenantQuotaShape a sh:NodeShape ;
@@ -124,14 +124,14 @@ shape:TenantQuotaShape a sh:NodeShape ;
 shape:TenantRegionShape a sh:NodeShape ;
     rdfs:label "Tenant Region class shape"@en ;
     rdfs:comment "Checks label and description on tenancy:TenantRegion instances."@en ;
-    sh:property [ sh:message "Every tenancy:TenantRegion instance needs a comment."@en ;
+    sh:property [ sh:message "Every tenancy:TenantRegion instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every tenancy:TenantRegion instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every tenancy:TenantRegion instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass tenancy:TenantRegion .
 
 shape:TenantShape a sh:NodeShape ;

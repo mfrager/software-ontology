@@ -1,0 +1,147 @@
+# Built-in default template set for se-design Markdown output.
+# Sections with no present data are omitted. Missing fields are omitted.
+
+@prefix tmpl: <https://schema.example.org/se/template#> .
+@prefix pt: <https://schema.example.org/se/project-spec-template#> .
+@prefix ps: <https://schema.example.org/se/project-spec#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+pt:DefaultTemplateSet a tmpl:TemplateSet ;
+    rdfs:label "Default project specification template set"@en ;
+    tmpl:version "1.0.0" ;
+    tmpl:missingPolicy "omit" ;
+    tmpl:emptyPolicy "omit" ;
+    tmpl:document pt:DefaultDocument .
+
+pt:DefaultDocument a tmpl:DocumentTemplate ;
+    tmpl:engine "markdown" ;
+    tmpl:title "{project} — Design Specification" ;
+    tmpl:header "This specification is generated deterministically from the project RDF instances. Implement the application to satisfy every stated requirement, constraint, and acceptance criterion." ;
+    tmpl:indexTitle "{project} — Design Specification Index" ;
+    tmpl:indexHeader "This project uses a multi-document specification. Read this index first, then read each linked section. The documents are generated deterministically from the project RDF instances." ;
+    tmpl:outputName "design-spec.md" ;
+    tmpl:splitMode "auto" ;
+    tmpl:splitThreshold 200 ;
+    tmpl:chunkSize 100 ;
+    tmpl:section
+        pt:ProjectMetadataSection,
+        pt:GoalsSection,
+        pt:RequirementsSection,
+        pt:ArchitectureSection,
+        pt:ModulesSection,
+        pt:DesignElementsSection,
+        pt:DomainSection,
+        pt:DataSection,
+        pt:ApisSection,
+        pt:EventsSection,
+        pt:WorkflowsSection,
+        pt:ViewsSection,
+        pt:SecuritySection,
+        pt:QualitySection,
+        pt:TestsSection,
+        pt:DeploymentSection,
+        pt:BootstrapSection,
+        pt:BuildSection,
+        pt:OpenQuestionsSection,
+        pt:GlossarySection .
+
+pt:ProjectMetadataSection a tmpl:SectionTemplate ;
+    tmpl:appliesTo ps:Project ;
+    tmpl:order 1 ;
+    tmpl:description "" ;
+    tmpl:requiresData true .
+
+pt:GoalsSection a tmpl:SectionTemplate ;
+    tmpl:appliesTo ps:Goals ;
+    tmpl:order 2 ;
+    tmpl:requiresData true .
+
+pt:RequirementsSection a tmpl:SectionTemplate ;
+    tmpl:appliesTo ps:Requirements ;
+    tmpl:order 3 ;
+    tmpl:requiresData true .
+
+pt:ArchitectureSection a tmpl:SectionTemplate ;
+    tmpl:appliesTo ps:Architecture ;
+    tmpl:order 4 ;
+    tmpl:requiresData true .
+
+pt:ModulesSection a tmpl:SectionTemplate ;
+    tmpl:appliesTo ps:Modules ;
+    tmpl:order 5 ;
+    tmpl:requiresData true .
+
+pt:DesignElementsSection a tmpl:SectionTemplate ;
+    tmpl:appliesTo ps:Elements ;
+    tmpl:order 6 ;
+    tmpl:requiresData true .
+
+pt:DomainSection a tmpl:SectionTemplate ;
+    tmpl:appliesTo ps:Domain ;
+    tmpl:order 7 ;
+    tmpl:requiresData true .
+
+pt:DataSection a tmpl:SectionTemplate ;
+    tmpl:appliesTo ps:Data ;
+    tmpl:order 8 ;
+    tmpl:requiresData true .
+
+pt:ApisSection a tmpl:SectionTemplate ;
+    tmpl:appliesTo ps:Apis ;
+    tmpl:order 9 ;
+    tmpl:requiresData true .
+
+pt:EventsSection a tmpl:SectionTemplate ;
+    tmpl:appliesTo ps:Events ;
+    tmpl:order 10 ;
+    tmpl:requiresData true .
+
+pt:WorkflowsSection a tmpl:SectionTemplate ;
+    tmpl:appliesTo ps:Workflows ;
+    tmpl:order 11 ;
+    tmpl:requiresData true .
+
+pt:ViewsSection a tmpl:SectionTemplate ;
+    tmpl:appliesTo ps:Views ;
+    tmpl:order 12 ;
+    tmpl:requiresData true .
+
+pt:SecuritySection a tmpl:SectionTemplate ;
+    tmpl:appliesTo ps:Security ;
+    tmpl:order 13 ;
+    tmpl:requiresData true .
+
+pt:QualitySection a tmpl:SectionTemplate ;
+    tmpl:appliesTo ps:Quality ;
+    tmpl:order 14 ;
+    tmpl:requiresData true .
+
+pt:TestsSection a tmpl:SectionTemplate ;
+    tmpl:appliesTo ps:Tests ;
+    tmpl:order 15 ;
+    tmpl:requiresData true .
+
+pt:DeploymentSection a tmpl:SectionTemplate ;
+    tmpl:appliesTo ps:Deployment ;
+    tmpl:order 16 ;
+    tmpl:requiresData true .
+
+pt:BootstrapSection a tmpl:SectionTemplate ;
+    tmpl:appliesTo ps:Bootstrap ;
+    tmpl:order 17 ;
+    tmpl:requiresData true .
+
+pt:BuildSection a tmpl:SectionTemplate ;
+    tmpl:appliesTo ps:Build ;
+    tmpl:order 18 ;
+    tmpl:requiresData true .
+
+pt:OpenQuestionsSection a tmpl:SectionTemplate ;
+    tmpl:appliesTo ps:OpenQuestions ;
+    tmpl:order 19 ;
+    tmpl:requiresData true .
+
+pt:GlossarySection a tmpl:SectionTemplate ;
+    tmpl:appliesTo ps:Glossary ;
+    tmpl:order 20 ;
+    tmpl:requiresData true .

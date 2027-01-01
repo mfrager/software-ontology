@@ -1,11 +1,11 @@
 @prefix bi: <https://schema.example.org/se/bi#> .
 @prefix ex: <https://schema.example.org/examples/bi#> .
-@prefix ns1: <https://schema.example.org/se/ui#> .
-@prefix ns2: <https://schema.example.org/se/data#> .
-@prefix ns3: <https://schema.example.org/se/requirement#> .
-@prefix ns4: <https://schema.example.org/se/accessibility#> .
-@prefix ns5: <https://schema.example.org/se/core#> .
-@prefix ns6: <https://schema.example.org/se/auth#> .
+@prefix ns1: <https://schema.example.org/se/data#> .
+@prefix ns2: <https://schema.example.org/se/accessibility#> .
+@prefix ns3: <https://schema.example.org/se/core#> .
+@prefix ns4: <https://schema.example.org/se/requirement#> .
+@prefix ns5: <https://schema.example.org/se/auth#> .
+@prefix ns6: <https://schema.example.org/se/ui#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
@@ -144,8 +144,8 @@ ex:ex14_EmbeddedReport a bi:EmbeddedReport ;
     rdfs:label "Example Embedded Report"@en ;
     rdfs:comment "Example instance of bi:EmbeddedReport."@en ;
     bi:embeddedIn ex:ex51_View ;
-    ns1:representsEntity ex:ex57_Entity ;
-    ns1:usesLayout ex:ex58_Layout .
+    ns6:representsEntity ex:ex57_Entity ;
+    ns6:usesLayout ex:ex58_Layout .
 
 ex:ex15_ExportFormat a bi:ExportFormat ;
     rdfs:label "Example Export Format"@en ;
@@ -195,7 +195,7 @@ ex:ex48_WriteBackRule a bi:WriteBackRule ;
     bi:writeBackCondition ex:ex18_Filter ;
     bi:writeBackTarget ex:ex56_Table .
 
-ex:ex49_AccessibleName a ns4:AccessibleName ;
+ex:ex49_AccessibleName a ns2:AccessibleName ;
     rdfs:label "Example Accessible Name"@en ;
     rdfs:comment "Example instance of accessibility:AccessibleName."@en .
 
@@ -207,55 +207,55 @@ ex:ex50_TokenAlias a <https://schema.example.org/se/design#TokenAlias> ;
     rdfs:label "Example Token Alias"@en ;
     rdfs:comment "Example instance of design:TokenAlias."@en .
 
-ex:ex53_Policy a ns6:Policy ;
+ex:ex53_Policy a ns5:Policy ;
     rdfs:label "Example Policy"@en ;
     rdfs:comment "Example instance of auth:Policy."@en ;
-    ns6:appliesTo ex:ex59_Resource ;
-    ns6:requiresCondition ex:ex61_Condition ;
-    ns6:requiresPermission ex:ex60_Permission .
+    ns5:appliesTo ex:ex59_Resource ;
+    ns5:requiresCondition ex:ex61_Condition ;
+    ns5:requiresPermission ex:ex60_Permission .
 
-ex:ex54_Principal a ns6:Principal ;
+ex:ex54_Principal a ns5:Principal ;
     rdfs:label "Example Principal"@en ;
     rdfs:comment "Example instance of auth:Principal."@en .
 
-ex:ex55_Relationship a ns2:Relationship ;
+ex:ex55_Relationship a ns1:Relationship ;
     rdfs:label "Example Relationship"@en ;
     rdfs:comment "Example instance of data:Relationship."@en ;
-    ns2:cardinality ex:ex62_Cardinality ;
-    ns2:sourceEntity ex:ex57_Entity ;
-    ns2:targetEntity ex:ex57_Entity .
+    ns1:cardinality ex:ex62_Cardinality ;
+    ns1:sourceEntity ex:ex57_Entity ;
+    ns1:targetEntity ex:ex57_Entity .
 
-ex:ex56_Table a ns2:Table ;
+ex:ex56_Table a ns1:Table ;
     rdfs:label "Example Table"@en ;
     rdfs:comment "Example instance of data:Table."@en .
 
-ex:ex59_Resource a ns6:Resource ;
+ex:ex59_Resource a ns5:Resource ;
     rdfs:label "Example Resource"@en ;
     rdfs:comment "Example instance of auth:Resource."@en .
 
-ex:ex60_Permission a ns6:Permission ;
+ex:ex60_Permission a ns5:Permission ;
     rdfs:label "Example Permission"@en ;
     rdfs:comment "Example instance of auth:Permission."@en .
 
-ex:ex61_Condition a ns6:Condition ;
+ex:ex61_Condition a ns5:Condition ;
     rdfs:label "Example Condition"@en ;
     rdfs:comment "Example instance of auth:Condition."@en .
 
-ex:ex62_Cardinality a ns2:Cardinality ;
+ex:ex62_Cardinality a ns1:Cardinality ;
     rdfs:label "Example Cardinality"@en ;
     rdfs:comment "Example instance of data:Cardinality."@en .
 
-ex:ex63_AccessibilityRequirement a ns4:AccessibilityRequirement ;
+ex:ex63_AccessibilityRequirement a ns2:AccessibilityRequirement ;
     rdfs:label "Example Accessibility Requirement"@en ;
     rdfs:comment "Example instance of accessibility:AccessibilityRequirement."@en ;
-    ns3:hasAcceptanceCriterion ex:ex65_AcceptanceCriterion ;
-    ns3:verificationMethod ex:ex66_VerificationMethod .
+    ns4:hasAcceptanceCriterion ex:ex65_AcceptanceCriterion ;
+    ns4:verificationMethod ex:ex66_VerificationMethod .
 
-ex:ex64_SemanticRole a ns4:SemanticRole ;
+ex:ex64_SemanticRole a ns2:SemanticRole ;
     rdfs:label "Example Semantic Role"@en ;
     rdfs:comment "Example instance of accessibility:SemanticRole."@en .
 
-ex:ex65_AcceptanceCriterion a ns3:AcceptanceCriterion ;
+ex:ex65_AcceptanceCriterion a ns4:AcceptanceCriterion ;
     rdfs:label "Example Acceptance Criterion"@en ;
     rdfs:comment "Example instance of requirement:AcceptanceCriterion."@en .
 
@@ -266,8 +266,8 @@ ex:ex66_VerificationMethod a <https://schema.example.org/se/test#VerificationMet
 ex:ex8_DashboardWidget a bi:DashboardWidget ;
     rdfs:label "Example Dashboard Widget"@en ;
     rdfs:comment "Example instance of bi:DashboardWidget."@en ;
-    ns4:implementsSemanticRole ex:ex64_SemanticRole ;
-    ns1:hasAccessibilityContract ex:ex63_AccessibilityRequirement .
+    ns2:implementsSemanticRole ex:ex64_SemanticRole ;
+    ns6:hasAccessibilityContract ex:ex63_AccessibilityRequirement .
 
 ex:ex1_Aggregation a bi:Aggregation ;
     rdfs:label "Example Aggregation"@en ;
@@ -315,13 +315,13 @@ ex:ex47_Visualization a bi:Visualization ;
     bi:tooltipConfig "example"^^xsd:string ;
     bi:visualizesMetric ex:ex24_Metric .
 
-ex:ex51_View a ns1:View ;
+ex:ex51_View a ns6:View ;
     rdfs:label "Example View"@en ;
     rdfs:comment "Example instance of ui:View."@en ;
-    ns1:representsEntity ex:ex57_Entity ;
-    ns1:usesLayout ex:ex58_Layout .
+    ns6:representsEntity ex:ex57_Entity ;
+    ns6:usesLayout ex:ex58_Layout .
 
-ex:ex58_Layout a ns1:Layout ;
+ex:ex58_Layout a ns6:Layout ;
     rdfs:label "Example Layout"@en ;
     rdfs:comment "Example instance of ui:Layout."@en .
 
@@ -329,7 +329,7 @@ ex:ex10_Dimension a bi:Dimension ;
     rdfs:label "Example Dimension"@en ;
     rdfs:comment "Example instance of bi:Dimension."@en .
 
-ex:ex52_Attribute a ns2:Attribute ;
+ex:ex52_Attribute a ns1:Attribute ;
     rdfs:label "Example Attribute"@en ;
     rdfs:comment "Example instance of data:Attribute."@en .
 
@@ -346,11 +346,11 @@ ex:ex24_Metric a bi:Metric ;
     bi:securityPolicy ex:ex53_Policy ;
     bi:unit "example"^^xsd:string .
 
-ex:ex57_Entity a ns2:Entity ;
+ex:ex57_Entity a ns1:Entity ;
     rdfs:label "Example Entity"@en ;
     rdfs:comment "Example instance of data:Entity."@en ;
-    ns5:name "example"^^xsd:string ;
-    ns2:hasAttribute ex:ex52_Attribute .
+    ns3:name "example"^^xsd:string ;
+    ns1:hasAttribute ex:ex52_Attribute .
 
 ex:ex18_Filter a bi:Filter ;
     rdfs:label "Example Filter"@en ;

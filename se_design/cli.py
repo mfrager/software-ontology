@@ -8,22 +8,28 @@ from pathlib import Path
 
 from rdflib import Graph, URIRef
 
+from .ids import IdError
 from .project import (
     PROJECT_FILE,
     ProjectError,
     add_element,
+    assign_missing_ids,
+    disable_sharding,
+    enable_sharding,
     init_project,
     inspect_hierarchy,
     list_elements,
     load_project,
+    migrate_project,
     remove_element,
     resolve_project_dir,
     save_project_data,
     update_element,
 )
 from .rdfjson import graph_to_json, json_to_graph, parse_turtle, serialize_turtle
-from .render import render_documents, render_markdown
+from .render import render_build
 from .schema import SchemaError, load_scheme, node_at_schema_path, node_to_dict, validate_value
+from .templates import TemplateError
 
 DEFAULT_BASE = "https://schema.example.org/projects/project#"
 
@@ -149,7 +155,7 @@ def cmd_add(args) -> int:
     payload = _load_json_payload(args.json)
     project_dir, config, schema, graph, data = load_project(args.project)
     result = add_element(schema, data, args.path, payload, replace=args.replace)
-    validate_value(schema.root, data, "project")
+    validate_value(schema.root, data, "project", require_required=True)
     save_project_data(project_dir, config, schema, data)
     result["ok"] = True
     result["rdfFile"] = str(project_dir / config["rdfFile"])
@@ -161,7 +167,7 @@ def cmd_update(args) -> int:
     payload = _load_json_payload(args.json)
     project_dir, config, schema, graph, data = load_project(args.project)
     result = update_element(schema, data, args.path, payload, replace=args.replace)
-    validate_value(schema.root, data, "project")
+    validate_value(schema.root, data, "project", require_required=True)
     save_project_data(project_dir, config, schema, data)
     result["ok"] = True
     result["rdfFile"] = str(project_dir / config["rdfFile"])
@@ -172,7 +178,7 @@ def cmd_update(args) -> int:
 def cmd_remove(args) -> int:
     project_dir, config, schema, graph, data = load_project(args.project)
     result = remove_element(schema, data, args.path)
-    validate_value(schema.root, data, "project")
+    validate_value(schema.root, data, "project", require_required=True)
     save_project_data(project_dir, config, schema, data)
     result["ok"] = True
     result["rdfFile"] = str(project_dir / config["rdfFile"])
@@ -186,7 +192,10 @@ def cmd_list(args) -> int:
     if args.limit is not None and args.limit < 1:
         raise ProjectError("--limit must be at least 1")
     project_dir, config, schema, graph, data = load_project(args.project)
-    result = list_elements(schema, data, args.path, offset=args.offset, limit=args.limit)
+    result = list_elements(
+        schema, data, args.path, offset=args.offset, limit=args.limit,
+        include_values=args.values,
+    )
     if args.json:
         _print_json(result)
     else:
@@ -199,6 +208,7 @@ def cmd_import(args) -> int:
     if not isinstance(payload, dict) or "project" not in payload:
         raise ProjectError("import JSON must be an object with a 'project' field")
     project_dir, config, schema, graph, data = load_project(args.project)
+    assign_missing_ids(schema.root, payload, "project")
     validate_value(schema.root, payload, "project", require_required=True)
     save_project_data(project_dir, config, schema, payload)
     _print_json(
@@ -225,6 +235,24 @@ def cmd_export(args) -> int:
     return 0
 
 
+def cmd_migrate(args) -> int:
+    report = migrate_project(args.project)
+    _print_json(report)
+    return 0
+
+
+def cmd_shard(args) -> int:
+    report = enable_sharding(args.project)
+    _print_json(report)
+    return 0
+
+
+def cmd_unshard(args) -> int:
+    report = disable_sharding(args.project)
+    _print_json(report)
+    return 0
+
+
 def cmd_convert(args) -> int:
     if args.from_ == args.to:
         raise ProjectError("--from and --to must differ (json or rdf)")
@@ -237,6 +265,7 @@ def cmd_convert(args) -> int:
             payload = json.loads(raw)
         except Exception as exc:
             raise ProjectError(f"invalid JSON: {exc}") from exc
+        assign_missing_ids(schema.root, payload, "project")
         validate_value(schema.root, payload, "project", require_required=True)
         graph = json_to_graph(payload, schema.root, URIRef(config["projectIri"]), config["baseIri"])
         _write_output(serialize_turtle(graph), args.output)
@@ -257,7 +286,7 @@ def cmd_convert(args) -> int:
     raise ProjectError("supported conversions are json -> rdf and rdf -> json")
 
 
-def _clean_previous_outputs(design_dir: Path) -> None:
+def _clean_previous_outputs(design_dir: Path, protected: set[Path] | None = None) -> None:
     manifest_path = design_dir / "manifest.json"
     if not manifest_path.exists():
         return
@@ -266,8 +295,13 @@ def _clean_previous_outputs(design_dir: Path) -> None:
     except Exception:
         return
     root = design_dir.resolve()
+    protected = protected or set()
     for rel in manifest.get("documents") or []:
+        if not isinstance(rel, str):
+            continue
         target = (design_dir / rel).resolve()
+        if target == manifest_path.resolve() or target in protected:
+            continue
         if root in target.parents and target.is_file():
             target.unlink()
     for directory in sorted(design_dir.rglob("*"), reverse=True):
@@ -280,32 +314,109 @@ def _clean_previous_outputs(design_dir: Path) -> None:
         manifest_path.unlink()
 
 
+def _protected_build_inputs(
+    project_dir: Path,
+    config: dict,
+    template_arg: str | None,
+) -> set[Path]:
+    protected: set[Path] = set()
+    for candidate in (
+        project_dir / PROJECT_FILE,
+        project_dir / config["rdfFile"],
+        project_dir / config.get("shardDir", "shards"),
+        project_dir / "templates",
+        project_dir / "design" / "manifest.json",
+    ):
+        try:
+            protected.add(candidate.resolve())
+        except OSError:
+            protected.add(candidate.absolute())
+    for raw in (config.get("template"), config.get("templateSet"), template_arg):
+        if isinstance(raw, str) and raw.strip():
+            path = Path(raw)
+            if not path.is_absolute():
+                path = project_dir / path
+            try:
+                protected.add(path.resolve())
+            except OSError:
+                protected.add(path.absolute())
+    return protected
+
+
+def _validate_output_targets(
+    design_dir: Path,
+    files: dict,
+    protected: set[Path],
+) -> None:
+    root = design_dir.resolve()
+    manifest_path = (design_dir / "manifest.json").resolve()
+    for rel in files:
+        target = (design_dir / rel).resolve()
+        if target == manifest_path or root not in target.parents:
+            raise TemplateError(
+                f"generated output {rel!r} must stay inside the design directory"
+            )
+        for item in protected:
+            if item.is_dir():
+                if target == item or item in target.parents:
+                    raise TemplateError(
+                        f"generated output {rel!r} cannot overwrite project or template inputs"
+                    )
+            elif target == item:
+                raise TemplateError(
+                    f"generated output {rel!r} cannot overwrite project or template inputs"
+                )
+
+
 def cmd_build(args) -> int:
-    if args.chunk_size < 1:
+    if args.chunk_size is not None and args.chunk_size < 1:
         raise ProjectError("--chunk-size must be at least 1")
     project_dir, config, schema, graph, data = load_project(args.project)
     validate_value(schema.root, data, "project", require_required=True)
     force_split = True if args.split else False if args.single else None
-    mode, files, stats = render_documents(
-        data, schema.root, config, split=force_split, chunk_size=args.chunk_size
+    build = render_build(
+        data,
+        schema.root,
+        config,
+        split=force_split,
+        chunk_size=args.chunk_size,
+        template_path=args.template,
+        project_dir=project_dir,
+        strict=True if args.strict_templates else None,
     )
+    mode = build["mode"]
+    files = build["files"]
+    stats = build["stats"]
     design_dir = project_dir / config["designDir"]
+    protected = _protected_build_inputs(project_dir, config, args.template)
+    _validate_output_targets(design_dir, files, protected)
     design_dir.mkdir(parents=True, exist_ok=True)
-    _clean_previous_outputs(design_dir)
+    _clean_previous_outputs(design_dir, protected)
     for rel, text in files.items():
         path = design_dir / rel
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding="utf-8")
+    template_meta = build["template"]
     manifest = {
         "schemaVersion": schema.version,
         "mode": mode,
         "documents": list(files.keys()),
+        "outputs": build["outputs"],
         "stats": stats,
+        "template": template_meta,
+        "templateSet": template_meta,
+        "templateSetId": template_meta["iri"],
+        "templateVersion": template_meta["version"],
+        "templateGraphDigest": template_meta["graphDigest"],
+        "templateFiles": template_meta["files"],
+        "warnings": build["warnings"],
     }
     (design_dir / "manifest.json").write_text(
         json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
-    main_rel = "design-spec.md" if mode == "single" else "index.md"
+    for warning in build["warnings"]:
+        print(f"warning: {warning}", file=sys.stderr)
+    main_rel = build["main"]
     output_path = design_dir / main_rel
     sections = [
         c.key for c in schema.root.children
@@ -320,8 +431,16 @@ def cmd_build(args) -> int:
         "relativeOutput": str(output_path.relative_to(project_dir)),
         "documents": [str(design_dir / rel) for rel in files],
         "relativeDocuments": list(files.keys()),
+        "outputs": build["outputs"],
         "sections": sections,
         "stats": stats,
+        "template": template_meta,
+        "templateSet": template_meta,
+        "templateSetId": template_meta["iri"],
+        "templateVersion": template_meta["version"],
+        "templateGraphDigest": template_meta["graphDigest"],
+        "templateFiles": template_meta["files"],
+        "warnings": build["warnings"],
         "schemaVersion": schema.version,
     }
     if args.json:
@@ -332,7 +451,8 @@ def cmd_build(args) -> int:
         print(f"Populated sections: {', '.join(sections) if sections else '(none)'}")
         print(
             f"Scale: {stats['modules']} modules (depth {stats['maxModuleDepth']}), "
-            f"{stats['elements']} design elements (depth {stats['maxElementDepth']})"
+            f"{stats['elements']} design elements (depth {stats['maxElementDepth']}), "
+            f"{stats['moduleDependencies']} module dependencies"
         )
     return 0
 
@@ -381,6 +501,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--project", default=".")
     p.add_argument("--offset", type=int, default=0, help="First array item index to return.")
     p.add_argument("--limit", type=int, default=None, help="Maximum number of array items to return.")
+    p.add_argument("--values", action="store_true", help="Include full item values in array listings.")
     p.add_argument("--json", action="store_true")
     p.set_defaults(func=cmd_list)
 
@@ -402,11 +523,30 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--project", default=".")
     p.set_defaults(func=cmd_convert)
 
+    p = sub.add_parser("migrate", help="Replace old readable instance IDs with lowercase ULIDs and rewrite references.")
+    p.add_argument("--project", default=".")
+    p.set_defaults(func=cmd_migrate)
+
+    p = sub.add_parser("shard", help="Convert the project to section-sharded RDF storage.")
+    p.add_argument("--project", default=".")
+    p.set_defaults(func=cmd_shard)
+
+    p = sub.add_parser("unshard", help="Convert a sharded project back to one instances.ttl file.")
+    p.add_argument("--project", default=".")
+    p.set_defaults(func=cmd_unshard)
+
     p = sub.add_parser("build", help="Render the Markdown design specification into the project design directory.")
     p.add_argument("--project", default=".")
     p.add_argument("--split", action="store_true", help="Force multi-document output with an index and section files.")
     p.add_argument("--single", action="store_true", help="Force one design-spec.md file even for a large project.")
-    p.add_argument("--chunk-size", type=int, default=100, help="Maximum top-level array items per section document in split mode.")
+    p.add_argument("--chunk-size", type=int, default=None, help="Maximum top-level array items per section document in split mode; defaults to the template setting.")
+    p.add_argument("--strict-templates", "--strict", dest="strict_templates", action="store_true", help="Treat template validation warnings as errors.")
+    p.add_argument(
+        "--template",
+        "--template-set",
+        dest="template",
+        help="Path to an RDF template set file. Defaults to project config or the packaged default set.",
+    )
     p.add_argument("--json", action="store_true")
     p.set_defaults(func=cmd_build)
     return parser
@@ -417,7 +557,7 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
     try:
         return args.func(args)
-    except (ProjectError, SchemaError, OSError) as exc:
+    except (ProjectError, SchemaError, TemplateError, IdError, OSError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
 

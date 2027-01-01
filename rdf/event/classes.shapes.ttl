@@ -7,14 +7,14 @@
 shape:ActivityRecordShape a sh:NodeShape ;
     rdfs:label "Activity Record class shape"@en ;
     rdfs:comment "Checks label and description on event:ActivityRecord instances."@en ;
-    sh:property [ sh:message "Every event:ActivityRecord instance needs a label."@en ;
+    sh:property [ sh:message "Every event:ActivityRecord instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every event:ActivityRecord instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every event:ActivityRecord instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass event:ActivityRecord .
 
 shape:ActivityTypeShape a sh:NodeShape ;
@@ -33,27 +33,27 @@ shape:ActivityTypeShape a sh:NodeShape ;
 shape:AssigneeRuleShape a sh:NodeShape ;
     rdfs:label "Assignee Rule class shape"@en ;
     rdfs:comment "Checks label and description on event:AssigneeRule instances."@en ;
-    sh:property [ sh:message "Every event:AssigneeRule instance needs a comment."@en ;
+    sh:property [ sh:message "Every event:AssigneeRule instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every event:AssigneeRule instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every event:AssigneeRule instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass event:AssigneeRule .
 
 shape:CompensationActionShape a sh:NodeShape ;
     rdfs:label "Compensation Action class shape"@en ;
     rdfs:comment "Checks label and description on event:CompensationAction instances."@en ;
-    sh:property [ sh:message "Every event:CompensationAction instance needs a label."@en ;
+    sh:property [ sh:message "Every event:CompensationAction instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every event:CompensationAction instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every event:CompensationAction instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass event:CompensationAction .
 
 shape:DeadLetterQueueShape a sh:NodeShape ;
@@ -111,53 +111,53 @@ shape:EscalationPolicyShape a sh:NodeShape ;
 shape:EventBrokerShape a sh:NodeShape ;
     rdfs:label "Event Broker class shape"@en ;
     rdfs:comment "Checks label and description on event:EventBroker instances."@en ;
-    sh:property [ sh:message "Every event:EventBroker instance needs a label."@en ;
+    sh:property [ sh:message "Every event:EventBroker instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every event:EventBroker instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every event:EventBroker instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass event:EventBroker .
 
 shape:EventCatalogEntryShape a sh:NodeShape ;
     rdfs:label "Event Catalog Entry class shape"@en ;
     rdfs:comment "Checks label and description on event:EventCatalogEntry instances."@en ;
-    sh:property [ sh:message "Every event:EventCatalogEntry instance needs a label."@en ;
+    sh:property [ sh:message "Every event:EventCatalogEntry instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every event:EventCatalogEntry instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every event:EventCatalogEntry instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass event:EventCatalogEntry .
 
 shape:EventChannelShape a sh:NodeShape ;
     rdfs:label "Event Channel class shape"@en ;
     rdfs:comment "Checks label and description on event:EventChannel instances."@en ;
-    sh:property [ sh:message "Every event:EventChannel instance needs a comment."@en ;
+    sh:property [ sh:message "Every event:EventChannel instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every event:EventChannel instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every event:EventChannel instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass event:EventChannel .
 
 shape:EventConsumerShape a sh:NodeShape ;
     rdfs:label "Event Consumer class shape"@en ;
     rdfs:comment "Checks label and description on event:EventConsumer instances."@en ;
-    sh:property [ sh:message "Every event:EventConsumer instance needs a label."@en ;
+    sh:property [ sh:message "Every event:EventConsumer instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every event:EventConsumer instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every event:EventConsumer instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass event:EventConsumer .
 
 shape:EventEnvelopeShape a sh:NodeShape ;
@@ -215,14 +215,14 @@ shape:EventProjectionShape a sh:NodeShape ;
 shape:EventSchemaShape a sh:NodeShape ;
     rdfs:label "Event Schema class shape"@en ;
     rdfs:comment "Checks label and description on event:EventSchema instances."@en ;
-    sh:property [ sh:message "Every event:EventSchema instance needs a comment."@en ;
+    sh:property [ sh:message "Every event:EventSchema instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every event:EventSchema instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every event:EventSchema instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass event:EventSchema .
 
 shape:EventShape a sh:NodeShape ;
@@ -241,14 +241,14 @@ shape:EventShape a sh:NodeShape ;
 shape:EventSnapshotShape a sh:NodeShape ;
     rdfs:label "Event Snapshot class shape"@en ;
     rdfs:comment "Checks label and description on event:EventSnapshot instances."@en ;
-    sh:property [ sh:message "Every event:EventSnapshot instance needs a label."@en ;
+    sh:property [ sh:message "Every event:EventSnapshot instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every event:EventSnapshot instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every event:EventSnapshot instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass event:EventSnapshot .
 
 shape:EventStoreShape a sh:NodeShape ;
@@ -280,27 +280,27 @@ shape:EventSubscriptionShape a sh:NodeShape ;
 shape:EventTypeShape a sh:NodeShape ;
     rdfs:label "Event Type class shape"@en ;
     rdfs:comment "Checks label and description on event:EventType instances."@en ;
-    sh:property [ sh:message "Every event:EventType instance needs a comment."@en ;
+    sh:property [ sh:message "Every event:EventType instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every event:EventType instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every event:EventType instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass event:EventType .
 
 shape:HumanTaskShape a sh:NodeShape ;
     rdfs:label "Human Task class shape"@en ;
     rdfs:comment "Checks label and description on event:HumanTask instances."@en ;
-    sh:property [ sh:message "Every event:HumanTask instance needs a label."@en ;
+    sh:property [ sh:message "Every event:HumanTask instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every event:HumanTask instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every event:HumanTask instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass event:HumanTask .
 
 shape:IdempotencyRuleShape a sh:NodeShape ;
@@ -345,83 +345,83 @@ shape:NotificationShape a sh:NodeShape ;
 shape:OrderingRuleShape a sh:NodeShape ;
     rdfs:label "Ordering Rule class shape"@en ;
     rdfs:comment "Checks label and description on event:OrderingRule instances."@en ;
-    sh:property [ sh:message "Every event:OrderingRule instance needs a label."@en ;
+    sh:property [ sh:message "Every event:OrderingRule instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every event:OrderingRule instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every event:OrderingRule instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass event:OrderingRule .
 
 shape:ProcessManagerShape a sh:NodeShape ;
     rdfs:label "Process Manager class shape"@en ;
     rdfs:comment "Checks label and description on event:ProcessManager instances."@en ;
-    sh:property [ sh:message "Every event:ProcessManager instance needs a comment."@en ;
+    sh:property [ sh:message "Every event:ProcessManager instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every event:ProcessManager instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every event:ProcessManager instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass event:ProcessManager .
 
 shape:ProjectionShape a sh:NodeShape ;
     rdfs:label "Projection class shape"@en ;
     rdfs:comment "Checks label and description on event:Projection instances."@en ;
-    sh:property [ sh:message "Every event:Projection instance needs a label."@en ;
+    sh:property [ sh:message "Every event:Projection instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every event:Projection instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every event:Projection instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass event:Projection .
 
 shape:RetryPolicyShape a sh:NodeShape ;
     rdfs:label "Retry Policy class shape"@en ;
     rdfs:comment "Checks label and description on event:RetryPolicy instances."@en ;
-    sh:property [ sh:message "Every event:RetryPolicy instance needs a label."@en ;
+    sh:property [ sh:message "Every event:RetryPolicy instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every event:RetryPolicy instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every event:RetryPolicy instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass event:RetryPolicy .
 
 shape:SchemaUpcastRuleShape a sh:NodeShape ;
     rdfs:label "Schema Upcast Rule class shape"@en ;
     rdfs:comment "Checks label and description on event:SchemaUpcastRule instances."@en ;
-    sh:property [ sh:message "Every event:SchemaUpcastRule instance needs a comment."@en ;
+    sh:property [ sh:message "Every event:SchemaUpcastRule instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every event:SchemaUpcastRule instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every event:SchemaUpcastRule instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass event:SchemaUpcastRule .
 
 shape:SpecEventTypeShape a sh:NodeShape ;
     rdfs:label "EventTypeShape"@en ;
     rdfs:comment "Specification shape for event:EventType."@en ;
-    sh:property [ sh:class <https://schema.example.org/se/core#Version> ;
-            sh:message "event:EventType requires event:eventVersion."@en ;
+    sh:property [ sh:class event:EventSchema ;
+            sh:message "event:EventType requires event:hasSchema."@en ;
             sh:minCount 1 ;
-            sh:path event:eventVersion ],
+            sh:path event:hasSchema ],
         [ sh:class event:EventProducer ;
             sh:message "event:EventType requires event:producedBy."@en ;
             sh:minCount 1 ;
             sh:path event:producedBy ],
-        [ sh:class event:EventSchema ;
-            sh:message "event:EventType requires event:hasSchema."@en ;
+        [ sh:class <https://schema.example.org/se/core#Version> ;
+            sh:message "event:EventType requires event:eventVersion."@en ;
             sh:minCount 1 ;
-            sh:path event:hasSchema ] ;
+            sh:path event:eventVersion ] ;
     sh:targetClass event:EventType .
 
 shape:SubscriptionShape a sh:NodeShape ;
@@ -466,27 +466,27 @@ shape:WorkflowActionShape a sh:NodeShape ;
 shape:WorkflowApprovalShape a sh:NodeShape ;
     rdfs:label "Workflow Approval class shape"@en ;
     rdfs:comment "Checks label and description on event:WorkflowApproval instances."@en ;
-    sh:property [ sh:message "Every event:WorkflowApproval instance needs a label."@en ;
+    sh:property [ sh:message "Every event:WorkflowApproval instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every event:WorkflowApproval instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every event:WorkflowApproval instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass event:WorkflowApproval .
 
 shape:WorkflowBranchShape a sh:NodeShape ;
     rdfs:label "Workflow Branch class shape"@en ;
     rdfs:comment "Checks label and description on event:WorkflowBranch instances."@en ;
-    sh:property [ sh:message "Every event:WorkflowBranch instance needs a label."@en ;
+    sh:property [ sh:message "Every event:WorkflowBranch instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every event:WorkflowBranch instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every event:WorkflowBranch instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass event:WorkflowBranch .
 
 shape:WorkflowCompensationShape a sh:NodeShape ;
@@ -505,14 +505,14 @@ shape:WorkflowCompensationShape a sh:NodeShape ;
 shape:WorkflowConditionShape a sh:NodeShape ;
     rdfs:label "Workflow Condition class shape"@en ;
     rdfs:comment "Checks label and description on event:WorkflowCondition instances."@en ;
-    sh:property [ sh:message "Every event:WorkflowCondition instance needs a label."@en ;
+    sh:property [ sh:message "Every event:WorkflowCondition instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every event:WorkflowCondition instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every event:WorkflowCondition instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass event:WorkflowCondition .
 
 shape:WorkflowDefinitionShape a sh:NodeShape ;
@@ -596,14 +596,14 @@ shape:WorkflowLoopShape a sh:NodeShape ;
 shape:WorkflowParallelBlockShape a sh:NodeShape ;
     rdfs:label "Workflow Parallel Block class shape"@en ;
     rdfs:comment "Checks label and description on event:WorkflowParallelBlock instances."@en ;
-    sh:property [ sh:message "Every event:WorkflowParallelBlock instance needs a comment."@en ;
+    sh:property [ sh:message "Every event:WorkflowParallelBlock instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every event:WorkflowParallelBlock instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every event:WorkflowParallelBlock instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass event:WorkflowParallelBlock .
 
 shape:WorkflowResultShape a sh:NodeShape ;
@@ -635,27 +635,27 @@ shape:WorkflowShape a sh:NodeShape ;
 shape:WorkflowStepShape a sh:NodeShape ;
     rdfs:label "Workflow Step class shape"@en ;
     rdfs:comment "Checks label and description on event:WorkflowStep instances."@en ;
-    sh:property [ sh:message "Every event:WorkflowStep instance needs a label."@en ;
+    sh:property [ sh:message "Every event:WorkflowStep instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every event:WorkflowStep instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every event:WorkflowStep instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass event:WorkflowStep .
 
 shape:WorkflowTimerShape a sh:NodeShape ;
     rdfs:label "Workflow Timer class shape"@en ;
     rdfs:comment "Checks label and description on event:WorkflowTimer instances."@en ;
-    sh:property [ sh:message "Every event:WorkflowTimer instance needs a comment."@en ;
+    sh:property [ sh:message "Every event:WorkflowTimer instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every event:WorkflowTimer instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every event:WorkflowTimer instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass event:WorkflowTimer .
 
 shape:WorkflowTriggerShape a sh:NodeShape ;

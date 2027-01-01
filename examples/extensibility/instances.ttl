@@ -1,11 +1,11 @@
 @prefix ex: <https://schema.example.org/examples/extensibility#> .
 @prefix extensibility: <https://schema.example.org/se/extensibility#> .
-@prefix ns1: <https://schema.example.org/se/data#> .
-@prefix ns2: <https://schema.example.org/se/core#> .
+@prefix ns1: <https://schema.example.org/se/core#> .
+@prefix ns2: <https://schema.example.org/se/data#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-ex:ex12_Artifact a ns2:Artifact ;
+ex:ex12_Artifact a ns1:Artifact ;
     rdfs:label "Example Artifact"@en ;
     rdfs:comment "Example instance of core:Artifact."@en ;
     extensibility:hasExtensionPoint ex:ex4_ExtensionPoint .
@@ -20,7 +20,7 @@ ex:ex11_SandboxPolicy a extensibility:SandboxPolicy ;
     rdfs:comment "Example instance of extensibility:SandboxPolicy."@en ;
     extensibility:sandboxLimit "example"^^xsd:string .
 
-ex:ex13_Attribute a ns1:Attribute ;
+ex:ex13_Attribute a ns2:Attribute ;
     rdfs:label "Example Attribute"@en ;
     rdfs:comment "Example instance of data:Attribute."@en .
 
@@ -31,8 +31,8 @@ ex:ex1_CustomField a extensibility:CustomField ;
 ex:ex2_CustomObject a extensibility:CustomObject ;
     rdfs:label "Example Custom Object"@en ;
     rdfs:comment "Example instance of extensibility:CustomObject."@en ;
-    ns2:name "example"^^xsd:string ;
-    ns1:hasAttribute ex:ex13_Attribute .
+    ns1:name "example"^^xsd:string ;
+    ns2:hasAttribute ex:ex13_Attribute .
 
 ex:ex3_ExtensionPermission a extensibility:ExtensionPermission ;
     rdfs:label "Example Extension Permission"@en ;

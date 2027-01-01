@@ -1,7 +1,7 @@
 @prefix agent: <https://schema.example.org/se/agent#> .
 @prefix ex: <https://schema.example.org/examples/agent#> .
-@prefix ns1: <https://schema.example.org/se/test#> .
-@prefix ns2: <https://schema.example.org/se/contract#> .
+@prefix ns1: <https://schema.example.org/se/contract#> .
+@prefix ns2: <https://schema.example.org/se/test#> .
 @prefix ns3: <https://schema.example.org/se/core#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
@@ -89,23 +89,23 @@ ex:ex30_Concept a skos:Concept ;
     rdfs:label "Example Concept"@en ;
     rdfs:comment "Example instance of skos:Concept."@en .
 
-ex:ex31_InputPort a ns2:InputPort ;
+ex:ex31_InputPort a ns1:InputPort ;
     rdfs:label "Example Input Port"@en ;
     rdfs:comment "Example instance of contract:InputPort."@en .
 
-ex:ex32_OutputPort a ns2:OutputPort ;
+ex:ex32_OutputPort a ns1:OutputPort ;
     rdfs:label "Example Output Port"@en ;
     rdfs:comment "Example instance of contract:OutputPort."@en .
 
-ex:ex33_VerificationEvidence a ns1:VerificationEvidence ;
+ex:ex33_VerificationEvidence a ns2:VerificationEvidence ;
     rdfs:label "Example Verification Evidence"@en ;
     rdfs:comment "Example instance of test:VerificationEvidence."@en ;
-    ns1:actualOutcome "Example text"@en ;
-    ns1:artifactVersion ex:ex26_Version ;
-    ns1:testedConfiguration ex:ex34_TestedConfiguration ;
-    ns1:timestamp "2026-01-01T00:00:00+00:00"^^xsd:dateTime .
+    ns2:actualOutcome "Example text"@en ;
+    ns2:artifactVersion ex:ex26_Version ;
+    ns2:testedConfiguration ex:ex34_TestedConfiguration ;
+    ns2:timestamp "2026-01-01T00:00:00+00:00"^^xsd:dateTime .
 
-ex:ex34_TestedConfiguration a ns1:TestedConfiguration ;
+ex:ex34_TestedConfiguration a ns2:TestedConfiguration ;
     rdfs:label "Example Tested Configuration"@en ;
     rdfs:comment "Example instance of test:TestedConfiguration."@en .
 
@@ -148,9 +148,9 @@ ex:ex9_RoleCapability a agent:RoleCapability ;
 ex:ex10_RoleContract a agent:RoleContract ;
     rdfs:label "Example Role Contract"@en ;
     rdfs:comment "Example instance of agent:RoleContract."@en ;
-    ns2:contractVersion ex:ex26_Version ;
-    ns2:inputPort ex:ex31_InputPort ;
-    ns2:outputPort ex:ex32_OutputPort .
+    ns1:contractVersion ex:ex26_Version ;
+    ns1:inputPort ex:ex31_InputPort ;
+    ns1:outputPort ex:ex32_OutputPort .
 
 ex:ex18_RoleTool a agent:RoleTool ;
     rdfs:label "Example Role Tool"@en ;

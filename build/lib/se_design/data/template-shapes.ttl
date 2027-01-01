@@ -1,0 +1,121 @@
+# SHACL shapes for RDF template sets used by se-design.
+
+@prefix tmpl: <https://schema.example.org/se/template#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+tmpl:TemplateSetShape a sh:NodeShape ;
+    sh:targetClass tmpl:TemplateSet ;
+    sh:property [
+        sh:path tmpl:version ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path tmpl:document ;
+        sh:class tmpl:DocumentTemplate ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path tmpl:strict ;
+        sh:datatype xsd:boolean ;
+        sh:maxCount 1 ;
+    ] .
+
+tmpl:DocumentTemplateShape a sh:NodeShape ;
+    sh:targetClass tmpl:DocumentTemplate ;
+    sh:property [
+        sh:path tmpl:section ;
+        sh:class tmpl:SectionTemplate ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path tmpl:outputName ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path tmpl:splitMode ;
+        sh:datatype xsd:string ;
+        sh:in ( "auto" "single" "split" ) ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path tmpl:engine ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path tmpl:title ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path tmpl:header ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path tmpl:indexTitle ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path tmpl:indexHeader ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path tmpl:footer ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+    ] .
+
+tmpl:SectionTemplateShape a sh:NodeShape ;
+    sh:targetClass tmpl:SectionTemplate ;
+    sh:property [
+        sh:path tmpl:order ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path tmpl:headingLevel ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 1 ;
+        sh:maxInclusive 6 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path tmpl:requiresData ;
+        sh:datatype xsd:boolean ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path tmpl:missingPolicy ;
+        sh:datatype xsd:string ;
+        sh:in ( "omit" "placeholder" "error" ) ;
+        sh:maxCount 1 ;
+    ] .
+
+tmpl:FieldTemplateShape a sh:NodeShape ;
+    sh:targetClass tmpl:FieldTemplate ;
+    sh:property [
+        sh:path tmpl:order ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path tmpl:missingPolicy ;
+        sh:datatype xsd:string ;
+        sh:in ( "omit" "placeholder" "error" ) ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path tmpl:binding ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+    ] .

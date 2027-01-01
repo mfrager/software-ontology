@@ -1,8 +1,8 @@
 @prefix ex: <https://schema.example.org/examples/lineage#> .
 @prefix lineage: <https://schema.example.org/se/lineage#> .
 @prefix ns1: <https://schema.example.org/se/bi#> .
-@prefix ns2: <https://schema.example.org/se/data#> .
-@prefix ns3: <https://schema.example.org/se/core#> .
+@prefix ns2: <https://schema.example.org/se/core#> .
+@prefix ns3: <https://schema.example.org/se/data#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
@@ -66,18 +66,18 @@ ex:ex17_Metric a ns1:Metric ;
     ns1:hasDefinition ex:ex21_MetricDefinition ;
     ns1:measures ex:ex22_Attribute .
 
-ex:ex18_KnowledgeObject a ns3:KnowledgeObject ;
+ex:ex18_KnowledgeObject a ns2:KnowledgeObject ;
     rdfs:label "Example Knowledge Object"@en ;
     rdfs:comment "Example instance of core:KnowledgeObject."@en ;
     lineage:dependsOnData ex:ex18_KnowledgeObject ;
     lineage:derivedFromData ex:ex19_Entity ;
     lineage:measuredBy ex:ex12_DataQualityMetric .
 
-ex:ex19_Entity a ns2:Entity ;
+ex:ex19_Entity a ns3:Entity ;
     rdfs:label "Example Entity"@en ;
     rdfs:comment "Example instance of data:Entity."@en ;
-    ns3:name "example"^^xsd:string ;
-    ns2:hasAttribute ex:ex22_Attribute ;
+    ns2:name "example"^^xsd:string ;
+    ns3:hasAttribute ex:ex22_Attribute ;
     lineage:hasQualityRule ex:ex13_DataQualityRule ;
     lineage:validatedBy ex:ex13_DataQualityRule .
 
@@ -111,11 +111,11 @@ ex:ex13_DataQualityRule a lineage:DataQualityRule ;
     rdfs:comment "Example instance of lineage:DataQualityRule."@en ;
     lineage:qualityThreshold 0.5 .
 
-ex:ex20_Table a ns2:Table ;
+ex:ex20_Table a ns3:Table ;
     rdfs:label "Example Table"@en ;
     rdfs:comment "Example instance of data:Table."@en .
 
-ex:ex22_Attribute a ns2:Attribute ;
+ex:ex22_Attribute a ns3:Attribute ;
     rdfs:label "Example Attribute"@en ;
     rdfs:comment "Example instance of data:Attribute."@en .
 

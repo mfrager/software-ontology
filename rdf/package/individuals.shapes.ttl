@@ -9,9 +9,9 @@ shape:PackageCategoryIndividualShape a sh:NodeShape ;
     rdfs:comment "Checks label and description on package:PackageCategory individuals."@en ;
     sh:property [ sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
+            sh:path rdfs:label ],
         [ sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass package:PackageCategory .
 

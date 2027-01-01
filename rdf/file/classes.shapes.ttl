@@ -20,53 +20,53 @@ shape:BlobShape a sh:NodeShape ;
 shape:FileObjectShape a sh:NodeShape ;
     rdfs:label "File Object class shape"@en ;
     rdfs:comment "Checks label and description on file:FileObject instances."@en ;
-    sh:property [ sh:message "Every file:FileObject instance needs a label."@en ;
+    sh:property [ sh:message "Every file:FileObject instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every file:FileObject instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every file:FileObject instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass file:FileObject .
 
 shape:FilePermissionShape a sh:NodeShape ;
     rdfs:label "File Permission class shape"@en ;
     rdfs:comment "Checks label and description on file:FilePermission instances."@en ;
-    sh:property [ sh:message "Every file:FilePermission instance needs a comment."@en ;
+    sh:property [ sh:message "Every file:FilePermission instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every file:FilePermission instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every file:FilePermission instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass file:FilePermission .
 
 shape:FileVersionShape a sh:NodeShape ;
     rdfs:label "File Version class shape"@en ;
     rdfs:comment "Checks label and description on file:FileVersion instances."@en ;
-    sh:property [ sh:message "Every file:FileVersion instance needs a comment."@en ;
+    sh:property [ sh:message "Every file:FileVersion instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every file:FileVersion instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every file:FileVersion instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass file:FileVersion .
 
 shape:MalwareScanShape a sh:NodeShape ;
     rdfs:label "Malware Scan class shape"@en ;
     rdfs:comment "Checks label and description on file:MalwareScan instances."@en ;
-    sh:property [ sh:message "Every file:MalwareScan instance needs a label."@en ;
+    sh:property [ sh:message "Every file:MalwareScan instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every file:MalwareScan instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every file:MalwareScan instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass file:MalwareScan .
 
 shape:MediaAssetShape a sh:NodeShape ;
@@ -85,27 +85,27 @@ shape:MediaAssetShape a sh:NodeShape ;
 shape:RenditionShape a sh:NodeShape ;
     rdfs:label "Rendition class shape"@en ;
     rdfs:comment "Checks label and description on file:Rendition instances."@en ;
-    sh:property [ sh:message "Every file:Rendition instance needs a label."@en ;
+    sh:property [ sh:message "Every file:Rendition instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every file:Rendition instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every file:Rendition instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass file:Rendition .
 
 shape:StorageLocationShape a sh:NodeShape ;
     rdfs:label "Storage Location class shape"@en ;
     rdfs:comment "Checks label and description on file:StorageLocation instances."@en ;
-    sh:property [ sh:message "Every file:StorageLocation instance needs a comment."@en ;
+    sh:property [ sh:message "Every file:StorageLocation instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every file:StorageLocation instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every file:StorageLocation instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass file:StorageLocation .
 
 shape:ThumbnailShape a sh:NodeShape ;

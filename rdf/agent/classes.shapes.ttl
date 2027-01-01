@@ -7,14 +7,14 @@
 shape:AgentShape a sh:NodeShape ;
     rdfs:label "Agent class shape"@en ;
     rdfs:comment "Checks label and description on agent:Agent instances."@en ;
-    sh:property [ sh:message "Every agent:Agent instance needs a label."@en ;
+    sh:property [ sh:message "Every agent:Agent instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every agent:Agent instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every agent:Agent instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass agent:Agent .
 
 shape:EvaluationRubricShape a sh:NodeShape ;
@@ -98,40 +98,40 @@ shape:RoleBenchmarkShape a sh:NodeShape ;
 shape:RoleCapabilityShape a sh:NodeShape ;
     rdfs:label "Role Capability class shape"@en ;
     rdfs:comment "Checks label and description on agent:RoleCapability instances."@en ;
-    sh:property [ sh:message "Every agent:RoleCapability instance needs a comment."@en ;
+    sh:property [ sh:message "Every agent:RoleCapability instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every agent:RoleCapability instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every agent:RoleCapability instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass agent:RoleCapability .
 
 shape:RoleContractShape a sh:NodeShape ;
     rdfs:label "Role Contract class shape"@en ;
     rdfs:comment "Checks label and description on agent:RoleContract instances."@en ;
-    sh:property [ sh:message "Every agent:RoleContract instance needs a label."@en ;
+    sh:property [ sh:message "Every agent:RoleContract instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every agent:RoleContract instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every agent:RoleContract instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass agent:RoleContract .
 
 shape:RoleEvaluationShape a sh:NodeShape ;
     rdfs:label "Role Evaluation class shape"@en ;
     rdfs:comment "Checks label and description on agent:RoleEvaluation instances."@en ;
-    sh:property [ sh:message "Every agent:RoleEvaluation instance needs a label."@en ;
+    sh:property [ sh:message "Every agent:RoleEvaluation instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every agent:RoleEvaluation instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every agent:RoleEvaluation instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass agent:RoleEvaluation .
 
 shape:RoleInstanceShape a sh:NodeShape ;
@@ -150,14 +150,14 @@ shape:RoleInstanceShape a sh:NodeShape ;
 shape:RoleLifecycleShape a sh:NodeShape ;
     rdfs:label "Role Lifecycle class shape"@en ;
     rdfs:comment "Checks label and description on agent:RoleLifecycle instances."@en ;
-    sh:property [ sh:message "Every agent:RoleLifecycle instance needs a label."@en ;
+    sh:property [ sh:message "Every agent:RoleLifecycle instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every agent:RoleLifecycle instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every agent:RoleLifecycle instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass agent:RoleLifecycle .
 
 shape:RoleMutationShape a sh:NodeShape ;
@@ -176,14 +176,14 @@ shape:RoleMutationShape a sh:NodeShape ;
 shape:RolePromptShape a sh:NodeShape ;
     rdfs:label "Role Prompt class shape"@en ;
     rdfs:comment "Checks label and description on agent:RolePrompt instances."@en ;
-    sh:property [ sh:message "Every agent:RolePrompt instance needs a label."@en ;
+    sh:property [ sh:message "Every agent:RolePrompt instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every agent:RolePrompt instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every agent:RolePrompt instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass agent:RolePrompt .
 
 shape:RoleProposalShape a sh:NodeShape ;
@@ -254,14 +254,14 @@ shape:RoleVersionShape a sh:NodeShape ;
 shape:RoleWorkflowShape a sh:NodeShape ;
     rdfs:label "Role Workflow class shape"@en ;
     rdfs:comment "Checks label and description on agent:RoleWorkflow instances."@en ;
-    sh:property [ sh:message "Every agent:RoleWorkflow instance needs a comment."@en ;
+    sh:property [ sh:message "Every agent:RoleWorkflow instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every agent:RoleWorkflow instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every agent:RoleWorkflow instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass agent:RoleWorkflow .
 
 shape:SpecAgentRoleShape a sh:NodeShape ;
@@ -272,13 +272,13 @@ shape:SpecAgentRoleShape a sh:NodeShape ;
             sh:minCount 1 ;
             sh:path agent:hasVersion ],
         [ sh:class agent:RoleContract ;
-            sh:message "agent:Role requires agent:outputContract."@en ;
-            sh:minCount 1 ;
-            sh:path agent:outputContract ],
-        [ sh:class agent:RoleContract ;
             sh:message "agent:Role requires agent:inputContract."@en ;
             sh:minCount 1 ;
-            sh:path agent:inputContract ] ;
+            sh:path agent:inputContract ],
+        [ sh:class agent:RoleContract ;
+            sh:message "agent:Role requires agent:outputContract."@en ;
+            sh:minCount 1 ;
+            sh:path agent:outputContract ] ;
     sh:targetClass agent:Role .
 
 shape:ToolCallLogShape a sh:NodeShape ;

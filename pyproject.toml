@@ -9,8 +9,14 @@ description = "RDF-backed deterministic design specification generator and proje
 requires-python = ">=3.10"
 dependencies = ["rdflib>=7.0"]
 
+[project.optional-dependencies]
+templates = ["Jinja2>=3.1"]
+
 [project.scripts]
 se-design = "se_design.cli:main"
 
 [tool.setuptools.packages.find]
 include = ["se_design*"]
+
+[tool.setuptools.package-data]
+se_design = ["data/*.ttl"]

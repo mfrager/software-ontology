@@ -20,40 +20,40 @@ shape:AnonymizationTechniqueShape a sh:NodeShape ;
 shape:ConsentPurposeShape a sh:NodeShape ;
     rdfs:label "Consent Purpose class shape"@en ;
     rdfs:comment "Checks label and description on privacy:ConsentPurpose instances."@en ;
-    sh:property [ sh:message "Every privacy:ConsentPurpose instance needs a label."@en ;
+    sh:property [ sh:message "Every privacy:ConsentPurpose instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every privacy:ConsentPurpose instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every privacy:ConsentPurpose instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass privacy:ConsentPurpose .
 
 shape:ConsentShape a sh:NodeShape ;
     rdfs:label "Consent class shape"@en ;
     rdfs:comment "Checks label and description on privacy:Consent instances."@en ;
-    sh:property [ sh:message "Every privacy:Consent instance needs a comment."@en ;
+    sh:property [ sh:message "Every privacy:Consent instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every privacy:Consent instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every privacy:Consent instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass privacy:Consent .
 
 shape:ConsentWithdrawalShape a sh:NodeShape ;
     rdfs:label "Consent Withdrawal class shape"@en ;
     rdfs:comment "Checks label and description on privacy:ConsentWithdrawal instances."@en ;
-    sh:property [ sh:message "Every privacy:ConsentWithdrawal instance needs a label."@en ;
+    sh:property [ sh:message "Every privacy:ConsentWithdrawal instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every privacy:ConsentWithdrawal instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every privacy:ConsentWithdrawal instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass privacy:ConsentWithdrawal .
 
 shape:CrossBorderTransferShape a sh:NodeShape ;
@@ -85,14 +85,14 @@ shape:DataProcessingAgreementShape a sh:NodeShape ;
 shape:DataProcessingRecordShape a sh:NodeShape ;
     rdfs:label "Data Processing Record class shape"@en ;
     rdfs:comment "Checks label and description on privacy:DataProcessingRecord instances."@en ;
-    sh:property [ sh:message "Every privacy:DataProcessingRecord instance needs a comment."@en ;
+    sh:property [ sh:message "Every privacy:DataProcessingRecord instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every privacy:DataProcessingRecord instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every privacy:DataProcessingRecord instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass privacy:DataProcessingRecord .
 
 shape:DataSubjectRequestShape a sh:NodeShape ;
@@ -137,14 +137,14 @@ shape:LegalHoldShape a sh:NodeShape ;
 shape:PIIIdentifierShape a sh:NodeShape ;
     rdfs:label "PIIIdentifier class shape"@en ;
     rdfs:comment "Checks label and description on privacy:PIIIdentifier instances."@en ;
-    sh:property [ sh:message "Every privacy:PIIIdentifier instance needs a label."@en ;
+    sh:property [ sh:message "Every privacy:PIIIdentifier instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every privacy:PIIIdentifier instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every privacy:PIIIdentifier instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass privacy:PIIIdentifier .
 
 shape:PrivacyImpactAssessmentShape a sh:NodeShape ;
@@ -163,27 +163,27 @@ shape:PrivacyImpactAssessmentShape a sh:NodeShape ;
 shape:ProcessingActivityShape a sh:NodeShape ;
     rdfs:label "Processing Activity class shape"@en ;
     rdfs:comment "Checks label and description on privacy:ProcessingActivity instances."@en ;
-    sh:property [ sh:message "Every privacy:ProcessingActivity instance needs a comment."@en ;
+    sh:property [ sh:message "Every privacy:ProcessingActivity instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every privacy:ProcessingActivity instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every privacy:ProcessingActivity instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass privacy:ProcessingActivity .
 
 shape:PseudonymizationTechniqueShape a sh:NodeShape ;
     rdfs:label "Pseudonymization Technique class shape"@en ;
     rdfs:comment "Checks label and description on privacy:PseudonymizationTechnique instances."@en ;
-    sh:property [ sh:message "Every privacy:PseudonymizationTechnique instance needs a comment."@en ;
+    sh:property [ sh:message "Every privacy:PseudonymizationTechnique instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every privacy:PseudonymizationTechnique instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every privacy:PseudonymizationTechnique instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass privacy:PseudonymizationTechnique .
 
 shape:RetentionRuleShape a sh:NodeShape ;

@@ -1,7 +1,7 @@
 @prefix ex: <https://schema.example.org/examples/test#> .
-@prefix ns1: <https://schema.example.org/se/requirement#> .
-@prefix ns2: <https://schema.example.org/se/auth#> .
-@prefix ns3: <https://schema.example.org/se/interaction#> .
+@prefix ns1: <https://schema.example.org/se/auth#> .
+@prefix ns2: <https://schema.example.org/se/interaction#> .
+@prefix ns3: <https://schema.example.org/se/requirement#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix test: <https://schema.example.org/se/test#> .
@@ -256,36 +256,36 @@ ex:ex59_Contract a <https://schema.example.org/se/core#Contract> ;
     rdfs:label "Example Contract"@en ;
     rdfs:comment "Example instance of core:Contract."@en .
 
-ex:ex61_Policy a ns2:Policy ;
+ex:ex61_Policy a ns1:Policy ;
     rdfs:label "Example Policy"@en ;
     rdfs:comment "Example instance of auth:Policy."@en ;
-    ns2:appliesTo ex:ex65_Resource ;
-    ns2:requiresCondition ex:ex67_Condition ;
-    ns2:requiresPermission ex:ex66_Permission .
+    ns1:appliesTo ex:ex65_Resource ;
+    ns1:requiresCondition ex:ex67_Condition ;
+    ns1:requiresPermission ex:ex66_Permission .
 
-ex:ex62_Requirement a ns1:Requirement ;
+ex:ex62_Requirement a ns3:Requirement ;
     rdfs:label "Example Requirement"@en ;
     rdfs:comment "Example instance of requirement:Requirement."@en ;
-    ns1:hasAcceptanceCriterion ex:ex68_AcceptanceCriterion ;
-    ns1:verificationMethod ex:ex48_VerificationMethod .
+    ns3:hasAcceptanceCriterion ex:ex68_AcceptanceCriterion ;
+    ns3:verificationMethod ex:ex48_VerificationMethod .
 
-ex:ex64_Transition a ns3:Transition ;
+ex:ex64_Transition a ns2:Transition ;
     rdfs:label "Example Transition"@en ;
     rdfs:comment "Example instance of interaction:Transition."@en .
 
-ex:ex65_Resource a ns2:Resource ;
+ex:ex65_Resource a ns1:Resource ;
     rdfs:label "Example Resource"@en ;
     rdfs:comment "Example instance of auth:Resource."@en .
 
-ex:ex66_Permission a ns2:Permission ;
+ex:ex66_Permission a ns1:Permission ;
     rdfs:label "Example Permission"@en ;
     rdfs:comment "Example instance of auth:Permission."@en .
 
-ex:ex67_Condition a ns2:Condition ;
+ex:ex67_Condition a ns1:Condition ;
     rdfs:label "Example Condition"@en ;
     rdfs:comment "Example instance of auth:Condition."@en .
 
-ex:ex68_AcceptanceCriterion a ns1:AcceptanceCriterion ;
+ex:ex68_AcceptanceCriterion a ns3:AcceptanceCriterion ;
     rdfs:label "Example Acceptance Criterion"@en ;
     rdfs:comment "Example instance of requirement:AcceptanceCriterion."@en .
 
@@ -309,18 +309,18 @@ ex:ex47_VerificationEvidence a test:VerificationEvidence ;
     test:testedConfiguration ex:ex45_TestedConfiguration ;
     test:timestamp "2026-01-01T00:00:00+00:00"^^xsd:dateTime .
 
-ex:ex58_InteractionPattern a ns3:InteractionPattern ;
+ex:ex58_InteractionPattern a ns2:InteractionPattern ;
     rdfs:label "Example Interaction Pattern"@en ;
     rdfs:comment "Example instance of interaction:InteractionPattern."@en ;
-    ns3:hasInitialState ex:ex63_State ;
-    ns3:hasState ex:ex63_State ;
-    ns3:hasTransition ex:ex64_Transition .
+    ns2:hasInitialState ex:ex63_State ;
+    ns2:hasState ex:ex63_State ;
+    ns2:hasTransition ex:ex64_Transition .
 
 ex:ex60_Invariant a <https://schema.example.org/se/core#Invariant> ;
     rdfs:label "Example Invariant"@en ;
     rdfs:comment "Example instance of core:Invariant."@en .
 
-ex:ex63_State a ns3:State ;
+ex:ex63_State a ns2:State ;
     rdfs:label "Example State"@en ;
     rdfs:comment "Example instance of interaction:State."@en .
 

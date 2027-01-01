@@ -1,0 +1,4 @@
+rdflib>=7.0
+
+[templates]
+Jinja2>=3.1

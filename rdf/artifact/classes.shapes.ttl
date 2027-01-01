@@ -20,14 +20,14 @@ shape:AdapterArtifactShape a sh:NodeShape ;
 shape:AdapterTemplateShape a sh:NodeShape ;
     rdfs:label "Adapter Template class shape"@en ;
     rdfs:comment "Checks label and description on artifact:AdapterTemplate instances."@en ;
-    sh:property [ sh:message "Every artifact:AdapterTemplate instance needs a label."@en ;
+    sh:property [ sh:message "Every artifact:AdapterTemplate instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every artifact:AdapterTemplate instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every artifact:AdapterTemplate instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass artifact:AdapterTemplate .
 
 shape:ApplicationArtifactShape a sh:NodeShape ;
@@ -59,40 +59,40 @@ shape:ApplicationTemplateShape a sh:NodeShape ;
 shape:ArchitectureArtifactShape a sh:NodeShape ;
     rdfs:label "Architecture Artifact class shape"@en ;
     rdfs:comment "Checks label and description on artifact:ArchitectureArtifact instances."@en ;
-    sh:property [ sh:message "Every artifact:ArchitectureArtifact instance needs a label."@en ;
+    sh:property [ sh:message "Every artifact:ArchitectureArtifact instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every artifact:ArchitectureArtifact instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every artifact:ArchitectureArtifact instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass artifact:ArchitectureArtifact .
 
 shape:ArchitectureTemplateShape a sh:NodeShape ;
     rdfs:label "Architecture Template class shape"@en ;
     rdfs:comment "Checks label and description on artifact:ArchitectureTemplate instances."@en ;
-    sh:property [ sh:message "Every artifact:ArchitectureTemplate instance needs a comment."@en ;
+    sh:property [ sh:message "Every artifact:ArchitectureTemplate instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every artifact:ArchitectureTemplate instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every artifact:ArchitectureTemplate instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass artifact:ArchitectureTemplate .
 
 shape:BinaryArtifactShape a sh:NodeShape ;
     rdfs:label "Binary Artifact class shape"@en ;
     rdfs:comment "Checks label and description on artifact:BinaryArtifact instances."@en ;
-    sh:property [ sh:message "Every artifact:BinaryArtifact instance needs a label."@en ;
+    sh:property [ sh:message "Every artifact:BinaryArtifact instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every artifact:BinaryArtifact instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every artifact:BinaryArtifact instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass artifact:BinaryArtifact .
 
 shape:ClassArtifactShape a sh:NodeShape ;
@@ -124,27 +124,27 @@ shape:ComponentArtifactShape a sh:NodeShape ;
 shape:ComponentTemplateShape a sh:NodeShape ;
     rdfs:label "Component Template class shape"@en ;
     rdfs:comment "Checks label and description on artifact:ComponentTemplate instances."@en ;
-    sh:property [ sh:message "Every artifact:ComponentTemplate instance needs a comment."@en ;
+    sh:property [ sh:message "Every artifact:ComponentTemplate instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every artifact:ComponentTemplate instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every artifact:ComponentTemplate instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass artifact:ComponentTemplate .
 
 shape:ConfigurationArtifactShape a sh:NodeShape ;
     rdfs:label "Configuration Artifact class shape"@en ;
     rdfs:comment "Checks label and description on artifact:ConfigurationArtifact instances."@en ;
-    sh:property [ sh:message "Every artifact:ConfigurationArtifact instance needs a label."@en ;
+    sh:property [ sh:message "Every artifact:ConfigurationArtifact instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every artifact:ConfigurationArtifact instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every artifact:ConfigurationArtifact instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass artifact:ConfigurationArtifact .
 
 shape:ConfigurationTemplateShape a sh:NodeShape ;
@@ -176,14 +176,14 @@ shape:DocumentationArtifactShape a sh:NodeShape ;
 shape:ExampleArtifactShape a sh:NodeShape ;
     rdfs:label "Example Artifact class shape"@en ;
     rdfs:comment "Checks label and description on artifact:ExampleArtifact instances."@en ;
-    sh:property [ sh:message "Every artifact:ExampleArtifact instance needs a label."@en ;
+    sh:property [ sh:message "Every artifact:ExampleArtifact instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every artifact:ExampleArtifact instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every artifact:ExampleArtifact instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass artifact:ExampleArtifact .
 
 shape:FunctionArtifactShape a sh:NodeShape ;
@@ -228,27 +228,27 @@ shape:InterfaceArtifactShape a sh:NodeShape ;
 shape:LibraryArtifactShape a sh:NodeShape ;
     rdfs:label "Library Artifact class shape"@en ;
     rdfs:comment "Checks label and description on artifact:LibraryArtifact instances."@en ;
-    sh:property [ sh:message "Every artifact:LibraryArtifact instance needs a label."@en ;
+    sh:property [ sh:message "Every artifact:LibraryArtifact instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every artifact:LibraryArtifact instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every artifact:LibraryArtifact instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass artifact:LibraryArtifact .
 
 shape:ModuleArtifactShape a sh:NodeShape ;
     rdfs:label "Module Artifact class shape"@en ;
     rdfs:comment "Checks label and description on artifact:ModuleArtifact instances."@en ;
-    sh:property [ sh:message "Every artifact:ModuleArtifact instance needs a label."@en ;
+    sh:property [ sh:message "Every artifact:ModuleArtifact instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every artifact:ModuleArtifact instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every artifact:ModuleArtifact instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass artifact:ModuleArtifact .
 
 shape:ModuleTemplateShape a sh:NodeShape ;
@@ -319,27 +319,27 @@ shape:SchemaArtifactShape a sh:NodeShape ;
 shape:ScriptArtifactShape a sh:NodeShape ;
     rdfs:label "Script Artifact class shape"@en ;
     rdfs:comment "Checks label and description on artifact:ScriptArtifact instances."@en ;
-    sh:property [ sh:message "Every artifact:ScriptArtifact instance needs a label."@en ;
+    sh:property [ sh:message "Every artifact:ScriptArtifact instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every artifact:ScriptArtifact instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every artifact:ScriptArtifact instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass artifact:ScriptArtifact .
 
 shape:ServiceArtifactShape a sh:NodeShape ;
     rdfs:label "Service Artifact class shape"@en ;
     rdfs:comment "Checks label and description on artifact:ServiceArtifact instances."@en ;
-    sh:property [ sh:message "Every artifact:ServiceArtifact instance needs a label."@en ;
+    sh:property [ sh:message "Every artifact:ServiceArtifact instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every artifact:ServiceArtifact instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every artifact:ServiceArtifact instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass artifact:ServiceArtifact .
 
 shape:SpecComponentTemplateShape a sh:NodeShape ;
@@ -384,27 +384,27 @@ shape:SubsystemArtifactShape a sh:NodeShape ;
 shape:SubsystemTemplateShape a sh:NodeShape ;
     rdfs:label "Subsystem Template class shape"@en ;
     rdfs:comment "Checks label and description on artifact:SubsystemTemplate instances."@en ;
-    sh:property [ sh:message "Every artifact:SubsystemTemplate instance needs a comment."@en ;
+    sh:property [ sh:message "Every artifact:SubsystemTemplate instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every artifact:SubsystemTemplate instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every artifact:SubsystemTemplate instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass artifact:SubsystemTemplate .
 
 shape:TemplateArtifactShape a sh:NodeShape ;
     rdfs:label "Template Artifact class shape"@en ;
     rdfs:comment "Checks label and description on artifact:TemplateArtifact instances."@en ;
-    sh:property [ sh:message "Every artifact:TemplateArtifact instance needs a label."@en ;
+    sh:property [ sh:message "Every artifact:TemplateArtifact instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every artifact:TemplateArtifact instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every artifact:TemplateArtifact instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass artifact:TemplateArtifact .
 
 shape:TestArtifactShape a sh:NodeShape ;
@@ -436,13 +436,13 @@ shape:ViewArtifactShape a sh:NodeShape ;
 shape:WorkflowArtifactShape a sh:NodeShape ;
     rdfs:label "Workflow Artifact class shape"@en ;
     rdfs:comment "Checks label and description on artifact:WorkflowArtifact instances."@en ;
-    sh:property [ sh:message "Every artifact:WorkflowArtifact instance needs a label."@en ;
+    sh:property [ sh:message "Every artifact:WorkflowArtifact instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every artifact:WorkflowArtifact instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every artifact:WorkflowArtifact instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass artifact:WorkflowArtifact .
 
