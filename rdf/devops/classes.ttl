@@ -8,12 +8,6 @@ devops:ArtifactPromotion a owl:Class ;
     rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
     rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
 
-devops:Build a owl:Class ;
-    rdfs:label "Build"@en ;
-    rdfs:comment "Build operation or result."@en ;
-    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
-    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
-
 devops:BuildArtifact a owl:Class ;
     rdfs:label "Build Artifact"@en ;
     rdfs:comment "Artifact produced by a build."@en ;
@@ -189,11 +183,23 @@ devops:SourceCheckout a owl:Class ;
     rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
     rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
 
+devops:SpecBuild a owl:Class ;
+    rdfs:label "Spec Build"@en ;
+    rdfs:comment "Build of a design specification from project ontology instances."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:subClassOf devops:Build .
+
 devops:TestStage a owl:Class ;
     rdfs:label "Test Stage"@en ;
     rdfs:comment "Stage that runs tests."@en ;
     rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
     rdfs:subClassOf devops:PipelineStage .
+
+devops:Build a owl:Class ;
+    rdfs:label "Build"@en ;
+    rdfs:comment "Build operation or result."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
 
 devops:PipelineStage a owl:Class ;
     rdfs:label "Pipeline Stage"@en ;

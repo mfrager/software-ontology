@@ -47,6 +47,20 @@ shape:decisionContextPropertyShape a sh:NodeShape ;
             sh:path architecture:decisionContext ] ;
     sh:targetSubjectsOf architecture:decisionContext .
 
+shape:decisionStatusPropertyShape a sh:NodeShape ;
+    rdfs:label "Decision Status property shape"@en ;
+    rdfs:comment "Checks values of architecture:decisionStatus. Decision status, such as proposed, accepted, or superseded."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path architecture:decisionStatus ] ;
+    sh:targetSubjectsOf architecture:decisionStatus .
+
+shape:dependsOnModulePropertyShape a sh:NodeShape ;
+    rdfs:label "Depends On Module property shape"@en ;
+    rdfs:comment "Checks values of architecture:dependsOnModule. Identifier of a module this module depends on; repeatable."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path architecture:dependsOnModule ] ;
+    sh:targetSubjectsOf architecture:dependsOnModule .
+
 shape:forcePropertyShape a sh:NodeShape ;
     rdfs:label "Force property shape"@en ;
     rdfs:comment "Checks values of architecture:force. Competing forces; repeatable."@en ;
@@ -61,12 +75,26 @@ shape:knownLimitationPropertyShape a sh:NodeShape ;
             sh:path architecture:knownLimitation ] ;
     sh:targetSubjectsOf architecture:knownLimitation .
 
+shape:ownedDataPropertyShape a sh:NodeShape ;
+    rdfs:label "Owned Data property shape"@en ;
+    rdfs:comment "Checks values of architecture:ownedData. Identifier or name of data owned by a module; repeatable."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path architecture:ownedData ] ;
+    sh:targetSubjectsOf architecture:ownedData .
+
 shape:problemPropertyShape a sh:NodeShape ;
     rdfs:label "Problem property shape"@en ;
     rdfs:comment "Checks values of architecture:problem. Problem solved."@en ;
     sh:property [ sh:datatype rdf:langString ;
             sh:path architecture:problem ] ;
     sh:targetSubjectsOf architecture:problem .
+
+shape:publicInterfacePropertyShape a sh:NodeShape ;
+    rdfs:label "Public Interface property shape"@en ;
+    rdfs:comment "Checks values of architecture:publicInterface. Public interface exposed by a module."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path architecture:publicInterface ] ;
+    sh:targetSubjectsOf architecture:publicInterface .
 
 shape:rationalePropertyShape a sh:NodeShape ;
     rdfs:label "Rationale property shape"@en ;
@@ -109,4 +137,11 @@ shape:stimulusPropertyShape a sh:NodeShape ;
     sh:property [ sh:datatype rdf:langString ;
             sh:path architecture:stimulus ] ;
     sh:targetSubjectsOf architecture:stimulus .
+
+shape:technologyPropertyShape a sh:NodeShape ;
+    rdfs:label "Technology property shape"@en ;
+    rdfs:comment "Checks values of architecture:technology. Technology, runtime, or platform used by a subsystem or module."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path architecture:technology ] ;
+    sh:targetSubjectsOf architecture:technology .
 

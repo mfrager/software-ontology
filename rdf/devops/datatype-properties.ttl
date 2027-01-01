@@ -3,6 +3,27 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
+devops:buildCommand a owl:DatatypeProperty ;
+    rdfs:label "Build Command"@en ;
+    rdfs:comment "Build command; repeatable for an ordered list."@en ;
+    rdfs:domain devops:SpecBuild ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:range xsd:string .
+
+devops:buildOutputPath a owl:DatatypeProperty ;
+    rdfs:label "Build Output Path"@en ;
+    rdfs:comment "Build output path relative to the project directory."@en ;
+    rdfs:domain devops:SpecBuild ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:range xsd:string .
+
+devops:buildToolchain a owl:DatatypeProperty ;
+    rdfs:label "Build Toolchain"@en ;
+    rdfs:comment "Toolchain used to build the specification."@en ;
+    rdfs:domain devops:SpecBuild ;
+    rdfs:isDefinedBy <https://schema.example.org/se/devops> ;
+    rdfs:range xsd:string .
+
 devops:pipelineRunStatus a owl:DatatypeProperty ;
     rdfs:label "Pipeline Run Status"@en ;
     rdfs:comment "Queued, running, passed, failed, or canceled."@en ;

@@ -130,6 +130,13 @@ shape:hasRollbackActionPropertyShape a sh:NodeShape ;
             sh:path devops:hasRollbackAction ] ;
     sh:targetSubjectsOf devops:hasRollbackAction .
 
+shape:hasSpecBuildPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Spec Build property shape"@en ;
+    rdfs:comment "Checks values of devops:hasSpecBuild. Specification build configuration."@en ;
+    sh:property [ sh:class devops:SpecBuild ;
+            sh:path devops:hasSpecBuild ] ;
+    sh:targetSubjectsOf devops:hasSpecBuild .
+
 shape:hasStagePropertyShape a sh:NodeShape ;
     rdfs:label "Has Stage property shape"@en ;
     rdfs:comment "Checks values of devops:hasStage. Pipeline stage."@en ;

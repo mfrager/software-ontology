@@ -3,79 +3,116 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-ex:ex11_Story a delivery:Story ;
+ex:ex10_Epic a delivery:Epic ;
+    rdfs:label "Example Epic"@en ;
+    rdfs:comment "Example instance of delivery:Epic."@en .
+
+ex:ex16_Story a delivery:Story ;
     rdfs:label "Example Story"@en ;
     rdfs:comment "Example instance of delivery:Story."@en .
 
-ex:ex12_Task a delivery:Task ;
+ex:ex17_Task a delivery:Task ;
     rdfs:label "Example Task"@en ;
     rdfs:comment "Example instance of delivery:Task."@en .
 
 ex:ex1_Backlog a delivery:Backlog ;
     rdfs:label "Example Backlog"@en ;
     rdfs:comment "Example instance of delivery:Backlog."@en ;
-    delivery:backlogItem ex:ex14_WorkItem .
+    delivery:backlogItem ex:ex19_WorkItem .
 
-ex:ex6_Epic a delivery:Epic ;
-    rdfs:label "Example Epic"@en ;
-    rdfs:comment "Example instance of delivery:Epic."@en .
-
-ex:ex10_Sprint a delivery:Sprint ;
-    rdfs:label "Example Sprint"@en ;
-    rdfs:comment "Example instance of delivery:Sprint."@en ;
-    delivery:hasBurndown ex:ex2_Burndown .
-
-ex:ex13_Team a delivery:Team ;
-    rdfs:label "Example Team"@en ;
-    rdfs:comment "Example instance of delivery:Team."@en ;
-    delivery:hasCapacity ex:ex3_Capacity .
-
-ex:ex15_Principal a <https://schema.example.org/se/auth#Principal> ;
-    rdfs:label "Example Principal"@en ;
-    rdfs:comment "Example instance of auth:Principal."@en .
-
-ex:ex2_Burndown a delivery:Burndown ;
-    rdfs:label "Example Burndown"@en ;
-    rdfs:comment "Example instance of delivery:Burndown."@en .
-
-ex:ex3_Capacity a delivery:Capacity ;
-    rdfs:label "Example Capacity"@en ;
-    rdfs:comment "Example instance of delivery:Capacity."@en ;
-    delivery:capacityValue 0.5 .
-
-ex:ex4_DeliveryBoard a delivery:DeliveryBoard ;
-    rdfs:label "Example Delivery Board"@en ;
-    rdfs:comment "Example instance of delivery:DeliveryBoard."@en .
-
-ex:ex5_DependencyLink a delivery:DependencyLink ;
-    rdfs:label "Example Dependency Link"@en ;
-    rdfs:comment "Example instance of delivery:DependencyLink."@en ;
-    delivery:dependsOnWorkItem ex:ex14_WorkItem .
-
-ex:ex7_Estimate a delivery:Estimate ;
+ex:ex11_Estimate a delivery:Estimate ;
     rdfs:label "Example Estimate"@en ;
     rdfs:comment "Example instance of delivery:Estimate."@en ;
     delivery:estimateValue 0.5 .
 
-ex:ex8_Milestone a delivery:Milestone ;
+ex:ex12_Milestone a delivery:Milestone ;
     rdfs:label "Example Milestone"@en ;
     rdfs:comment "Example instance of delivery:Milestone."@en .
 
-ex:ex9_Project a delivery:Project ;
+ex:ex13_Project a delivery:Project ;
     rdfs:label "Example Project"@en ;
     rdfs:comment "Example instance of delivery:Project."@en ;
-    delivery:hasBoard ex:ex4_DeliveryBoard ;
-    delivery:hasMilestone ex:ex8_Milestone ;
-    delivery:hasWorkItem ex:ex14_WorkItem .
+    delivery:hasBoard ex:ex5_DeliveryBoard ;
+    delivery:hasBootstrap ex:ex14_ProjectBootstrap ;
+    delivery:hasDesignSpecification ex:ex8_DesignSpecification ;
+    delivery:hasMilestone ex:ex12_Milestone ;
+    delivery:hasWorkItem ex:ex19_WorkItem .
 
-ex:ex14_WorkItem a delivery:WorkItem ;
+ex:ex14_ProjectBootstrap a delivery:ProjectBootstrap ;
+    rdfs:label "Example Project Bootstrap"@en ;
+    rdfs:comment "Example instance of delivery:ProjectBootstrap."@en ;
+    delivery:bootstrapPrerequisite "example"^^xsd:string ;
+    delivery:bootstrapVerification "example"^^xsd:string ;
+    delivery:hasBootstrapStep ex:ex2_BootstrapStep .
+
+ex:ex15_Sprint a delivery:Sprint ;
+    rdfs:label "Example Sprint"@en ;
+    rdfs:comment "Example instance of delivery:Sprint."@en ;
+    delivery:hasBurndown ex:ex3_Burndown .
+
+ex:ex18_Team a delivery:Team ;
+    rdfs:label "Example Team"@en ;
+    rdfs:comment "Example instance of delivery:Team."@en ;
+    delivery:hasCapacity ex:ex4_Capacity .
+
+ex:ex20_Principal a <https://schema.example.org/se/auth#Principal> ;
+    rdfs:label "Example Principal"@en ;
+    rdfs:comment "Example instance of auth:Principal."@en .
+
+ex:ex2_BootstrapStep a delivery:BootstrapStep ;
+    rdfs:label "Example Bootstrap Step"@en ;
+    rdfs:comment "Example instance of delivery:BootstrapStep."@en ;
+    delivery:bootstrapCommand "example"^^xsd:string ;
+    delivery:bootstrapOrder 1 .
+
+ex:ex3_Burndown a delivery:Burndown ;
+    rdfs:label "Example Burndown"@en ;
+    rdfs:comment "Example instance of delivery:Burndown."@en .
+
+ex:ex4_Capacity a delivery:Capacity ;
+    rdfs:label "Example Capacity"@en ;
+    rdfs:comment "Example instance of delivery:Capacity."@en ;
+    delivery:capacityValue 0.5 .
+
+ex:ex5_DeliveryBoard a delivery:DeliveryBoard ;
+    rdfs:label "Example Delivery Board"@en ;
+    rdfs:comment "Example instance of delivery:DeliveryBoard."@en .
+
+ex:ex6_DependencyLink a delivery:DependencyLink ;
+    rdfs:label "Example Dependency Link"@en ;
+    rdfs:comment "Example instance of delivery:DependencyLink."@en ;
+    delivery:dependsOnWorkItem ex:ex19_WorkItem .
+
+ex:ex7_DesignElement a delivery:DesignElement ;
+    rdfs:label "Example Design Element"@en ;
+    rdfs:comment "Example instance of delivery:DesignElement."@en ;
+    delivery:elementKind "example"^^xsd:string ;
+    delivery:elementOwner "example"^^xsd:string ;
+    delivery:elementPriority "example"^^xsd:string ;
+    delivery:elementReference "example"^^xsd:string ;
+    delivery:elementStatus "example"^^xsd:string ;
+    delivery:elementTag "example"^^xsd:string ;
+    delivery:hasChildElement ex:ex7_DesignElement ;
+    delivery:hasElementDetail ex:ex9_ElementDetail .
+
+ex:ex8_DesignSpecification a delivery:DesignSpecification ;
+    rdfs:label "Example Design Specification"@en ;
+    rdfs:comment "Example instance of delivery:DesignSpecification."@en ;
+    delivery:specFormat "example"^^xsd:string ;
+    delivery:specOutputPath "example"^^xsd:string .
+
+ex:ex9_ElementDetail a delivery:ElementDetail ;
+    rdfs:label "Example Element Detail"@en ;
+    rdfs:comment "Example instance of delivery:ElementDetail."@en .
+
+ex:ex19_WorkItem a delivery:WorkItem ;
     rdfs:label "Example Work Item"@en ;
     rdfs:comment "Example instance of delivery:WorkItem."@en ;
-    delivery:assignedToPerson ex:ex15_Principal ;
-    delivery:assignedToTeam ex:ex13_Team ;
-    delivery:belongsToProject ex:ex9_Project ;
-    delivery:hasDependencyLink ex:ex5_DependencyLink ;
-    delivery:hasEstimate ex:ex7_Estimate ;
-    delivery:inSprint ex:ex10_Sprint ;
-    delivery:parentWorkItem ex:ex14_WorkItem .
+    delivery:assignedToPerson ex:ex20_Principal ;
+    delivery:assignedToTeam ex:ex18_Team ;
+    delivery:belongsToProject ex:ex13_Project ;
+    delivery:hasDependencyLink ex:ex6_DependencyLink ;
+    delivery:hasEstimate ex:ex11_Estimate ;
+    delivery:inSprint ex:ex15_Sprint ;
+    delivery:parentWorkItem ex:ex19_WorkItem .
 

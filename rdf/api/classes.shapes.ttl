@@ -20,14 +20,14 @@ shape:APIErrorShape a sh:NodeShape ;
 shape:APIResourceShape a sh:NodeShape ;
     rdfs:label "APIResource class shape"@en ;
     rdfs:comment "Checks label and description on api:APIResource instances."@en ;
-    sh:property [ sh:message "Every api:APIResource instance needs a label."@en ;
+    sh:property [ sh:message "Every api:APIResource instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every api:APIResource instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every api:APIResource instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass api:APIResource .
 
 shape:APIServiceShape a sh:NodeShape ;
@@ -46,14 +46,14 @@ shape:APIServiceShape a sh:NodeShape ;
 shape:APIShape a sh:NodeShape ;
     rdfs:label "API class shape"@en ;
     rdfs:comment "Checks label and description on api:API instances."@en ;
-    sh:property [ sh:message "Every api:API instance needs a comment."@en ;
+    sh:property [ sh:message "Every api:API instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every api:API instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every api:API instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass api:API .
 
 shape:AsyncAPIDescriptionShape a sh:NodeShape ;
@@ -72,14 +72,14 @@ shape:AsyncAPIDescriptionShape a sh:NodeShape ;
 shape:AuthenticationSchemeShape a sh:NodeShape ;
     rdfs:label "Authentication Scheme class shape"@en ;
     rdfs:comment "Checks label and description on api:AuthenticationScheme instances."@en ;
-    sh:property [ sh:message "Every api:AuthenticationScheme instance needs a comment."@en ;
+    sh:property [ sh:message "Every api:AuthenticationScheme instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every api:AuthenticationScheme instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every api:AuthenticationScheme instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass api:AuthenticationScheme .
 
 shape:CallbackShape a sh:NodeShape ;
@@ -98,27 +98,27 @@ shape:CallbackShape a sh:NodeShape ;
 shape:EndpointShape a sh:NodeShape ;
     rdfs:label "Endpoint class shape"@en ;
     rdfs:comment "Checks label and description on api:Endpoint instances."@en ;
-    sh:property [ sh:message "Every api:Endpoint instance needs a comment."@en ;
+    sh:property [ sh:message "Every api:Endpoint instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every api:Endpoint instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every api:Endpoint instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass api:Endpoint .
 
 shape:ErrorCodeShape a sh:NodeShape ;
     rdfs:label "Error Code class shape"@en ;
     rdfs:comment "Checks label and description on api:ErrorCode instances."@en ;
-    sh:property [ sh:message "Every api:ErrorCode instance needs a comment."@en ;
+    sh:property [ sh:message "Every api:ErrorCode instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every api:ErrorCode instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every api:ErrorCode instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass api:ErrorCode .
 
 shape:ExternalIntegrationShape a sh:NodeShape ;
@@ -215,14 +215,14 @@ shape:MessageShape a sh:NodeShape ;
 shape:OpenAPIDescriptionShape a sh:NodeShape ;
     rdfs:label "Open APIDescription class shape"@en ;
     rdfs:comment "Checks label and description on api:OpenAPIDescription instances."@en ;
-    sh:property [ sh:message "Every api:OpenAPIDescription instance needs a comment."@en ;
+    sh:property [ sh:message "Every api:OpenAPIDescription instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every api:OpenAPIDescription instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every api:OpenAPIDescription instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass api:OpenAPIDescription .
 
 shape:OperationShape a sh:NodeShape ;
@@ -280,14 +280,14 @@ shape:PayloadShape a sh:NodeShape ;
 shape:QueryParameterShape a sh:NodeShape ;
     rdfs:label "Query Parameter class shape"@en ;
     rdfs:comment "Checks label and description on api:QueryParameter instances."@en ;
-    sh:property [ sh:message "Every api:QueryParameter instance needs a label."@en ;
+    sh:property [ sh:message "Every api:QueryParameter instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every api:QueryParameter instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every api:QueryParameter instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass api:QueryParameter .
 
 shape:RateLimitPolicyShape a sh:NodeShape ;
@@ -332,14 +332,14 @@ shape:ResponseShape a sh:NodeShape ;
 shape:SchemaCompatibilityShape a sh:NodeShape ;
     rdfs:label "Schema Compatibility class shape"@en ;
     rdfs:comment "Checks label and description on api:SchemaCompatibility instances."@en ;
-    sh:property [ sh:message "Every api:SchemaCompatibility instance needs a label."@en ;
+    sh:property [ sh:message "Every api:SchemaCompatibility instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every api:SchemaCompatibility instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every api:SchemaCompatibility instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass api:SchemaCompatibility .
 
 shape:SchemaPropertyShape a sh:NodeShape ;

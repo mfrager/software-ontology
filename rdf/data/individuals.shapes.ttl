@@ -21,9 +21,9 @@ shape:ConceptIndividualShape a sh:NodeShape ;
     rdfs:comment "Checks label and description on skos:Concept individuals."@en ;
     sh:property [ sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
+            sh:path rdfs:label ],
         [ sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass skos:Concept .
 

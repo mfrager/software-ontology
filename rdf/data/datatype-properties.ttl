@@ -4,6 +4,13 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
+data:attributeType a owl:DatatypeProperty ;
+    rdfs:label "Attribute Type"@en ;
+    rdfs:comment "Attribute data type."@en ;
+    rdfs:domain data:Attribute ;
+    rdfs:isDefinedBy <https://schema.example.org/se/data> ;
+    rdfs:range xsd:string .
+
 data:auditEnabled a owl:DatatypeProperty ;
     rdfs:label "Audit Enabled"@en ;
     rdfs:comment "Audit history enabled flag."@en ;

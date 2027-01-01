@@ -15,6 +15,7 @@
 | `devops:PipelineVariable` | `core:Parameter` | Pipeline input or environment value. |
 | `devops:QualityGate` | `core:Constraint` | Condition that must pass before progress. |
 | `devops:Build` | `core:KnowledgeObject` | Build operation or result. |
+| `devops:SpecBuild` | `devops:Build` | Build of a design specification from project ontology instances. |
 | `devops:BuildArtifact` | `deploy:ReleaseArtifact` | Artifact produced by a build. |
 | `devops:BuildEnvironment` | `deploy:Environment` | Environment where a build runs. |
 | `devops:BuildCache` | `core:KnowledgeObject` | Cached build inputs or outputs. |
@@ -85,4 +86,8 @@
 | `devops:hasCommitStatus` | Object | `code:Commit`/`code:PullRequest` → `devops:CommitStatus` | Commit status. |
 | `devops:pipelineRunStatus` | Datatype | `devops:PipelineRun` → `xsd:string` | Queued, running, passed, failed, or canceled. |
 | `devops:stageOrder` | Datatype | `devops:PipelineStage` → `xsd:integer` | Stage order. |
+| `devops:hasSpecBuild` | Object | `delivery:Project` → `devops:SpecBuild` | Specification build configuration. |
+| `devops:buildToolchain` | Datatype | `devops:SpecBuild` → `xsd:string` | Toolchain used to build the specification. |
+| `devops:buildCommand` | Datatype | `devops:SpecBuild` → `xsd:string` | Build command; repeatable for an ordered list. |
+| `devops:buildOutputPath` | Datatype | `devops:SpecBuild` → `xsd:string` | Build output path relative to the project directory. |
 | `devops:jobNeedsJob` | Object | `devops:PipelineJob` → `devops:PipelineJob` | Job dependency. |

@@ -1956,6 +1956,15 @@ scheme:term-api-hasWebhook a skos:Concept ;
     skos:notation "api:hasWebhook" ;
     skos:prefLabel "Has Webhook"@en .
 
+scheme:term-api-httpMethod a skos:Concept ;
+    rdfs:label "Http Method"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/api#httpMethod> ;
+    skos:broader scheme:module-api ;
+    skos:definition "HTTP method as text, such as GET or POST."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "api:httpMethod" ;
+    skos:prefLabel "Http Method"@en .
+
 scheme:term-api-idempotency a skos:Concept ;
     rdfs:label "Idempotency"@en ;
     rdfs:seeAlso <https://schema.example.org/se/api#idempotency> ;
@@ -2838,6 +2847,15 @@ scheme:term-architecture-decisionOwner a skos:Concept ;
     skos:notation "architecture:decisionOwner" ;
     skos:prefLabel "Decision Owner"@en .
 
+scheme:term-architecture-decisionStatus a skos:Concept ;
+    rdfs:label "Decision Status"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/architecture#decisionStatus> ;
+    skos:broader scheme:module-architecture ;
+    skos:definition "Decision status, such as proposed, accepted, or superseded."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "architecture:decisionStatus" ;
+    skos:prefLabel "Decision Status"@en .
+
 scheme:term-architecture-definesTerm a skos:Concept ;
     rdfs:label "Defines Term"@en ;
     rdfs:seeAlso <https://schema.example.org/se/architecture#definesTerm> ;
@@ -2855,6 +2873,15 @@ scheme:term-architecture-dependsOn a skos:Concept ;
     skos:inScheme scheme:OntologyScheme ;
     skos:notation "architecture:dependsOn" ;
     skos:prefLabel "Depends On"@en .
+
+scheme:term-architecture-dependsOnModule a skos:Concept ;
+    rdfs:label "Depends On Module"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/architecture#dependsOnModule> ;
+    skos:broader scheme:module-architecture ;
+    skos:definition "Identifier of a module this module depends on; repeatable."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "architecture:dependsOnModule" ;
+    skos:prefLabel "Depends On Module"@en .
 
 scheme:term-architecture-force a skos:Concept ;
     rdfs:label "Force"@en ;
@@ -3009,6 +3036,15 @@ scheme:term-architecture-mapsToContext a skos:Concept ;
     skos:notation "architecture:mapsToContext" ;
     skos:prefLabel "Maps To Context"@en .
 
+scheme:term-architecture-ownedData a skos:Concept ;
+    rdfs:label "Owned Data"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/architecture#ownedData> ;
+    skos:broader scheme:module-architecture ;
+    skos:definition "Identifier or name of data owned by a module; repeatable."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "architecture:ownedData" ;
+    skos:prefLabel "Owned Data"@en .
+
 scheme:term-architecture-participant a skos:Concept ;
     rdfs:label "Participant"@en ;
     rdfs:seeAlso <https://schema.example.org/se/architecture#participant> ;
@@ -3026,6 +3062,15 @@ scheme:term-architecture-problem a skos:Concept ;
     skos:inScheme scheme:OntologyScheme ;
     skos:notation "architecture:problem" ;
     skos:prefLabel "Problem"@en .
+
+scheme:term-architecture-publicInterface a skos:Concept ;
+    rdfs:label "Public Interface"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/architecture#publicInterface> ;
+    skos:broader scheme:module-architecture ;
+    skos:definition "Public interface exposed by a module."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "architecture:publicInterface" ;
+    skos:prefLabel "Public Interface"@en .
 
 scheme:term-architecture-rationale a skos:Concept ;
     rdfs:label "Rationale"@en ;
@@ -3161,6 +3206,15 @@ scheme:term-architecture-supersededBy a skos:Concept ;
     skos:inScheme scheme:OntologyScheme ;
     skos:notation "architecture:supersededBy" ;
     skos:prefLabel "Superseded By"@en .
+
+scheme:term-architecture-technology a skos:Concept ;
+    rdfs:label "Technology"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/architecture#technology> ;
+    skos:broader scheme:module-architecture ;
+    skos:definition "Technology, runtime, or platform used by a subsystem or module."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "architecture:technology" ;
+    skos:prefLabel "Technology"@en .
 
 scheme:term-architecture-tradeoff a skos:Concept ;
     rdfs:label "Tradeoff"@en ;
@@ -10110,6 +10164,15 @@ scheme:term-data-ZeroOrOne a skos:Concept ;
     skos:notation "data:ZeroOrOne" ;
     skos:prefLabel "Zero Or One"@en .
 
+scheme:term-data-attributeType a skos:Concept ;
+    rdfs:label "Attribute Type"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/data#attributeType> ;
+    skos:broader scheme:module-data ;
+    skos:definition "Attribute data type."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "data:attributeType" ;
+    skos:prefLabel "Attribute Type"@en .
+
 scheme:term-data-auditEnabled a skos:Concept ;
     rdfs:label "Audit Enabled"@en ;
     rdfs:seeAlso <https://schema.example.org/se/data#auditEnabled> ;
@@ -11091,6 +11154,15 @@ scheme:term-delivery-Backlog a skos:Concept ;
     skos:notation "delivery:Backlog" ;
     skos:prefLabel "Backlog"@en .
 
+scheme:term-delivery-BootstrapStep a skos:Concept ;
+    rdfs:label "Bootstrap Step"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/delivery#BootstrapStep> ;
+    skos:broader scheme:module-delivery ;
+    skos:definition "One ordered action in a project bootstrap."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "delivery:BootstrapStep" ;
+    skos:prefLabel "Bootstrap Step"@en .
+
 scheme:term-delivery-Burndown a skos:Concept ;
     rdfs:label "Burndown"@en ;
     rdfs:seeAlso <https://schema.example.org/se/delivery#Burndown> ;
@@ -11127,6 +11199,33 @@ scheme:term-delivery-DependencyLink a skos:Concept ;
     skos:notation "delivery:DependencyLink" ;
     skos:prefLabel "Dependency Link"@en .
 
+scheme:term-delivery-DesignElement a skos:Concept ;
+    rdfs:label "Design Element"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/delivery#DesignElement> ;
+    skos:broader scheme:module-delivery ;
+    skos:definition "Node in a hierarchical project design breakdown."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "delivery:DesignElement" ;
+    skos:prefLabel "Design Element"@en .
+
+scheme:term-delivery-DesignSpecification a skos:Concept ;
+    rdfs:label "Design Specification"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/delivery#DesignSpecification> ;
+    skos:broader scheme:module-delivery ;
+    skos:definition "Generated design specification for a project, ready for a coding agent."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "delivery:DesignSpecification" ;
+    skos:prefLabel "Design Specification"@en .
+
+scheme:term-delivery-ElementDetail a skos:Concept ;
+    rdfs:label "Element Detail"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/delivery#ElementDetail> ;
+    skos:broader scheme:module-delivery ;
+    skos:definition "Key-value detail on a design element."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "delivery:ElementDetail" ;
+    skos:prefLabel "Element Detail"@en .
+
 scheme:term-delivery-Epic a skos:Concept ;
     rdfs:label "Epic"@en ;
     rdfs:seeAlso <https://schema.example.org/se/delivery#Epic> ;
@@ -11162,6 +11261,15 @@ scheme:term-delivery-Project a skos:Concept ;
     skos:inScheme scheme:OntologyScheme ;
     skos:notation "delivery:Project" ;
     skos:prefLabel "Project"@en .
+
+scheme:term-delivery-ProjectBootstrap a skos:Concept ;
+    rdfs:label "Project Bootstrap"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/delivery#ProjectBootstrap> ;
+    skos:broader scheme:module-delivery ;
+    skos:definition "Inputs, steps, and checks that initialize a project workspace."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "delivery:ProjectBootstrap" ;
+    skos:prefLabel "Project Bootstrap"@en .
 
 scheme:term-delivery-Sprint a skos:Concept ;
     rdfs:label "Sprint"@en ;
@@ -11244,6 +11352,42 @@ scheme:term-delivery-belongsToProject a skos:Concept ;
     skos:notation "delivery:belongsToProject" ;
     skos:prefLabel "Belongs To Project"@en .
 
+scheme:term-delivery-bootstrapCommand a skos:Concept ;
+    rdfs:label "Bootstrap Command"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/delivery#bootstrapCommand> ;
+    skos:broader scheme:module-delivery ;
+    skos:definition "Command or action for a bootstrap step."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "delivery:bootstrapCommand" ;
+    skos:prefLabel "Bootstrap Command"@en .
+
+scheme:term-delivery-bootstrapOrder a skos:Concept ;
+    rdfs:label "Bootstrap Order"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/delivery#bootstrapOrder> ;
+    skos:broader scheme:module-delivery ;
+    skos:definition "Step order."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "delivery:bootstrapOrder" ;
+    skos:prefLabel "Bootstrap Order"@en .
+
+scheme:term-delivery-bootstrapPrerequisite a skos:Concept ;
+    rdfs:label "Bootstrap Prerequisite"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/delivery#bootstrapPrerequisite> ;
+    skos:broader scheme:module-delivery ;
+    skos:definition "Required condition or tool before bootstrap."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "delivery:bootstrapPrerequisite" ;
+    skos:prefLabel "Bootstrap Prerequisite"@en .
+
+scheme:term-delivery-bootstrapVerification a skos:Concept ;
+    rdfs:label "Bootstrap Verification"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/delivery#bootstrapVerification> ;
+    skos:broader scheme:module-delivery ;
+    skos:definition "Check that proves bootstrap succeeded."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "delivery:bootstrapVerification" ;
+    skos:prefLabel "Bootstrap Verification"@en .
+
 scheme:term-delivery-capacityValue a skos:Concept ;
     rdfs:label "Capacity Value"@en ;
     rdfs:seeAlso <https://schema.example.org/se/delivery#capacityValue> ;
@@ -11261,6 +11405,60 @@ scheme:term-delivery-dependsOnWorkItem a skos:Concept ;
     skos:inScheme scheme:OntologyScheme ;
     skos:notation "delivery:dependsOnWorkItem" ;
     skos:prefLabel "Depends On Work Item"@en .
+
+scheme:term-delivery-elementKind a skos:Concept ;
+    rdfs:label "Element Kind"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/delivery#elementKind> ;
+    skos:broader scheme:module-delivery ;
+    skos:definition "Kind of design element, such as requirement, module, interface, rule, or test."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "delivery:elementKind" ;
+    skos:prefLabel "Element Kind"@en .
+
+scheme:term-delivery-elementOwner a skos:Concept ;
+    rdfs:label "Element Owner"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/delivery#elementOwner> ;
+    skos:broader scheme:module-delivery ;
+    skos:definition "Person or team responsible for a design element."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "delivery:elementOwner" ;
+    skos:prefLabel "Element Owner"@en .
+
+scheme:term-delivery-elementPriority a skos:Concept ;
+    rdfs:label "Element Priority"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/delivery#elementPriority> ;
+    skos:broader scheme:module-delivery ;
+    skos:definition "Priority of a design element."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "delivery:elementPriority" ;
+    skos:prefLabel "Element Priority"@en .
+
+scheme:term-delivery-elementReference a skos:Concept ;
+    rdfs:label "Element Reference"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/delivery#elementReference> ;
+    skos:broader scheme:module-delivery ;
+    skos:definition "Identifier of a related element, requirement, module, or artifact; repeatable."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "delivery:elementReference" ;
+    skos:prefLabel "Element Reference"@en .
+
+scheme:term-delivery-elementStatus a skos:Concept ;
+    rdfs:label "Element Status"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/delivery#elementStatus> ;
+    skos:broader scheme:module-delivery ;
+    skos:definition "Status of a design element."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "delivery:elementStatus" ;
+    skos:prefLabel "Element Status"@en .
+
+scheme:term-delivery-elementTag a skos:Concept ;
+    rdfs:label "Element Tag"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/delivery#elementTag> ;
+    skos:broader scheme:module-delivery ;
+    skos:definition "Tag on a design element; repeatable."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "delivery:elementTag" ;
+    skos:prefLabel "Element Tag"@en .
 
 scheme:term-delivery-estimateValue a skos:Concept ;
     rdfs:label "Estimate Value"@en ;
@@ -11280,6 +11478,24 @@ scheme:term-delivery-hasBoard a skos:Concept ;
     skos:notation "delivery:hasBoard" ;
     skos:prefLabel "Has Board"@en .
 
+scheme:term-delivery-hasBootstrap a skos:Concept ;
+    rdfs:label "Has Bootstrap"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/delivery#hasBootstrap> ;
+    skos:broader scheme:module-delivery ;
+    skos:definition "Project bootstrap plan."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "delivery:hasBootstrap" ;
+    skos:prefLabel "Has Bootstrap"@en .
+
+scheme:term-delivery-hasBootstrapStep a skos:Concept ;
+    rdfs:label "Has Bootstrap Step"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/delivery#hasBootstrapStep> ;
+    skos:broader scheme:module-delivery ;
+    skos:definition "Ordered bootstrap step."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "delivery:hasBootstrapStep" ;
+    skos:prefLabel "Has Bootstrap Step"@en .
+
 scheme:term-delivery-hasBurndown a skos:Concept ;
     rdfs:label "Has Burndown"@en ;
     rdfs:seeAlso <https://schema.example.org/se/delivery#hasBurndown> ;
@@ -11298,6 +11514,15 @@ scheme:term-delivery-hasCapacity a skos:Concept ;
     skos:notation "delivery:hasCapacity" ;
     skos:prefLabel "Has Capacity"@en .
 
+scheme:term-delivery-hasChildElement a skos:Concept ;
+    rdfs:label "Has Child Element"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/delivery#hasChildElement> ;
+    skos:broader scheme:module-delivery ;
+    skos:definition "Child design element; subproperty of `core:composedOf`."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "delivery:hasChildElement" ;
+    skos:prefLabel "Has Child Element"@en .
+
 scheme:term-delivery-hasDependencyLink a skos:Concept ;
     rdfs:label "Has Dependency Link"@en ;
     rdfs:seeAlso <https://schema.example.org/se/delivery#hasDependencyLink> ;
@@ -11306,6 +11531,24 @@ scheme:term-delivery-hasDependencyLink a skos:Concept ;
     skos:inScheme scheme:OntologyScheme ;
     skos:notation "delivery:hasDependencyLink" ;
     skos:prefLabel "Has Dependency Link"@en .
+
+scheme:term-delivery-hasDesignSpecification a skos:Concept ;
+    rdfs:label "Has Design Specification"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/delivery#hasDesignSpecification> ;
+    skos:broader scheme:module-delivery ;
+    skos:definition "Design specification for the project."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "delivery:hasDesignSpecification" ;
+    skos:prefLabel "Has Design Specification"@en .
+
+scheme:term-delivery-hasElementDetail a skos:Concept ;
+    rdfs:label "Has Element Detail"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/delivery#hasElementDetail> ;
+    skos:broader scheme:module-delivery ;
+    skos:definition "Key-value detail of a design element."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "delivery:hasElementDetail" ;
+    skos:prefLabel "Has Element Detail"@en .
 
 scheme:term-delivery-hasEstimate a skos:Concept ;
     rdfs:label "Has Estimate"@en ;
@@ -11351,6 +11594,24 @@ scheme:term-delivery-parentWorkItem a skos:Concept ;
     skos:inScheme scheme:OntologyScheme ;
     skos:notation "delivery:parentWorkItem" ;
     skos:prefLabel "Parent Work Item"@en .
+
+scheme:term-delivery-specFormat a skos:Concept ;
+    rdfs:label "Spec Format"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/delivery#specFormat> ;
+    skos:broader scheme:module-delivery ;
+    skos:definition "Output format, such as Markdown."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "delivery:specFormat" ;
+    skos:prefLabel "Spec Format"@en .
+
+scheme:term-delivery-specOutputPath a skos:Concept ;
+    rdfs:label "Spec Output Path"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/delivery#specOutputPath> ;
+    skos:broader scheme:module-delivery ;
+    skos:definition "Output path relative to the project directory."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "delivery:specOutputPath" ;
+    skos:prefLabel "Spec Output Path"@en .
 
 scheme:term-deploy-Backup a skos:Concept ;
     rdfs:label "Backup"@en ;
@@ -13143,6 +13404,15 @@ scheme:term-devops-SourceCheckout a skos:Concept ;
     skos:notation "devops:SourceCheckout" ;
     skos:prefLabel "Source Checkout"@en .
 
+scheme:term-devops-SpecBuild a skos:Concept ;
+    rdfs:label "Spec Build"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/devops#SpecBuild> ;
+    skos:broader scheme:module-devops ;
+    skos:definition "Build of a design specification from project ontology instances."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "devops:SpecBuild" ;
+    skos:prefLabel "Spec Build"@en .
+
 scheme:term-devops-TestStage a skos:Concept ;
     rdfs:label "Test Stage"@en ;
     rdfs:seeAlso <https://schema.example.org/se/devops#TestStage> ;
@@ -13151,6 +13421,33 @@ scheme:term-devops-TestStage a skos:Concept ;
     skos:inScheme scheme:OntologyScheme ;
     skos:notation "devops:TestStage" ;
     skos:prefLabel "Test Stage"@en .
+
+scheme:term-devops-buildCommand a skos:Concept ;
+    rdfs:label "Build Command"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/devops#buildCommand> ;
+    skos:broader scheme:module-devops ;
+    skos:definition "Build command; repeatable for an ordered list."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "devops:buildCommand" ;
+    skos:prefLabel "Build Command"@en .
+
+scheme:term-devops-buildOutputPath a skos:Concept ;
+    rdfs:label "Build Output Path"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/devops#buildOutputPath> ;
+    skos:broader scheme:module-devops ;
+    skos:definition "Build output path relative to the project directory."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "devops:buildOutputPath" ;
+    skos:prefLabel "Build Output Path"@en .
+
+scheme:term-devops-buildToolchain a skos:Concept ;
+    rdfs:label "Build Toolchain"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/devops#buildToolchain> ;
+    skos:broader scheme:module-devops ;
+    skos:definition "Toolchain used to build the specification."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "devops:buildToolchain" ;
+    skos:prefLabel "Build Toolchain"@en .
 
 scheme:term-devops-changeTargets a skos:Concept ;
     rdfs:label "Change Targets"@en ;
@@ -13313,6 +13610,15 @@ scheme:term-devops-hasRollbackAction a skos:Concept ;
     skos:inScheme scheme:OntologyScheme ;
     skos:notation "devops:hasRollbackAction" ;
     skos:prefLabel "Has Rollback Action"@en .
+
+scheme:term-devops-hasSpecBuild a skos:Concept ;
+    rdfs:label "Has Spec Build"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/devops#hasSpecBuild> ;
+    skos:broader scheme:module-devops ;
+    skos:definition "Specification build configuration."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "devops:hasSpecBuild" ;
+    skos:prefLabel "Has Spec Build"@en .
 
 scheme:term-devops-hasStage a skos:Concept ;
     rdfs:label "Has Stage"@en ;
@@ -34444,45 +34750,6 @@ scheme:module-human a skos:Concept ;
     skos:notation "human:" ;
     skos:prefLabel "Human factors and usability"@en .
 
-scheme:module-delivery a skos:Concept ;
-    rdfs:label "Project delivery"@en ;
-    rdfs:seeAlso <https://schema.example.org/se/delivery> ;
-    skos:broader scheme:category-delivery-infrastructure-and-operations ;
-    skos:definition "Ontology module delivery: Project delivery."@en ;
-    skos:inScheme scheme:OntologyScheme ;
-    skos:narrower scheme:term-delivery-Backlog,
-        scheme:term-delivery-Burndown,
-        scheme:term-delivery-Capacity,
-        scheme:term-delivery-DeliveryBoard,
-        scheme:term-delivery-DependencyLink,
-        scheme:term-delivery-Epic,
-        scheme:term-delivery-Estimate,
-        scheme:term-delivery-Milestone,
-        scheme:term-delivery-Project,
-        scheme:term-delivery-Sprint,
-        scheme:term-delivery-Story,
-        scheme:term-delivery-Task,
-        scheme:term-delivery-Team,
-        scheme:term-delivery-WorkItem,
-        scheme:term-delivery-assignedToPerson,
-        scheme:term-delivery-assignedToTeam,
-        scheme:term-delivery-backlogItem,
-        scheme:term-delivery-belongsToProject,
-        scheme:term-delivery-capacityValue,
-        scheme:term-delivery-dependsOnWorkItem,
-        scheme:term-delivery-estimateValue,
-        scheme:term-delivery-hasBoard,
-        scheme:term-delivery-hasBurndown,
-        scheme:term-delivery-hasCapacity,
-        scheme:term-delivery-hasDependencyLink,
-        scheme:term-delivery-hasEstimate,
-        scheme:term-delivery-hasMilestone,
-        scheme:term-delivery-hasWorkItem,
-        scheme:term-delivery-inSprint,
-        scheme:term-delivery-parentWorkItem ;
-    skos:notation "delivery:" ;
-    skos:prefLabel "Project delivery"@en .
-
 scheme:module-identity a skos:Concept ;
     rdfs:label "Identity and authentication"@en ;
     rdfs:seeAlso <https://schema.example.org/se/identity> ;
@@ -35234,6 +35501,67 @@ scheme:module-os a skos:Concept ;
     skos:notation "os:" ;
     skos:prefLabel "Operating system specs"@en .
 
+scheme:module-delivery a skos:Concept ;
+    rdfs:label "Project delivery"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/delivery> ;
+    skos:broader scheme:category-delivery-infrastructure-and-operations ;
+    skos:definition "Ontology module delivery: Project delivery."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:narrower scheme:term-delivery-Backlog,
+        scheme:term-delivery-BootstrapStep,
+        scheme:term-delivery-Burndown,
+        scheme:term-delivery-Capacity,
+        scheme:term-delivery-DeliveryBoard,
+        scheme:term-delivery-DependencyLink,
+        scheme:term-delivery-DesignElement,
+        scheme:term-delivery-DesignSpecification,
+        scheme:term-delivery-ElementDetail,
+        scheme:term-delivery-Epic,
+        scheme:term-delivery-Estimate,
+        scheme:term-delivery-Milestone,
+        scheme:term-delivery-Project,
+        scheme:term-delivery-ProjectBootstrap,
+        scheme:term-delivery-Sprint,
+        scheme:term-delivery-Story,
+        scheme:term-delivery-Task,
+        scheme:term-delivery-Team,
+        scheme:term-delivery-WorkItem,
+        scheme:term-delivery-assignedToPerson,
+        scheme:term-delivery-assignedToTeam,
+        scheme:term-delivery-backlogItem,
+        scheme:term-delivery-belongsToProject,
+        scheme:term-delivery-bootstrapCommand,
+        scheme:term-delivery-bootstrapOrder,
+        scheme:term-delivery-bootstrapPrerequisite,
+        scheme:term-delivery-bootstrapVerification,
+        scheme:term-delivery-capacityValue,
+        scheme:term-delivery-dependsOnWorkItem,
+        scheme:term-delivery-elementKind,
+        scheme:term-delivery-elementOwner,
+        scheme:term-delivery-elementPriority,
+        scheme:term-delivery-elementReference,
+        scheme:term-delivery-elementStatus,
+        scheme:term-delivery-elementTag,
+        scheme:term-delivery-estimateValue,
+        scheme:term-delivery-hasBoard,
+        scheme:term-delivery-hasBootstrap,
+        scheme:term-delivery-hasBootstrapStep,
+        scheme:term-delivery-hasBurndown,
+        scheme:term-delivery-hasCapacity,
+        scheme:term-delivery-hasChildElement,
+        scheme:term-delivery-hasDependencyLink,
+        scheme:term-delivery-hasDesignSpecification,
+        scheme:term-delivery-hasElementDetail,
+        scheme:term-delivery-hasEstimate,
+        scheme:term-delivery-hasMilestone,
+        scheme:term-delivery-hasWorkItem,
+        scheme:term-delivery-inSprint,
+        scheme:term-delivery-parentWorkItem,
+        scheme:term-delivery-specFormat,
+        scheme:term-delivery-specOutputPath ;
+    skos:notation "delivery:" ;
+    skos:prefLabel "Project delivery"@en .
+
 scheme:module-contract a skos:Concept ;
     rdfs:label "Contracts"@en ;
     rdfs:seeAlso <https://schema.example.org/se/contract> ;
@@ -35837,6 +36165,7 @@ scheme:module-api a skos:Concept ;
         scheme:term-api-hasSchemaCompatibility,
         scheme:term-api-hasVersionPolicy,
         scheme:term-api-hasWebhook,
+        scheme:term-api-httpMethod,
         scheme:term-api-idempotency,
         scheme:term-api-method,
         scheme:term-api-operationId,
@@ -35933,90 +36262,6 @@ scheme:module-package a skos:Concept ;
         scheme:term-package-versionConstraint ;
     skos:notation "package:" ;
     skos:prefLabel "System packages"@en .
-
-scheme:module-devops a skos:Concept ;
-    rdfs:label "DevOps engineering"@en ;
-    rdfs:seeAlso <https://schema.example.org/se/devops> ;
-    skos:broader scheme:category-delivery-infrastructure-and-operations ;
-    skos:definition "Ontology module devops: DevOps engineering."@en ;
-    skos:inScheme scheme:OntologyScheme ;
-    skos:narrower scheme:term-devops-ArtifactPromotion,
-        scheme:term-devops-Build,
-        scheme:term-devops-BuildArtifact,
-        scheme:term-devops-BuildCache,
-        scheme:term-devops-BuildEnvironment,
-        scheme:term-devops-BuildRunner,
-        scheme:term-devops-ChangeRequest,
-        scheme:term-devops-CommitStatus,
-        scheme:term-devops-ConfigAsCode,
-        scheme:term-devops-DeploymentStage,
-        scheme:term-devops-DriftDetection,
-        scheme:term-devops-DriftFinding,
-        scheme:term-devops-EnvironmentPromotion,
-        scheme:term-devops-GitOpsSync,
-        scheme:term-devops-IaCModule,
-        scheme:term-devops-IaCPlan,
-        scheme:term-devops-IaCStack,
-        scheme:term-devops-IaCState,
-        scheme:term-devops-IaCTemplate,
-        scheme:term-devops-Pipeline,
-        scheme:term-devops-PipelineJob,
-        scheme:term-devops-PipelinePolicy,
-        scheme:term-devops-PipelineRun,
-        scheme:term-devops-PipelineStage,
-        scheme:term-devops-PipelineStep,
-        scheme:term-devops-PipelineTrigger,
-        scheme:term-devops-PipelineVariable,
-        scheme:term-devops-QualityGate,
-        scheme:term-devops-ReleaseTrain,
-        scheme:term-devops-RollbackAction,
-        scheme:term-devops-SecretReference,
-        scheme:term-devops-SourceCheckout,
-        scheme:term-devops-TestStage,
-        scheme:term-devops-changeTargets,
-        scheme:term-devops-checksOutSource,
-        scheme:term-devops-containsRelease,
-        scheme:term-devops-detectedDrift,
-        scheme:term-devops-driftResource,
-        scheme:term-devops-fromEnvironment,
-        scheme:term-devops-gateCondition,
-        scheme:term-devops-hasChangeRequest,
-        scheme:term-devops-hasCommitStatus,
-        scheme:term-devops-hasDeploymentStage,
-        scheme:term-devops-hasDriftDetection,
-        scheme:term-devops-hasIaCPlan,
-        scheme:term-devops-hasIaCState,
-        scheme:term-devops-hasJob,
-        scheme:term-devops-hasPipelinePolicy,
-        scheme:term-devops-hasQualityGate,
-        scheme:term-devops-hasReleaseTrain,
-        scheme:term-devops-hasRollbackAction,
-        scheme:term-devops-hasStage,
-        scheme:term-devops-hasStep,
-        scheme:term-devops-hasTestStage,
-        scheme:term-devops-hasTrigger,
-        scheme:term-devops-hasVariable,
-        scheme:term-devops-jobNeedsJob,
-        scheme:term-devops-managedByStack,
-        scheme:term-devops-pipelineRunStatus,
-        scheme:term-devops-planAppliesTo,
-        scheme:term-devops-producedArtifact,
-        scheme:term-devops-promotesArtifact,
-        scheme:term-devops-referencesSecret,
-        scheme:term-devops-runsOnRunner,
-        scheme:term-devops-runsPipeline,
-        scheme:term-devops-stageOrder,
-        scheme:term-devops-syncsRepository,
-        scheme:term-devops-toEnvironment,
-        scheme:term-devops-triggeredByCommit,
-        scheme:term-devops-triggeredByPullRequest,
-        scheme:term-devops-triggeredBySchedule,
-        scheme:term-devops-usesBuildCache,
-        scheme:term-devops-usesBuildEnvironment,
-        scheme:term-devops-usesConfigAsCode,
-        scheme:term-devops-usesIaCModule ;
-    skos:notation "devops:" ;
-    skos:prefLabel "DevOps engineering"@en .
 
 scheme:module-network a skos:Concept ;
     rdfs:label "Network specs"@en ;
@@ -36276,6 +36521,95 @@ scheme:module-hardware a skos:Concept ;
         scheme:term-hardware-warrantyUntil ;
     skos:notation "hardware:" ;
     skos:prefLabel "Hardware inventory and specs"@en .
+
+scheme:module-devops a skos:Concept ;
+    rdfs:label "DevOps engineering"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/devops> ;
+    skos:broader scheme:category-delivery-infrastructure-and-operations ;
+    skos:definition "Ontology module devops: DevOps engineering."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:narrower scheme:term-devops-ArtifactPromotion,
+        scheme:term-devops-Build,
+        scheme:term-devops-BuildArtifact,
+        scheme:term-devops-BuildCache,
+        scheme:term-devops-BuildEnvironment,
+        scheme:term-devops-BuildRunner,
+        scheme:term-devops-ChangeRequest,
+        scheme:term-devops-CommitStatus,
+        scheme:term-devops-ConfigAsCode,
+        scheme:term-devops-DeploymentStage,
+        scheme:term-devops-DriftDetection,
+        scheme:term-devops-DriftFinding,
+        scheme:term-devops-EnvironmentPromotion,
+        scheme:term-devops-GitOpsSync,
+        scheme:term-devops-IaCModule,
+        scheme:term-devops-IaCPlan,
+        scheme:term-devops-IaCStack,
+        scheme:term-devops-IaCState,
+        scheme:term-devops-IaCTemplate,
+        scheme:term-devops-Pipeline,
+        scheme:term-devops-PipelineJob,
+        scheme:term-devops-PipelinePolicy,
+        scheme:term-devops-PipelineRun,
+        scheme:term-devops-PipelineStage,
+        scheme:term-devops-PipelineStep,
+        scheme:term-devops-PipelineTrigger,
+        scheme:term-devops-PipelineVariable,
+        scheme:term-devops-QualityGate,
+        scheme:term-devops-ReleaseTrain,
+        scheme:term-devops-RollbackAction,
+        scheme:term-devops-SecretReference,
+        scheme:term-devops-SourceCheckout,
+        scheme:term-devops-SpecBuild,
+        scheme:term-devops-TestStage,
+        scheme:term-devops-buildCommand,
+        scheme:term-devops-buildOutputPath,
+        scheme:term-devops-buildToolchain,
+        scheme:term-devops-changeTargets,
+        scheme:term-devops-checksOutSource,
+        scheme:term-devops-containsRelease,
+        scheme:term-devops-detectedDrift,
+        scheme:term-devops-driftResource,
+        scheme:term-devops-fromEnvironment,
+        scheme:term-devops-gateCondition,
+        scheme:term-devops-hasChangeRequest,
+        scheme:term-devops-hasCommitStatus,
+        scheme:term-devops-hasDeploymentStage,
+        scheme:term-devops-hasDriftDetection,
+        scheme:term-devops-hasIaCPlan,
+        scheme:term-devops-hasIaCState,
+        scheme:term-devops-hasJob,
+        scheme:term-devops-hasPipelinePolicy,
+        scheme:term-devops-hasQualityGate,
+        scheme:term-devops-hasReleaseTrain,
+        scheme:term-devops-hasRollbackAction,
+        scheme:term-devops-hasSpecBuild,
+        scheme:term-devops-hasStage,
+        scheme:term-devops-hasStep,
+        scheme:term-devops-hasTestStage,
+        scheme:term-devops-hasTrigger,
+        scheme:term-devops-hasVariable,
+        scheme:term-devops-jobNeedsJob,
+        scheme:term-devops-managedByStack,
+        scheme:term-devops-pipelineRunStatus,
+        scheme:term-devops-planAppliesTo,
+        scheme:term-devops-producedArtifact,
+        scheme:term-devops-promotesArtifact,
+        scheme:term-devops-referencesSecret,
+        scheme:term-devops-runsOnRunner,
+        scheme:term-devops-runsPipeline,
+        scheme:term-devops-stageOrder,
+        scheme:term-devops-syncsRepository,
+        scheme:term-devops-toEnvironment,
+        scheme:term-devops-triggeredByCommit,
+        scheme:term-devops-triggeredByPullRequest,
+        scheme:term-devops-triggeredBySchedule,
+        scheme:term-devops-usesBuildCache,
+        scheme:term-devops-usesBuildEnvironment,
+        scheme:term-devops-usesConfigAsCode,
+        scheme:term-devops-usesIaCModule ;
+    skos:notation "devops:" ;
+    skos:prefLabel "DevOps engineering"@en .
 
 scheme:module-requirement a skos:Concept ;
     rdfs:label "Requirements"@en ;
@@ -37510,8 +37844,10 @@ scheme:module-architecture a skos:Concept ;
         scheme:term-architecture-decisionConsequence,
         scheme:term-architecture-decisionContext,
         scheme:term-architecture-decisionOwner,
+        scheme:term-architecture-decisionStatus,
         scheme:term-architecture-definesTerm,
         scheme:term-architecture-dependsOn,
+        scheme:term-architecture-dependsOnModule,
         scheme:term-architecture-force,
         scheme:term-architecture-governedBy,
         scheme:term-architecture-hasBoundary,
@@ -37529,8 +37865,10 @@ scheme:module-architecture a skos:Concept ;
         scheme:term-architecture-integrates,
         scheme:term-architecture-knownLimitation,
         scheme:term-architecture-mapsToContext,
+        scheme:term-architecture-ownedData,
         scheme:term-architecture-participant,
         scheme:term-architecture-problem,
+        scheme:term-architecture-publicInterface,
         scheme:term-architecture-rationale,
         scheme:term-architecture-realizesPattern,
         scheme:term-architecture-rejectedAlternative,
@@ -37546,6 +37884,7 @@ scheme:module-architecture a skos:Concept ;
         scheme:term-architecture-stimulus,
         scheme:term-architecture-structure,
         scheme:term-architecture-supersededBy,
+        scheme:term-architecture-technology,
         scheme:term-architecture-tradeoff,
         scheme:term-architecture-tradeoffAt,
         scheme:term-architecture-usesTopology,
@@ -37653,6 +37992,7 @@ scheme:module-data a skos:Concept ;
         scheme:term-data-WriteModel,
         scheme:term-data-ZeroOrMany,
         scheme:term-data-ZeroOrOne,
+        scheme:term-data-attributeType,
         scheme:term-data-auditEnabled,
         scheme:term-data-belongsToAggregate,
         scheme:term-data-cardinality,

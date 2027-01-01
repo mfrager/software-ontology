@@ -129,6 +129,7 @@
 | `data:hasMigration` | Object | `data:DatabaseSchema` → `data:Migration` | Migration. |
 | `data:columnName` | Datatype | `data:Column` → `xsd:string` | Column name. |
 | `data:columnType` | Datatype | `data:Column` → `xsd:string` | Column data type. |
+| `data:attributeType` | Datatype | `data:Attribute` → `xsd:string` | Attribute data type. |
 | `data:nullable` | Datatype | `data:Column` → `xsd:boolean` | Nullable flag. |
 | `data:defaultValue` | Datatype | `data:Column`/`data:Attribute` → `xsd:string` | Default value; distinct from `core:defaultValue` for parameters. |
 | `data:generatedValue` | Datatype | `data:Column` → `xsd:string` | Generated or computed expression. |

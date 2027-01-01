@@ -4,6 +4,34 @@
 @prefix shape: <https://schema.example.org/se/shacl/delivery#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
+shape:bootstrapCommandPropertyShape a sh:NodeShape ;
+    rdfs:label "Bootstrap Command property shape"@en ;
+    rdfs:comment "Checks values of delivery:bootstrapCommand. Command or action for a bootstrap step."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path delivery:bootstrapCommand ] ;
+    sh:targetSubjectsOf delivery:bootstrapCommand .
+
+shape:bootstrapOrderPropertyShape a sh:NodeShape ;
+    rdfs:label "Bootstrap Order property shape"@en ;
+    rdfs:comment "Checks values of delivery:bootstrapOrder. Step order."@en ;
+    sh:property [ sh:datatype xsd:integer ;
+            sh:path delivery:bootstrapOrder ] ;
+    sh:targetSubjectsOf delivery:bootstrapOrder .
+
+shape:bootstrapPrerequisitePropertyShape a sh:NodeShape ;
+    rdfs:label "Bootstrap Prerequisite property shape"@en ;
+    rdfs:comment "Checks values of delivery:bootstrapPrerequisite. Required condition or tool before bootstrap."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path delivery:bootstrapPrerequisite ] ;
+    sh:targetSubjectsOf delivery:bootstrapPrerequisite .
+
+shape:bootstrapVerificationPropertyShape a sh:NodeShape ;
+    rdfs:label "Bootstrap Verification property shape"@en ;
+    rdfs:comment "Checks values of delivery:bootstrapVerification. Check that proves bootstrap succeeded."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path delivery:bootstrapVerification ] ;
+    sh:targetSubjectsOf delivery:bootstrapVerification .
+
 shape:capacityValuePropertyShape a sh:NodeShape ;
     rdfs:label "Capacity Value property shape"@en ;
     rdfs:comment "Checks values of delivery:capacityValue. Capacity value."@en ;
@@ -11,10 +39,66 @@ shape:capacityValuePropertyShape a sh:NodeShape ;
             sh:path delivery:capacityValue ] ;
     sh:targetSubjectsOf delivery:capacityValue .
 
+shape:elementKindPropertyShape a sh:NodeShape ;
+    rdfs:label "Element Kind property shape"@en ;
+    rdfs:comment "Checks values of delivery:elementKind. Kind of design element, such as requirement, module, interface, rule, or test."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path delivery:elementKind ] ;
+    sh:targetSubjectsOf delivery:elementKind .
+
+shape:elementOwnerPropertyShape a sh:NodeShape ;
+    rdfs:label "Element Owner property shape"@en ;
+    rdfs:comment "Checks values of delivery:elementOwner. Person or team responsible for a design element."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path delivery:elementOwner ] ;
+    sh:targetSubjectsOf delivery:elementOwner .
+
+shape:elementPriorityPropertyShape a sh:NodeShape ;
+    rdfs:label "Element Priority property shape"@en ;
+    rdfs:comment "Checks values of delivery:elementPriority. Priority of a design element."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path delivery:elementPriority ] ;
+    sh:targetSubjectsOf delivery:elementPriority .
+
+shape:elementReferencePropertyShape a sh:NodeShape ;
+    rdfs:label "Element Reference property shape"@en ;
+    rdfs:comment "Checks values of delivery:elementReference. Identifier of a related element, requirement, module, or artifact; repeatable."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path delivery:elementReference ] ;
+    sh:targetSubjectsOf delivery:elementReference .
+
+shape:elementStatusPropertyShape a sh:NodeShape ;
+    rdfs:label "Element Status property shape"@en ;
+    rdfs:comment "Checks values of delivery:elementStatus. Status of a design element."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path delivery:elementStatus ] ;
+    sh:targetSubjectsOf delivery:elementStatus .
+
+shape:elementTagPropertyShape a sh:NodeShape ;
+    rdfs:label "Element Tag property shape"@en ;
+    rdfs:comment "Checks values of delivery:elementTag. Tag on a design element; repeatable."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path delivery:elementTag ] ;
+    sh:targetSubjectsOf delivery:elementTag .
+
 shape:estimateValuePropertyShape a sh:NodeShape ;
     rdfs:label "Estimate Value property shape"@en ;
     rdfs:comment "Checks values of delivery:estimateValue. Estimate value."@en ;
     sh:property [ sh:datatype xsd:decimal ;
             sh:path delivery:estimateValue ] ;
     sh:targetSubjectsOf delivery:estimateValue .
+
+shape:specFormatPropertyShape a sh:NodeShape ;
+    rdfs:label "Spec Format property shape"@en ;
+    rdfs:comment "Checks values of delivery:specFormat. Output format, such as Markdown."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path delivery:specFormat ] ;
+    sh:targetSubjectsOf delivery:specFormat .
+
+shape:specOutputPathPropertyShape a sh:NodeShape ;
+    rdfs:label "Spec Output Path property shape"@en ;
+    rdfs:comment "Checks values of delivery:specOutputPath. Output path relative to the project directory."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path delivery:specOutputPath ] ;
+    sh:targetSubjectsOf delivery:specOutputPath .
 

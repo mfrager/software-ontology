@@ -1,0 +1,2126 @@
+# SKOS schema for project design-specification data.
+# Each concept is one JSON node shape. ps:nodeKind is dictionary, array, or value.
+# Array concepts point to their item shape with ps:item. Dictionary concepts list child fields with skos:narrower.
+# The CLI reads this scheme to validate, navigate, and render project data.
+
+@prefix ps: <https://schema.example.org/se/project-spec#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix core: <https://schema.example.org/se/core#> .
+@prefix requirement: <https://schema.example.org/se/requirement#> .
+@prefix architecture: <https://schema.example.org/se/architecture#> .
+@prefix domain: <https://schema.example.org/se/domain#> .
+@prefix data: <https://schema.example.org/se/data#> .
+@prefix api: <https://schema.example.org/se/api#> .
+@prefix event: <https://schema.example.org/se/event#> .
+@prefix ui: <https://schema.example.org/se/ui#> .
+@prefix security: <https://schema.example.org/se/security#> .
+@prefix quality: <https://schema.example.org/se/quality#> .
+@prefix test: <https://schema.example.org/se/test#> .
+@prefix deploy: <https://schema.example.org/se/deploy#> .
+@prefix delivery: <https://schema.example.org/se/delivery#> .
+@prefix devops: <https://schema.example.org/se/devops#> .
+@prefix knowledge: <https://schema.example.org/se/knowledge#> .
+
+ps:ProjectSpecScheme a skos:ConceptScheme ;
+    skos:prefLabel "Project Specification Scheme"@en ;
+    skos:definition "Tree schema for modular, hierarchical project design-specification data. It defines every dictionary, array, and value node used by the project CLI."@en ;
+    ps:schemeVersion "1.1.0" ;
+    skos:hasTopConcept ps:ProjectSpec .
+
+ps:nodeKind a owl:AnnotationProperty ;
+    rdfs:label "Node kind"@en ;
+    rdfs:comment "JSON shape of a tree node: dictionary, array, or value."@en .
+
+ps:key a owl:AnnotationProperty ;
+    rdfs:label "key"@en ;
+    rdfs:comment "JSON object key for this field. Root and array item concepts have no key."@en .
+
+ps:order a owl:AnnotationProperty ;
+    rdfs:label "order"@en ;
+    rdfs:comment "Zero-independent sibling order among child fields."@en .
+
+ps:required a owl:AnnotationProperty ;
+    rdfs:label "required"@en ;
+    rdfs:comment "True when the field must be present."@en .
+
+ps:rdfClass a owl:AnnotationProperty ;
+    rdfs:label "rdfClass"@en ;
+    rdfs:comment "Ontology class of the RDF resource for a dictionary or array item node."@en .
+
+ps:rdfProperty a owl:AnnotationProperty ;
+    rdfs:label "rdfProperty"@en ;
+    rdfs:comment "Ontology or schema predicate that links a parent resource to this field."@en .
+
+ps:datatype a owl:AnnotationProperty ;
+    rdfs:label "datatype"@en ;
+    rdfs:comment "RDF datatype for a value node."@en .
+
+ps:item a owl:AnnotationProperty ;
+    rdfs:label "item"@en ;
+    rdfs:comment "Item shape of an array node."@en .
+
+ps:schemeVersion a owl:AnnotationProperty ;
+    rdfs:label "schemeVersion"@en ;
+    rdfs:comment "Version of the project specification SKOS scheme."@en .
+
+ps:hasGoals a owl:ObjectProperty ;
+    rdfs:label "has Goals"@en ;
+    rdfs:comment "Section link from a project resource to its Goals tree node."@en .
+
+ps:hasRequirements a owl:ObjectProperty ;
+    rdfs:label "has Requirements"@en ;
+    rdfs:comment "Section link from a project resource to its Requirements tree node."@en .
+
+ps:hasArchitecture a owl:ObjectProperty ;
+    rdfs:label "has Architecture"@en ;
+    rdfs:comment "Section link from a project resource to its Architecture tree node."@en .
+
+ps:hasModules a owl:ObjectProperty ;
+    rdfs:label "has Modules"@en ;
+    rdfs:comment "Section link from a project resource to its Modules tree node."@en .
+
+ps:hasElements a owl:ObjectProperty ;
+    rdfs:label "has Elements"@en ;
+    rdfs:comment "Section link from a project resource to its Elements tree node."@en .
+
+ps:hasDomain a owl:ObjectProperty ;
+    rdfs:label "has Domain"@en ;
+    rdfs:comment "Section link from a project resource to its Domain tree node."@en .
+
+ps:hasDomainRules a owl:ObjectProperty ;
+    rdfs:label "has DomainRules"@en ;
+    rdfs:comment "Section link from a project resource to its DomainRules tree node."@en .
+
+ps:hasData a owl:ObjectProperty ;
+    rdfs:label "has Data"@en ;
+    rdfs:comment "Section link from a project resource to its Data tree node."@en .
+
+ps:hasDataStores a owl:ObjectProperty ;
+    rdfs:label "has DataStores"@en ;
+    rdfs:comment "Section link from a project resource to its DataStores tree node."@en .
+
+ps:hasApis a owl:ObjectProperty ;
+    rdfs:label "has Apis"@en ;
+    rdfs:comment "Section link from a project resource to its Apis tree node."@en .
+
+ps:hasEvents a owl:ObjectProperty ;
+    rdfs:label "has Events"@en ;
+    rdfs:comment "Section link from a project resource to its Events tree node."@en .
+
+ps:hasWorkflows a owl:ObjectProperty ;
+    rdfs:label "has Workflows"@en ;
+    rdfs:comment "Section link from a project resource to its Workflows tree node."@en .
+
+ps:hasViews a owl:ObjectProperty ;
+    rdfs:label "has Views"@en ;
+    rdfs:comment "Section link from a project resource to its Views tree node."@en .
+
+ps:hasSecurity a owl:ObjectProperty ;
+    rdfs:label "has Security"@en ;
+    rdfs:comment "Section link from a project resource to its Security tree node."@en .
+
+ps:hasSecurityControls a owl:ObjectProperty ;
+    rdfs:label "has SecurityControls"@en ;
+    rdfs:comment "Section link from a project resource to its SecurityControls tree node."@en .
+
+ps:hasQuality a owl:ObjectProperty ;
+    rdfs:label "has Quality"@en ;
+    rdfs:comment "Section link from a project resource to its Quality tree node."@en .
+
+ps:hasTests a owl:ObjectProperty ;
+    rdfs:label "has Tests"@en ;
+    rdfs:comment "Section link from a project resource to its Tests tree node."@en .
+
+ps:hasDeployment a owl:ObjectProperty ;
+    rdfs:label "has Deployment"@en ;
+    rdfs:comment "Section link from a project resource to its Deployment tree node."@en .
+
+ps:hasOpenQuestions a owl:ObjectProperty ;
+    rdfs:label "has OpenQuestions"@en ;
+    rdfs:comment "Section link from a project resource to its OpenQuestions tree node."@en .
+
+ps:hasGlossary a owl:ObjectProperty ;
+    rdfs:label "has Glossary"@en ;
+    rdfs:comment "Section link from a project resource to its Glossary tree node."@en .
+
+ps:StringValue a skos:Concept ;
+    ps:datatype xsd:string ;
+    ps:nodeKind "value" ;
+    skos:definition "A single text value."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Text value"@en .
+
+ps:GoalTitle a skos:Concept ;
+    ps:datatype rdf:langString ;
+    ps:key "title" ;
+    ps:nodeKind "value" ;
+    ps:order "1"^^xsd:integer ;
+    ps:rdfProperty core:label ;
+    skos:broader ps:GoalItem ;
+    skos:definition "Short goal name."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Title"@en .
+
+ps:GoalDescription a skos:Concept ;
+    ps:datatype rdf:langString ;
+    ps:key "description" ;
+    ps:nodeKind "value" ;
+    ps:order "2"^^xsd:integer ;
+    ps:rdfProperty core:description ;
+    skos:broader ps:GoalItem ;
+    skos:definition "What the goal means and why it matters."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Description"@en .
+
+ps:GoalItem a skos:Concept ;
+    ps:nodeKind "dictionary" ;
+    ps:rdfClass requirement:Goal ;
+    skos:definition "A desired project outcome."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Goal"@en ;
+    skos:narrower ps:GoalTitle ;
+    skos:narrower ps:GoalDescription .
+
+ps:CriterionDescription a skos:Concept ;
+    ps:datatype rdf:langString ;
+    ps:key "description" ;
+    ps:nodeKind "value" ;
+    ps:order "1"^^xsd:integer ;
+    ps:rdfProperty core:description ;
+    skos:broader ps:AcceptanceCriterionItem ;
+    skos:definition "Observable condition that proves completion."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Description"@en .
+
+ps:AcceptanceCriterionItem a skos:Concept ;
+    ps:nodeKind "dictionary" ;
+    ps:rdfClass requirement:AcceptanceCriterion ;
+    skos:definition "A testable completion condition for a requirement."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Acceptance Criterion"@en ;
+    skos:narrower ps:CriterionDescription .
+
+ps:RequirementId a skos:Concept ;
+    ps:datatype xsd:string ;
+    ps:key "id" ;
+    ps:nodeKind "value" ;
+    ps:order "1"^^xsd:integer ;
+    ps:rdfProperty core:id ;
+    skos:broader ps:RequirementItem ;
+    skos:definition "Stable requirement identifier, such as FR-01."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Identifier"@en .
+
+ps:RequirementTitle a skos:Concept ;
+    ps:datatype rdf:langString ;
+    ps:key "title" ;
+    ps:nodeKind "value" ;
+    ps:order "2"^^xsd:integer ;
+    ps:rdfProperty core:label ;
+    skos:broader ps:RequirementItem ;
+    skos:definition "Short requirement name."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Title"@en .
+
+ps:RequirementDescription a skos:Concept ;
+    ps:datatype rdf:langString ;
+    ps:key "description" ;
+    ps:nodeKind "value" ;
+    ps:order "3"^^xsd:integer ;
+    ps:rdfProperty core:description ;
+    skos:broader ps:RequirementItem ;
+    skos:definition "Required behavior or property."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Description"@en .
+
+ps:RequirementPriority a skos:Concept ;
+    ps:datatype xsd:string ;
+    ps:key "priority" ;
+    ps:nodeKind "value" ;
+    ps:order "4"^^xsd:integer ;
+    ps:rdfProperty requirement:priority ;
+    skos:broader ps:RequirementItem ;
+    skos:definition "Priority such as critical, high, medium, or low."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Priority"@en .
+
+ps:RequirementMandatory a skos:Concept ;
+    ps:datatype xsd:boolean ;
+    ps:key "mandatory" ;
+    ps:nodeKind "value" ;
+    ps:order "5"^^xsd:integer ;
+    ps:rdfProperty requirement:mandatory ;
+    skos:broader ps:RequirementItem ;
+    skos:definition "True when the requirement is mandatory."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Mandatory"@en .
+
+ps:RequirementRationale a skos:Concept ;
+    ps:datatype rdf:langString ;
+    ps:key "rationale" ;
+    ps:nodeKind "value" ;
+    ps:order "6"^^xsd:integer ;
+    ps:rdfProperty requirement:rationale ;
+    skos:broader ps:RequirementItem ;
+    skos:definition "Why the requirement exists."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Rationale"@en .
+
+ps:RequirementScope a skos:Concept ;
+    ps:datatype rdf:langString ;
+    ps:key "scope" ;
+    ps:nodeKind "value" ;
+    ps:order "7"^^xsd:integer ;
+    ps:rdfProperty requirement:scope ;
+    skos:broader ps:RequirementItem ;
+    skos:definition "Boundary of what the requirement covers."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Scope"@en .
+
+ps:RequirementAcceptanceMethod a skos:Concept ;
+    ps:datatype xsd:string ;
+    ps:key "acceptanceMethod" ;
+    ps:nodeKind "value" ;
+    ps:order "8"^^xsd:integer ;
+    ps:rdfProperty requirement:acceptanceMethod ;
+    skos:broader ps:RequirementItem ;
+    skos:definition "How acceptance is judged or verified."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Acceptance Method"@en .
+
+ps:RequirementAcceptanceCriteria a skos:Concept ;
+    ps:item ps:AcceptanceCriterionItem ;
+    ps:key "acceptanceCriteria" ;
+    ps:nodeKind "array" ;
+    ps:order "9"^^xsd:integer ;
+    ps:rdfProperty requirement:hasAcceptanceCriterion ;
+    skos:broader ps:RequirementItem ;
+    skos:definition "Criteria that prove the requirement is complete."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Acceptance Criteria"@en .
+
+ps:RequirementItem a skos:Concept ;
+    ps:nodeKind "dictionary" ;
+    ps:rdfClass requirement:Requirement ;
+    skos:definition "A functional, nonfunctional, or technical requirement."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Requirement"@en ;
+    skos:narrower ps:RequirementId ;
+    skos:narrower ps:RequirementTitle ;
+    skos:narrower ps:RequirementDescription ;
+    skos:narrower ps:RequirementPriority ;
+    skos:narrower ps:RequirementMandatory ;
+    skos:narrower ps:RequirementRationale ;
+    skos:narrower ps:RequirementScope ;
+    skos:narrower ps:RequirementAcceptanceMethod ;
+    skos:narrower ps:RequirementAcceptanceCriteria .
+
+ps:ComponentName a skos:Concept ;
+    ps:datatype xsd:string ;
+    ps:key "name" ;
+    ps:nodeKind "value" ;
+    ps:order "1"^^xsd:integer ;
+    ps:rdfProperty core:name ;
+    skos:broader ps:ComponentItem ;
+    skos:definition "Component name."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Name"@en .
+
+ps:ComponentDescription a skos:Concept ;
+    ps:datatype rdf:langString ;
+    ps:key "description" ;
+    ps:nodeKind "value" ;
+    ps:order "2"^^xsd:integer ;
+    ps:rdfProperty core:description ;
+    skos:broader ps:ComponentItem ;
+    skos:definition "What the component owns and does."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Responsibility"@en .
+
+ps:ComponentTechnology a skos:Concept ;
+    ps:datatype xsd:string ;
+    ps:key "technology" ;
+    ps:nodeKind "value" ;
+    ps:order "3"^^xsd:integer ;
+    ps:rdfProperty architecture:technology ;
+    skos:broader ps:ComponentItem ;
+    skos:definition "Language, framework, runtime, or platform used by the component."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Technology"@en .
+
+ps:ComponentItem a skos:Concept ;
+    ps:nodeKind "dictionary" ;
+    ps:rdfClass architecture:Subsystem ;
+    skos:definition "A major subsystem or component."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Component"@en ;
+    skos:narrower ps:ComponentName ;
+    skos:narrower ps:ComponentDescription ;
+    skos:narrower ps:ComponentTechnology .
+
+ps:DecisionId a skos:Concept ;
+    ps:datatype xsd:string ;
+    ps:key "id" ;
+    ps:nodeKind "value" ;
+    ps:order "1"^^xsd:integer ;
+    ps:rdfProperty core:id ;
+    skos:broader ps:DecisionItem ;
+    skos:definition "Stable decision identifier, such as ADR-01."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Identifier"@en .
+
+ps:DecisionTitle a skos:Concept ;
+    ps:datatype rdf:langString ;
+    ps:key "title" ;
+    ps:nodeKind "value" ;
+    ps:order "2"^^xsd:integer ;
+    ps:rdfProperty core:label ;
+    skos:broader ps:DecisionItem ;
+    skos:definition "Short decision name."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Title"@en .
+
+ps:DecisionStatus a skos:Concept ;
+    ps:datatype xsd:string ;
+    ps:key "status" ;
+    ps:nodeKind "value" ;
+    ps:order "3"^^xsd:integer ;
+    ps:rdfProperty architecture:decisionStatus ;
+    skos:broader ps:DecisionItem ;
+    skos:definition "Status such as proposed, accepted, or superseded."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Status"@en .
+
+ps:DecisionContext a skos:Concept ;
+    ps:datatype rdf:langString ;
+    ps:key "context" ;
+    ps:nodeKind "value" ;
+    ps:order "4"^^xsd:integer ;
+    ps:rdfProperty architecture:context ;
+    skos:broader ps:DecisionItem ;
+    skos:definition "Situation that forces a choice."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Context"@en .
+
+ps:DecisionChoice a skos:Concept ;
+    ps:datatype rdf:langString ;
+    ps:key "decision" ;
+    ps:nodeKind "value" ;
+    ps:order "5"^^xsd:integer ;
+    ps:rdfProperty architecture:solution ;
+    skos:broader ps:DecisionItem ;
+    skos:definition "Chosen solution or approach."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Decision"@en .
+
+ps:DecisionRationale a skos:Concept ;
+    ps:datatype rdf:langString ;
+    ps:key "rationale" ;
+    ps:nodeKind "value" ;
+    ps:order "6"^^xsd:integer ;
+    ps:rdfProperty architecture:rationale ;
+    skos:broader ps:DecisionItem ;
+    skos:definition "Reason for the choice."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Rationale"@en .
+
+ps:DecisionConsequences a skos:Concept ;
+    ps:datatype rdf:langString ;
+    ps:key "consequences" ;
+    ps:nodeKind "value" ;
+    ps:order "7"^^xsd:integer ;
+    ps:rdfProperty architecture:decisionConsequence ;
+    skos:broader ps:DecisionItem ;
+    skos:definition "Expected results and tradeoffs."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Consequences"@en .
+
+ps:DecisionItem a skos:Concept ;
+    ps:nodeKind "dictionary" ;
+    ps:rdfClass architecture:ArchitecturalDecision ;
+    skos:definition "An architecture decision that constrains implementation."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Architecture Decision"@en ;
+    skos:narrower ps:DecisionId ;
+    skos:narrower ps:DecisionTitle ;
+    skos:narrower ps:DecisionStatus ;
+    skos:narrower ps:DecisionContext ;
+    skos:narrower ps:DecisionChoice ;
+    skos:narrower ps:DecisionRationale ;
+    skos:narrower ps:DecisionConsequences .
+
+ps:DomainRuleId a skos:Concept ;
+    ps:datatype xsd:string ;
+    ps:key "id" ;
+    ps:nodeKind "value" ;
+    ps:order "1"^^xsd:integer ;
+    ps:rdfProperty core:id ;
+    skos:broader ps:DomainRuleItem ;
+    skos:definition "Stable rule identifier."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Identifier"@en .
+
+ps:DomainRuleTitle a skos:Concept ;
+    ps:datatype rdf:langString ;
+    ps:key "title" ;
+    ps:nodeKind "value" ;
+    ps:order "2"^^xsd:integer ;
+    ps:rdfProperty core:label ;
+    skos:broader ps:DomainRuleItem ;
+    skos:definition "Short rule name."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Title"@en .
+
+ps:DomainRuleDescription a skos:Concept ;
+    ps:datatype rdf:langString ;
+    ps:key "description" ;
+    ps:nodeKind "value" ;
+    ps:order "3"^^xsd:integer ;
+    ps:rdfProperty core:description ;
+    skos:broader ps:DomainRuleItem ;
+    skos:definition "Rule statement or invariant."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Rule"@en .
+
+ps:DomainRuleItem a skos:Concept ;
+    ps:nodeKind "dictionary" ;
+    ps:rdfClass domain:BusinessRule ;
+    skos:definition "A business rule or invariant the application must enforce."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Domain Rule"@en ;
+    skos:narrower ps:DomainRuleId ;
+    skos:narrower ps:DomainRuleTitle ;
+    skos:narrower ps:DomainRuleDescription .
+
+ps:AttributeName a skos:Concept ;
+    ps:datatype xsd:string ;
+    ps:key "name" ;
+    ps:nodeKind "value" ;
+    ps:order "1"^^xsd:integer ;
+    ps:rdfProperty core:name ;
+    skos:broader ps:AttributeItem ;
+    skos:definition "Attribute name."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Name"@en .
+
+ps:AttributeDataType a skos:Concept ;
+    ps:datatype xsd:string ;
+    ps:key "dataType" ;
+    ps:nodeKind "value" ;
+    ps:order "2"^^xsd:integer ;
+    ps:rdfProperty data:attributeType ;
+    skos:broader ps:AttributeItem ;
+    skos:definition "Data type, unit, or format."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Data Type"@en .
+
+ps:AttributeDescription a skos:Concept ;
+    ps:datatype rdf:langString ;
+    ps:key "description" ;
+    ps:nodeKind "value" ;
+    ps:order "3"^^xsd:integer ;
+    ps:rdfProperty core:description ;
+    skos:broader ps:AttributeItem ;
+    skos:definition "Meaning, constraints, and default value."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Description"@en .
+
+ps:AttributeItem a skos:Concept ;
+    ps:nodeKind "dictionary" ;
+    ps:rdfClass data:Attribute ;
+    skos:definition "A field or property of a domain entity."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Attribute"@en ;
+    skos:narrower ps:AttributeName ;
+    skos:narrower ps:AttributeDataType ;
+    skos:narrower ps:AttributeDescription .
+
+ps:EntityName a skos:Concept ;
+    ps:datatype xsd:string ;
+    ps:key "name" ;
+    ps:nodeKind "value" ;
+    ps:order "1"^^xsd:integer ;
+    ps:rdfProperty core:name ;
+    skos:broader ps:EntityItem ;
+    skos:definition "Entity name."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Name"@en .
+
+ps:EntityDescription a skos:Concept ;
+    ps:datatype rdf:langString ;
+    ps:key "description" ;
+    ps:nodeKind "value" ;
+    ps:order "2"^^xsd:integer ;
+    ps:rdfProperty core:description ;
+    skos:broader ps:EntityItem ;
+    skos:definition "Meaning, ownership, and lifecycle of the entity."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Description"@en .
+
+ps:EntityAttributes a skos:Concept ;
+    ps:item ps:AttributeItem ;
+    ps:key "attributes" ;
+    ps:nodeKind "array" ;
+    ps:order "3"^^xsd:integer ;
+    ps:rdfProperty data:hasAttribute ;
+    skos:broader ps:EntityItem ;
+    skos:definition "Fields that describe the entity."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Attributes"@en .
+
+ps:EntityItem a skos:Concept ;
+    ps:nodeKind "dictionary" ;
+    ps:rdfClass data:Entity ;
+    skos:definition "A domain entity with persistent identity."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Entity"@en ;
+    skos:narrower ps:EntityName ;
+    skos:narrower ps:EntityDescription ;
+    skos:narrower ps:EntityAttributes .
+
+ps:StoreName a skos:Concept ;
+    ps:datatype xsd:string ;
+    ps:key "name" ;
+    ps:nodeKind "value" ;
+    ps:order "1"^^xsd:integer ;
+    ps:rdfProperty core:name ;
+    skos:broader ps:StoreItem ;
+    skos:definition "Store name."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Name"@en .
+
+ps:StoreDescription a skos:Concept ;
+    ps:datatype rdf:langString ;
+    ps:key "description" ;
+    ps:nodeKind "value" ;
+    ps:order "2"^^xsd:integer ;
+    ps:rdfProperty core:description ;
+    skos:broader ps:StoreItem ;
+    skos:definition "Technology, purpose, and ownership."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Description"@en .
+
+ps:StoreRetention a skos:Concept ;
+    ps:datatype xsd:duration ;
+    ps:key "retention" ;
+    ps:nodeKind "value" ;
+    ps:order "3"^^xsd:integer ;
+    ps:rdfProperty data:retentionPeriod ;
+    skos:broader ps:StoreItem ;
+    skos:definition "Retention period as an ISO 8601 duration."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Retention"@en .
+
+ps:StoreItem a skos:Concept ;
+    ps:nodeKind "dictionary" ;
+    ps:rdfClass data:DataStore ;
+    skos:definition "A database, cache, queue, or file store."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Data Store"@en ;
+    skos:narrower ps:StoreName ;
+    skos:narrower ps:StoreDescription ;
+    skos:narrower ps:StoreRetention .
+
+ps:ApiName a skos:Concept ;
+    ps:datatype xsd:string ;
+    ps:key "name" ;
+    ps:nodeKind "value" ;
+    ps:order "1"^^xsd:integer ;
+    ps:rdfProperty core:name ;
+    skos:broader ps:ApiItem ;
+    skos:definition "Endpoint name."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Name"@en .
+
+ps:ApiMethod a skos:Concept ;
+    ps:datatype xsd:string ;
+    ps:key "method" ;
+    ps:nodeKind "value" ;
+    ps:order "2"^^xsd:integer ;
+    ps:rdfProperty api:httpMethod ;
+    skos:broader ps:ApiItem ;
+    skos:definition "HTTP method, such as GET or POST."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Method"@en .
+
+ps:ApiPath a skos:Concept ;
+    ps:datatype xsd:string ;
+    ps:key "path" ;
+    ps:nodeKind "value" ;
+    ps:order "3"^^xsd:integer ;
+    ps:rdfProperty api:path ;
+    skos:broader ps:ApiItem ;
+    skos:definition "URL path of the endpoint."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Path"@en .
+
+ps:ApiDescription a skos:Concept ;
+    ps:datatype rdf:langString ;
+    ps:key "description" ;
+    ps:nodeKind "value" ;
+    ps:order "4"^^xsd:integer ;
+    ps:rdfProperty core:description ;
+    skos:broader ps:ApiItem ;
+    skos:definition "Purpose, input, output, errors, and authorization."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Description"@en .
+
+ps:ApiItem a skos:Concept ;
+    ps:nodeKind "dictionary" ;
+    ps:rdfClass api:Endpoint ;
+    skos:definition "An endpoint the application must expose or call."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "API Endpoint"@en ;
+    skos:narrower ps:ApiName ;
+    skos:narrower ps:ApiMethod ;
+    skos:narrower ps:ApiPath ;
+    skos:narrower ps:ApiDescription .
+
+ps:EventName a skos:Concept ;
+    ps:datatype xsd:string ;
+    ps:key "name" ;
+    ps:nodeKind "value" ;
+    ps:order "1"^^xsd:integer ;
+    ps:rdfProperty core:name ;
+    skos:broader ps:EventItem ;
+    skos:definition "Event name."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Name"@en .
+
+ps:EventDescription a skos:Concept ;
+    ps:datatype rdf:langString ;
+    ps:key "description" ;
+    ps:nodeKind "value" ;
+    ps:order "2"^^xsd:integer ;
+    ps:rdfProperty core:description ;
+    skos:broader ps:EventItem ;
+    skos:definition "When the event occurs and what its payload means."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Description"@en .
+
+ps:EventItem a skos:Concept ;
+    ps:nodeKind "dictionary" ;
+    ps:rdfClass event:EventType ;
+    skos:definition "A domain or integration event."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Event"@en ;
+    skos:narrower ps:EventName ;
+    skos:narrower ps:EventDescription .
+
+ps:WorkflowStepName a skos:Concept ;
+    ps:datatype xsd:string ;
+    ps:key "name" ;
+    ps:nodeKind "value" ;
+    ps:order "1"^^xsd:integer ;
+    ps:rdfProperty core:name ;
+    skos:broader ps:WorkflowStepItem ;
+    skos:definition "Step name."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Name"@en .
+
+ps:WorkflowStepDescription a skos:Concept ;
+    ps:datatype rdf:langString ;
+    ps:key "description" ;
+    ps:nodeKind "value" ;
+    ps:order "2"^^xsd:integer ;
+    ps:rdfProperty core:description ;
+    skos:broader ps:WorkflowStepItem ;
+    skos:definition "Action, input, output, and failure behavior."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Description"@en .
+
+ps:WorkflowStepItem a skos:Concept ;
+    ps:nodeKind "dictionary" ;
+    ps:rdfClass event:WorkflowStep ;
+    skos:definition "One step in a workflow."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Workflow Step"@en ;
+    skos:narrower ps:WorkflowStepName ;
+    skos:narrower ps:WorkflowStepDescription .
+
+ps:WorkflowName a skos:Concept ;
+    ps:datatype xsd:string ;
+    ps:key "name" ;
+    ps:nodeKind "value" ;
+    ps:order "1"^^xsd:integer ;
+    ps:rdfProperty core:name ;
+    skos:broader ps:WorkflowItem ;
+    skos:definition "Workflow name."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Name"@en .
+
+ps:WorkflowDescription a skos:Concept ;
+    ps:datatype rdf:langString ;
+    ps:key "description" ;
+    ps:nodeKind "value" ;
+    ps:order "2"^^xsd:integer ;
+    ps:rdfProperty core:description ;
+    skos:broader ps:WorkflowItem ;
+    skos:definition "Trigger, outcome, and failure behavior."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Description"@en .
+
+ps:WorkflowSteps a skos:Concept ;
+    ps:item ps:WorkflowStepItem ;
+    ps:key "steps" ;
+    ps:nodeKind "array" ;
+    ps:order "3"^^xsd:integer ;
+    ps:rdfProperty event:hasStep ;
+    skos:broader ps:WorkflowItem ;
+    skos:definition "Ordered workflow steps."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Steps"@en .
+
+ps:WorkflowItem a skos:Concept ;
+    ps:nodeKind "dictionary" ;
+    ps:rdfClass event:Workflow ;
+    skos:definition "An ordered business or system workflow."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Workflow"@en ;
+    skos:narrower ps:WorkflowName ;
+    skos:narrower ps:WorkflowDescription ;
+    skos:narrower ps:WorkflowSteps .
+
+ps:UiComponentName a skos:Concept ;
+    ps:datatype xsd:string ;
+    ps:key "name" ;
+    ps:nodeKind "value" ;
+    ps:order "1"^^xsd:integer ;
+    ps:rdfProperty core:name ;
+    skos:broader ps:UiComponentItem ;
+    skos:definition "Component name."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Name"@en .
+
+ps:UiComponentDescription a skos:Concept ;
+    ps:datatype rdf:langString ;
+    ps:key "description" ;
+    ps:nodeKind "value" ;
+    ps:order "2"^^xsd:integer ;
+    ps:rdfProperty core:description ;
+    skos:broader ps:UiComponentItem ;
+    skos:definition "Role, content, and interactions of the component."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Description"@en .
+
+ps:UiComponentItem a skos:Concept ;
+    ps:nodeKind "dictionary" ;
+    ps:rdfClass ui:Component ;
+    skos:definition "A UI component used by a view."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "UI Component"@en ;
+    skos:narrower ps:UiComponentName ;
+    skos:narrower ps:UiComponentDescription .
+
+ps:ViewName a skos:Concept ;
+    ps:datatype xsd:string ;
+    ps:key "name" ;
+    ps:nodeKind "value" ;
+    ps:order "1"^^xsd:integer ;
+    ps:rdfProperty core:name ;
+    skos:broader ps:ViewItem ;
+    skos:definition "View name."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Name"@en .
+
+ps:ViewDescription a skos:Concept ;
+    ps:datatype rdf:langString ;
+    ps:key "description" ;
+    ps:nodeKind "value" ;
+    ps:order "2"^^xsd:integer ;
+    ps:rdfProperty core:description ;
+    skos:broader ps:ViewItem ;
+    skos:definition "Purpose, route, states, and data shown by the view."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Description"@en .
+
+ps:ViewComponents a skos:Concept ;
+    ps:item ps:UiComponentItem ;
+    ps:key "components" ;
+    ps:nodeKind "array" ;
+    ps:order "3"^^xsd:integer ;
+    ps:rdfProperty ui:hasComponent ;
+    skos:broader ps:ViewItem ;
+    skos:definition "UI components used by the view."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Components"@en .
+
+ps:ViewItem a skos:Concept ;
+    ps:nodeKind "dictionary" ;
+    ps:rdfClass ui:View ;
+    skos:definition "A screen or page in the application."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "View"@en ;
+    skos:narrower ps:ViewName ;
+    skos:narrower ps:ViewDescription ;
+    skos:narrower ps:ViewComponents .
+
+ps:SecurityControlName a skos:Concept ;
+    ps:datatype xsd:string ;
+    ps:key "name" ;
+    ps:nodeKind "value" ;
+    ps:order "1"^^xsd:integer ;
+    ps:rdfProperty core:name ;
+    skos:broader ps:SecurityControlItem ;
+    skos:definition "Control name."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Name"@en .
+
+ps:SecurityControlDescription a skos:Concept ;
+    ps:datatype rdf:langString ;
+    ps:key "description" ;
+    ps:nodeKind "value" ;
+    ps:order "2"^^xsd:integer ;
+    ps:rdfProperty core:description ;
+    skos:broader ps:SecurityControlItem ;
+    skos:definition "What the control does and where it applies."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Description"@en .
+
+ps:SecurityControlItem a skos:Concept ;
+    ps:nodeKind "dictionary" ;
+    ps:rdfClass security:SecurityControl ;
+    skos:definition "A safeguard the application must implement."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Security Control"@en ;
+    skos:narrower ps:SecurityControlName ;
+    skos:narrower ps:SecurityControlDescription .
+
+ps:QualityAttributeName a skos:Concept ;
+    ps:datatype xsd:string ;
+    ps:key "name" ;
+    ps:nodeKind "value" ;
+    ps:order "1"^^xsd:integer ;
+    ps:rdfProperty core:name ;
+    skos:broader ps:QualityAttributeItem ;
+    skos:definition "Quality attribute name."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Name"@en .
+
+ps:QualityAttributeDescription a skos:Concept ;
+    ps:datatype rdf:langString ;
+    ps:key "description" ;
+    ps:nodeKind "value" ;
+    ps:order "2"^^xsd:integer ;
+    ps:rdfProperty core:description ;
+    skos:broader ps:QualityAttributeItem ;
+    skos:definition "Target measure and how to verify it."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Description"@en .
+
+ps:QualityAttributeItem a skos:Concept ;
+    ps:nodeKind "dictionary" ;
+    ps:rdfClass quality:QualityAttribute ;
+    skos:definition "A measurable quality property."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Quality Attribute"@en ;
+    skos:narrower ps:QualityAttributeName ;
+    skos:narrower ps:QualityAttributeDescription .
+
+ps:TestSuiteName a skos:Concept ;
+    ps:datatype xsd:string ;
+    ps:key "name" ;
+    ps:nodeKind "value" ;
+    ps:order "1"^^xsd:integer ;
+    ps:rdfProperty core:name ;
+    skos:broader ps:TestSuiteItem ;
+    skos:definition "Test suite name."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Name"@en .
+
+ps:TestSuiteDescription a skos:Concept ;
+    ps:datatype rdf:langString ;
+    ps:key "description" ;
+    ps:nodeKind "value" ;
+    ps:order "2"^^xsd:integer ;
+    ps:rdfProperty core:description ;
+    skos:broader ps:TestSuiteItem ;
+    skos:definition "What the suite tests and how it runs."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Description"@en .
+
+ps:TestSuiteLimitations a skos:Concept ;
+    ps:datatype rdf:langString ;
+    ps:key "knownLimitation" ;
+    ps:nodeKind "value" ;
+    ps:order "3"^^xsd:integer ;
+    ps:rdfProperty test:knownLimitation ;
+    skos:broader ps:TestSuiteItem ;
+    skos:definition "Limits of the test evidence."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Known Limitations"@en .
+
+ps:TestSuiteItem a skos:Concept ;
+    ps:nodeKind "dictionary" ;
+    ps:rdfClass test:TestSuite ;
+    skos:definition "A group of tests that verifies the specification."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Test Suite"@en ;
+    skos:narrower ps:TestSuiteName ;
+    skos:narrower ps:TestSuiteDescription ;
+    skos:narrower ps:TestSuiteLimitations .
+
+ps:EnvironmentName a skos:Concept ;
+    ps:datatype xsd:string ;
+    ps:key "name" ;
+    ps:nodeKind "value" ;
+    ps:order "1"^^xsd:integer ;
+    ps:rdfProperty core:name ;
+    skos:broader ps:EnvironmentItem ;
+    skos:definition "Environment name."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Name"@en .
+
+ps:EnvironmentType a skos:Concept ;
+    ps:datatype xsd:string ;
+    ps:key "type" ;
+    ps:nodeKind "value" ;
+    ps:order "2"^^xsd:integer ;
+    ps:rdfProperty deploy:environmentType ;
+    skos:broader ps:EnvironmentItem ;
+    skos:definition "Development, test, staging, or production."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Type"@en .
+
+ps:EnvironmentRegion a skos:Concept ;
+    ps:datatype xsd:string ;
+    ps:key "region" ;
+    ps:nodeKind "value" ;
+    ps:order "3"^^xsd:integer ;
+    ps:rdfProperty deploy:region ;
+    skos:broader ps:EnvironmentItem ;
+    skos:definition "Region or location of the environment."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Region"@en .
+
+ps:EnvironmentDescription a skos:Concept ;
+    ps:datatype rdf:langString ;
+    ps:key "description" ;
+    ps:nodeKind "value" ;
+    ps:order "4"^^xsd:integer ;
+    ps:rdfProperty core:description ;
+    skos:broader ps:EnvironmentItem ;
+    skos:definition "Configuration and operational constraints."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Description"@en .
+
+ps:EnvironmentItem a skos:Concept ;
+    ps:nodeKind "dictionary" ;
+    ps:rdfClass deploy:Environment ;
+    skos:definition "A deployment environment."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Environment"@en ;
+    skos:narrower ps:EnvironmentName ;
+    skos:narrower ps:EnvironmentType ;
+    skos:narrower ps:EnvironmentRegion ;
+    skos:narrower ps:EnvironmentDescription .
+
+ps:BootstrapStepOrder a skos:Concept ;
+    ps:datatype xsd:integer ;
+    ps:key "order" ;
+    ps:nodeKind "value" ;
+    ps:order "1"^^xsd:integer ;
+    ps:rdfProperty delivery:bootstrapOrder ;
+    skos:broader ps:BootstrapStepItem ;
+    skos:definition "Step order, starting at 1."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Order"@en .
+
+ps:BootstrapStepAction a skos:Concept ;
+    ps:datatype xsd:string ;
+    ps:key "action" ;
+    ps:nodeKind "value" ;
+    ps:order "2"^^xsd:integer ;
+    ps:rdfProperty delivery:bootstrapCommand ;
+    skos:broader ps:BootstrapStepItem ;
+    skos:definition "Command or action to run."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Action"@en .
+
+ps:BootstrapStepDescription a skos:Concept ;
+    ps:datatype rdf:langString ;
+    ps:key "description" ;
+    ps:nodeKind "value" ;
+    ps:order "3"^^xsd:integer ;
+    ps:rdfProperty core:description ;
+    skos:broader ps:BootstrapStepItem ;
+    skos:definition "Expected result and failure handling."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Description"@en .
+
+ps:BootstrapStepItem a skos:Concept ;
+    ps:nodeKind "dictionary" ;
+    ps:rdfClass delivery:BootstrapStep ;
+    skos:definition "One ordered setup action."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Bootstrap Step"@en ;
+    skos:narrower ps:BootstrapStepOrder ;
+    skos:narrower ps:BootstrapStepAction ;
+    skos:narrower ps:BootstrapStepDescription .
+
+ps:OpenQuestionId a skos:Concept ;
+    ps:datatype xsd:string ;
+    ps:key "id" ;
+    ps:nodeKind "value" ;
+    ps:order "1"^^xsd:integer ;
+    ps:rdfProperty core:id ;
+    skos:broader ps:OpenQuestionItem ;
+    skos:definition "Stable question identifier."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Identifier"@en .
+
+ps:OpenQuestionText a skos:Concept ;
+    ps:datatype rdf:langString ;
+    ps:key "question" ;
+    ps:nodeKind "value" ;
+    ps:order "2"^^xsd:integer ;
+    ps:rdfProperty core:label ;
+    skos:broader ps:OpenQuestionItem ;
+    skos:definition "Question to resolve."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Question"@en .
+
+ps:OpenQuestionContext a skos:Concept ;
+    ps:datatype rdf:langString ;
+    ps:key "context" ;
+    ps:nodeKind "value" ;
+    ps:order "3"^^xsd:integer ;
+    ps:rdfProperty core:description ;
+    skos:broader ps:OpenQuestionItem ;
+    skos:definition "Why the question matters and what it blocks."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Context"@en .
+
+ps:OpenQuestionItem a skos:Concept ;
+    ps:nodeKind "dictionary" ;
+    ps:rdfClass knowledge:OpenQuestion ;
+    skos:definition "An unresolved question that affects implementation."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Open Question"@en ;
+    skos:narrower ps:OpenQuestionId ;
+    skos:narrower ps:OpenQuestionText ;
+    skos:narrower ps:OpenQuestionContext .
+
+ps:GlossaryTermName a skos:Concept ;
+    ps:datatype rdf:langString ;
+    ps:key "term" ;
+    ps:nodeKind "value" ;
+    ps:order "1"^^xsd:integer ;
+    ps:rdfProperty core:label ;
+    skos:broader ps:GlossaryItem ;
+    skos:definition "Name of the term."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Term"@en .
+
+ps:GlossaryTermDefinition a skos:Concept ;
+    ps:datatype rdf:langString ;
+    ps:key "definition" ;
+    ps:nodeKind "value" ;
+    ps:order "2"^^xsd:integer ;
+    ps:rdfProperty core:description ;
+    skos:broader ps:GlossaryItem ;
+    skos:definition "Meaning of the term in this project."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Definition"@en .
+
+ps:GlossaryItem a skos:Concept ;
+    ps:nodeKind "dictionary" ;
+    ps:rdfClass domain:BusinessTerm ;
+    skos:definition "A term used by the specification."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Glossary Term"@en ;
+    skos:narrower ps:GlossaryTermName ;
+    skos:narrower ps:GlossaryTermDefinition .
+
+ps:ModuleId a skos:Concept ;
+    ps:datatype xsd:string ;
+    ps:key "id" ;
+    ps:nodeKind "value" ;
+    ps:order "1"^^xsd:integer ;
+    ps:rdfProperty core:id ;
+    skos:broader ps:ModuleItem ;
+    skos:definition "Stable module identifier, such as billing-domain."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Identifier"@en .
+
+ps:ModuleName a skos:Concept ;
+    ps:datatype xsd:string ;
+    ps:key "name" ;
+    ps:nodeKind "value" ;
+    ps:order "2"^^xsd:integer ;
+    ps:rdfProperty core:name ;
+    skos:broader ps:ModuleItem ;
+    skos:definition "Module name."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Name"@en .
+
+ps:ModuleResponsibility a skos:Concept ;
+    ps:datatype rdf:langString ;
+    ps:key "responsibility" ;
+    ps:nodeKind "value" ;
+    ps:order "3"^^xsd:integer ;
+    ps:rdfProperty core:description ;
+    skos:broader ps:ModuleItem ;
+    skos:definition "What the module owns and what it must not do."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Responsibility"@en .
+
+ps:ModulePublicInterface a skos:Concept ;
+    ps:datatype xsd:string ;
+    ps:key "publicInterface" ;
+    ps:nodeKind "value" ;
+    ps:order "4"^^xsd:integer ;
+    ps:rdfProperty architecture:publicInterface ;
+    skos:broader ps:ModuleItem ;
+    skos:definition "Operations, contracts, or events exposed to other modules."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Public Interface"@en .
+
+ps:ModuleTechnology a skos:Concept ;
+    ps:datatype xsd:string ;
+    ps:key "technology" ;
+    ps:nodeKind "value" ;
+    ps:order "5"^^xsd:integer ;
+    ps:rdfProperty architecture:technology ;
+    skos:broader ps:ModuleItem ;
+    skos:definition "Language, framework, or runtime used by the module."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Technology"@en .
+
+ps:ModuleDependsOn a skos:Concept ;
+    ps:item ps:StringValue ;
+    ps:key "dependsOn" ;
+    ps:nodeKind "array" ;
+    ps:order "6"^^xsd:integer ;
+    ps:rdfProperty architecture:dependsOnModule ;
+    skos:broader ps:ModuleItem ;
+    skos:definition "Identifiers of modules this module may depend on."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Depends On"@en .
+
+ps:ModuleOwnedData a skos:Concept ;
+    ps:item ps:StringValue ;
+    ps:key "ownedData" ;
+    ps:nodeKind "array" ;
+    ps:order "7"^^xsd:integer ;
+    ps:rdfProperty architecture:ownedData ;
+    skos:broader ps:ModuleItem ;
+    skos:definition "Data entities or stores owned by this module."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Owned Data"@en .
+
+ps:ModuleItem a skos:Concept ;
+    ps:nodeKind "dictionary" ;
+    ps:rdfClass architecture:Module ;
+    skos:definition "A cohesive unit with a public interface, owned data, and allowed dependencies. Modules can contain submodules."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Module"@en ;
+    skos:narrower ps:ModuleId ;
+    skos:narrower ps:ModuleName ;
+    skos:narrower ps:ModuleResponsibility ;
+    skos:narrower ps:ModulePublicInterface ;
+    skos:narrower ps:ModuleTechnology ;
+    skos:narrower ps:ModuleDependsOn ;
+    skos:narrower ps:ModuleOwnedData ;
+    skos:narrower ps:ModuleSubmodules .
+
+ps:ModuleSubmodules a skos:Concept ;
+    ps:item ps:ModuleItem ;
+    ps:key "submodules" ;
+    ps:nodeKind "array" ;
+    ps:order "8"^^xsd:integer ;
+    ps:rdfProperty architecture:containsModule ;
+    skos:broader ps:ModuleItem ;
+    skos:definition "Nested modules inside this module."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Submodules"@en .
+
+ps:ElementDetailKey a skos:Concept ;
+    ps:datatype xsd:string ;
+    ps:key "key" ;
+    ps:nodeKind "value" ;
+    ps:order "1"^^xsd:integer ;
+    ps:rdfProperty core:name ;
+    skos:broader ps:ElementDetailItem ;
+    skos:definition "Detail name."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Key"@en .
+
+ps:ElementDetailValue a skos:Concept ;
+    ps:datatype rdf:langString ;
+    ps:key "value" ;
+    ps:nodeKind "value" ;
+    ps:order "2"^^xsd:integer ;
+    ps:rdfProperty core:description ;
+    skos:broader ps:ElementDetailItem ;
+    skos:definition "Detail value."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Value"@en .
+
+ps:ElementDetailItem a skos:Concept ;
+    ps:nodeKind "dictionary" ;
+    ps:rdfClass delivery:ElementDetail ;
+    skos:definition "A key-value detail for a fine-grained design element."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Element Detail"@en ;
+    skos:narrower ps:ElementDetailKey ;
+    skos:narrower ps:ElementDetailValue .
+
+ps:ElementId a skos:Concept ;
+    ps:datatype xsd:string ;
+    ps:key "id" ;
+    ps:nodeKind "value" ;
+    ps:order "1"^^xsd:integer ;
+    ps:rdfProperty core:id ;
+    skos:broader ps:ElementItem ;
+    skos:definition "Stable element identifier, unique in the project."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Identifier"@en .
+
+ps:ElementName a skos:Concept ;
+    ps:datatype xsd:string ;
+    ps:key "name" ;
+    ps:nodeKind "value" ;
+    ps:order "2"^^xsd:integer ;
+    ps:rdfProperty core:name ;
+    skos:broader ps:ElementItem ;
+    skos:definition "Element name."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Name"@en .
+
+ps:ElementKind a skos:Concept ;
+    ps:datatype xsd:string ;
+    ps:key "kind" ;
+    ps:nodeKind "value" ;
+    ps:order "3"^^xsd:integer ;
+    ps:rdfProperty delivery:elementKind ;
+    skos:broader ps:ElementItem ;
+    skos:definition "Element kind, such as module, component, interface, field, rule, test, or task."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Kind"@en .
+
+ps:ElementSummary a skos:Concept ;
+    ps:datatype rdf:langString ;
+    ps:key "summary" ;
+    ps:nodeKind "value" ;
+    ps:order "4"^^xsd:integer ;
+    ps:rdfProperty core:summary ;
+    skos:broader ps:ElementItem ;
+    skos:definition "Short statement of the element."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Summary"@en .
+
+ps:ElementDescription a skos:Concept ;
+    ps:datatype rdf:langString ;
+    ps:key "description" ;
+    ps:nodeKind "value" ;
+    ps:order "5"^^xsd:integer ;
+    ps:rdfProperty core:description ;
+    skos:broader ps:ElementItem ;
+    skos:definition "Full definition, constraints, and acceptance notes."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Description"@en .
+
+ps:ElementStatus a skos:Concept ;
+    ps:datatype xsd:string ;
+    ps:key "status" ;
+    ps:nodeKind "value" ;
+    ps:order "6"^^xsd:integer ;
+    ps:rdfProperty delivery:elementStatus ;
+    skos:broader ps:ElementItem ;
+    skos:definition "Status such as draft, accepted, or deprecated."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Status"@en .
+
+ps:ElementPriority a skos:Concept ;
+    ps:datatype xsd:string ;
+    ps:key "priority" ;
+    ps:nodeKind "value" ;
+    ps:order "7"^^xsd:integer ;
+    ps:rdfProperty delivery:elementPriority ;
+    skos:broader ps:ElementItem ;
+    skos:definition "Priority such as critical, high, medium, or low."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Priority"@en .
+
+ps:ElementOwner a skos:Concept ;
+    ps:datatype xsd:string ;
+    ps:key "owner" ;
+    ps:nodeKind "value" ;
+    ps:order "8"^^xsd:integer ;
+    ps:rdfProperty delivery:elementOwner ;
+    skos:broader ps:ElementItem ;
+    skos:definition "Person or team responsible for the element."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Owner"@en .
+
+ps:ElementTags a skos:Concept ;
+    ps:item ps:StringValue ;
+    ps:key "tags" ;
+    ps:nodeKind "array" ;
+    ps:order "9"^^xsd:integer ;
+    ps:rdfProperty delivery:elementTag ;
+    skos:broader ps:ElementItem ;
+    skos:definition "Tags for grouping and search."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Tags"@en .
+
+ps:ElementReferences a skos:Concept ;
+    ps:item ps:StringValue ;
+    ps:key "references" ;
+    ps:nodeKind "array" ;
+    ps:order "10"^^xsd:integer ;
+    ps:rdfProperty delivery:elementReference ;
+    skos:broader ps:ElementItem ;
+    skos:definition "Identifiers of related elements, requirements, modules, or artifacts."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "References"@en .
+
+ps:ElementDetails a skos:Concept ;
+    ps:item ps:ElementDetailItem ;
+    ps:key "details" ;
+    ps:nodeKind "array" ;
+    ps:order "11"^^xsd:integer ;
+    ps:rdfProperty delivery:hasElementDetail ;
+    skos:broader ps:ElementItem ;
+    skos:definition "Key-value details for this element."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Details"@en .
+
+ps:ElementItem a skos:Concept ;
+    ps:nodeKind "dictionary" ;
+    ps:rdfClass delivery:DesignElement ;
+    skos:definition "A node in a hierarchical design breakdown. An element can contain details, references, and any number of child elements."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Design Element"@en ;
+    skos:narrower ps:ElementId ;
+    skos:narrower ps:ElementName ;
+    skos:narrower ps:ElementKind ;
+    skos:narrower ps:ElementSummary ;
+    skos:narrower ps:ElementDescription ;
+    skos:narrower ps:ElementStatus ;
+    skos:narrower ps:ElementPriority ;
+    skos:narrower ps:ElementOwner ;
+    skos:narrower ps:ElementTags ;
+    skos:narrower ps:ElementReferences ;
+    skos:narrower ps:ElementDetails ;
+    skos:narrower ps:ElementChildren .
+
+ps:ElementChildren a skos:Concept ;
+    ps:item ps:ElementItem ;
+    ps:key "children" ;
+    ps:nodeKind "array" ;
+    ps:order "12"^^xsd:integer ;
+    ps:rdfProperty delivery:hasChildElement ;
+    skos:broader ps:ElementItem ;
+    skos:definition "Nested child elements at any depth."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Sub-elements"@en .
+
+ps:ProjectName a skos:Concept ;
+    ps:datatype xsd:string ;
+    ps:key "name" ;
+    ps:nodeKind "value" ;
+    ps:order "1"^^xsd:integer ;
+    ps:rdfProperty core:name ;
+    ps:required "true"^^xsd:boolean ;
+    skos:broader ps:Project ;
+    skos:definition "Short project name."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Name"@en .
+
+ps:ProjectLabel a skos:Concept ;
+    ps:datatype rdf:langString ;
+    ps:key "label" ;
+    ps:nodeKind "value" ;
+    ps:order "2"^^xsd:integer ;
+    ps:rdfProperty core:label ;
+    skos:broader ps:Project ;
+    skos:definition "Human-readable title."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Title"@en .
+
+ps:ProjectSummary a skos:Concept ;
+    ps:datatype rdf:langString ;
+    ps:key "summary" ;
+    ps:nodeKind "value" ;
+    ps:order "3"^^xsd:integer ;
+    ps:rdfProperty core:summary ;
+    skos:broader ps:Project ;
+    skos:definition "Short summary for the coding agent."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Summary"@en .
+
+ps:ProjectDescription a skos:Concept ;
+    ps:datatype rdf:langString ;
+    ps:key "description" ;
+    ps:nodeKind "value" ;
+    ps:order "4"^^xsd:integer ;
+    ps:rdfProperty core:description ;
+    skos:broader ps:Project ;
+    skos:definition "Goal, scope, and boundary of the application."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Description"@en .
+
+ps:ProjectVersion a skos:Concept ;
+    ps:datatype xsd:string ;
+    ps:key "version" ;
+    ps:nodeKind "value" ;
+    ps:order "5"^^xsd:integer ;
+    ps:rdfProperty core:version ;
+    skos:broader ps:Project ;
+    skos:definition "Design specification version."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Version"@en .
+
+ps:Project a skos:Concept ;
+    ps:key "project" ;
+    ps:nodeKind "dictionary" ;
+    ps:order "1"^^xsd:integer ;
+    ps:rdfClass delivery:Project ;
+    ps:required "true"^^xsd:boolean ;
+    skos:broader ps:ProjectSpec ;
+    skos:definition "Project identity, scope, and version."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Project Metadata"@en ;
+    skos:narrower ps:ProjectName ;
+    skos:narrower ps:ProjectLabel ;
+    skos:narrower ps:ProjectSummary ;
+    skos:narrower ps:ProjectDescription ;
+    skos:narrower ps:ProjectVersion .
+
+ps:Goals a skos:Concept ;
+    ps:item ps:GoalItem ;
+    ps:key "goals" ;
+    ps:nodeKind "array" ;
+    ps:order "2"^^xsd:integer ;
+    ps:rdfProperty ps:hasGoals ;
+    skos:broader ps:ProjectSpec ;
+    skos:definition "Desired outcomes and success measures."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Goals"@en .
+
+ps:Requirements a skos:Concept ;
+    ps:item ps:RequirementItem ;
+    ps:key "requirements" ;
+    ps:nodeKind "array" ;
+    ps:order "3"^^xsd:integer ;
+    ps:rdfProperty ps:hasRequirements ;
+    skos:broader ps:ProjectSpec ;
+    skos:definition "Functional, nonfunctional, and technical requirements with acceptance criteria."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Requirements"@en .
+
+ps:ArchitectureOverview a skos:Concept ;
+    ps:datatype rdf:langString ;
+    ps:key "overview" ;
+    ps:nodeKind "value" ;
+    ps:order "1"^^xsd:integer ;
+    ps:rdfProperty core:description ;
+    skos:broader ps:Architecture ;
+    skos:definition "High-level structure and principles."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Overview"@en .
+
+ps:ArchitectureContext a skos:Concept ;
+    ps:datatype rdf:langString ;
+    ps:key "context" ;
+    ps:nodeKind "value" ;
+    ps:order "2"^^xsd:integer ;
+    ps:rdfProperty architecture:context ;
+    skos:broader ps:Architecture ;
+    skos:definition "External systems, users, and constraints."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Context"@en .
+
+ps:ArchitectureProblem a skos:Concept ;
+    ps:datatype rdf:langString ;
+    ps:key "problem" ;
+    ps:nodeKind "value" ;
+    ps:order "3"^^xsd:integer ;
+    ps:rdfProperty architecture:problem ;
+    skos:broader ps:Architecture ;
+    skos:definition "Main design problem."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Problem"@en .
+
+ps:ArchitectureSolution a skos:Concept ;
+    ps:datatype rdf:langString ;
+    ps:key "solution" ;
+    ps:nodeKind "value" ;
+    ps:order "4"^^xsd:integer ;
+    ps:rdfProperty architecture:solution ;
+    skos:broader ps:Architecture ;
+    skos:definition "Selected structure and how parts work together."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Solution"@en .
+
+ps:ArchitectureRationale a skos:Concept ;
+    ps:datatype rdf:langString ;
+    ps:key "rationale" ;
+    ps:nodeKind "value" ;
+    ps:order "5"^^xsd:integer ;
+    ps:rdfProperty architecture:rationale ;
+    skos:broader ps:Architecture ;
+    skos:definition "Why this structure is the best fit."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Rationale"@en .
+
+ps:ArchitectureConsequence a skos:Concept ;
+    ps:datatype rdf:langString ;
+    ps:key "consequence" ;
+    ps:nodeKind "value" ;
+    ps:order "6"^^xsd:integer ;
+    ps:rdfProperty architecture:consequence ;
+    skos:broader ps:Architecture ;
+    skos:definition "Quality attributes and costs of the structure."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Consequences"@en .
+
+ps:ArchitectureComponents a skos:Concept ;
+    ps:item ps:ComponentItem ;
+    ps:key "components" ;
+    ps:nodeKind "array" ;
+    ps:order "7"^^xsd:integer ;
+    ps:rdfProperty architecture:containsSubsystem ;
+    skos:broader ps:Architecture ;
+    skos:definition "Major subsystems and their responsibilities."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Components"@en .
+
+ps:ArchitectureDecisions a skos:Concept ;
+    ps:item ps:DecisionItem ;
+    ps:key "decisions" ;
+    ps:nodeKind "array" ;
+    ps:order "8"^^xsd:integer ;
+    ps:rdfProperty architecture:hasDecision ;
+    skos:broader ps:Architecture ;
+    skos:definition "Architecture decisions that constrain implementation."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Decisions"@en .
+
+ps:Architecture a skos:Concept ;
+    ps:key "architecture" ;
+    ps:nodeKind "dictionary" ;
+    ps:order "4"^^xsd:integer ;
+    ps:rdfClass architecture:Architecture ;
+    ps:rdfProperty ps:hasArchitecture ;
+    skos:broader ps:ProjectSpec ;
+    skos:definition "System structure, components, and architecture decisions."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Architecture"@en ;
+    skos:narrower ps:ArchitectureOverview ;
+    skos:narrower ps:ArchitectureContext ;
+    skos:narrower ps:ArchitectureProblem ;
+    skos:narrower ps:ArchitectureSolution ;
+    skos:narrower ps:ArchitectureRationale ;
+    skos:narrower ps:ArchitectureConsequence ;
+    skos:narrower ps:ArchitectureComponents ;
+    skos:narrower ps:ArchitectureDecisions .
+
+ps:Modules a skos:Concept ;
+    ps:item ps:ModuleItem ;
+    ps:key "modules" ;
+    ps:nodeKind "array" ;
+    ps:order "5"^^xsd:integer ;
+    ps:rdfProperty ps:hasModules ;
+    skos:broader ps:ProjectSpec ;
+    skos:definition "Explicit module boundaries, public interfaces, allowed dependencies, owned data, and nested submodules."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Modules"@en .
+
+ps:Elements a skos:Concept ;
+    ps:item ps:ElementItem ;
+    ps:key "elements" ;
+    ps:nodeKind "array" ;
+    ps:order "6"^^xsd:integer ;
+    ps:rdfProperty ps:hasElements ;
+    skos:broader ps:ProjectSpec ;
+    skos:definition "Arbitrary-depth hierarchical breakdown for fine-grained design elements and sub-elements."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Design Elements"@en .
+
+ps:DomainName a skos:Concept ;
+    ps:datatype xsd:string ;
+    ps:key "name" ;
+    ps:nodeKind "value" ;
+    ps:order "1"^^xsd:integer ;
+    ps:rdfProperty core:name ;
+    skos:broader ps:Domain ;
+    skos:definition "Business domain name."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Name"@en .
+
+ps:DomainDescription a skos:Concept ;
+    ps:datatype rdf:langString ;
+    ps:key "description" ;
+    ps:nodeKind "value" ;
+    ps:order "2"^^xsd:integer ;
+    ps:rdfProperty core:description ;
+    skos:broader ps:Domain ;
+    skos:definition "Domain boundary and key concepts."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Description"@en .
+
+ps:DomainRules a skos:Concept ;
+    ps:item ps:DomainRuleItem ;
+    ps:key "rules" ;
+    ps:nodeKind "array" ;
+    ps:order "3"^^xsd:integer ;
+    ps:rdfProperty ps:hasDomainRules ;
+    skos:broader ps:Domain ;
+    skos:definition "Rules and invariants the application must enforce."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Business Rules"@en .
+
+ps:Domain a skos:Concept ;
+    ps:key "domain" ;
+    ps:nodeKind "dictionary" ;
+    ps:order "7"^^xsd:integer ;
+    ps:rdfClass domain:BusinessDomain ;
+    ps:rdfProperty ps:hasDomain ;
+    skos:broader ps:ProjectSpec ;
+    skos:definition "Business domain, vocabulary, and rules."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Domain Model"@en ;
+    skos:narrower ps:DomainName ;
+    skos:narrower ps:DomainDescription ;
+    skos:narrower ps:DomainRules .
+
+ps:DataDescription a skos:Concept ;
+    ps:datatype rdf:langString ;
+    ps:key "description" ;
+    ps:nodeKind "value" ;
+    ps:order "1"^^xsd:integer ;
+    ps:rdfProperty core:description ;
+    skos:broader ps:Data ;
+    skos:definition "Data ownership, consistency, security, and retention rules."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Overview"@en .
+
+ps:DataEntities a skos:Concept ;
+    ps:item ps:EntityItem ;
+    ps:key "entities" ;
+    ps:nodeKind "array" ;
+    ps:order "2"^^xsd:integer ;
+    ps:rdfProperty data:containsEntity ;
+    skos:broader ps:Data ;
+    skos:definition "Persistent domain entities and their attributes."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Entities"@en .
+
+ps:DataStores a skos:Concept ;
+    ps:item ps:StoreItem ;
+    ps:key "stores" ;
+    ps:nodeKind "array" ;
+    ps:order "3"^^xsd:integer ;
+    ps:rdfProperty ps:hasDataStores ;
+    skos:broader ps:Data ;
+    skos:definition "Databases, caches, queues, and file stores."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Data Stores"@en .
+
+ps:Data a skos:Concept ;
+    ps:key "data" ;
+    ps:nodeKind "dictionary" ;
+    ps:order "8"^^xsd:integer ;
+    ps:rdfClass data:DomainModel ;
+    ps:rdfProperty ps:hasData ;
+    skos:broader ps:ProjectSpec ;
+    skos:definition "Entities, attributes, and data stores."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Data Model"@en ;
+    skos:narrower ps:DataDescription ;
+    skos:narrower ps:DataEntities ;
+    skos:narrower ps:DataStores .
+
+ps:Apis a skos:Concept ;
+    ps:item ps:ApiItem ;
+    ps:key "apis" ;
+    ps:nodeKind "array" ;
+    ps:order "9"^^xsd:integer ;
+    ps:rdfProperty ps:hasApis ;
+    skos:broader ps:ProjectSpec ;
+    skos:definition "Synchronous endpoints the application must expose or call."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "API Endpoints"@en .
+
+ps:Events a skos:Concept ;
+    ps:item ps:EventItem ;
+    ps:key "events" ;
+    ps:nodeKind "array" ;
+    ps:order "10"^^xsd:integer ;
+    ps:rdfProperty ps:hasEvents ;
+    skos:broader ps:ProjectSpec ;
+    skos:definition "Domain and integration events."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Events"@en .
+
+ps:Workflows a skos:Concept ;
+    ps:item ps:WorkflowItem ;
+    ps:key "workflows" ;
+    ps:nodeKind "array" ;
+    ps:order "11"^^xsd:integer ;
+    ps:rdfProperty ps:hasWorkflows ;
+    skos:broader ps:ProjectSpec ;
+    skos:definition "Ordered business or system workflows."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Workflows"@en .
+
+ps:Views a skos:Concept ;
+    ps:item ps:ViewItem ;
+    ps:key "views" ;
+    ps:nodeKind "array" ;
+    ps:order "12"^^xsd:integer ;
+    ps:rdfProperty ps:hasViews ;
+    skos:broader ps:ProjectSpec ;
+    skos:definition "Screens, pages, and their UI components."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "User Interface Views"@en .
+
+ps:SecurityDescription a skos:Concept ;
+    ps:datatype rdf:langString ;
+    ps:key "description" ;
+    ps:nodeKind "value" ;
+    ps:order "1"^^xsd:integer ;
+    ps:rdfProperty core:description ;
+    skos:broader ps:Security ;
+    skos:definition "Security posture and trust boundaries."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Overview"@en .
+
+ps:SecurityAuthentication a skos:Concept ;
+    ps:datatype xsd:string ;
+    ps:key "authentication" ;
+    ps:nodeKind "value" ;
+    ps:order "2"^^xsd:integer ;
+    ps:rdfProperty security:authenticationMethod ;
+    skos:broader ps:Security ;
+    skos:definition "How users and services prove identity."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Authentication"@en .
+
+ps:SecurityAuthorization a skos:Concept ;
+    ps:datatype xsd:string ;
+    ps:key "authorization" ;
+    ps:nodeKind "value" ;
+    ps:order "3"^^xsd:integer ;
+    ps:rdfProperty security:authorizationMechanism ;
+    skos:broader ps:Security ;
+    skos:definition "How access is decided and enforced."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Authorization"@en .
+
+ps:SecurityEncryptionAtRest a skos:Concept ;
+    ps:datatype xsd:boolean ;
+    ps:key "encryptionAtRest" ;
+    ps:nodeKind "value" ;
+    ps:order "4"^^xsd:integer ;
+    ps:rdfProperty security:encryptionAtRest ;
+    skos:broader ps:Security ;
+    skos:definition "True when stored data must be encrypted."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Encryption at Rest"@en .
+
+ps:SecurityEncryptionInTransit a skos:Concept ;
+    ps:datatype xsd:boolean ;
+    ps:key "encryptionInTransit" ;
+    ps:nodeKind "value" ;
+    ps:order "5"^^xsd:integer ;
+    ps:rdfProperty security:encryptionInTransit ;
+    skos:broader ps:Security ;
+    skos:definition "True when network traffic must be encrypted."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Encryption in Transit"@en .
+
+ps:SecurityDataClassification a skos:Concept ;
+    ps:datatype xsd:string ;
+    ps:key "dataClassification" ;
+    ps:nodeKind "value" ;
+    ps:order "6"^^xsd:integer ;
+    ps:rdfProperty security:dataClassification ;
+    skos:broader ps:Security ;
+    skos:definition "Highest data sensitivity class handled by the application."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Data Classification"@en .
+
+ps:SecurityControls a skos:Concept ;
+    ps:item ps:SecurityControlItem ;
+    ps:key "controls" ;
+    ps:nodeKind "array" ;
+    ps:order "7"^^xsd:integer ;
+    ps:rdfProperty ps:hasSecurityControls ;
+    skos:broader ps:Security ;
+    skos:definition "Safeguards the application must implement."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Controls"@en .
+
+ps:Security a skos:Concept ;
+    ps:key "security" ;
+    ps:nodeKind "dictionary" ;
+    ps:order "13"^^xsd:integer ;
+    ps:rdfClass security:SecurityPolicy ;
+    ps:rdfProperty ps:hasSecurity ;
+    skos:broader ps:ProjectSpec ;
+    skos:definition "Authentication, authorization, encryption, and security controls."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Security"@en ;
+    skos:narrower ps:SecurityDescription ;
+    skos:narrower ps:SecurityAuthentication ;
+    skos:narrower ps:SecurityAuthorization ;
+    skos:narrower ps:SecurityEncryptionAtRest ;
+    skos:narrower ps:SecurityEncryptionInTransit ;
+    skos:narrower ps:SecurityDataClassification ;
+    skos:narrower ps:SecurityControls .
+
+ps:QualityDescription a skos:Concept ;
+    ps:datatype rdf:langString ;
+    ps:key "description" ;
+    ps:nodeKind "value" ;
+    ps:order "1"^^xsd:integer ;
+    ps:rdfProperty core:description ;
+    skos:broader ps:Quality ;
+    skos:definition "Quality constraints and tradeoffs."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Overview"@en .
+
+ps:QualityAttributes a skos:Concept ;
+    ps:item ps:QualityAttributeItem ;
+    ps:key "attributes" ;
+    ps:nodeKind "array" ;
+    ps:order "2"^^xsd:integer ;
+    ps:rdfProperty quality:hasAttribute ;
+    skos:broader ps:Quality ;
+    skos:definition "Quality attributes with target measures."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Attributes"@en .
+
+ps:Quality a skos:Concept ;
+    ps:key "quality" ;
+    ps:nodeKind "dictionary" ;
+    ps:order "14"^^xsd:integer ;
+    ps:rdfClass quality:QualityProfile ;
+    ps:rdfProperty ps:hasQuality ;
+    skos:broader ps:ProjectSpec ;
+    skos:definition "Measurable quality attributes and verification targets."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Quality"@en ;
+    skos:narrower ps:QualityDescription ;
+    skos:narrower ps:QualityAttributes .
+
+ps:Tests a skos:Concept ;
+    ps:item ps:TestSuiteItem ;
+    ps:key "tests" ;
+    ps:nodeKind "array" ;
+    ps:order "15"^^xsd:integer ;
+    ps:rdfProperty ps:hasTests ;
+    skos:broader ps:ProjectSpec ;
+    skos:definition "Test suites that verify the design specification."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Tests"@en .
+
+ps:DeploymentDescription a skos:Concept ;
+    ps:datatype rdf:langString ;
+    ps:key "description" ;
+    ps:nodeKind "value" ;
+    ps:order "1"^^xsd:integer ;
+    ps:rdfProperty core:description ;
+    skos:broader ps:Deployment ;
+    skos:definition "Deployment strategy, rollout, and rollback rules."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Overview"@en .
+
+ps:DeploymentEnvironments a skos:Concept ;
+    ps:item ps:EnvironmentItem ;
+    ps:key "environments" ;
+    ps:nodeKind "array" ;
+    ps:order "2"^^xsd:integer ;
+    ps:rdfProperty deploy:hasEnvironment ;
+    skos:broader ps:Deployment ;
+    skos:definition "Target environments and their configuration."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Environments"@en .
+
+ps:Deployment a skos:Concept ;
+    ps:key "deployment" ;
+    ps:nodeKind "dictionary" ;
+    ps:order "16"^^xsd:integer ;
+    ps:rdfClass deploy:DeploymentPlan ;
+    ps:rdfProperty ps:hasDeployment ;
+    skos:broader ps:ProjectSpec ;
+    skos:definition "Environments and deployment constraints."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Deployment"@en ;
+    skos:narrower ps:DeploymentDescription ;
+    skos:narrower ps:DeploymentEnvironments .
+
+ps:BootstrapDescription a skos:Concept ;
+    ps:datatype rdf:langString ;
+    ps:key "description" ;
+    ps:nodeKind "value" ;
+    ps:order "1"^^xsd:integer ;
+    ps:rdfProperty core:description ;
+    skos:broader ps:Bootstrap ;
+    skos:definition "Bootstrap goal and expected starting state."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Overview"@en .
+
+ps:BootstrapPrerequisites a skos:Concept ;
+    ps:item ps:StringValue ;
+    ps:key "prerequisites" ;
+    ps:nodeKind "array" ;
+    ps:order "2"^^xsd:integer ;
+    ps:rdfProperty delivery:bootstrapPrerequisite ;
+    skos:broader ps:Bootstrap ;
+    skos:definition "Required tools, access, and conditions before setup."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Prerequisites"@en .
+
+ps:BootstrapSteps a skos:Concept ;
+    ps:item ps:BootstrapStepItem ;
+    ps:key "steps" ;
+    ps:nodeKind "array" ;
+    ps:order "3"^^xsd:integer ;
+    ps:rdfProperty delivery:hasBootstrapStep ;
+    skos:broader ps:Bootstrap ;
+    skos:definition "Ordered setup actions."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Steps"@en .
+
+ps:BootstrapVerification a skos:Concept ;
+    ps:item ps:StringValue ;
+    ps:key "verification" ;
+    ps:nodeKind "array" ;
+    ps:order "4"^^xsd:integer ;
+    ps:rdfProperty delivery:bootstrapVerification ;
+    skos:broader ps:Bootstrap ;
+    skos:definition "Checks that prove setup succeeded."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Verification"@en .
+
+ps:Bootstrap a skos:Concept ;
+    ps:key "bootstrap" ;
+    ps:nodeKind "dictionary" ;
+    ps:order "17"^^xsd:integer ;
+    ps:rdfClass delivery:ProjectBootstrap ;
+    ps:rdfProperty delivery:hasBootstrap ;
+    skos:broader ps:ProjectSpec ;
+    skos:definition "Steps and checks that initialize the application workspace for development."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Project Bootstrap"@en ;
+    skos:narrower ps:BootstrapDescription ;
+    skos:narrower ps:BootstrapPrerequisites ;
+    skos:narrower ps:BootstrapSteps ;
+    skos:narrower ps:BootstrapVerification .
+
+ps:BuildDescription a skos:Concept ;
+    ps:datatype rdf:langString ;
+    ps:key "description" ;
+    ps:nodeKind "value" ;
+    ps:order "1"^^xsd:integer ;
+    ps:rdfProperty core:description ;
+    skos:broader ps:Build ;
+    skos:definition "Build goal and constraints."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Overview"@en .
+
+ps:BuildToolchain a skos:Concept ;
+    ps:datatype xsd:string ;
+    ps:key "toolchain" ;
+    ps:nodeKind "value" ;
+    ps:order "2"^^xsd:integer ;
+    ps:rdfProperty devops:buildToolchain ;
+    skos:broader ps:Build ;
+    skos:definition "Language, package manager, compiler, and build tool."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Toolchain"@en .
+
+ps:BuildCommands a skos:Concept ;
+    ps:item ps:StringValue ;
+    ps:key "commands" ;
+    ps:nodeKind "array" ;
+    ps:order "3"^^xsd:integer ;
+    ps:rdfProperty devops:buildCommand ;
+    skos:broader ps:Build ;
+    skos:definition "Ordered commands to build and test the application."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Commands"@en .
+
+ps:BuildOutput a skos:Concept ;
+    ps:datatype xsd:string ;
+    ps:key "output" ;
+    ps:nodeKind "value" ;
+    ps:order "4"^^xsd:integer ;
+    ps:rdfProperty devops:buildOutputPath ;
+    skos:broader ps:Build ;
+    skos:definition "Build output path relative to the project directory."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Output"@en .
+
+ps:Build a skos:Concept ;
+    ps:key "build" ;
+    ps:nodeKind "dictionary" ;
+    ps:order "18"^^xsd:integer ;
+    ps:rdfClass devops:SpecBuild ;
+    ps:rdfProperty devops:hasSpecBuild ;
+    skos:broader ps:ProjectSpec ;
+    skos:definition "Toolchain, commands, and gates that build the application from the generated design."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Application Build"@en ;
+    skos:narrower ps:BuildDescription ;
+    skos:narrower ps:BuildToolchain ;
+    skos:narrower ps:BuildCommands ;
+    skos:narrower ps:BuildOutput .
+
+ps:OpenQuestions a skos:Concept ;
+    ps:item ps:OpenQuestionItem ;
+    ps:key "openQuestions" ;
+    ps:nodeKind "array" ;
+    ps:order "19"^^xsd:integer ;
+    ps:rdfProperty ps:hasOpenQuestions ;
+    skos:broader ps:ProjectSpec ;
+    skos:definition "Unresolved questions that affect implementation."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Open Questions"@en .
+
+ps:Glossary a skos:Concept ;
+    ps:item ps:GlossaryItem ;
+    ps:key "glossary" ;
+    ps:nodeKind "array" ;
+    ps:order "20"^^xsd:integer ;
+    ps:rdfProperty ps:hasGlossary ;
+    skos:broader ps:ProjectSpec ;
+    skos:definition "Terms used by the specification."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Glossary"@en .
+
+ps:ProjectSpec a skos:Concept ;
+    ps:nodeKind "dictionary" ;
+    skos:definition "Root of a project design specification. It holds project metadata and one field for each specification section."@en ;
+    skos:inScheme ps:ProjectSpecScheme ;
+    skos:prefLabel "Project Specification"@en ;
+    skos:topConceptOf ps:ProjectSpecScheme ;
+    skos:narrower ps:Project ;
+    skos:narrower ps:Goals ;
+    skos:narrower ps:Requirements ;
+    skos:narrower ps:Architecture ;
+    skos:narrower ps:Modules ;
+    skos:narrower ps:Elements ;
+    skos:narrower ps:Domain ;
+    skos:narrower ps:Data ;
+    skos:narrower ps:Apis ;
+    skos:narrower ps:Events ;
+    skos:narrower ps:Workflows ;
+    skos:narrower ps:Views ;
+    skos:narrower ps:Security ;
+    skos:narrower ps:Quality ;
+    skos:narrower ps:Tests ;
+    skos:narrower ps:Deployment ;
+    skos:narrower ps:Bootstrap ;
+    skos:narrower ps:Build ;
+    skos:narrower ps:OpenQuestions ;
+    skos:narrower ps:Glossary .

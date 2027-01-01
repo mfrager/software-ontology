@@ -64,6 +64,7 @@
 | `api:hasSchemaCompatibility` | Object | `api:Operation`/`api:MessageSchema` → `api:SchemaCompatibility` | Compatibility result. |
 | `api:path` | Datatype | `api:Endpoint` → `xsd:string` | URL path. |
 | `api:method` | Object | `api:Endpoint` → `api:HTTPMethod` | HTTP method. |
+| `api:httpMethod` | Datatype | `api:Endpoint` → `xsd:string` | HTTP method as text, such as GET or POST. |
 | `api:operationId` | Datatype | `api:Operation` → `xsd:string` | Operation identifier. |
 | `api:statusCode` | Datatype | `api:Response` → `xsd:integer` | HTTP status. |
 | `api:timeout` | Datatype | `api:Operation` → `xsd:duration` | Timeout. |

@@ -20,6 +20,11 @@
 | `delivery:Burndown` | `bi:Visualization` | Chart of remaining work over time. |
 | `delivery:Team` | `domain:BusinessActor` | Group that performs work. |
 | `delivery:Backlog` | `core:KnowledgeObject` | Ordered list of planned work. |
+| `delivery:ProjectBootstrap` | `core:Specification` | Inputs, steps, and checks that initialize a project workspace. |
+| `delivery:BootstrapStep` | `core:KnowledgeObject` | One ordered action in a project bootstrap. |
+| `delivery:DesignSpecification` | `core:Specification` | Generated design specification for a project, ready for a coding agent. |
+| `delivery:DesignElement` | `core:KnowledgeObject` | Node in a hierarchical project design breakdown. |
+| `delivery:ElementDetail` | `core:KnowledgeObject` | Key-value detail on a design element. |
 
 ## Properties
 
@@ -41,3 +46,20 @@
 | `delivery:hasBoard` | Object | `delivery:Project`/`delivery:Sprint` → `delivery:DeliveryBoard` | Delivery board. |
 | `delivery:hasBurndown` | Object | `delivery:Sprint`/`delivery:Project` → `delivery:Burndown` | Burndown chart. |
 | `delivery:backlogItem` | Object | `delivery:Backlog` → `delivery:WorkItem` | Ordered work item. |
+| `delivery:hasBootstrap` | Object | `delivery:Project` → `delivery:ProjectBootstrap` | Project bootstrap plan. |
+| `delivery:hasBootstrapStep` | Object | `delivery:ProjectBootstrap` → `delivery:BootstrapStep` | Ordered bootstrap step. |
+| `delivery:bootstrapOrder` | Datatype | `delivery:BootstrapStep` → `xsd:integer` | Step order. |
+| `delivery:bootstrapCommand` | Datatype | `delivery:BootstrapStep` → `xsd:string` | Command or action for a bootstrap step. |
+| `delivery:bootstrapPrerequisite` | Datatype | `delivery:ProjectBootstrap` → `xsd:string` | Required condition or tool before bootstrap. |
+| `delivery:bootstrapVerification` | Datatype | `delivery:ProjectBootstrap` → `xsd:string` | Check that proves bootstrap succeeded. |
+| `delivery:hasDesignSpecification` | Object | `delivery:Project` → `delivery:DesignSpecification` | Design specification for the project. |
+| `delivery:specFormat` | Datatype | `delivery:DesignSpecification` → `xsd:string` | Output format, such as Markdown. |
+| `delivery:specOutputPath` | Datatype | `delivery:DesignSpecification` → `xsd:string` | Output path relative to the project directory. |
+| `delivery:elementKind` | Datatype | `delivery:DesignElement` → `xsd:string` | Kind of design element, such as requirement, module, interface, rule, or test. |
+| `delivery:elementStatus` | Datatype | `delivery:DesignElement` → `xsd:string` | Status of a design element. |
+| `delivery:elementPriority` | Datatype | `delivery:DesignElement` → `xsd:string` | Priority of a design element. |
+| `delivery:elementOwner` | Datatype | `delivery:DesignElement` → `xsd:string` | Person or team responsible for a design element. |
+| `delivery:elementTag` | Datatype | `delivery:DesignElement` → `xsd:string` | Tag on a design element; repeatable. |
+| `delivery:elementReference` | Datatype | `delivery:DesignElement` → `xsd:string` | Identifier of a related element, requirement, module, or artifact; repeatable. |
+| `delivery:hasElementDetail` | Object | `delivery:DesignElement` → `delivery:ElementDetail` | Key-value detail of a design element. |
+| `delivery:hasChildElement` | Object | `delivery:DesignElement` → `delivery:DesignElement` | Child design element; subproperty of `core:composedOf`. |

@@ -4,6 +4,27 @@
 @prefix shape: <https://schema.example.org/se/shacl/devops#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
+shape:buildCommandPropertyShape a sh:NodeShape ;
+    rdfs:label "Build Command property shape"@en ;
+    rdfs:comment "Checks values of devops:buildCommand. Build command; repeatable for an ordered list."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path devops:buildCommand ] ;
+    sh:targetSubjectsOf devops:buildCommand .
+
+shape:buildOutputPathPropertyShape a sh:NodeShape ;
+    rdfs:label "Build Output Path property shape"@en ;
+    rdfs:comment "Checks values of devops:buildOutputPath. Build output path relative to the project directory."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path devops:buildOutputPath ] ;
+    sh:targetSubjectsOf devops:buildOutputPath .
+
+shape:buildToolchainPropertyShape a sh:NodeShape ;
+    rdfs:label "Build Toolchain property shape"@en ;
+    rdfs:comment "Checks values of devops:buildToolchain. Toolchain used to build the specification."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path devops:buildToolchain ] ;
+    sh:targetSubjectsOf devops:buildToolchain .
+
 shape:pipelineRunStatusPropertyShape a sh:NodeShape ;
     rdfs:label "Pipeline Run Status property shape"@en ;
     rdfs:comment "Checks values of devops:pipelineRunStatus. Queued, running, passed, failed, or canceled."@en ;

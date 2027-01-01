@@ -56,6 +56,10 @@ A pattern is not just a label. It has a reusable structure and constraints.
 | `architecture:tradeoff` | Object | `architecture:ArchitecturePattern` → `knowledge:Tradeoff` | Tradeoff involved. |
 | `architecture:knownLimitation` | Datatype | `architecture:ArchitecturePattern` → `rdf:langString` | Known limit. |
 | `architecture:applicability` | Datatype | `architecture:ArchitecturePattern` → `rdf:langString` | When to use. |
+| `architecture:technology` | Datatype | `architecture:Subsystem`/`architecture:Module` → `xsd:string` | Technology, runtime, or platform used by a subsystem or module. |
+| `architecture:publicInterface` | Datatype | `architecture:Module` → `xsd:string` | Public interface exposed by a module. |
+| `architecture:dependsOnModule` | Datatype | `architecture:Module` → `xsd:string` | Identifier of a module this module depends on; repeatable. |
+| `architecture:ownedData` | Datatype | `architecture:Module` → `xsd:string` | Identifier or name of data owned by a module; repeatable. |
 
 **Architecture pattern individuals (SKOS concepts):** `LayeredArchitecture`, `HexagonalArchitecture`, `CleanArchitecture`, `ModularMonolith`, `Microservices`, `EventDrivenArchitecture`, `CQRS`, `EventSourcing`, `RepositoryPattern`, `UnitOfWork`, `Saga`, `OutboxPattern`, `StranglerMigration`, `BackendForFrontend`, `APIGateway`, `MultiTenantArchitecture`, `PluginArchitecture`, `ActorModel`, `DataOrientedArchitecture`, `FunctionalCoreImperativeShell`.
 
@@ -69,6 +73,7 @@ A pattern is not just a label. It has a reusable structure and constraints.
 | `architecture:rejectedAlternative` | Object | `architecture:ArchitecturalDecision` → `core:KnowledgeObject` | Rejected option. |
 | `architecture:rationale` | Datatype | `architecture:ArchitecturalDecision` → `rdf:langString` | Reason for choice. |
 | `architecture:decisionConsequence` | Datatype | `architecture:ArchitecturalDecision` → `rdf:langString` | Expected result. |
+| `architecture:decisionStatus` | Datatype | `architecture:ArchitecturalDecision` → `xsd:string` | Decision status, such as proposed, accepted, or superseded. |
 | `architecture:relatedRequirement` | Object | `architecture:ArchitecturalDecision` → `requirement:Requirement` | Requirement driving decision. |
 | `architecture:affectedArtifact` | Object | `architecture:ArchitecturalDecision` → `core:Artifact` | Artifact affected. |
 | `architecture:decisionOwner` | Object | `architecture:ArchitecturalDecision` → `prov:Agent` | Owner. |

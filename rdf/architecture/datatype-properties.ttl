@@ -46,6 +46,20 @@ architecture:decisionContext a owl:DatatypeProperty ;
     rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
     rdfs:range rdf:langString .
 
+architecture:decisionStatus a owl:DatatypeProperty ;
+    rdfs:label "Decision Status"@en ;
+    rdfs:comment "Decision status, such as proposed, accepted, or superseded."@en ;
+    rdfs:domain architecture:ArchitecturalDecision ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:range xsd:string .
+
+architecture:dependsOnModule a owl:DatatypeProperty ;
+    rdfs:label "Depends On Module"@en ;
+    rdfs:comment "Identifier of a module this module depends on; repeatable."@en ;
+    rdfs:domain architecture:Module ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:range xsd:string .
+
 architecture:force a owl:DatatypeProperty ;
     rdfs:label "Force"@en ;
     rdfs:comment "Competing forces; repeatable."@en ;
@@ -60,12 +74,26 @@ architecture:knownLimitation a owl:DatatypeProperty ;
     rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
     rdfs:range rdf:langString .
 
+architecture:ownedData a owl:DatatypeProperty ;
+    rdfs:label "Owned Data"@en ;
+    rdfs:comment "Identifier or name of data owned by a module; repeatable."@en ;
+    rdfs:domain architecture:Module ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:range xsd:string .
+
 architecture:problem a owl:DatatypeProperty ;
     rdfs:label "Problem"@en ;
     rdfs:comment "Problem solved."@en ;
     rdfs:domain architecture:ArchitecturePattern ;
     rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
     rdfs:range rdf:langString .
+
+architecture:publicInterface a owl:DatatypeProperty ;
+    rdfs:label "Public Interface"@en ;
+    rdfs:comment "Public interface exposed by a module."@en ;
+    rdfs:domain architecture:Module ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:range xsd:string .
 
 architecture:rationale a owl:DatatypeProperty ;
     rdfs:label "Rationale"@en ;
@@ -108,4 +136,13 @@ architecture:stimulus a owl:DatatypeProperty ;
     rdfs:domain architecture:QualityAttributeScenario ;
     rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
     rdfs:range rdf:langString .
+
+architecture:technology a owl:DatatypeProperty ;
+    rdfs:label "Technology"@en ;
+    rdfs:comment "Technology, runtime, or platform used by a subsystem or module."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first architecture:Subsystem ;
+            rdf:rest ( architecture:Module ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/architecture> ;
+    rdfs:range xsd:string .
 

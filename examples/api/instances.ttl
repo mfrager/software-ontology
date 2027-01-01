@@ -188,6 +188,7 @@ ex:ex8_Endpoint a api:Endpoint ;
     rdfs:label "Example Endpoint"@en ;
     rdfs:comment "Example instance of api:Endpoint."@en ;
     api:hasOperation ex:ex18_Operation ;
+    api:httpMethod "example"^^xsd:string ;
     api:method ex:ex11_HTTPMethod ;
     api:path "example"^^xsd:string .
 

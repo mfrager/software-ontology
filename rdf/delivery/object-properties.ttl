@@ -51,6 +51,20 @@ delivery:hasBoard a owl:ObjectProperty ;
     rdfs:isDefinedBy <https://schema.example.org/se/delivery> ;
     rdfs:range delivery:DeliveryBoard .
 
+delivery:hasBootstrap a owl:ObjectProperty ;
+    rdfs:label "Has Bootstrap"@en ;
+    rdfs:comment "Project bootstrap plan."@en ;
+    rdfs:domain delivery:Project ;
+    rdfs:isDefinedBy <https://schema.example.org/se/delivery> ;
+    rdfs:range delivery:ProjectBootstrap .
+
+delivery:hasBootstrapStep a owl:ObjectProperty ;
+    rdfs:label "Has Bootstrap Step"@en ;
+    rdfs:comment "Ordered bootstrap step."@en ;
+    rdfs:domain delivery:ProjectBootstrap ;
+    rdfs:isDefinedBy <https://schema.example.org/se/delivery> ;
+    rdfs:range delivery:BootstrapStep .
+
 delivery:hasBurndown a owl:ObjectProperty ;
     rdfs:label "Has Burndown"@en ;
     rdfs:comment "Burndown chart."@en ;
@@ -69,12 +83,34 @@ delivery:hasCapacity a owl:ObjectProperty ;
     rdfs:isDefinedBy <https://schema.example.org/se/delivery> ;
     rdfs:range delivery:Capacity .
 
+delivery:hasChildElement a owl:ObjectProperty ;
+    rdfs:label "Has Child Element"@en ;
+    rdfs:comment "Child design element; subproperty of `core:composedOf`."@en ;
+    rdfs:domain delivery:DesignElement ;
+    rdfs:isDefinedBy <https://schema.example.org/se/delivery> ;
+    rdfs:range delivery:DesignElement ;
+    rdfs:subPropertyOf <https://schema.example.org/se/core#composedOf> .
+
 delivery:hasDependencyLink a owl:ObjectProperty ;
     rdfs:label "Has Dependency Link"@en ;
     rdfs:comment "Dependency."@en ;
     rdfs:domain delivery:WorkItem ;
     rdfs:isDefinedBy <https://schema.example.org/se/delivery> ;
     rdfs:range delivery:DependencyLink .
+
+delivery:hasDesignSpecification a owl:ObjectProperty ;
+    rdfs:label "Has Design Specification"@en ;
+    rdfs:comment "Design specification for the project."@en ;
+    rdfs:domain delivery:Project ;
+    rdfs:isDefinedBy <https://schema.example.org/se/delivery> ;
+    rdfs:range delivery:DesignSpecification .
+
+delivery:hasElementDetail a owl:ObjectProperty ;
+    rdfs:label "Has Element Detail"@en ;
+    rdfs:comment "Key-value detail of a design element."@en ;
+    rdfs:domain delivery:DesignElement ;
+    rdfs:isDefinedBy <https://schema.example.org/se/delivery> ;
+    rdfs:range delivery:ElementDetail .
 
 delivery:hasEstimate a owl:ObjectProperty ;
     rdfs:label "Has Estimate"@en ;

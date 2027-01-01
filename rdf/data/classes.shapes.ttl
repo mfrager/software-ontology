@@ -46,27 +46,27 @@ shape:AssociationAttributeShape a sh:NodeShape ;
 shape:AssociationShape a sh:NodeShape ;
     rdfs:label "Association class shape"@en ;
     rdfs:comment "Checks label and description on data:Association instances."@en ;
-    sh:property [ sh:message "Every data:Association instance needs a comment."@en ;
+    sh:property [ sh:message "Every data:Association instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every data:Association instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every data:Association instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass data:Association .
 
 shape:AttributeShape a sh:NodeShape ;
     rdfs:label "Attribute class shape"@en ;
     rdfs:comment "Checks label and description on data:Attribute instances."@en ;
-    sh:property [ sh:message "Every data:Attribute instance needs a label."@en ;
+    sh:property [ sh:message "Every data:Attribute instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every data:Attribute instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every data:Attribute instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass data:Attribute .
 
 shape:BatchJobShape a sh:NodeShape ;
@@ -85,14 +85,14 @@ shape:BatchJobShape a sh:NodeShape ;
 shape:CDCStreamShape a sh:NodeShape ;
     rdfs:label "CDCStream class shape"@en ;
     rdfs:comment "Checks label and description on data:CDCStream instances."@en ;
-    sh:property [ sh:message "Every data:CDCStream instance needs a label."@en ;
+    sh:property [ sh:message "Every data:CDCStream instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every data:CDCStream instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every data:CDCStream instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass data:CDCStream .
 
 shape:CalculatedAttributeShape a sh:NodeShape ;
@@ -124,40 +124,40 @@ shape:CardinalityShape a sh:NodeShape ;
 shape:CheckConstraintShape a sh:NodeShape ;
     rdfs:label "Check Constraint class shape"@en ;
     rdfs:comment "Checks label and description on data:CheckConstraint instances."@en ;
-    sh:property [ sh:message "Every data:CheckConstraint instance needs a label."@en ;
+    sh:property [ sh:message "Every data:CheckConstraint instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every data:CheckConstraint instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every data:CheckConstraint instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass data:CheckConstraint .
 
 shape:ColumnShape a sh:NodeShape ;
     rdfs:label "Column class shape"@en ;
     rdfs:comment "Checks label and description on data:Column instances."@en ;
-    sh:property [ sh:message "Every data:Column instance needs a label."@en ;
+    sh:property [ sh:message "Every data:Column instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every data:Column instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every data:Column instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass data:Column .
 
 shape:CompatibilityModeShape a sh:NodeShape ;
     rdfs:label "Compatibility Mode class shape"@en ;
     rdfs:comment "Checks label and description on data:CompatibilityMode instances."@en ;
-    sh:property [ sh:message "Every data:CompatibilityMode instance needs a label."@en ;
+    sh:property [ sh:message "Every data:CompatibilityMode instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every data:CompatibilityMode instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every data:CompatibilityMode instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass data:CompatibilityMode .
 
 shape:CompositeIndexShape a sh:NodeShape ;
@@ -189,14 +189,14 @@ shape:CompositeKeyShape a sh:NodeShape ;
 shape:ConstraintShape a sh:NodeShape ;
     rdfs:label "Constraint class shape"@en ;
     rdfs:comment "Checks label and description on data:Constraint instances."@en ;
-    sh:property [ sh:message "Every data:Constraint instance needs a label."@en ;
+    sh:property [ sh:message "Every data:Constraint instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every data:Constraint instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every data:Constraint instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass data:Constraint .
 
 shape:DataArchiveShape a sh:NodeShape ;
@@ -215,27 +215,27 @@ shape:DataArchiveShape a sh:NodeShape ;
 shape:DataContractShape a sh:NodeShape ;
     rdfs:label "Data Contract class shape"@en ;
     rdfs:comment "Checks label and description on data:DataContract instances."@en ;
-    sh:property [ sh:message "Every data:DataContract instance needs a comment."@en ;
+    sh:property [ sh:message "Every data:DataContract instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every data:DataContract instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every data:DataContract instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass data:DataContract .
 
 shape:DataDomainOwnerShape a sh:NodeShape ;
     rdfs:label "Data Domain Owner class shape"@en ;
     rdfs:comment "Checks label and description on data:DataDomainOwner instances."@en ;
-    sh:property [ sh:message "Every data:DataDomainOwner instance needs a comment."@en ;
+    sh:property [ sh:message "Every data:DataDomainOwner instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every data:DataDomainOwner instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every data:DataDomainOwner instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass data:DataDomainOwner .
 
 shape:DataDomainShape a sh:NodeShape ;
@@ -280,14 +280,14 @@ shape:DataMeshContractShape a sh:NodeShape ;
 shape:DataMigrationShape a sh:NodeShape ;
     rdfs:label "Data Migration class shape"@en ;
     rdfs:comment "Checks label and description on data:DataMigration instances."@en ;
-    sh:property [ sh:message "Every data:DataMigration instance needs a comment."@en ;
+    sh:property [ sh:message "Every data:DataMigration instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every data:DataMigration instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every data:DataMigration instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass data:DataMigration .
 
 shape:DataPipelineShape a sh:NodeShape ;
@@ -306,14 +306,14 @@ shape:DataPipelineShape a sh:NodeShape ;
 shape:DataProductShape a sh:NodeShape ;
     rdfs:label "Data Product class shape"@en ;
     rdfs:comment "Checks label and description on data:DataProduct instances."@en ;
-    sh:property [ sh:message "Every data:DataProduct instance needs a comment."@en ;
+    sh:property [ sh:message "Every data:DataProduct instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every data:DataProduct instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every data:DataProduct instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass data:DataProduct .
 
 shape:DataQualityRuleShape a sh:NodeShape ;
@@ -345,14 +345,14 @@ shape:DataRetentionPolicyShape a sh:NodeShape ;
 shape:DataSinkShape a sh:NodeShape ;
     rdfs:label "Data Sink class shape"@en ;
     rdfs:comment "Checks label and description on data:DataSink instances."@en ;
-    sh:property [ sh:message "Every data:DataSink instance needs a label."@en ;
+    sh:property [ sh:message "Every data:DataSink instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every data:DataSink instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every data:DataSink instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass data:DataSink .
 
 shape:DataSnapshotShape a sh:NodeShape ;
@@ -371,14 +371,14 @@ shape:DataSnapshotShape a sh:NodeShape ;
 shape:DataSourceShape a sh:NodeShape ;
     rdfs:label "Data Source class shape"@en ;
     rdfs:comment "Checks label and description on data:DataSource instances."@en ;
-    sh:property [ sh:message "Every data:DataSource instance needs a comment."@en ;
+    sh:property [ sh:message "Every data:DataSource instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every data:DataSource instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every data:DataSource instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass data:DataSource .
 
 shape:DataStoreShape a sh:NodeShape ;
@@ -410,14 +410,14 @@ shape:DataTransferObjectShape a sh:NodeShape ;
 shape:DataTransformationShape a sh:NodeShape ;
     rdfs:label "Data Transformation class shape"@en ;
     rdfs:comment "Checks label and description on data:DataTransformation instances."@en ;
-    sh:property [ sh:message "Every data:DataTransformation instance needs a label."@en ;
+    sh:property [ sh:message "Every data:DataTransformation instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every data:DataTransformation instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every data:DataTransformation instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass data:DataTransformation .
 
 shape:DataTypeShape a sh:NodeShape ;
@@ -475,27 +475,27 @@ shape:DatabaseShape a sh:NodeShape ;
 shape:DerivedAttributeShape a sh:NodeShape ;
     rdfs:label "Derived Attribute class shape"@en ;
     rdfs:comment "Checks label and description on data:DerivedAttribute instances."@en ;
-    sh:property [ sh:message "Every data:DerivedAttribute instance needs a label."@en ;
+    sh:property [ sh:message "Every data:DerivedAttribute instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every data:DerivedAttribute instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every data:DerivedAttribute instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass data:DerivedAttribute .
 
 shape:DomainEventShape a sh:NodeShape ;
     rdfs:label "Domain Event class shape"@en ;
     rdfs:comment "Checks label and description on data:DomainEvent instances."@en ;
-    sh:property [ sh:message "Every data:DomainEvent instance needs a label."@en ;
+    sh:property [ sh:message "Every data:DomainEvent instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every data:DomainEvent instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every data:DomainEvent instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass data:DomainEvent .
 
 shape:DomainModelShape a sh:NodeShape ;
@@ -514,27 +514,27 @@ shape:DomainModelShape a sh:NodeShape ;
 shape:EntityIdentifierShape a sh:NodeShape ;
     rdfs:label "Entity Identifier class shape"@en ;
     rdfs:comment "Checks label and description on data:EntityIdentifier instances."@en ;
-    sh:property [ sh:message "Every data:EntityIdentifier instance needs a label."@en ;
+    sh:property [ sh:message "Every data:EntityIdentifier instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every data:EntityIdentifier instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every data:EntityIdentifier instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass data:EntityIdentifier .
 
 shape:EntityShape a sh:NodeShape ;
     rdfs:label "Entity class shape"@en ;
     rdfs:comment "Checks label and description on data:Entity instances."@en ;
-    sh:property [ sh:message "Every data:Entity instance needs a comment."@en ;
+    sh:property [ sh:message "Every data:Entity instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every data:Entity instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every data:Entity instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass data:Entity .
 
 shape:EntityTypeShape a sh:NodeShape ;
@@ -644,27 +644,27 @@ shape:IndexShape a sh:NodeShape ;
 shape:LifecycleShape a sh:NodeShape ;
     rdfs:label "Lifecycle class shape"@en ;
     rdfs:comment "Checks label and description on data:Lifecycle instances."@en ;
-    sh:property [ sh:message "Every data:Lifecycle instance needs a comment."@en ;
+    sh:property [ sh:message "Every data:Lifecycle instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every data:Lifecycle instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every data:Lifecycle instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass data:Lifecycle .
 
 shape:MaterializedViewShape a sh:NodeShape ;
     rdfs:label "Materialized View class shape"@en ;
     rdfs:comment "Checks label and description on data:MaterializedView instances."@en ;
-    sh:property [ sh:message "Every data:MaterializedView instance needs a label."@en ;
+    sh:property [ sh:message "Every data:MaterializedView instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every data:MaterializedView instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every data:MaterializedView instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass data:MaterializedView .
 
 shape:MigrationShape a sh:NodeShape ;
@@ -683,14 +683,14 @@ shape:MigrationShape a sh:NodeShape ;
 shape:NaturalKeyShape a sh:NodeShape ;
     rdfs:label "Natural Key class shape"@en ;
     rdfs:comment "Checks label and description on data:NaturalKey instances."@en ;
-    sh:property [ sh:message "Every data:NaturalKey instance needs a comment."@en ;
+    sh:property [ sh:message "Every data:NaturalKey instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every data:NaturalKey instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every data:NaturalKey instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass data:NaturalKey .
 
 shape:NotNullConstraintShape a sh:NodeShape ;
@@ -709,27 +709,27 @@ shape:NotNullConstraintShape a sh:NodeShape ;
 shape:PartialIndexShape a sh:NodeShape ;
     rdfs:label "Partial Index class shape"@en ;
     rdfs:comment "Checks label and description on data:PartialIndex instances."@en ;
-    sh:property [ sh:message "Every data:PartialIndex instance needs a label."@en ;
+    sh:property [ sh:message "Every data:PartialIndex instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every data:PartialIndex instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every data:PartialIndex instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass data:PartialIndex .
 
 shape:PartitionShape a sh:NodeShape ;
     rdfs:label "Partition class shape"@en ;
     rdfs:comment "Checks label and description on data:Partition instances."@en ;
-    sh:property [ sh:message "Every data:Partition instance needs a comment."@en ;
+    sh:property [ sh:message "Every data:Partition instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every data:Partition instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every data:Partition instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass data:Partition .
 
 shape:PartitionStrategyShape a sh:NodeShape ;
@@ -748,27 +748,27 @@ shape:PartitionStrategyShape a sh:NodeShape ;
 shape:PrimaryKeyShape a sh:NodeShape ;
     rdfs:label "Primary Key class shape"@en ;
     rdfs:comment "Checks label and description on data:PrimaryKey instances."@en ;
-    sh:property [ sh:message "Every data:PrimaryKey instance needs a label."@en ;
+    sh:property [ sh:message "Every data:PrimaryKey instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every data:PrimaryKey instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every data:PrimaryKey instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass data:PrimaryKey .
 
 shape:ProjectionShape a sh:NodeShape ;
     rdfs:label "Projection class shape"@en ;
     rdfs:comment "Checks label and description on data:Projection instances."@en ;
-    sh:property [ sh:message "Every data:Projection instance needs a label."@en ;
+    sh:property [ sh:message "Every data:Projection instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every data:Projection instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every data:Projection instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass data:Projection .
 
 shape:QueryShape a sh:NodeShape ;
@@ -787,14 +787,14 @@ shape:QueryShape a sh:NodeShape ;
 shape:ReadModelShape a sh:NodeShape ;
     rdfs:label "Read Model class shape"@en ;
     rdfs:comment "Checks label and description on data:ReadModel instances."@en ;
-    sh:property [ sh:message "Every data:ReadModel instance needs a label."@en ;
+    sh:property [ sh:message "Every data:ReadModel instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every data:ReadModel instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every data:ReadModel instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass data:ReadModel .
 
 shape:RelationshipShape a sh:NodeShape ;
@@ -813,27 +813,27 @@ shape:RelationshipShape a sh:NodeShape ;
 shape:SchemaCompatibilityRuleShape a sh:NodeShape ;
     rdfs:label "Schema Compatibility Rule class shape"@en ;
     rdfs:comment "Checks label and description on data:SchemaCompatibilityRule instances."@en ;
-    sh:property [ sh:message "Every data:SchemaCompatibilityRule instance needs a comment."@en ;
+    sh:property [ sh:message "Every data:SchemaCompatibilityRule instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every data:SchemaCompatibilityRule instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every data:SchemaCompatibilityRule instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass data:SchemaCompatibilityRule .
 
 shape:SchemaMappingShape a sh:NodeShape ;
     rdfs:label "Schema Mapping class shape"@en ;
     rdfs:comment "Checks label and description on data:SchemaMapping instances."@en ;
-    sh:property [ sh:message "Every data:SchemaMapping instance needs a comment."@en ;
+    sh:property [ sh:message "Every data:SchemaMapping instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every data:SchemaMapping instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every data:SchemaMapping instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass data:SchemaMapping .
 
 shape:SchemaRegistryShape a sh:NodeShape ;
@@ -852,14 +852,14 @@ shape:SchemaRegistryShape a sh:NodeShape ;
 shape:SchemaSubjectShape a sh:NodeShape ;
     rdfs:label "Schema Subject class shape"@en ;
     rdfs:comment "Checks label and description on data:SchemaSubject instances."@en ;
-    sh:property [ sh:message "Every data:SchemaSubject instance needs a comment."@en ;
+    sh:property [ sh:message "Every data:SchemaSubject instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every data:SchemaSubject instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every data:SchemaSubject instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass data:SchemaSubject .
 
 shape:SequenceShape a sh:NodeShape ;
@@ -891,18 +891,18 @@ shape:SpecDataEntityShape a sh:NodeShape ;
 shape:SpecRelationshipShape a sh:NodeShape ;
     rdfs:label "RelationshipShape"@en ;
     rdfs:comment "Specification shape for data:Relationship."@en ;
-    sh:property [ sh:class data:Entity ;
-            sh:message "data:Relationship requires data:targetEntity."@en ;
-            sh:minCount 1 ;
-            sh:path data:targetEntity ],
-        [ sh:class data:Cardinality ;
+    sh:property [ sh:class data:Cardinality ;
             sh:message "data:Relationship requires data:cardinality."@en ;
             sh:minCount 1 ;
             sh:path data:cardinality ],
         [ sh:class data:Entity ;
             sh:message "data:Relationship requires data:sourceEntity."@en ;
             sh:minCount 1 ;
-            sh:path data:sourceEntity ] ;
+            sh:path data:sourceEntity ],
+        [ sh:class data:Entity ;
+            sh:message "data:Relationship requires data:targetEntity."@en ;
+            sh:minCount 1 ;
+            sh:path data:targetEntity ] ;
     sh:targetClass data:Relationship .
 
 shape:StateShape a sh:NodeShape ;
@@ -947,27 +947,27 @@ shape:SurrogateKeyShape a sh:NodeShape ;
 shape:TableShape a sh:NodeShape ;
     rdfs:label "Table class shape"@en ;
     rdfs:comment "Checks label and description on data:Table instances."@en ;
-    sh:property [ sh:message "Every data:Table instance needs a label."@en ;
+    sh:property [ sh:message "Every data:Table instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every data:Table instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every data:Table instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass data:Table .
 
 shape:TemporalAttributeShape a sh:NodeShape ;
     rdfs:label "Temporal Attribute class shape"@en ;
     rdfs:comment "Checks label and description on data:TemporalAttribute instances."@en ;
-    sh:property [ sh:message "Every data:TemporalAttribute instance needs a comment."@en ;
+    sh:property [ sh:message "Every data:TemporalAttribute instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every data:TemporalAttribute instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every data:TemporalAttribute instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass data:TemporalAttribute .
 
 shape:TemporalRecordShape a sh:NodeShape ;
@@ -999,14 +999,14 @@ shape:TransitionShape a sh:NodeShape ;
 shape:TriggerShape a sh:NodeShape ;
     rdfs:label "Trigger class shape"@en ;
     rdfs:comment "Checks label and description on data:Trigger instances."@en ;
-    sh:property [ sh:message "Every data:Trigger instance needs a label."@en ;
+    sh:property [ sh:message "Every data:Trigger instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every data:Trigger instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every data:Trigger instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass data:Trigger .
 
 shape:UniqueConstraintShape a sh:NodeShape ;
@@ -1025,27 +1025,27 @@ shape:UniqueConstraintShape a sh:NodeShape ;
 shape:ValueObjectShape a sh:NodeShape ;
     rdfs:label "Value Object class shape"@en ;
     rdfs:comment "Checks label and description on data:ValueObject instances."@en ;
-    sh:property [ sh:message "Every data:ValueObject instance needs a comment."@en ;
+    sh:property [ sh:message "Every data:ValueObject instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every data:ValueObject instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every data:ValueObject instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass data:ValueObject .
 
 shape:ViewShape a sh:NodeShape ;
     rdfs:label "View class shape"@en ;
     rdfs:comment "Checks label and description on data:View instances."@en ;
-    sh:property [ sh:message "Every data:View instance needs a comment."@en ;
+    sh:property [ sh:message "Every data:View instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every data:View instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every data:View instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass data:View .
 
 shape:VirtualViewShape a sh:NodeShape ;
@@ -1077,13 +1077,13 @@ shape:WriteModelShape a sh:NodeShape ;
 shape:changeEventShape a sh:NodeShape ;
     rdfs:label "Change Event class shape"@en ;
     rdfs:comment "Checks label and description on data:changeEvent instances."@en ;
-    sh:property [ sh:message "Every data:changeEvent instance needs a label."@en ;
+    sh:property [ sh:message "Every data:changeEvent instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every data:changeEvent instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every data:changeEvent instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass data:changeEvent .
 

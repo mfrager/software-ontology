@@ -155,7 +155,10 @@ ex:ex27_Layer a architecture:Layer ;
 
 ex:ex31_Module a architecture:Module ;
     rdfs:label "Example Module"@en ;
-    rdfs:comment "Example instance of architecture:Module."@en .
+    rdfs:comment "Example instance of architecture:Module."@en ;
+    architecture:dependsOnModule "example"^^xsd:string ;
+    architecture:ownedData "example"^^xsd:string ;
+    architecture:publicInterface "example"^^xsd:string .
 
 ex:ex32_Node a architecture:Node ;
     rdfs:label "Example Node"@en ;
@@ -186,7 +189,8 @@ ex:ex43_Subsystem a architecture:Subsystem ;
     rdfs:label "Example Subsystem"@en ;
     rdfs:comment "Example instance of architecture:Subsystem."@en ;
     architecture:containsModule ex:ex31_Module ;
-    architecture:dependsOn ex:ex54_KnowledgeObject .
+    architecture:dependsOn ex:ex54_KnowledgeObject ;
+    architecture:technology "example"^^xsd:string .
 
 ex:ex45_SystemBoundary a architecture:SystemBoundary ;
     rdfs:label "Example System Boundary"@en ;
@@ -304,6 +308,7 @@ ex:ex3_ArchitecturalDecision a architecture:ArchitecturalDecision ;
     architecture:decisionConsequence "Example text"@en ;
     architecture:decisionContext "Example text"@en ;
     architecture:decisionOwner ex:ex56_Agent ;
+    architecture:decisionStatus "example"^^xsd:string ;
     architecture:rationale "Example text"@en ;
     architecture:rejectedAlternative ex:ex54_KnowledgeObject ;
     architecture:relatedRequirement ex:ex58_Requirement ;

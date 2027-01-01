@@ -5,6 +5,13 @@
 @prefix shape: <https://schema.example.org/se/shacl/api#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
+shape:httpMethodPropertyShape a sh:NodeShape ;
+    rdfs:label "Http Method property shape"@en ;
+    rdfs:comment "Checks values of api:httpMethod. HTTP method as text, such as GET or POST."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path api:httpMethod ] ;
+    sh:targetSubjectsOf api:httpMethod .
+
 shape:operationIdPropertyShape a sh:NodeShape ;
     rdfs:label "Operation Id property shape"@en ;
     rdfs:comment "Checks values of api:operationId. Operation identifier."@en ;

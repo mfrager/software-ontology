@@ -8,6 +8,12 @@ delivery:Backlog a owl:Class ;
     rdfs:isDefinedBy <https://schema.example.org/se/delivery> ;
     rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
 
+delivery:BootstrapStep a owl:Class ;
+    rdfs:label "Bootstrap Step"@en ;
+    rdfs:comment "One ordered action in a project bootstrap."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/delivery> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
 delivery:Burndown a owl:Class ;
     rdfs:label "Burndown"@en ;
     rdfs:comment "Chart of remaining work over time."@en ;
@@ -32,6 +38,24 @@ delivery:DependencyLink a owl:Class ;
     rdfs:isDefinedBy <https://schema.example.org/se/delivery> ;
     rdfs:subClassOf <https://schema.example.org/se/core#Dependency> .
 
+delivery:DesignElement a owl:Class ;
+    rdfs:label "Design Element"@en ;
+    rdfs:comment "Node in a hierarchical project design breakdown."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/delivery> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+delivery:DesignSpecification a owl:Class ;
+    rdfs:label "Design Specification"@en ;
+    rdfs:comment "Generated design specification for a project, ready for a coding agent."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/delivery> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Specification> .
+
+delivery:ElementDetail a owl:Class ;
+    rdfs:label "Element Detail"@en ;
+    rdfs:comment "Key-value detail on a design element."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/delivery> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
 delivery:Epic a owl:Class ;
     rdfs:label "Epic"@en ;
     rdfs:comment "Large body of work that contains stories."@en ;
@@ -55,6 +79,12 @@ delivery:Project a owl:Class ;
     rdfs:comment "Collection of work with a goal and boundary."@en ;
     rdfs:isDefinedBy <https://schema.example.org/se/delivery> ;
     rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+delivery:ProjectBootstrap a owl:Class ;
+    rdfs:label "Project Bootstrap"@en ;
+    rdfs:comment "Inputs, steps, and checks that initialize a project workspace."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/delivery> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Specification> .
 
 delivery:Sprint a owl:Class ;
     rdfs:label "Sprint"@en ;

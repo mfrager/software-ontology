@@ -5,6 +5,13 @@
 @prefix shape: <https://schema.example.org/se/shacl/data#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
+shape:attributeTypePropertyShape a sh:NodeShape ;
+    rdfs:label "Attribute Type property shape"@en ;
+    rdfs:comment "Checks values of data:attributeType. Attribute data type."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path data:attributeType ] ;
+    sh:targetSubjectsOf data:attributeType .
+
 shape:auditEnabledPropertyShape a sh:NodeShape ;
     rdfs:label "Audit Enabled property shape"@en ;
     rdfs:comment "Checks values of data:auditEnabled. Audit history enabled flag."@en ;

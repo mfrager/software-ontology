@@ -3,6 +3,34 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
+delivery:bootstrapCommand a owl:DatatypeProperty ;
+    rdfs:label "Bootstrap Command"@en ;
+    rdfs:comment "Command or action for a bootstrap step."@en ;
+    rdfs:domain delivery:BootstrapStep ;
+    rdfs:isDefinedBy <https://schema.example.org/se/delivery> ;
+    rdfs:range xsd:string .
+
+delivery:bootstrapOrder a owl:DatatypeProperty ;
+    rdfs:label "Bootstrap Order"@en ;
+    rdfs:comment "Step order."@en ;
+    rdfs:domain delivery:BootstrapStep ;
+    rdfs:isDefinedBy <https://schema.example.org/se/delivery> ;
+    rdfs:range xsd:integer .
+
+delivery:bootstrapPrerequisite a owl:DatatypeProperty ;
+    rdfs:label "Bootstrap Prerequisite"@en ;
+    rdfs:comment "Required condition or tool before bootstrap."@en ;
+    rdfs:domain delivery:ProjectBootstrap ;
+    rdfs:isDefinedBy <https://schema.example.org/se/delivery> ;
+    rdfs:range xsd:string .
+
+delivery:bootstrapVerification a owl:DatatypeProperty ;
+    rdfs:label "Bootstrap Verification"@en ;
+    rdfs:comment "Check that proves bootstrap succeeded."@en ;
+    rdfs:domain delivery:ProjectBootstrap ;
+    rdfs:isDefinedBy <https://schema.example.org/se/delivery> ;
+    rdfs:range xsd:string .
+
 delivery:capacityValue a owl:DatatypeProperty ;
     rdfs:label "Capacity Value"@en ;
     rdfs:comment "Capacity value."@en ;
@@ -10,10 +38,66 @@ delivery:capacityValue a owl:DatatypeProperty ;
     rdfs:isDefinedBy <https://schema.example.org/se/delivery> ;
     rdfs:range xsd:decimal .
 
+delivery:elementKind a owl:DatatypeProperty ;
+    rdfs:label "Element Kind"@en ;
+    rdfs:comment "Kind of design element, such as requirement, module, interface, rule, or test."@en ;
+    rdfs:domain delivery:DesignElement ;
+    rdfs:isDefinedBy <https://schema.example.org/se/delivery> ;
+    rdfs:range xsd:string .
+
+delivery:elementOwner a owl:DatatypeProperty ;
+    rdfs:label "Element Owner"@en ;
+    rdfs:comment "Person or team responsible for a design element."@en ;
+    rdfs:domain delivery:DesignElement ;
+    rdfs:isDefinedBy <https://schema.example.org/se/delivery> ;
+    rdfs:range xsd:string .
+
+delivery:elementPriority a owl:DatatypeProperty ;
+    rdfs:label "Element Priority"@en ;
+    rdfs:comment "Priority of a design element."@en ;
+    rdfs:domain delivery:DesignElement ;
+    rdfs:isDefinedBy <https://schema.example.org/se/delivery> ;
+    rdfs:range xsd:string .
+
+delivery:elementReference a owl:DatatypeProperty ;
+    rdfs:label "Element Reference"@en ;
+    rdfs:comment "Identifier of a related element, requirement, module, or artifact; repeatable."@en ;
+    rdfs:domain delivery:DesignElement ;
+    rdfs:isDefinedBy <https://schema.example.org/se/delivery> ;
+    rdfs:range xsd:string .
+
+delivery:elementStatus a owl:DatatypeProperty ;
+    rdfs:label "Element Status"@en ;
+    rdfs:comment "Status of a design element."@en ;
+    rdfs:domain delivery:DesignElement ;
+    rdfs:isDefinedBy <https://schema.example.org/se/delivery> ;
+    rdfs:range xsd:string .
+
+delivery:elementTag a owl:DatatypeProperty ;
+    rdfs:label "Element Tag"@en ;
+    rdfs:comment "Tag on a design element; repeatable."@en ;
+    rdfs:domain delivery:DesignElement ;
+    rdfs:isDefinedBy <https://schema.example.org/se/delivery> ;
+    rdfs:range xsd:string .
+
 delivery:estimateValue a owl:DatatypeProperty ;
     rdfs:label "Estimate Value"@en ;
     rdfs:comment "Estimate value."@en ;
     rdfs:domain delivery:Estimate ;
     rdfs:isDefinedBy <https://schema.example.org/se/delivery> ;
     rdfs:range xsd:decimal .
+
+delivery:specFormat a owl:DatatypeProperty ;
+    rdfs:label "Spec Format"@en ;
+    rdfs:comment "Output format, such as Markdown."@en ;
+    rdfs:domain delivery:DesignSpecification ;
+    rdfs:isDefinedBy <https://schema.example.org/se/delivery> ;
+    rdfs:range xsd:string .
+
+delivery:specOutputPath a owl:DatatypeProperty ;
+    rdfs:label "Spec Output Path"@en ;
+    rdfs:comment "Output path relative to the project directory."@en ;
+    rdfs:domain delivery:DesignSpecification ;
+    rdfs:isDefinedBy <https://schema.example.org/se/delivery> ;
+    rdfs:range xsd:string .
 

@@ -4,6 +4,13 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
+api:httpMethod a owl:DatatypeProperty ;
+    rdfs:label "Http Method"@en ;
+    rdfs:comment "HTTP method as text, such as GET or POST."@en ;
+    rdfs:domain api:Endpoint ;
+    rdfs:isDefinedBy <https://schema.example.org/se/api> ;
+    rdfs:range xsd:string .
+
 api:operationId a owl:DatatypeProperty ;
     rdfs:label "Operation Id"@en ;
     rdfs:comment "Operation identifier."@en ;

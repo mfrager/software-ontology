@@ -45,6 +45,20 @@ shape:hasBoardPropertyShape a sh:NodeShape ;
             sh:path delivery:hasBoard ] ;
     sh:targetSubjectsOf delivery:hasBoard .
 
+shape:hasBootstrapPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Bootstrap property shape"@en ;
+    rdfs:comment "Checks values of delivery:hasBootstrap. Project bootstrap plan."@en ;
+    sh:property [ sh:class delivery:ProjectBootstrap ;
+            sh:path delivery:hasBootstrap ] ;
+    sh:targetSubjectsOf delivery:hasBootstrap .
+
+shape:hasBootstrapStepPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Bootstrap Step property shape"@en ;
+    rdfs:comment "Checks values of delivery:hasBootstrapStep. Ordered bootstrap step."@en ;
+    sh:property [ sh:class delivery:BootstrapStep ;
+            sh:path delivery:hasBootstrapStep ] ;
+    sh:targetSubjectsOf delivery:hasBootstrapStep .
+
 shape:hasBurndownPropertyShape a sh:NodeShape ;
     rdfs:label "Has Burndown property shape"@en ;
     rdfs:comment "Checks values of delivery:hasBurndown. Burndown chart."@en ;
@@ -59,12 +73,33 @@ shape:hasCapacityPropertyShape a sh:NodeShape ;
             sh:path delivery:hasCapacity ] ;
     sh:targetSubjectsOf delivery:hasCapacity .
 
+shape:hasChildElementPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Child Element property shape"@en ;
+    rdfs:comment "Checks values of delivery:hasChildElement. Child design element; subproperty of `core:composedOf`."@en ;
+    sh:property [ sh:class delivery:DesignElement ;
+            sh:path delivery:hasChildElement ] ;
+    sh:targetSubjectsOf delivery:hasChildElement .
+
 shape:hasDependencyLinkPropertyShape a sh:NodeShape ;
     rdfs:label "Has Dependency Link property shape"@en ;
     rdfs:comment "Checks values of delivery:hasDependencyLink. Dependency."@en ;
     sh:property [ sh:class delivery:DependencyLink ;
             sh:path delivery:hasDependencyLink ] ;
     sh:targetSubjectsOf delivery:hasDependencyLink .
+
+shape:hasDesignSpecificationPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Design Specification property shape"@en ;
+    rdfs:comment "Checks values of delivery:hasDesignSpecification. Design specification for the project."@en ;
+    sh:property [ sh:class delivery:DesignSpecification ;
+            sh:path delivery:hasDesignSpecification ] ;
+    sh:targetSubjectsOf delivery:hasDesignSpecification .
+
+shape:hasElementDetailPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Element Detail property shape"@en ;
+    rdfs:comment "Checks values of delivery:hasElementDetail. Key-value detail of a design element."@en ;
+    sh:property [ sh:class delivery:ElementDetail ;
+            sh:path delivery:hasElementDetail ] ;
+    sh:targetSubjectsOf delivery:hasElementDetail .
 
 shape:hasEstimatePropertyShape a sh:NodeShape ;
     rdfs:label "Has Estimate property shape"@en ;
