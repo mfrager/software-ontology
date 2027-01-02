@@ -221,6 +221,9 @@ def cmd_import(args) -> int:
     project_dir, config, schema, graph, data = load_project(args.project)
     assign_missing_ids(schema.root, payload, "project")
     validate_value(schema.root, payload, "project", require_required=True)
+    from .planning.semantics import validate_plan_dependencies
+
+    validate_plan_dependencies(payload)
     save_project_data(project_dir, config, schema, payload)
     _print_json(
         {

@@ -11,7 +11,7 @@ dependencies = ["rdflib>=7.0"]
 
 [project.optional-dependencies]
 templates = ["Jinja2>=3.1"]
-llm = ["agno>=2.0"]
+llm = ["agno>=2.0", "python-dotenv>=1.0"]
 dspy = ["dspy>=2.0"]
 planning = ["unified-planning>=1.0"]
 search = ["laurus"]

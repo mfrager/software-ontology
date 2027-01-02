@@ -9,6 +9,7 @@ from rdflib import Dataset, Graph, Literal, Namespace, RDF, URIRef, XSD
 from rdflib.namespace import RDFS, SKOS
 from rdflib.term import Node
 
+from ..atomic import atomic_write_text
 from ..digest import DigestError, canonical_json, content_digest, content_iri, digest_hex, normalize_text, sha256_hex
 from ..rdflist import RdfListError, add_ordered_list, read_ordered_list
 
@@ -251,9 +252,7 @@ class ProvenanceStore:
     def save(self, path: str | Path) -> Path:
         p = Path(path)
         p.parent.mkdir(parents=True, exist_ok=True)
-        tmp = p.with_suffix(p.suffix + ".tmp")
-        tmp.write_text(self.serialize(), encoding="utf-8")
-        os.replace(tmp, p)
+        atomic_write_text(p, self.serialize())
         return p
 
     # -- immutable content nodes -------------------------------------------------

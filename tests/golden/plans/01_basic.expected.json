@@ -1,0 +1,39 @@
+{
+  "plan": {
+    "id": "01m00000000000000000000000",
+    "title": "Basic Delivery Plan",
+    "scope": {
+      "kind": "project"
+    },
+    "items": [
+      {
+        "kind": "phase",
+        "title": "Build",
+        "id": "01m00000000000000000000001",
+        "children": [
+          {
+            "kind": "section",
+            "title": "Prepare",
+            "id": "01m00000000000000000000002",
+            "children": [
+              {
+                "kind": "step",
+                "title": "Define scope",
+                "id": "01m00000000000000000000003",
+                "description": "Write the scope.",
+                "owner": "product/lead",
+                "exitCriteria": [
+                  "Scope is approved."
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "summary": "Deliver a simple feature.",
+    "goal": "Ship the first version.",
+    "status": "proposed"
+  },
+  "warnings": []
+}

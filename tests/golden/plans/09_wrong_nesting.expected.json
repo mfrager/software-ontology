@@ -1,0 +1,5 @@
+{
+  "error": "a section cannot appear under a step",
+  "line": 9,
+  "column": 6
+}

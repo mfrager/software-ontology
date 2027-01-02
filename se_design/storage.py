@@ -13,6 +13,7 @@ from pathlib import Path
 
 from rdflib import BNode, Graph, URIRef
 
+from .atomic import atomic_write_text
 from .rdfjson import bind_prefixes, parse_turtle, serialize_turtle
 from .schema import ProjectSchema
 
@@ -99,10 +100,7 @@ def merge_shards(shards: dict[str, Graph]) -> Graph:
 
 
 def _atomic_write(path: Path, text: str) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_text(text, encoding="utf-8")
-    os.replace(tmp, path)
+    atomic_write_text(path, text)
 
 
 def manifest_path(project_dir: Path, config: dict) -> Path:

@@ -11,7 +11,9 @@ from pathlib import Path
 
 from rdflib import BNode, Graph, RDF, URIRef
 
+from .atomic import atomic_write_text
 from .ids import IdError, is_ulid, new_ulid, validate_ulid
+from .locking import project_lock
 from .rdfjson import graph_to_json, json_to_graph, parse_turtle, serialize_turtle
 from .schema import ProjectSchema, SchemaError, SchemaNode, is_identified, load_scheme, validate_value
 from .storage import (
@@ -672,9 +674,8 @@ def _write_project_graph(project_dir: Path, config: dict, schema: ProjectSchema,
             raise ProjectError(str(exc)) from exc
         return
     rdf_path = project_dir / config["rdfFile"]
-    tmp = rdf_path.with_suffix(rdf_path.suffix + ".tmp")
-    tmp.write_text(serialize_turtle(graph), encoding="utf-8")
-    os.replace(tmp, rdf_path)
+    with project_lock(project_dir):
+        atomic_write_text(rdf_path, serialize_turtle(graph))
 
 
 _PRESERVED_PROVENANCE_PREDICATES = frozenset(
@@ -709,6 +710,11 @@ def _existing_project_graph(project_dir: Path, config: dict):
 
 
 def save_project_data(project_dir: Path, config: dict, schema: ProjectSchema, data: dict) -> None:
+    with project_lock(project_dir):
+        _save_project_data_unlocked(project_dir, config, schema, data)
+
+
+def _save_project_data_unlocked(project_dir: Path, config: dict, schema: ProjectSchema, data: dict) -> None:
     graph = json_to_graph(data, schema.root, URIRef(config["projectIri"]), config["baseIri"])
     # Keep stored candidate provenance links on resources that still exist.
     old_graph = _existing_project_graph(project_dir, config)
@@ -775,7 +781,7 @@ def init_project(directory: str, name: str | None = None, slug: str | None = Non
     }
     validate_value(schema.root, data, "project", require_required=True)
     (project_dir / DESIGN_DIR).mkdir(exist_ok=True)
-    (project_dir / PROJECT_FILE).write_text(json.dumps(config, indent=2) + "\n", encoding="utf-8")
+    atomic_write_text(project_dir / PROJECT_FILE, json.dumps(config, indent=2) + "\n")
     save_project_data(project_dir, config, schema, data)
     return {
         "action": "init",
@@ -789,9 +795,7 @@ def init_project(directory: str, name: str | None = None, slug: str | None = Non
 
 def _write_config(project_dir: Path, config: dict) -> None:
     path = project_dir / PROJECT_FILE
-    tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_text(json.dumps(config, indent=2) + "\n", encoding="utf-8")
-    os.replace(tmp, path)
+    atomic_write_text(path, json.dumps(config, indent=2) + "\n")
 
 
 def enable_sharding(project: str | None = None) -> dict:
@@ -844,9 +848,8 @@ def disable_sharding(project: str | None = None) -> dict:
     validate_value(schema.root, data, "project", require_required=True)
     inspect_hierarchy(data)
     rdf_path = project_dir / config["rdfFile"]
-    tmp = rdf_path.with_suffix(rdf_path.suffix + ".tmp")
-    tmp.write_text(serialize_turtle(graph), encoding="utf-8")
-    os.replace(tmp, rdf_path)
+    with project_lock(project_dir):
+        atomic_write_text(rdf_path, serialize_turtle(graph))
     new_config = dict(config)
     new_config["storage"] = "single"
     new_config.pop("shardDir", None)

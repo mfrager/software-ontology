@@ -1,0 +1,5 @@
+{
+  "error": "plan node '01m00000000000000000000231' cannot depend on itself",
+  "line": 1,
+  "column": 1
+}

@@ -1,0 +1,5 @@
+{
+  "error": "a step heading needs at least 4 '#' characters",
+  "line": 5,
+  "column": 4
+}

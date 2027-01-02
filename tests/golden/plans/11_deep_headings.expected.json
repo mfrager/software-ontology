@@ -1,0 +1,102 @@
+{
+  "plan": {
+    "id": "01m00000000000000000000219",
+    "title": "Deep Heading Plan",
+    "scope": {
+      "kind": "project"
+    },
+    "items": [
+      {
+        "kind": "phase",
+        "title": "One",
+        "id": "01m00000000000000000000220",
+        "children": [
+          {
+            "kind": "section",
+            "title": "Level Three",
+            "id": "01m00000000000000000000221",
+            "children": [
+              {
+                "kind": "step",
+                "title": "Level Four",
+                "id": "01m00000000000000000000222",
+                "description": "Start at level four.",
+                "owner": "team/core",
+                "children": [
+                  {
+                    "kind": "step",
+                    "title": "Level Five",
+                    "id": "01m00000000000000000000223",
+                    "description": "Nested step at level five.",
+                    "dependsOn": [
+                      "Level Four"
+                    ],
+                    "children": [
+                      {
+                        "kind": "milestone",
+                        "title": "Level Six",
+                        "id": "01m00000000000000000000224",
+                        "exitCriteria": [
+                          "Deep milestone passes."
+                        ],
+                        "dependsOn": [
+                          "Level Five"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "milestone",
+                "title": "Sibling Milestone",
+                "id": "01m00000000000000000000225",
+                "dependsOn": [
+                  "Level Six"
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "section",
+            "title": "Second Section",
+            "id": "01m00000000000000000000226",
+            "children": [
+              {
+                "kind": "step",
+                "title": "Six Hash Step",
+                "id": "01m00000000000000000000227",
+                "description": "Step at the maximum heading level.",
+                "entryCriteria": [
+                  "Six hash section starts."
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "phase",
+        "title": "Two",
+        "id": "01m00000000000000000000228",
+        "children": [
+          {
+            "kind": "milestone",
+            "title": "Direct Deep Milestone",
+            "id": "01m00000000000000000000229",
+            "dependsOn": [
+              "Six Hash Step"
+            ],
+            "exitCriteria": [
+              "Plan is complete."
+            ]
+          }
+        ]
+      }
+    ],
+    "summary": "Use headings from level two through level six.",
+    "goal": "Check deep nesting and sibling order.",
+    "status": "planned"
+  },
+  "warnings": []
+}

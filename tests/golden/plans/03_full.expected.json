@@ -1,0 +1,142 @@
+{
+  "plan": {
+    "id": "01m00000000000000000000109",
+    "title": "Full Delivery Plan",
+    "scope": {
+      "kind": "project"
+    },
+    "items": [
+      {
+        "kind": "phase",
+        "title": "Foundation",
+        "id": "01m00000000000000000000110",
+        "purpose": "Establish the base.",
+        "owner": "program/lead",
+        "children": [
+          {
+            "kind": "section",
+            "title": "Research",
+            "id": "01m00000000000000000000111",
+            "children": [
+              {
+                "kind": "step",
+                "title": "Gather constraints",
+                "id": "01m00000000000000000000112",
+                "description": "Collect limits and rules.",
+                "owner": "analyst",
+                "addresses": [
+                  "requirements"
+                ],
+                "produces": [
+                  "constraints.md"
+                ],
+                "entryCriteria": [
+                  "Kickoff complete."
+                ],
+                "exitCriteria": [
+                  "Constraints are logged.",
+                  "Leads agree on the constraints."
+                ],
+                "note": "First note line.\nSecond note paragraph."
+              },
+              {
+                "kind": "step",
+                "title": "Review constraints",
+                "id": "01m00000000000000000000115",
+                "description": "Confirm the constraints with all groups.",
+                "dependsOn": [
+                  "01m00000000000000000000112"
+                ],
+                "mapsTo": "https://schema.example.org/se/core#Concept",
+                "children": [
+                  {
+                    "kind": "step",
+                    "title": "Record decisions",
+                    "id": "01m00000000000000000000116",
+                    "description": "Write decisions for later handoff.",
+                    "dependsOn": [
+                      "01m00000000000000000000115"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "section",
+            "title": "Architecture",
+            "id": "01m00000000000000000000113",
+            "children": [
+              {
+                "kind": "milestone",
+                "title": "Architecture approved",
+                "id": "01m00000000000000000000114",
+                "exitCriteria": [
+                  "Review board signs off."
+                ]
+              },
+              {
+                "kind": "section",
+                "title": "Interface Design",
+                "id": "01m00000000000000000000117",
+                "children": [
+                  {
+                    "kind": "step",
+                    "title": "Draft API",
+                    "id": "01m00000000000000000000118",
+                    "description": "Define request and response shapes.",
+                    "dependsOn": [
+                      "01m00000000000000000000115"
+                    ],
+                    "produces": [
+                      "api-contract.md"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "phase",
+        "title": "Delivery",
+        "id": "01m00000000000000000000120",
+        "children": [
+          {
+            "kind": "section",
+            "title": "Release",
+            "id": "01m00000000000000000000121",
+            "children": [
+              {
+                "kind": "step",
+                "title": "Deploy service",
+                "id": "01m00000000000000000000122",
+                "description": "Deploy the service to production.",
+                "dependsOn": [
+                  "01m00000000000000000000114",
+                  "01m00000000000000000000118"
+                ],
+                "entryCriteria": [
+                  "Architecture is approved."
+                ],
+                "exitCriteria": [
+                  "Service is live.",
+                  "Smoke checks pass."
+                ],
+                "note": "```bash\ndeploy --check\n```"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "summary": "Full plan with plan links, deep nesting, and notes.",
+    "goal": "Deliver the complete service.",
+    "status": "active",
+    "realizes": "01m00000000000000000000100",
+    "result": "01m00000000000000000000101",
+    "note": "Plan-level note before the first phase.\n```text\nplan note fence\n```"
+  },
+  "warnings": []
+}

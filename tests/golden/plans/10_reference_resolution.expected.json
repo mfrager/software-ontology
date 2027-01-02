@@ -1,0 +1,49 @@
+{
+  "plan": {
+    "id": "01m00000000000000000000209",
+    "title": "Reference Resolution Plan",
+    "scope": {
+      "kind": "project"
+    },
+    "items": [
+      {
+        "kind": "phase",
+        "title": "Delivery",
+        "id": "01m00000000000000000000210",
+        "children": [
+          {
+            "kind": "section",
+            "title": "Work",
+            "id": "01m00000000000000000000211",
+            "children": [
+              {
+                "kind": "step",
+                "title": "Build module",
+                "id": "01m00000000000000000000212",
+                "owner": "modules/01m00000000000000000000101",
+                "addresses": [
+                  "requirements/01m00000000000000000000102",
+                  "modules/01m00000000000000000000101",
+                  "modules/01m00000000000000000000101",
+                  "elements/01m00000000000000000000103"
+                ],
+                "dependsOn": [
+                  "01m00000000000000000000211"
+                ],
+                "produces": [
+                  "module-report.md"
+                ],
+                "exitCriteria": [
+                  "Module is built."
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "summary": "Resolve project references in plan fields.",
+    "goal": "Check owner and address resolution."
+  },
+  "warnings": []
+}

@@ -1,0 +1,102 @@
+{
+  "plan": {
+    "id": "01m00000000000000000000019",
+    "title": "Complex Edge Plan",
+    "scope": {
+      "kind": "project"
+    },
+    "items": [
+      {
+        "kind": "phase",
+        "title": "Build",
+        "id": "01m00000000000000000000020",
+        "purpose": "Build with edge cases.",
+        "children": [
+          {
+            "kind": "section",
+            "title": "Step Prep",
+            "id": "01m00000000000000000000021",
+            "children": [
+              {
+                "kind": "step",
+                "title": "Gather input",
+                "id": "01m00000000000000000000022",
+                "description": "Final description.",
+                "owner": "team/core",
+                "dependsOn": [],
+                "addresses": [
+                  "requirements",
+                  "requirements",
+                  "design"
+                ],
+                "produces": [
+                  "input.md"
+                ],
+                "entryCriteria": [
+                  "Start one.",
+                  "Start two."
+                ],
+                "exitCriteria": [
+                  "Done one.",
+                  "Done two."
+                ],
+                "mapsTo": "https://schema.example.org/se/requirement#Requirement,https://schema.example.org/se/core#Concept",
+                "note": "- **Mystery field:** ignored as note\nParagraph after fields.",
+                "children": [
+                  {
+                    "kind": "step",
+                    "title": "Nested step",
+                    "id": "01m00000000000000000000023",
+                    "description": "Runs after parent.",
+                    "dependsOn": [
+                      "Gather input",
+                      "01m00000000000000000000022",
+                      "External vendor review",
+                      "01m00000000000000000000021"
+                    ],
+                    "addresses": [],
+                    "exitCriteria": [
+                      "Nested accepts."
+                    ],
+                    "note": "```text\n## Phase: Fake heading in fence\n- **Description:** Not a real field\n```"
+                  },
+                  {
+                    "kind": "milestone",
+                    "title": "Nested milestone",
+                    "id": "01m00000000000000000000024",
+                    "dependsOn": [
+                      "Nested step"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "section",
+            "title": "Verify",
+            "id": "01m00000000000000000000025",
+            "children": [
+              {
+                "kind": "step",
+                "title": "Hold point",
+                "id": "01m00000000000000000000026",
+                "description": "Check the result before release.",
+                "exitCriteria": [
+                  "Result is checked."
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "summary": "Final summary.",
+    "goal": "Exercise edge cases.",
+    "status": "predicted",
+    "note": "Plan intro paragraph.\n- **Unknown plan field:** ignored into note"
+  },
+  "warnings": [
+    "plan node '01m00000000000000000000023': unresolved dependency 'External vendor review' preserved as text"
+  ]
+}

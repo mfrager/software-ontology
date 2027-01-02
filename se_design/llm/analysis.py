@@ -9,6 +9,7 @@ from typing import Any
 
 from rdflib import Literal, RDF, URIRef
 
+from ..atomic import atomic_write_text
 from ..digest import DigestError, content_iri, digest_hex, normalize_text, sha256_hex
 from ..ids import is_ulid, new_ulid
 from ..project import (
@@ -549,9 +550,7 @@ def _extraction_messages(
 
 def _atomic_write(path: Path, text: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_text(text, encoding="utf-8")
-    os.replace(tmp, path)
+    atomic_write_text(path, text)
 
 
 def _analysis_output_path(project_dir: Path, output: str | None) -> Path:

@@ -67,6 +67,9 @@ NODE_FIELDS = {
 }
 LIST_FIELDS = {"dependsOn", "addresses", "produces"}
 CRITERIA_FIELDS = {"entryCriteria", "exitCriteria"}
+MAX_MARKDOWN_CHARS = 2_000_000
+MAX_PLAN_NODES = 10_000
+MAX_PLAN_DEPTH = 32
 
 
 def _position(line_no: int, text: str, needle: str | None = None) -> tuple[int, int]:
@@ -156,7 +159,17 @@ def decode_plan_markdown(
     plan_id: str | None = None,
 ) -> dict:
     """Decode canonical plan Markdown into a validated plan dictionary."""
+    if not isinstance(text, str):
+        raise PlanMarkdownError("plan Markdown must be text", 1, 1)
+    if len(text) > MAX_MARKDOWN_CHARS:
+        raise PlanMarkdownError(
+            f"plan Markdown is too large ({len(text)} characters; "
+            f"maximum {MAX_MARKDOWN_CHARS})",
+            1,
+            1,
+        )
     lines = text.replace("\r\n", "\n").replace("\r", "\n").split("\n")
+    node_count = 0
     title: str | None = None
     plan: dict = {}
     items: list[dict] = []
@@ -279,6 +292,19 @@ def decode_plan_markdown(
                 raise PlanMarkdownError("plan node title is empty", line_no, len(hashes) + 2)
             while stack and stack[-1][0] >= level:
                 stack.pop()
+            node_count += 1
+            if node_count > MAX_PLAN_NODES:
+                raise PlanMarkdownError(
+                    f"plan has too many nodes (maximum {MAX_PLAN_NODES})",
+                    line_no,
+                    len(hashes) + 1,
+                )
+            if len(stack) + 1 > MAX_PLAN_DEPTH:
+                raise PlanMarkdownError(
+                    f"plan nesting is too deep (maximum {MAX_PLAN_DEPTH} levels)",
+                    line_no,
+                    len(hashes) + 1,
+                )
             parent_kind = stack[-1][1]["kind"] if stack else "plan"
             parent = stack[-1][1] if stack else None
             _validate_node_kind(kind, parent_kind, line_no, len(hashes) + 1, level)
@@ -400,33 +426,34 @@ def _node_line(node: dict, node_lines: dict[int, int]) -> int:
 
 def _validate_tree_ids(items: list[dict], node_lines: dict[int, int], warnings: list[str]) -> None:
     seen: dict[str, dict] = {}
-
-    def walk(nodes: list[dict]) -> None:
-        for node in nodes:
-            ident = node.get("id")
-            if ident in seen:
-                raise PlanMarkdownError(
-                    f"duplicate plan node id {ident!r}",
-                    _node_line(node, node_lines),
-                    1,
-                )
-            seen[ident] = node
-            kind = node.get("kind")
-            if kind is not None and kind not in KIND_PREFIXES:
-                raise PlanMarkdownError(
-                    f"unknown plan node kind {kind!r}", _node_line(node, node_lines), 1
-                )
-            children = node.get("children") or []
-            for child in children:
-                _validate_node_kind(
-                    child.get("kind", ""),
-                    kind or "plan",
-                    _node_line(child, node_lines),
-                    1,
-                )
-            walk(children)
-
-    walk(items)
+    stack: list[tuple[dict, str]] = [
+        (node, "plan") for node in reversed(items or [])
+    ]
+    while stack:
+        node, parent_kind = stack.pop()
+        ident = node.get("id")
+        if ident in seen:
+            raise PlanMarkdownError(
+                f"duplicate plan node id {ident!r}",
+                _node_line(node, node_lines),
+                1,
+            )
+        seen[ident] = node
+        kind = node.get("kind")
+        if kind is not None and kind not in KIND_PREFIXES:
+            raise PlanMarkdownError(
+                f"unknown plan node kind {kind!r}", _node_line(node, node_lines), 1
+            )
+        if kind is not None:
+            _validate_node_kind(
+                kind,
+                parent_kind,
+                _node_line(node, node_lines),
+                1,
+            )
+        children = node.get("children") or []
+        for child in reversed(children):
+            stack.append((child, kind or "plan"))
 
 
 def _validate_dependencies(plan: dict, warnings: list[str]) -> None:
@@ -455,23 +482,36 @@ def _validate_dependencies(plan: dict, warnings: list[str]) -> None:
                     f"plan node {ident!r} cannot depend on itself", line, 1
                 )
             resolved_edges.setdefault(ident, []).append(target.get("id"))
-    # Cycle check over resolved dependency edges.
+    # Cycle check over resolved dependency edges (iterative to survive deep chains).
     state: dict[str, int] = {}
-
-    def visit(node_id: str) -> None:
-        if state.get(node_id) == 1:
-            raise PlanMarkdownError(
-                f"dependency cycle detected at plan node {node_id!r}", 1, 1
-            )
-        if state.get(node_id) == 2:
-            return
-        state[node_id] = 1
-        for target in resolved_edges.get(node_id, []):
-            visit(target)
-        state[node_id] = 2
-
-    for node_id in list(resolved_edges):
-        visit(node_id)
+    for start in list(resolved_edges):
+        if state.get(start):
+            continue
+        stack: list[tuple[str, int]] = [(start, 0)]
+        while stack:
+            node_id, index = stack[-1]
+            if index == 0:
+                if state.get(node_id) == 2:
+                    stack.pop()
+                    continue
+                if state.get(node_id) == 1:
+                    raise PlanMarkdownError(
+                        f"dependency cycle detected at plan node {node_id!r}", 1, 1
+                    )
+                state[node_id] = 1
+            targets = resolved_edges.get(node_id, [])
+            if index < len(targets):
+                stack[-1] = (node_id, index + 1)
+                target = targets[index]
+                if state.get(target) == 1:
+                    raise PlanMarkdownError(
+                        f"dependency cycle detected at plan node {target!r}", 1, 1
+                    )
+                if state.get(target, 0) == 0:
+                    stack.append((target, 0))
+            else:
+                state[node_id] = 2
+                stack.pop()
 
 
 def _render_list_field(label: str, values: list[str]) -> list[str]:

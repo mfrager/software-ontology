@@ -64,6 +64,19 @@ def _utc_now() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def _run_status_error(run_result: Any) -> str | None:
+    """Return an error message when Agno reports a failed run."""
+    status = getattr(run_result, "status", None)
+    value = getattr(status, "value", status)
+    text = str(value or "").strip().lower()
+    if text in {"error", "failed", "cancelled", "canceled"}:
+        content = getattr(run_result, "content", None)
+        if isinstance(content, str) and content.strip():
+            return content.strip()
+        return f"model run failed with status {text}"
+    return None
+
+
 def _to_utc(value: datetime | str | None) -> str | None:
     if value is None:
         return None
@@ -788,6 +801,9 @@ class AgnoAdapter:
         agent = self._make_agent(Agent, model_value, _normalize_tools(tools))
         try:
             run_result = agent.run(agent_messages)
+            status_error = _run_status_error(run_result)
+            if status_error is not None:
+                raise RuntimeError(status_error)
         except Exception as exc:
             ended_at = _to_utc(now) or _utc_now()
             model_id, provider, version = self._model_identity(model_value)
@@ -809,6 +825,26 @@ class AgnoAdapter:
         )
         raw_content = getattr(run_result, "content", "")
         raw_text = raw_content if isinstance(raw_content, str) else ("" if raw_content is None else str(raw_content))
+        finish_reason, request_id = self._provider_metadata(run_result)
+        if finish_reason:
+            store.add("runs", (run_iri, LLM.finishReason, _lit(finish_reason)))
+        if request_id:
+            store.add("runs", (run_iri, LLM.providerRequestId, _lit(request_id)))
+        if finish_reason in ("length", "max_tokens"):
+            store.add(
+                "runs",
+                (run_iri, CORE.description, _text_lit("model output was truncated")),
+            )
+            self._save_store(store, provenance_path if write else None)
+            raise LLMError("model output was truncated")
+        if not raw_text.strip():
+            store.add("runs", (run_iri, LLM.finishReason, _lit("empty")))
+            store.add(
+                "runs",
+                (run_iri, CORE.description, _text_lit("model returned empty text")),
+            )
+            self._save_store(store, provenance_path if write else None)
+            raise LLMError("model returned empty text")
         redacted_text, was_redacted = self.redactor(raw_text)
         output_iri = store.ensure_text_output(
             redacted_text, media_type, run_iri, prompt_iri, agent_iri, redacted=was_redacted
@@ -820,11 +856,6 @@ class AgnoAdapter:
         for source in derived_from or ():
             store.add("outputs", (output_iri, PROV.wasDerivedFrom, URIRef(source)))
         usage = self._record_usage(store, run_iri, run_result, run_id_value)
-        finish_reason, request_id = self._provider_metadata(run_result)
-        if finish_reason:
-            store.add("runs", (run_iri, LLM.finishReason, _lit(finish_reason)))
-        if request_id:
-            store.add("runs", (run_iri, LLM.providerRequestId, _lit(request_id)))
         self._record_tool_activity(
             store, run_result, run_iri, run_id_value, tool_spec_iris, call_by_id, agent_iri
         )
@@ -897,6 +928,9 @@ class AgnoAdapter:
         agent = self._make_agent(Agent, model_value, _normalize_tools(tools))
         try:
             run_result = agent.run(agent_messages, output_schema=output_schema)
+            status_error = _run_status_error(run_result)
+            if status_error is not None:
+                raise RuntimeError(status_error)
         except Exception as exc:
             ended_at = _to_utc(now) or _utc_now()
             model_id, provider, version_value = self._model_identity(model_value)
@@ -940,6 +974,17 @@ class AgnoAdapter:
         )
         raw_content = getattr(run_result, "content", None)
         raw_text = raw_content if isinstance(raw_content, str) else ""
+        finish_reason, request_id = self._provider_metadata(run_result)
+        if finish_reason in ("length", "max_tokens"):
+            store.add("runs", (run_iri, LLM.finishReason, _lit(finish_reason)))
+            if request_id:
+                store.add("runs", (run_iri, LLM.providerRequestId, _lit(request_id)))
+            store.add(
+                "runs",
+                (run_iri, CORE.description, _text_lit("model output was truncated")),
+            )
+            self._save_store(store, provenance_path if write else None)
+            raise LLMError("model output was truncated")
         parsed_value = raw_content
         validation_error = None
         if not isinstance(parsed_value, output_schema):

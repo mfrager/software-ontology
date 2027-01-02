@@ -1,0 +1,116 @@
+{
+  "plan": {
+    "id": "01m00000000000000000000009",
+    "title": "Nested Delivery Plan",
+    "scope": {
+      "kind": "project"
+    },
+    "items": [
+      {
+        "kind": "phase",
+        "title": "Alpha",
+        "id": "01m00000000000000000000010",
+        "purpose": "Discover and build the feature.",
+        "note": "Introductory note for the alpha phase.",
+        "children": [
+          {
+            "kind": "section",
+            "title": "Discovery",
+            "id": "01m00000000000000000000011",
+            "children": [
+              {
+                "kind": "step",
+                "title": "Interview users",
+                "id": "01m00000000000000000000012",
+                "description": "Talk to five users.",
+                "owner": "team/design",
+                "dependsOn": [
+                  "01m00000000000000000000011"
+                ],
+                "addresses": [
+                  "requirements",
+                  "design/elements"
+                ],
+                "produces": [
+                  "user-notes.md",
+                  "interview-log.md"
+                ],
+                "entryCriteria": [
+                  "Interview guide is ready."
+                ],
+                "exitCriteria": [
+                  "Findings are reviewed."
+                ],
+                "mapsTo": "https://schema.example.org/se/requirement#Requirement",
+                "note": "Keep quotes short.\n- **Risk:** Scheduling may slip.\nNotes after the field list stay in the step note.\n```text\nsample code fence\nline two\n```"
+              },
+              {
+                "kind": "milestone",
+                "title": "Discovery signed off",
+                "id": "01m00000000000000000000013",
+                "dependsOn": [
+                  "01m00000000000000000000012"
+                ],
+                "exitCriteria": [
+                  "Stakeholders approve the findings."
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "section",
+            "title": "Build",
+            "id": "01m00000000000000000000014",
+            "children": [
+              {
+                "kind": "step",
+                "title": "Implement feature",
+                "id": "01m00000000000000000000015",
+                "description": "Build the core behavior.",
+                "dependsOn": [
+                  "01m00000000000000000000012",
+                  "01m00000000000000000000013"
+                ],
+                "produces": [
+                  "feature-module"
+                ]
+              },
+              {
+                "kind": "step",
+                "title": "Verify feature",
+                "id": "01m00000000000000000000016",
+                "description": "Run checks and review results.",
+                "dependsOn": [
+                  "01m00000000000000000000015"
+                ],
+                "exitCriteria": [
+                  "All checks pass."
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "phase",
+        "title": "Beta",
+        "id": "01m00000000000000000000017",
+        "children": [
+          {
+            "kind": "step",
+            "title": "Release feature",
+            "id": "01m00000000000000000000018",
+            "description": "Publish the feature.",
+            "dependsOn": [
+              "01m00000000000000000000016"
+            ]
+          }
+        ]
+      }
+    ],
+    "summary": "More than one phase with nested sections and steps.",
+    "goal": "Deliver the nested feature safely.",
+    "status": "proposed"
+  },
+  "warnings": []
+}
