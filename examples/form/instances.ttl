@@ -1,7 +1,7 @@
 @prefix ex: <https://schema.example.org/examples/form#> .
 @prefix form: <https://schema.example.org/se/form#> .
-@prefix ns1: <https://schema.example.org/se/data#> .
-@prefix ns2: <https://schema.example.org/se/core#> .
+@prefix ns1: <https://schema.example.org/se/core#> .
+@prefix ns2: <https://schema.example.org/se/data#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
@@ -17,17 +17,17 @@ ex:ex8_FormState a form:FormState ;
     rdfs:label "Example Form State"@en ;
     rdfs:comment "Example instance of form:FormState."@en .
 
-ex:ex12_Entity a ns1:Entity ;
+ex:ex12_Entity a ns2:Entity ;
     rdfs:label "Example Entity"@en ;
     rdfs:comment "Example instance of data:Entity."@en ;
-    ns2:name "example"^^xsd:string ;
-    ns1:hasAttribute ex:ex11_Attribute .
+    ns1:name "example"^^xsd:string ;
+    ns2:hasAttribute ex:ex11_Attribute .
 
 ex:ex13_Principal a <https://schema.example.org/se/auth#Principal> ;
     rdfs:label "Example Principal"@en ;
     rdfs:comment "Example instance of auth:Principal."@en .
 
-ex:ex14_Constraint a ns2:Constraint ;
+ex:ex14_Constraint a ns1:Constraint ;
     rdfs:label "Example Constraint"@en ;
     rdfs:comment "Example instance of core:Constraint."@en .
 
@@ -71,7 +71,7 @@ ex:ex9_FormVersion a form:FormVersion ;
     rdfs:label "Example Form Version"@en ;
     rdfs:comment "Example instance of form:FormVersion."@en .
 
-ex:ex11_Attribute a ns1:Attribute ;
+ex:ex11_Attribute a ns2:Attribute ;
     rdfs:label "Example Attribute"@en ;
     rdfs:comment "Example instance of data:Attribute."@en .
 

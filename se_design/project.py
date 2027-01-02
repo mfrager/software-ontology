@@ -677,8 +677,71 @@ def _write_project_graph(project_dir: Path, config: dict, schema: ProjectSchema,
     os.replace(tmp, rdf_path)
 
 
+_PRESERVED_PROVENANCE_PREDICATES = frozenset(
+    {
+        URIRef("http://www.w3.org/ns/prov#wasGeneratedBy"),
+        URIRef("http://www.w3.org/ns/prov#wasDerivedFrom"),
+        URIRef("https://schema.example.org/se/llm#extractedFrom"),
+        URIRef("https://schema.example.org/se/llm#derivedFromAnalysis"),
+        URIRef("https://schema.example.org/se/llm#derivedFromRequirementInput"),
+        URIRef("https://schema.example.org/se/llm#hasDerivedRequirement"),
+        URIRef("https://schema.example.org/se/llm#appliesToProject"),
+        URIRef("https://schema.example.org/se/llm#appliesToPart"),
+        URIRef("https://schema.example.org/se/llm#matchedTerm"),
+        URIRef("https://schema.example.org/se/llm#associationScore"),
+        URIRef("https://schema.example.org/se/llm#associationRank"),
+        URIRef("https://schema.example.org/se/llm#matchStatus"),
+        URIRef("https://schema.example.org/se/llm#associationMode"),
+    }
+)
+
+
+def _existing_project_graph(project_dir: Path, config: dict):
+    try:
+        if config.get("storage", "single") == "sharded":
+            return read_sharded_graph(project_dir, config)
+        rdf_path = project_dir / config["rdfFile"]
+        if rdf_path.exists():
+            return parse_turtle(rdf_path)
+    except (StorageError, Exception):
+        return None
+    return None
+
+
 def save_project_data(project_dir: Path, config: dict, schema: ProjectSchema, data: dict) -> None:
     graph = json_to_graph(data, schema.root, URIRef(config["projectIri"]), config["baseIri"])
+    # Keep stored candidate provenance links on resources that still exist.
+    old_graph = _existing_project_graph(project_dir, config)
+    if old_graph is not None:
+        new_subjects = set(graph.subjects())
+        old_subjects = set(old_graph.subjects())
+        for subject, predicate, obj in old_graph:
+            if predicate not in _PRESERVED_PROVENANCE_PREDICATES:
+                continue
+            if subject not in new_subjects:
+                continue
+            if isinstance(obj, URIRef) and obj in old_subjects and obj not in new_subjects:
+                continue
+            graph.add((subject, predicate, obj))
+        # Keep search-mode association proposals attached to the project resource.
+        project_iri = URIRef(config["projectIri"])
+        has_candidate = URIRef("https://schema.example.org/se/llm#hasCandidate")
+        for candidate in old_graph.objects(project_iri, has_candidate):
+            if not isinstance(candidate, URIRef):
+                continue
+            graph.add((project_iri, has_candidate, candidate))
+            queue = [candidate]
+            seen_nodes: set = set()
+            while queue:
+                node = queue.pop()
+                if node in seen_nodes:
+                    continue
+                seen_nodes.add(node)
+                for triple in old_graph.triples((node, None, None)):
+                    graph.add(triple)
+                    obj = triple[2]
+                    if isinstance(obj, (URIRef, BNode)) and obj in old_subjects and obj not in seen_nodes:
+                        queue.append(obj)
     _write_project_graph(project_dir, config, schema, graph)
 
 

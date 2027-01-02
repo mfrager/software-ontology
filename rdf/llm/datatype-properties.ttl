@@ -1,0 +1,467 @@
+@prefix llm: <https://schema.example.org/se/llm#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+llm:argumentsJson a owl:DatatypeProperty ;
+    rdfs:label "Arguments Json"@en ;
+    rdfs:comment "Canonical JSON arguments of a tool call."@en ;
+    rdfs:domain llm:ToolCall ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range xsd:string .
+
+llm:associationMode a owl:DatatypeProperty ;
+    rdfs:label "Association Mode"@en ;
+    rdfs:comment "Association mode: structured-output, ontology-search, or direct-reference."@en ;
+    rdfs:domain llm:SchemaAssociationRun ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range xsd:string .
+
+llm:associationRank a owl:DatatypeProperty ;
+    rdfs:label "Association Rank"@en ;
+    rdfs:comment "Rank of the matched term in the query result."@en ;
+    rdfs:domain <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range xsd:integer .
+
+llm:associationScore a owl:DatatypeProperty ;
+    rdfs:label "Association Score"@en ;
+    rdfs:comment "Fused search score for the matched term."@en ;
+    rdfs:domain <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range xsd:decimal .
+
+llm:confidence a owl:DatatypeProperty ;
+    rdfs:label "Confidence"@en ;
+    rdfs:comment "Model confidence from 0 to 1."@en ;
+    rdfs:domain <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range xsd:decimal .
+
+llm:contentDigest a owl:DatatypeProperty ;
+    rdfs:label "Content Digest"@en ;
+    rdfs:comment "Canonical SHA-256 digest of an entity or content node."@en ;
+    rdfs:domain prov:Entity ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range xsd:string .
+
+llm:contentPartType a owl:DatatypeProperty ;
+    rdfs:label "Content Part Type"@en ;
+    rdfs:comment "Content part type such as text, image, or json."@en ;
+    rdfs:domain llm:Message ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range xsd:string .
+
+llm:density a owl:DatatypeProperty ;
+    rdfs:label "Density"@en ;
+    rdfs:comment "Proposed density setting of a theme candidate."@en ;
+    rdfs:domain <https://schema.example.org/se/design#Theme> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range xsd:string .
+
+llm:embeddingDimension a owl:DatatypeProperty ;
+    rdfs:label "Embedding Dimension"@en ;
+    rdfs:comment "Embedding vector size."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first llm:SchemaAssociationRun ;
+            rdf:rest ( <https://schema.example.org/se/search#SearchIndex> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range xsd:integer .
+
+llm:embeddingModel a owl:DatatypeProperty ;
+    rdfs:label "Embedding Model"@en ;
+    rdfs:comment "Embedding model identity."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first llm:SchemaAssociationRun ;
+            rdf:rest ( <https://schema.example.org/se/search#SearchIndex> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range xsd:string .
+
+llm:embeddingModelRevision a owl:DatatypeProperty ;
+    rdfs:label "Embedding Model Revision"@en ;
+    rdfs:comment "Pinned embedding model revision."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first llm:SchemaAssociationRun ;
+            rdf:rest ( <https://schema.example.org/se/search#SearchIndex> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range xsd:string .
+
+llm:evidence a owl:DatatypeProperty ;
+    rdfs:label "Evidence"@en ;
+    rdfs:comment "Quoted support or packet path for a candidate."@en ;
+    rdfs:domain <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range rdf:langString .
+
+llm:fieldDescription a owl:DatatypeProperty ;
+    rdfs:label "Field Description"@en ;
+    rdfs:comment "Signature field description."@en ;
+    rdfs:domain llm:SignatureField ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range rdf:langString .
+
+llm:fieldDirection a owl:DatatypeProperty ;
+    rdfs:label "Field Direction"@en ;
+    rdfs:comment "Signature field direction: input or output."@en ;
+    rdfs:domain llm:SignatureField ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range xsd:string .
+
+llm:fieldName a owl:DatatypeProperty ;
+    rdfs:label "Field Name"@en ;
+    rdfs:comment "Signature field name."@en ;
+    rdfs:domain llm:SignatureField ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range xsd:string .
+
+llm:fieldOrder a owl:DatatypeProperty ;
+    rdfs:label "Field Order"@en ;
+    rdfs:comment "Signature field order."@en ;
+    rdfs:domain llm:SignatureField ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range xsd:integer .
+
+llm:fieldType a owl:DatatypeProperty ;
+    rdfs:label "Field Type"@en ;
+    rdfs:comment "Declared signature field type."@en ;
+    rdfs:domain llm:SignatureField ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range xsd:string .
+
+llm:filterField a owl:DatatypeProperty ;
+    rdfs:label "Filter Field"@en ;
+    rdfs:comment "Indexed section attribute that accepts optional query filtering."@en ;
+    rdfs:domain <https://schema.example.org/se/search#SearchIndex> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range xsd:string .
+
+llm:finishReason a owl:DatatypeProperty ;
+    rdfs:label "Finish Reason"@en ;
+    rdfs:comment "Stop reason of a model call."@en ;
+    rdfs:domain llm:GenerationRun ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range xsd:string .
+
+llm:fusionMethod a owl:DatatypeProperty ;
+    rdfs:label "Fusion Method"@en ;
+    rdfs:comment "Fusion method such as rrf or weighted-sum with parameters."@en ;
+    rdfs:domain llm:SchemaAssociationRun ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range xsd:string .
+
+llm:hardwareType a owl:DatatypeProperty ;
+    rdfs:label "Hardware Type"@en ;
+    rdfs:comment "Candidate hardware type such as system, CPU, memory, storage, GPU, network, or other."@en ;
+    rdfs:domain <https://schema.example.org/se/hardware#SystemSpecification> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range xsd:string .
+
+llm:implementationRef a owl:DatatypeProperty ;
+    rdfs:label "Implementation Ref"@en ;
+    rdfs:comment "Optional import path or artifact reference for execution."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first llm:DSPyFlow ;
+            rdf:rest ( llm:DSPyModule ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range xsd:string .
+
+llm:indexedTermCount a owl:DatatypeProperty ;
+    rdfs:label "Indexed Term Count"@en ;
+    rdfs:comment "Number of indexed RDF terms and sections."@en ;
+    rdfs:domain <https://schema.example.org/se/search#SearchIndex> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range xsd:integer .
+
+llm:inputLanguage a owl:DatatypeProperty ;
+    rdfs:label "Input Language"@en ;
+    rdfs:comment "BCP 47 language tag of a requirement statement."@en ;
+    rdfs:domain llm:RequirementInput ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range xsd:string .
+
+llm:inputText a owl:DatatypeProperty ;
+    rdfs:label "Input Text"@en ;
+    rdfs:comment "Verbatim requirement statement."@en ;
+    rdfs:domain llm:RequirementInput ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range rdf:langString .
+
+llm:instructions a owl:DatatypeProperty ;
+    rdfs:label "Instructions"@en ;
+    rdfs:comment "Natural-language instruction text."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first llm:Signature ;
+            rdf:rest ( llm:DSPyModule ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range rdf:langString .
+
+llm:isError a owl:DatatypeProperty ;
+    rdfs:label "Is Error"@en ;
+    rdfs:comment "Tool error flag."@en ;
+    rdfs:domain llm:ToolResult ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range xsd:boolean .
+
+llm:matchStatus a owl:DatatypeProperty ;
+    rdfs:label "Match Status"@en ;
+    rdfs:comment "Match status: matched, ambiguous, or unmatched."@en ;
+    rdfs:domain <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range xsd:string .
+
+llm:mediaType a owl:DatatypeProperty ;
+    rdfs:label "Media Type"@en ;
+    rdfs:comment "Media type such as text/markdown, text/plain, or application/json."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first llm:TextOutput ;
+            rdf:rest ( llm:StructuredOutputResult ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range xsd:string .
+
+llm:messageCount a owl:DatatypeProperty ;
+    rdfs:label "Message Count"@en ;
+    rdfs:comment "Number of messages in the full flattened array."@en ;
+    rdfs:domain llm:MessageArray ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range xsd:integer .
+
+llm:messageDigest a owl:DatatypeProperty ;
+    rdfs:label "Message Digest"@en ;
+    rdfs:comment "Digest used in message identity."@en ;
+    rdfs:domain llm:Message ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range xsd:string .
+
+llm:modelVersion a owl:DatatypeProperty ;
+    rdfs:label "Model Version"@en ;
+    rdfs:comment "Recorded model version identifier."@en ;
+    rdfs:domain llm:GenerationRun ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range xsd:string .
+
+llm:moduleType a owl:DatatypeProperty ;
+    rdfs:label "Module Type"@en ;
+    rdfs:comment "DSPy module class or custom module kind."@en ;
+    rdfs:domain llm:DSPyModule ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range xsd:string .
+
+llm:motion a owl:DatatypeProperty ;
+    rdfs:label "Motion"@en ;
+    rdfs:comment "Proposed motion settings of a theme candidate."@en ;
+    rdfs:domain <https://schema.example.org/se/design#Theme> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range xsd:string .
+
+llm:ontologyDigest a owl:DatatypeProperty ;
+    rdfs:label "Ontology Digest"@en ;
+    rdfs:comment "Digest of the ontology graph used to build an index or run association."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first llm:SchemaAssociationRun ;
+            rdf:rest ( <https://schema.example.org/se/search#SearchIndex> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range xsd:string .
+
+llm:optimizerStrategy a owl:DatatypeProperty ;
+    rdfs:label "Optimizer Strategy"@en ;
+    rdfs:comment "Optimizer strategy such as BootstrapFewShot, MIPROv2, GEPA, or COPRO."@en ;
+    rdfs:domain llm:Optimizer ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range xsd:string .
+
+llm:origin a owl:DatatypeProperty ;
+    rdfs:label "Origin"@en ;
+    rdfs:comment "Origin of a candidate such as manual or llm."@en ;
+    rdfs:domain <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range xsd:string .
+
+llm:palette a owl:DatatypeProperty ;
+    rdfs:label "Palette"@en ;
+    rdfs:comment "Proposed color palette of a theme candidate."@en ;
+    rdfs:domain <https://schema.example.org/se/design#Theme> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range xsd:string .
+
+llm:proposalStatus a owl:DatatypeProperty ;
+    rdfs:label "Proposal Status"@en ;
+    rdfs:comment "Proposal status: received, proposed, accepted, or rejected."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first llm:RequirementInput ;
+            rdf:rest ( <https://schema.example.org/se/plan#Plan> <https://schema.example.org/se/core#KnowledgeObject> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range xsd:string .
+
+llm:providerCallId a owl:DatatypeProperty ;
+    rdfs:label "Provider Call Id"@en ;
+    rdfs:comment "Provider correlation ID excluded from content identity."@en ;
+    rdfs:domain llm:ToolInvocation ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range xsd:string .
+
+llm:providerRequestId a owl:DatatypeProperty ;
+    rdfs:label "Provider Request Id"@en ;
+    rdfs:comment "Provider correlation ID when available."@en ;
+    rdfs:domain llm:GenerationRun ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range xsd:string .
+
+llm:quantity a owl:DatatypeProperty ;
+    rdfs:label "Quantity"@en ;
+    rdfs:comment "Quantity of a hardware platform candidate."@en ;
+    rdfs:domain <https://schema.example.org/se/hardware#SystemSpecification> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range xsd:integer .
+
+llm:rationale a owl:DatatypeProperty ;
+    rdfs:label "Rationale"@en ;
+    rdfs:comment "Why a candidate was proposed."@en ;
+    rdfs:domain <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range rdf:langString .
+
+llm:redacted a owl:DatatypeProperty ;
+    rdfs:label "Redacted"@en ;
+    rdfs:comment "True when secret redaction changed stored text."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first llm:Message ;
+            rdf:rest ( llm:TextOutput llm:StructuredOutputResult ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range xsd:boolean .
+
+llm:resultJson a owl:DatatypeProperty ;
+    rdfs:label "Result Json"@en ;
+    rdfs:comment "Canonical JSON result or validated DTO."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first llm:ToolResult ;
+            rdf:rest ( llm:StructuredOutputResult ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range xsd:string .
+
+llm:schemaJson a owl:DatatypeProperty ;
+    rdfs:label "Schema Json"@en ;
+    rdfs:comment "Canonical JSON schema text."@en ;
+    rdfs:domain llm:JSONSchema ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range xsd:string .
+
+llm:schemaName a owl:DatatypeProperty ;
+    rdfs:label "Schema Name"@en ;
+    rdfs:comment "Pydantic model name."@en ;
+    rdfs:domain llm:StructuredOutputSchema ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range xsd:string .
+
+llm:schemaVersion a owl:DatatypeProperty ;
+    rdfs:label "Schema Version"@en ;
+    rdfs:comment "Schema version."@en ;
+    rdfs:domain llm:StructuredOutputSchema ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range xsd:string .
+
+llm:scopeKind a owl:DatatypeProperty ;
+    rdfs:label "Scope Kind"@en ;
+    rdfs:comment "Scope kind: project or part."@en ;
+    rdfs:domain llm:Scope ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range xsd:string .
+
+llm:scopePath a owl:DatatypeProperty ;
+    rdfs:label "Scope Path"@en ;
+    rdfs:comment "Canonical project path for an audited scope."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first llm:RequirementInput ;
+            rdf:rest ( <https://schema.example.org/se/plan#Plan> llm:Scope ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range xsd:string .
+
+llm:sectionFilter a owl:DatatypeProperty ;
+    rdfs:label "Section Filter"@en ;
+    rdfs:comment "One field=value section filter used by a query."@en ;
+    rdfs:domain llm:SchemaAssociationRun ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range xsd:string .
+
+llm:softwareRole a owl:DatatypeProperty ;
+    rdfs:label "Software Role"@en ;
+    rdfs:comment "Role of a software platform candidate."@en ;
+    rdfs:domain <https://schema.example.org/se/technology#Platform> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range xsd:string .
+
+llm:softwareType a owl:DatatypeProperty ;
+    rdfs:label "Software Type"@en ;
+    rdfs:comment "Candidate software platform type such as runtime, framework, library, operating system, database, protocol, platform, or toolchain."@en ;
+    rdfs:domain <https://schema.example.org/se/technology#Platform> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range xsd:string .
+
+llm:sourceField a owl:DatatypeProperty ;
+    rdfs:label "Source Field"@en ;
+    rdfs:comment "Source field name of a binding."@en ;
+    rdfs:domain llm:Binding ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range xsd:string .
+
+llm:spacing a owl:DatatypeProperty ;
+    rdfs:label "Spacing"@en ;
+    rdfs:comment "Proposed spacing settings of a theme candidate."@en ;
+    rdfs:domain <https://schema.example.org/se/design#Theme> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range xsd:string .
+
+llm:specifications a owl:DatatypeProperty ;
+    rdfs:label "Specifications"@en ;
+    rdfs:comment "Specifications of a hardware platform candidate."@en ;
+    rdfs:domain <https://schema.example.org/se/hardware#SystemSpecification> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range xsd:string .
+
+llm:targetField a owl:DatatypeProperty ;
+    rdfs:label "Target Field"@en ;
+    rdfs:comment "Target field name of a binding."@en ;
+    rdfs:domain llm:Binding ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range xsd:string .
+
+llm:text a owl:DatatypeProperty ;
+    rdfs:label "Text"@en ;
+    rdfs:comment "Text content of a message, text output, or analysis packet."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first llm:Message ;
+            rdf:rest ( llm:TextOutput llm:DesignAnalysisPacket ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range rdf:langString .
+
+llm:toolDescription a owl:DatatypeProperty ;
+    rdfs:label "Tool Description"@en ;
+    rdfs:comment "Tool description."@en ;
+    rdfs:domain llm:ToolSpec ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range rdf:langString .
+
+llm:toolName a owl:DatatypeProperty ;
+    rdfs:label "Tool Name"@en ;
+    rdfs:comment "Tool name."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first llm:ToolSpec ;
+            rdf:rest ( llm:ToolCall llm:Message ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range xsd:string .
+
+llm:typography a owl:DatatypeProperty ;
+    rdfs:label "Typography"@en ;
+    rdfs:comment "Proposed typography settings of a theme candidate."@en ;
+    rdfs:domain <https://schema.example.org/se/design#Theme> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range xsd:string .
+
+llm:validationStatus a owl:DatatypeProperty ;
+    rdfs:label "Validation Status"@en ;
+    rdfs:comment "Validation status: valid or invalid."@en ;
+    rdfs:domain llm:StructuredOutputResult ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range xsd:string .
+

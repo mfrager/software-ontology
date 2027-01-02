@@ -1,0 +1,22 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://schema.example.org/se/llm> a owl:Ontology ;
+    rdfs:label "LLM provenance and schema association"@en ;
+    dct:description "Add LLM-specific terms on top of PROV-O for prompt structures, content-addressed exchange content, generation runs, structured extraction, DSPy flows, and ontology-search schema association."@en ;
+    dct:title "LLM provenance and schema association"@en ;
+    rdfs:comment "Add LLM-specific terms on top of PROV-O for prompt structures, content-addressed exchange content, generation runs, structured extraction, DSPy flows, and ontology-search schema association."@en ;
+    owl:imports <https://schema.example.org/se/ai>,
+        <https://schema.example.org/se/core>,
+        <https://schema.example.org/se/delivery>,
+        <https://schema.example.org/se/design>,
+        <https://schema.example.org/se/evolution>,
+        <https://schema.example.org/se/hardware>,
+        <https://schema.example.org/se/plan>,
+        <https://schema.example.org/se/requirement>,
+        <https://schema.example.org/se/search>,
+        <https://schema.example.org/se/technology> ;
+    owl:versionIRI <https://schema.example.org/se/llm/1.0.0> ;
+    owl:versionInfo "1.0.0" .
+

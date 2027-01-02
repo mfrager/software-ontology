@@ -20,27 +20,27 @@ shape:BounceShape a sh:NodeShape ;
 shape:DeliveryReceiptShape a sh:NodeShape ;
     rdfs:label "Delivery Receipt class shape"@en ;
     rdfs:comment "Checks label and description on comm:DeliveryReceipt instances."@en ;
-    sh:property [ sh:message "Every comm:DeliveryReceipt instance needs a label."@en ;
+    sh:property [ sh:message "Every comm:DeliveryReceipt instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every comm:DeliveryReceipt instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every comm:DeliveryReceipt instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass comm:DeliveryReceipt .
 
 shape:DigestShape a sh:NodeShape ;
     rdfs:label "Digest class shape"@en ;
     rdfs:comment "Checks label and description on comm:Digest instances."@en ;
-    sh:property [ sh:message "Every comm:Digest instance needs a label."@en ;
+    sh:property [ sh:message "Every comm:Digest instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every comm:Digest instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every comm:Digest instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass comm:Digest .
 
 shape:EmailMessageShape a sh:NodeShape ;
@@ -85,14 +85,14 @@ shape:NotificationPreferenceShape a sh:NodeShape ;
 shape:ProviderConnectionShape a sh:NodeShape ;
     rdfs:label "Provider Connection class shape"@en ;
     rdfs:comment "Checks label and description on comm:ProviderConnection instances."@en ;
-    sh:property [ sh:message "Every comm:ProviderConnection instance needs a comment."@en ;
+    sh:property [ sh:message "Every comm:ProviderConnection instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every comm:ProviderConnection instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every comm:ProviderConnection instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass comm:ProviderConnection .
 
 shape:PushNotificationShape a sh:NodeShape ;
@@ -124,14 +124,14 @@ shape:QuietHoursShape a sh:NodeShape ;
 shape:SenderIdentityShape a sh:NodeShape ;
     rdfs:label "Sender Identity class shape"@en ;
     rdfs:comment "Checks label and description on comm:SenderIdentity instances."@en ;
-    sh:property [ sh:message "Every comm:SenderIdentity instance needs a comment."@en ;
+    sh:property [ sh:message "Every comm:SenderIdentity instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every comm:SenderIdentity instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every comm:SenderIdentity instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass comm:SenderIdentity .
 
 shape:SmsMessageShape a sh:NodeShape ;

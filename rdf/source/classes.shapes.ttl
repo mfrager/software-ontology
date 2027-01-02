@@ -7,40 +7,40 @@
 shape:CitationShape a sh:NodeShape ;
     rdfs:label "Citation class shape"@en ;
     rdfs:comment "Checks label and description on source:Citation instances."@en ;
-    sh:property [ sh:message "Every source:Citation instance needs a comment."@en ;
+    sh:property [ sh:message "Every source:Citation instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every source:Citation instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every source:Citation instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass source:Citation .
 
 shape:CodeFragmentShape a sh:NodeShape ;
     rdfs:label "Code Fragment class shape"@en ;
     rdfs:comment "Checks label and description on source:CodeFragment instances."@en ;
-    sh:property [ sh:message "Every source:CodeFragment instance needs a comment."@en ;
+    sh:property [ sh:message "Every source:CodeFragment instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every source:CodeFragment instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every source:CodeFragment instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass source:CodeFragment .
 
 shape:DiagramShape a sh:NodeShape ;
     rdfs:label "Diagram class shape"@en ;
     rdfs:comment "Checks label and description on source:Diagram instances."@en ;
-    sh:property [ sh:message "Every source:Diagram instance needs a comment."@en ;
+    sh:property [ sh:message "Every source:Diagram instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every source:Diagram instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every source:Diagram instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass source:Diagram .
 
 shape:DocumentBlockShape a sh:NodeShape ;
@@ -59,27 +59,27 @@ shape:DocumentBlockShape a sh:NodeShape ;
 shape:DocumentParagraphShape a sh:NodeShape ;
     rdfs:label "Document Paragraph class shape"@en ;
     rdfs:comment "Checks label and description on source:DocumentParagraph instances."@en ;
-    sh:property [ sh:message "Every source:DocumentParagraph instance needs a comment."@en ;
+    sh:property [ sh:message "Every source:DocumentParagraph instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every source:DocumentParagraph instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every source:DocumentParagraph instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass source:DocumentParagraph .
 
 shape:DocumentSectionShape a sh:NodeShape ;
     rdfs:label "Document Section class shape"@en ;
     rdfs:comment "Checks label and description on source:DocumentSection instances."@en ;
-    sh:property [ sh:message "Every source:DocumentSection instance needs a comment."@en ;
+    sh:property [ sh:message "Every source:DocumentSection instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every source:DocumentSection instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every source:DocumentSection instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass source:DocumentSection .
 
 shape:DocumentShape a sh:NodeShape ;
@@ -111,14 +111,14 @@ shape:ExtractionActivityShape a sh:NodeShape ;
 shape:ExtractionResultShape a sh:NodeShape ;
     rdfs:label "Extraction Result class shape"@en ;
     rdfs:comment "Checks label and description on source:ExtractionResult instances."@en ;
-    sh:property [ sh:message "Every source:ExtractionResult instance needs a label."@en ;
+    sh:property [ sh:message "Every source:ExtractionResult instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every source:ExtractionResult instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every source:ExtractionResult instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass source:ExtractionResult .
 
 shape:ImageAssetShape a sh:NodeShape ;
@@ -150,27 +150,27 @@ shape:RepositoryShape a sh:NodeShape ;
 shape:ResearchPaperShape a sh:NodeShape ;
     rdfs:label "Research Paper class shape"@en ;
     rdfs:comment "Checks label and description on source:ResearchPaper instances."@en ;
-    sh:property [ sh:message "Every source:ResearchPaper instance needs a comment."@en ;
+    sh:property [ sh:message "Every source:ResearchPaper instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every source:ResearchPaper instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every source:ResearchPaper instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass source:ResearchPaper .
 
 shape:SourceAuthorityShape a sh:NodeShape ;
     rdfs:label "Source Authority class shape"@en ;
     rdfs:comment "Checks label and description on source:SourceAuthority instances."@en ;
-    sh:property [ sh:message "Every source:SourceAuthority instance needs a comment."@en ;
+    sh:property [ sh:message "Every source:SourceAuthority instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every source:SourceAuthority instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every source:SourceAuthority instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass source:SourceAuthority .
 
 shape:SourceFileShape a sh:NodeShape ;
@@ -202,14 +202,14 @@ shape:SourceReliabilityShape a sh:NodeShape ;
 shape:SourceShape a sh:NodeShape ;
     rdfs:label "Source class shape"@en ;
     rdfs:comment "Checks label and description on source:Source instances."@en ;
-    sh:property [ sh:message "Every source:Source instance needs a label."@en ;
+    sh:property [ sh:message "Every source:Source instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every source:Source instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every source:Source instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass source:Source .
 
 shape:SourceSnapshotShape a sh:NodeShape ;
@@ -228,56 +228,56 @@ shape:SourceSnapshotShape a sh:NodeShape ;
 shape:SpecSourceShape a sh:NodeShape ;
     rdfs:label "SourceShape"@en ;
     rdfs:comment "Specification shape for source:Source."@en ;
-    sh:property [ sh:datatype xsd:dateTime ;
-            sh:message "source:Source requires source:retrievedAt."@en ;
+    sh:property [ sh:datatype xsd:anyURI ;
+            sh:message "source:Source requires source:sourceURL."@en ;
             sh:minCount 1 ;
-            sh:path source:retrievedAt ],
+            sh:path source:sourceURL ],
         [ sh:class source:SourceAuthority ;
             sh:message "source:Source requires source:authorityLevel."@en ;
             sh:minCount 1 ;
             sh:path source:authorityLevel ],
-        [ sh:datatype xsd:anyURI ;
-            sh:message "source:Source requires source:sourceURL."@en ;
+        [ sh:datatype xsd:dateTime ;
+            sh:message "source:Source requires source:retrievedAt."@en ;
             sh:minCount 1 ;
-            sh:path source:sourceURL ] ;
+            sh:path source:retrievedAt ] ;
     sh:targetClass source:Source .
 
 shape:SpecificationDocumentShape a sh:NodeShape ;
     rdfs:label "Specification Document class shape"@en ;
     rdfs:comment "Checks label and description on source:SpecificationDocument instances."@en ;
-    sh:property [ sh:message "Every source:SpecificationDocument instance needs a comment."@en ;
+    sh:property [ sh:message "Every source:SpecificationDocument instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every source:SpecificationDocument instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every source:SpecificationDocument instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass source:SpecificationDocument .
 
 shape:TableShape a sh:NodeShape ;
     rdfs:label "Table class shape"@en ;
     rdfs:comment "Checks label and description on source:Table instances."@en ;
-    sh:property [ sh:message "Every source:Table instance needs a comment."@en ;
+    sh:property [ sh:message "Every source:Table instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every source:Table instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every source:Table instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass source:Table .
 
 shape:WebPageShape a sh:NodeShape ;
     rdfs:label "Web Page class shape"@en ;
     rdfs:comment "Checks label and description on source:WebPage instances."@en ;
-    sh:property [ sh:message "Every source:WebPage instance needs a label."@en ;
+    sh:property [ sh:message "Every source:WebPage instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every source:WebPage instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every source:WebPage instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass source:WebPage .
 

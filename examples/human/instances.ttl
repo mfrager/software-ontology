@@ -1,9 +1,9 @@
 @prefix ex: <https://schema.example.org/examples/human#> .
 @prefix human: <https://schema.example.org/se/human#> .
 @prefix ns1: <https://schema.example.org/se/requirement#> .
-@prefix ns2: <https://schema.example.org/se/data#> .
+@prefix ns2: <https://schema.example.org/se/core#> .
 @prefix ns3: <https://schema.example.org/se/ui#> .
-@prefix ns4: <https://schema.example.org/se/core#> .
+@prefix ns4: <https://schema.example.org/se/data#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
@@ -63,11 +63,11 @@ ex:ex17_Concept a <https://schema.example.org/se/knowledge#Concept> ;
     rdfs:label "Example Concept"@en ;
     rdfs:comment "Example instance of knowledge:Concept."@en .
 
-ex:ex19_Entity a ns2:Entity ;
+ex:ex19_Entity a ns4:Entity ;
     rdfs:label "Example Entity"@en ;
     rdfs:comment "Example instance of data:Entity."@en ;
-    ns4:name "example"^^xsd:string ;
-    ns2:hasAttribute ex:ex23_Attribute .
+    ns2:name "example"^^xsd:string ;
+    ns4:hasAttribute ex:ex23_Attribute .
 
 ex:ex20_Layout a ns3:Layout ;
     rdfs:label "Example Layout"@en ;
@@ -81,7 +81,7 @@ ex:ex22_VerificationMethod a <https://schema.example.org/se/test#VerificationMet
     rdfs:label "Example Verification Method"@en ;
     rdfs:comment "Example instance of test:VerificationMethod."@en .
 
-ex:ex23_Attribute a ns2:Attribute ;
+ex:ex23_Attribute a ns4:Attribute ;
     rdfs:label "Example Attribute"@en ;
     rdfs:comment "Example instance of data:Attribute."@en .
 

@@ -7,27 +7,27 @@
 shape:AddressShape a sh:NodeShape ;
     rdfs:label "Address class shape"@en ;
     rdfs:comment "Checks label and description on geo:Address instances."@en ;
-    sh:property [ sh:message "Every geo:Address instance needs a comment."@en ;
+    sh:property [ sh:message "Every geo:Address instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every geo:Address instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every geo:Address instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass geo1:Address .
 
 shape:CountryShape a sh:NodeShape ;
     rdfs:label "Country class shape"@en ;
     rdfs:comment "Checks label and description on geo:Country instances."@en ;
-    sh:property [ sh:message "Every geo:Country instance needs a comment."@en ;
+    sh:property [ sh:message "Every geo:Country instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every geo:Country instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every geo:Country instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass geo1:Country .
 
 shape:GeoBoundaryShape a sh:NodeShape ;
@@ -72,27 +72,27 @@ shape:GeoPointShape a sh:NodeShape ;
 shape:JurisdictionShape a sh:NodeShape ;
     rdfs:label "Jurisdiction class shape"@en ;
     rdfs:comment "Checks label and description on geo:Jurisdiction instances."@en ;
-    sh:property [ sh:message "Every geo:Jurisdiction instance needs a label."@en ;
+    sh:property [ sh:message "Every geo:Jurisdiction instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every geo:Jurisdiction instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every geo:Jurisdiction instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass geo1:Jurisdiction .
 
 shape:RegionShape a sh:NodeShape ;
     rdfs:label "Region class shape"@en ;
     rdfs:comment "Checks label and description on geo:Region instances."@en ;
-    sh:property [ sh:message "Every geo:Region instance needs a label."@en ;
+    sh:property [ sh:message "Every geo:Region instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every geo:Region instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every geo:Region instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass geo1:Region .
 
 shape:ResidencyZoneShape a sh:NodeShape ;

@@ -59,6 +59,7 @@ MODULE_FILE_NUMS = {
     "meta": ["65"], "delivery": ["66"], "support": ["67"], "extensibility": ["68"],
     "commerce": ["69"], "finops": ["70"], "hardware": ["71"], "os": ["72"],
     "network": ["73"], "package": ["74"], "devops": ["75"], "ops": ["76"],
+    "plan": ["77"], "llm": ["78"],
 }
 
 # Resolve references where the design text used a non-canonical or missing class name.
@@ -738,6 +739,31 @@ SPEC_SHAPES = [
         ("requirement:verificationMethod", "class", "test:VerificationMethod"),
         ("requirement:acceptanceMethod", "datatype", "xsd:string"),
     ]),
+    ("PlanningProblemShape", "plan:PlanningProblem", [
+        ("plan:domain", "class", "plan:Domain"),
+    ]),
+    ("DurativeActionShape", "plan:DurativeAction", [
+        ("plan:duration", "class", "plan:Expression"),
+    ]),
+    ("ConditionShape", "plan:Condition", [
+        ("plan:expression", "class", "plan:Expression"),
+    ]),
+    ("EffectShape", "plan:Effect", [
+        ("plan:expression", "class", "plan:Expression"),
+    ]),
+    ("MethodShape", "plan:Method", [
+        ("plan:task", "class", "plan:Task"),
+    ]),
+    ("PlanResultShape", "plan:PlanResult", [
+        ("plan:problem", "class", "plan:PlanningProblem"),
+        ("plan:run", "class", "plan:PlanningRun"),
+    ]),
+    ("PlanActionShape", "plan:PlanAction", [
+        ("plan:action", "class", "plan:Action"),
+    ]),
+    ("PlanShape", "plan:Plan", [
+        ("plan:children", "class", "rdf:List"),
+    ]),
 ]
 
 
@@ -1302,7 +1328,7 @@ def write_skos(model: Model, registry):
     g.serialize(destination=SKOS_DIR / "ontology-scheme.ttl", format="turtle")
     (SKOS_DIR / "README.md").write_text(
         "# SKOS ConceptScheme\n\n`ontology-scheme.ttl` contains the root `scheme:OntologyScheme` concept scheme. "
-        "It has top concepts for each top-level category in the ontology index, narrower concepts for each of the 66 modules, "
+        f"It has top concepts for each top-level category in the ontology index, narrower concepts for each of the {len(order)} modules, "
         "and narrower concepts for every ontology term.\n",
         encoding="utf-8",
     )

@@ -1,7 +1,7 @@
 @prefix decision: <https://schema.example.org/se/decision#> .
 @prefix ex: <https://schema.example.org/examples/decision#> .
-@prefix ns1: <https://schema.example.org/se/data#> .
-@prefix ns2: <https://schema.example.org/se/core#> .
+@prefix ns1: <https://schema.example.org/se/core#> .
+@prefix ns2: <https://schema.example.org/se/data#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
@@ -25,18 +25,18 @@ ex:ex10_RuleVersion a decision:RuleVersion ;
     rdfs:label "Example Rule Version"@en ;
     rdfs:comment "Example instance of decision:RuleVersion."@en .
 
-ex:ex11_Entity a ns1:Entity ;
+ex:ex11_Entity a ns2:Entity ;
     rdfs:label "Example Entity"@en ;
     rdfs:comment "Example instance of data:Entity."@en ;
-    ns2:name "example"^^xsd:string ;
-    ns1:hasAttribute ex:ex13_Attribute .
+    ns1:name "example"^^xsd:string ;
+    ns2:hasAttribute ex:ex13_Attribute .
 
 ex:ex12_Rule a <https://schema.example.org/se/knowledge#Rule> ;
     rdfs:label "Example Rule"@en ;
     rdfs:comment "Example instance of knowledge:Rule."@en ;
     decision:hasExpression ex:ex8_RuleExpression .
 
-ex:ex13_Attribute a ns1:Attribute ;
+ex:ex13_Attribute a ns2:Attribute ;
     rdfs:label "Example Attribute"@en ;
     rdfs:comment "Example instance of data:Attribute."@en .
 

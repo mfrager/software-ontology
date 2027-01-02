@@ -20,14 +20,14 @@ shape:AssumptionShape a sh:NodeShape ;
 shape:CounterexampleTraceShape a sh:NodeShape ;
     rdfs:label "Counterexample Trace class shape"@en ;
     rdfs:comment "Checks label and description on formal:CounterexampleTrace instances."@en ;
-    sh:property [ sh:message "Every formal:CounterexampleTrace instance needs a comment."@en ;
+    sh:property [ sh:message "Every formal:CounterexampleTrace instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every formal:CounterexampleTrace instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every formal:CounterexampleTrace instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass formal:CounterexampleTrace .
 
 shape:FormalSpecificationShape a sh:NodeShape ;
@@ -59,14 +59,14 @@ shape:GuaranteeShape a sh:NodeShape ;
 shape:InvariantProofShape a sh:NodeShape ;
     rdfs:label "Invariant Proof class shape"@en ;
     rdfs:comment "Checks label and description on formal:InvariantProof instances."@en ;
-    sh:property [ sh:message "Every formal:InvariantProof instance needs a comment."@en ;
+    sh:property [ sh:message "Every formal:InvariantProof instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every formal:InvariantProof instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every formal:InvariantProof instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass formal:InvariantProof .
 
 shape:LivenessPropertyShape a sh:NodeShape ;
@@ -85,27 +85,27 @@ shape:LivenessPropertyShape a sh:NodeShape ;
 shape:ModelCheckRunShape a sh:NodeShape ;
     rdfs:label "Model Check Run class shape"@en ;
     rdfs:comment "Checks label and description on formal:ModelCheckRun instances."@en ;
-    sh:property [ sh:message "Every formal:ModelCheckRun instance needs a label."@en ;
+    sh:property [ sh:message "Every formal:ModelCheckRun instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every formal:ModelCheckRun instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every formal:ModelCheckRun instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass formal:ModelCheckRun .
 
 shape:ProofObligationShape a sh:NodeShape ;
     rdfs:label "Proof Obligation class shape"@en ;
     rdfs:comment "Checks label and description on formal:ProofObligation instances."@en ;
-    sh:property [ sh:message "Every formal:ProofObligation instance needs a comment."@en ;
+    sh:property [ sh:message "Every formal:ProofObligation instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every formal:ProofObligation instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every formal:ProofObligation instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass formal:ProofObligation .
 
 shape:ProofShape a sh:NodeShape ;
@@ -124,14 +124,14 @@ shape:ProofShape a sh:NodeShape ;
 shape:RefinementShape a sh:NodeShape ;
     rdfs:label "Refinement class shape"@en ;
     rdfs:comment "Checks label and description on formal:Refinement instances."@en ;
-    sh:property [ sh:message "Every formal:Refinement instance needs a label."@en ;
+    sh:property [ sh:message "Every formal:Refinement instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every formal:Refinement instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every formal:Refinement instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass formal:Refinement .
 
 shape:SafetyPropertyShape a sh:NodeShape ;
@@ -163,26 +163,26 @@ shape:SpecificationLanguageShape a sh:NodeShape ;
 shape:SymbolicExecutionRunShape a sh:NodeShape ;
     rdfs:label "Symbolic Execution Run class shape"@en ;
     rdfs:comment "Checks label and description on formal:SymbolicExecutionRun instances."@en ;
-    sh:property [ sh:message "Every formal:SymbolicExecutionRun instance needs a comment."@en ;
+    sh:property [ sh:message "Every formal:SymbolicExecutionRun instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every formal:SymbolicExecutionRun instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every formal:SymbolicExecutionRun instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass formal:SymbolicExecutionRun .
 
 shape:TemporalPropertyShape a sh:NodeShape ;
     rdfs:label "Temporal Property class shape"@en ;
     rdfs:comment "Checks label and description on formal:TemporalProperty instances."@en ;
-    sh:property [ sh:message "Every formal:TemporalProperty instance needs a label."@en ;
+    sh:property [ sh:message "Every formal:TemporalProperty instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every formal:TemporalProperty instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every formal:TemporalProperty instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass formal:TemporalProperty .
 

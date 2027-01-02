@@ -1,0 +1,385 @@
+@prefix plan: <https://schema.example.org/se/plan#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/plan#> .
+
+shape:actionPropertyShape a sh:NodeShape ;
+    rdfs:label "Action property shape"@en ;
+    rdfs:comment "Checks values of plan:action. Action schema referenced by a grounded action occurrence."@en ;
+    sh:property [ sh:class plan:Action ;
+            sh:path plan:action ] ;
+    sh:targetSubjectsOf plan:action .
+
+shape:addressesPropertyShape a sh:NodeShape ;
+    rdfs:label "Addresses property shape"@en ;
+    rdfs:comment "Checks values of plan:addresses. Requirement or design resource addressed by a plan node."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#KnowledgeObject> ;
+            sh:path plan:addresses ] ;
+    sh:targetSubjectsOf plan:addresses .
+
+shape:assignedToPropertyShape a sh:NodeShape ;
+    rdfs:label "Assigned To property shape"@en ;
+    rdfs:comment "Checks values of plan:assignedTo. Agent or role assigned to a plan node."@en ;
+    sh:property [ sh:class prov:Agent ;
+            sh:path plan:assignedTo ] ;
+    sh:targetSubjectsOf plan:assignedTo .
+
+shape:childrenPropertyShape a sh:NodeShape ;
+    rdfs:label "Children property shape"@en ;
+    rdfs:comment "Checks values of plan:children. Ordered child node list of a plan or plan node."@en ;
+    sh:property [ sh:class rdf:List ;
+            sh:path plan:children ] ;
+    sh:targetSubjectsOf plan:children .
+
+shape:conditionPropertyShape a sh:NodeShape ;
+    rdfs:label "Condition property shape"@en ;
+    rdfs:comment "Checks values of plan:condition. Condition used by an action or method."@en ;
+    sh:property [ sh:class plan:Condition ;
+            sh:path plan:condition ] ;
+    sh:targetSubjectsOf plan:condition .
+
+shape:constraintPropertyShape a sh:NodeShape ;
+    rdfs:label "Constraint property shape"@en ;
+    rdfs:comment "Checks values of plan:constraint. Constraint of a problem or domain."@en ;
+    sh:property [ sh:class plan:Constraint ;
+            sh:path plan:constraint ] ;
+    sh:targetSubjectsOf plan:constraint .
+
+shape:decompositionPropertyShape a sh:NodeShape ;
+    rdfs:label "Decomposition property shape"@en ;
+    rdfs:comment "Checks values of plan:decomposition. Method body task network."@en ;
+    sh:property [ sh:class plan:TaskNetwork ;
+            sh:path plan:decomposition ] ;
+    sh:targetSubjectsOf plan:decomposition .
+
+shape:dependsOnPropertyShape a sh:NodeShape ;
+    rdfs:label "Depends On property shape"@en ;
+    rdfs:comment "Checks values of plan:dependsOn. External dependency of a plan node."@en ;
+    sh:property [ sh:or ( [ sh:class plan:PlanNode ] [ sh:class plan:Plan ] ) ;
+            sh:path plan:dependsOn ] ;
+    sh:targetSubjectsOf plan:dependsOn .
+
+shape:disjointTypePropertyShape a sh:NodeShape ;
+    rdfs:label "Disjoint Type property shape"@en ;
+    rdfs:comment "Checks values of plan:disjointType. Disjoint type."@en ;
+    sh:property [ sh:class plan:Type ;
+            sh:path plan:disjointType ] ;
+    sh:targetSubjectsOf plan:disjointType .
+
+shape:domainPropertyShape a sh:NodeShape ;
+    rdfs:label "Domain property shape"@en ;
+    rdfs:comment "Checks values of plan:domain. Domain used by a problem, run, or result."@en ;
+    sh:property [ sh:class plan:Domain ;
+            sh:path plan:domain ] ;
+    sh:targetSubjectsOf plan:domain .
+
+shape:durationPropertyShape a sh:NodeShape ;
+    rdfs:label "Duration property shape"@en ;
+    rdfs:comment "Checks values of plan:duration. Duration expression or duration constraint of a durative action."@en ;
+    sh:property [ sh:class plan:Expression ;
+            sh:path plan:duration ] ;
+    sh:targetSubjectsOf plan:duration .
+
+shape:effectPropertyShape a sh:NodeShape ;
+    rdfs:label "Effect property shape"@en ;
+    rdfs:comment "Checks values of plan:effect. Effect of an action."@en ;
+    sh:property [ sh:class plan:Effect ;
+            sh:path plan:effect ] ;
+    sh:targetSubjectsOf plan:effect .
+
+shape:entryConditionPropertyShape a sh:NodeShape ;
+    rdfs:label "Entry Condition property shape"@en ;
+    rdfs:comment "Checks values of plan:entryCondition. Formal entry condition of a plan node."@en ;
+    sh:property [ sh:class plan:Condition ;
+            sh:path plan:entryCondition ] ;
+    sh:targetSubjectsOf plan:entryCondition .
+
+shape:exitConditionPropertyShape a sh:NodeShape ;
+    rdfs:label "Exit Condition property shape"@en ;
+    rdfs:comment "Checks values of plan:exitCondition. Formal exit condition of a plan node."@en ;
+    sh:property [ sh:class plan:Condition ;
+            sh:path plan:exitCondition ] ;
+    sh:targetSubjectsOf plan:exitCondition .
+
+shape:expressionPropertyShape a sh:NodeShape ;
+    rdfs:label "Expression property shape"@en ;
+    rdfs:comment "Checks values of plan:expression. Formula or value tree of a condition, effect, constraint, query, or metric."@en ;
+    sh:property [ sh:class plan:Expression ;
+            sh:path plan:expression ] ;
+    sh:targetSubjectsOf plan:expression .
+
+shape:fluentPropertyShape a sh:NodeShape ;
+    rdfs:label "Fluent property shape"@en ;
+    rdfs:comment "Checks values of plan:fluent. Fluent referenced by an expression node."@en ;
+    sh:property [ sh:class plan:Fluent ;
+            sh:path plan:fluent ] ;
+    sh:targetSubjectsOf plan:fluent .
+
+shape:goalPropertyShape a sh:NodeShape ;
+    rdfs:label "Goal property shape"@en ;
+    rdfs:comment "Checks values of plan:goal. Goal expression."@en ;
+    sh:property [ sh:class plan:Expression ;
+            sh:path plan:goal ] ;
+    sh:targetSubjectsOf plan:goal .
+
+shape:hasActionPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Action property shape"@en ;
+    rdfs:comment "Checks values of plan:hasAction. Ordered list of domain actions."@en ;
+    sh:property [ sh:class rdf:List ;
+            sh:path plan:hasAction ] ;
+    sh:targetSubjectsOf plan:hasAction .
+
+shape:hasFluentPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Fluent property shape"@en ;
+    rdfs:comment "Checks values of plan:hasFluent. Ordered list of domain fluents."@en ;
+    sh:property [ sh:class rdf:List ;
+            sh:path plan:hasFluent ] ;
+    sh:targetSubjectsOf plan:hasFluent .
+
+shape:hasMethodPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Method property shape"@en ;
+    rdfs:comment "Checks values of plan:hasMethod. Ordered list of domain methods."@en ;
+    sh:property [ sh:class rdf:List ;
+            sh:path plan:hasMethod ] ;
+    sh:targetSubjectsOf plan:hasMethod .
+
+shape:hasObjectPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Object property shape"@en ;
+    rdfs:comment "Checks values of plan:hasObject. Ordered list of domain or problem objects."@en ;
+    sh:property [ sh:class rdf:List ;
+            sh:path plan:hasObject ] ;
+    sh:targetSubjectsOf plan:hasObject .
+
+shape:hasPhasePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Phase property shape"@en ;
+    rdfs:comment "Checks values of plan:hasPhase. Ordered phase list of a delivery plan. Subproperty of `plan:children`."@en ;
+    sh:property [ sh:class rdf:List ;
+            sh:path plan:hasPhase ] ;
+    sh:targetSubjectsOf plan:hasPhase .
+
+shape:hasTaskPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Task property shape"@en ;
+    rdfs:comment "Checks values of plan:hasTask. Ordered list of domain tasks."@en ;
+    sh:property [ sh:class rdf:List ;
+            sh:path plan:hasTask ] ;
+    sh:targetSubjectsOf plan:hasTask .
+
+shape:hasTypePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Type property shape"@en ;
+    rdfs:comment "Checks values of plan:hasType. Ordered list of domain types."@en ;
+    sh:property [ sh:class rdf:List ;
+            sh:path plan:hasType ] ;
+    sh:targetSubjectsOf plan:hasType .
+
+shape:importsPropertyShape a sh:NodeShape ;
+    rdfs:label "Imports property shape"@en ;
+    rdfs:comment "Checks values of plan:imports. Imported domain or ontology."@en ;
+    sh:property [ sh:class plan:Domain ;
+            sh:path plan:imports ] ;
+    sh:targetSubjectsOf plan:imports .
+
+shape:initialValuePropertyShape a sh:NodeShape ;
+    rdfs:label "Initial Value property shape"@en ;
+    rdfs:comment "Checks values of plan:initialValue. Ordered initial state values."@en ;
+    sh:property [ sh:class rdf:List ;
+            sh:path plan:initialValue ] ;
+    sh:targetSubjectsOf plan:initialValue .
+
+shape:intervalPropertyShape a sh:NodeShape ;
+    rdfs:label "Interval property shape"@en ;
+    rdfs:comment "Checks values of plan:interval. Timing interval of a condition or effect."@en ;
+    sh:property [ sh:class plan:Interval ;
+            sh:path plan:interval ] ;
+    sh:targetSubjectsOf plan:interval .
+
+shape:mapsToPropertyShape a sh:NodeShape ;
+    rdfs:label "Maps To property shape"@en ;
+    rdfs:comment "Checks values of plan:mapsTo. Action or task represented by a plan node."@en ;
+    sh:property [ sh:or ( [ sh:class plan:Action ] [ sh:class plan:Task ] ) ;
+            sh:path plan:mapsTo ] ;
+    sh:targetSubjectsOf plan:mapsTo .
+
+shape:methodPropertyShape a sh:NodeShape ;
+    rdfs:label "Method property shape"@en ;
+    rdfs:comment "Checks values of plan:method. Method used for a task decomposition."@en ;
+    sh:property [ sh:class plan:Method ;
+            sh:path plan:method ] ;
+    sh:targetSubjectsOf plan:method .
+
+shape:metricPropertyShape a sh:NodeShape ;
+    rdfs:label "Metric property shape"@en ;
+    rdfs:comment "Checks values of plan:metric. Optimization objective of a problem."@en ;
+    sh:property [ sh:class plan:Metric ;
+            sh:path plan:metric ] ;
+    sh:targetSubjectsOf plan:metric .
+
+shape:operandsPropertyShape a sh:NodeShape ;
+    rdfs:label "Operands property shape"@en ;
+    rdfs:comment "Checks values of plan:operands. Ordered operand list of an expression node."@en ;
+    sh:property [ sh:class rdf:List ;
+            sh:path plan:operands ] ;
+    sh:targetSubjectsOf plan:operands .
+
+shape:parameterPropertyShape a sh:NodeShape ;
+    rdfs:label "Parameter property shape"@en ;
+    rdfs:comment "Checks values of plan:parameter. Ordered action, task, fluent, or query parameter list."@en ;
+    sh:property [ sh:class rdf:List ;
+            sh:path plan:parameter ] ;
+    sh:targetSubjectsOf plan:parameter .
+
+shape:parameterTypePropertyShape a sh:NodeShape ;
+    rdfs:label "Parameter Type property shape"@en ;
+    rdfs:comment "Checks values of plan:parameterType. Type of a parameter."@en ;
+    sh:property [ sh:class plan:Type ;
+            sh:path plan:parameterType ] ;
+    sh:targetSubjectsOf plan:parameterType .
+
+shape:parametersPropertyShape a sh:NodeShape ;
+    rdfs:label "Parameters property shape"@en ;
+    rdfs:comment "Checks values of plan:parameters. Ordered grounded action arguments."@en ;
+    sh:property [ sh:class rdf:List ;
+            sh:path plan:parameters ] ;
+    sh:targetSubjectsOf plan:parameters .
+
+shape:parentPropertyShape a sh:NodeShape ;
+    rdfs:label "Parent property shape"@en ;
+    rdfs:comment "Checks values of plan:parent. Parent plan or plan node; inverse of child containment."@en ;
+    sh:property [ sh:or ( [ sh:class plan:Plan ] [ sh:class plan:PlanNode ] ) ;
+            sh:path plan:parent ] ;
+    sh:targetSubjectsOf plan:parent .
+
+shape:parentSubtaskPropertyShape a sh:NodeShape ;
+    rdfs:label "Parent Subtask property shape"@en ;
+    rdfs:comment "Checks values of plan:parentSubtask. Decomposition parent subtask of a grounded action."@en ;
+    sh:property [ sh:class plan:Subtask ;
+            sh:path plan:parentSubtask ] ;
+    sh:targetSubjectsOf plan:parentSubtask .
+
+shape:planActionPropertyShape a sh:NodeShape ;
+    rdfs:label "Plan Action property shape"@en ;
+    rdfs:comment "Checks values of plan:planAction. Ordered grounded action list of a result."@en ;
+    sh:property [ sh:class rdf:List ;
+            sh:path plan:planAction ] ;
+    sh:targetSubjectsOf plan:planAction .
+
+shape:preconditionPropertyShape a sh:NodeShape ;
+    rdfs:label "Precondition property shape"@en ;
+    rdfs:comment "Checks values of plan:precondition. Precondition formula of an action."@en ;
+    sh:property [ sh:class plan:Expression ;
+            sh:path plan:precondition ] ;
+    sh:targetSubjectsOf plan:precondition .
+
+shape:problemPropertyShape a sh:NodeShape ;
+    rdfs:label "Problem property shape"@en ;
+    rdfs:comment "Checks values of plan:problem. Problem used or returned by a run or result."@en ;
+    sh:property [ sh:class plan:PlanningProblem ;
+            sh:path plan:problem ] ;
+    sh:targetSubjectsOf plan:problem .
+
+shape:producesPropertyShape a sh:NodeShape ;
+    rdfs:label "Produces property shape"@en ;
+    rdfs:comment "Checks values of plan:produces. Artifact or deliverable produced by a plan node."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#Artifact> ;
+            sh:path plan:produces ] ;
+    sh:targetSubjectsOf plan:produces .
+
+shape:queryPropertyShape a sh:NodeShape ;
+    rdfs:label "Query property shape"@en ;
+    rdfs:comment "Checks values of plan:query. Web-PDDL query attached to a domain or problem."@en ;
+    sh:property [ sh:class plan:Query ;
+            sh:path plan:query ] ;
+    sh:targetSubjectsOf plan:query .
+
+shape:queryVariablePropertyShape a sh:NodeShape ;
+    rdfs:label "Query Variable property shape"@en ;
+    rdfs:comment "Checks values of plan:queryVariable. Ordered query variable list."@en ;
+    sh:property [ sh:class rdf:List ;
+            sh:path plan:queryVariable ] ;
+    sh:targetSubjectsOf plan:queryVariable .
+
+shape:realizesPropertyShape a sh:NodeShape ;
+    rdfs:label "Realizes property shape"@en ;
+    rdfs:comment "Checks values of plan:realizes. Formal planning problem addressed by a delivery plan."@en ;
+    sh:property [ sh:class plan:PlanningProblem ;
+            sh:path plan:realizes ] ;
+    sh:targetSubjectsOf plan:realizes .
+
+shape:resultPropertyShape a sh:NodeShape ;
+    rdfs:label "Result property shape"@en ;
+    rdfs:comment "Checks values of plan:result. Solver or validator result for a problem or delivery plan."@en ;
+    sh:property [ sh:class plan:PlanResult ;
+            sh:path plan:result ] ;
+    sh:targetSubjectsOf plan:result .
+
+shape:returnTypePropertyShape a sh:NodeShape ;
+    rdfs:label "Return Type property shape"@en ;
+    rdfs:comment "Checks values of plan:returnType. Return type of a fluent or query."@en ;
+    sh:property [ sh:class plan:Type ;
+            sh:path plan:returnType ] ;
+    sh:targetSubjectsOf plan:returnType .
+
+shape:runPropertyShape a sh:NodeShape ;
+    rdfs:label "Run property shape"@en ;
+    rdfs:comment "Checks values of plan:run. Run that produced a result."@en ;
+    sh:property [ sh:class plan:PlanningRun ;
+            sh:path plan:run ] ;
+    sh:targetSubjectsOf plan:run .
+
+shape:sameAsTypePropertyShape a sh:NodeShape ;
+    rdfs:label "Same As Type property shape"@en ;
+    rdfs:comment "Checks values of plan:sameAsType. Web-PDDL type equality."@en ;
+    sh:property [ sh:class plan:Type ;
+            sh:path plan:sameAsType ] ;
+    sh:targetSubjectsOf plan:sameAsType .
+
+shape:subtaskPropertyShape a sh:NodeShape ;
+    rdfs:label "Subtask property shape"@en ;
+    rdfs:comment "Checks values of plan:subtask. Ordered subtask list of a method or task network."@en ;
+    sh:property [ sh:class rdf:List ;
+            sh:path plan:subtask ] ;
+    sh:targetSubjectsOf plan:subtask .
+
+shape:superTypePropertyShape a sh:NodeShape ;
+    rdfs:label "Super Type property shape"@en ;
+    rdfs:comment "Checks values of plan:superType. Supertype in the type hierarchy."@en ;
+    sh:property [ sh:class plan:Type ;
+            sh:path plan:superType ] ;
+    sh:targetSubjectsOf plan:superType .
+
+shape:taskNetworkPropertyShape a sh:NodeShape ;
+    rdfs:label "Task Network property shape"@en ;
+    rdfs:comment "Checks values of plan:taskNetwork. Root task network of a hierarchical problem."@en ;
+    sh:property [ sh:class plan:TaskNetwork ;
+            sh:path plan:taskNetwork ] ;
+    sh:targetSubjectsOf plan:taskNetwork .
+
+shape:taskPropertyShape a sh:NodeShape ;
+    rdfs:label "Task property shape"@en ;
+    rdfs:comment "Checks values of plan:task. Task referenced by a method or subtask."@en ;
+    sh:property [ sh:class plan:Task ;
+            sh:path plan:task ] ;
+    sh:targetSubjectsOf plan:task .
+
+shape:timePointPropertyShape a sh:NodeShape ;
+    rdfs:label "Time Point property shape"@en ;
+    rdfs:comment "Checks values of plan:timePoint. Time point expression for a timing qualifier."@en ;
+    sh:property [ sh:class plan:Expression ;
+            sh:path plan:timePoint ] ;
+    sh:targetSubjectsOf plan:timePoint .
+
+shape:usesFeaturePropertyShape a sh:NodeShape ;
+    rdfs:label "Uses Feature property shape"@en ;
+    rdfs:comment "Checks values of plan:usesFeature. Feature flag such as classical, numeric, temporal, or hierarchical."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#KnowledgeObject> ;
+            sh:path plan:usesFeature ] ;
+    sh:targetSubjectsOf plan:usesFeature .
+
+shape:valueTypePropertyShape a sh:NodeShape ;
+    rdfs:label "Value Type property shape"@en ;
+    rdfs:comment "Checks values of plan:valueType. Value type of a fluent."@en ;
+    sh:property [ sh:class plan:Type ;
+            sh:path plan:valueType ] ;
+    sh:targetSubjectsOf plan:valueType .
+

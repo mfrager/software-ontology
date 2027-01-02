@@ -3,12 +3,23 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
 from rdflib import Graph, URIRef
 
+from .digest import DigestError
 from .ids import IdError
+from .llm.errors import LLMError
+from .planning.errors import PlanningError
+from .planning.markdown import PlanMarkdownError
+from .search.errors import SearchError
+from .llm.intake import add_requirement_inputs
+from .llm.provenance import ProvenanceError, generated_by_map
+from .llm.trace import format_trace_text, trace_project
+from .rdflist import RdfListError
+from .scope import ScopeError
 from .project import (
     PROJECT_FILE,
     ProjectError,
@@ -235,6 +246,231 @@ def cmd_export(args) -> int:
     return 0
 
 
+def cmd_require(args) -> int:
+    report = add_requirement_inputs(
+        args.project,
+        text=args.text,
+        file=args.file,
+        scope=args.scope,
+        title=args.title,
+        language=args.language,
+        split=args.split,
+        author=os.environ.get("SE_DESIGN_AUTHOR") or None,
+    )
+    _print_json(report)
+    return 0
+
+
+def cmd_llm_trace(args) -> int:
+    report = trace_project(args.project, resource=args.resource)
+    if args.json:
+        _print_json(report)
+    else:
+        sys.stdout.write(format_trace_text(report))
+    return 0
+
+
+def cmd_llm_analyze(args) -> int:
+    from .llm.analysis import analyze_project
+
+    report = analyze_project(
+        args.project,
+        scope=args.scope,
+        output=args.output,
+    )
+    _print_json(report)
+    return 0
+
+
+def cmd_llm_extract(args) -> int:
+    from .llm.analysis import extract_project
+
+    report = extract_project(
+        args.project,
+        analysis=args.analysis,
+        scope=args.scope,
+        replace_proposals=args.replace_proposals,
+    )
+    for warning in report.get("warnings") or []:
+        print(f"warning: {warning}", file=sys.stderr)
+    _print_json(report)
+    return 0
+
+
+def cmd_plan_import(args) -> int:
+    from .planning.operations import import_planning
+
+    report = import_planning(
+        args.project,
+        format=args.format,
+        domain_file=args.domain,
+        problem_file=args.problem,
+        input_files=args.input or [],
+        name=args.name,
+    )
+    _print_json(report)
+    return 0
+
+
+def cmd_plan_export(args) -> int:
+    from .planning.operations import export_planning
+
+    report = export_planning(
+        args.project,
+        problem_id=args.problem,
+        format=args.format,
+        output=args.output,
+        ontology_only=args.ontology_only,
+    )
+    for item in report.get("omitted") or []:
+        print(f"warning: omitted Web-PDDL feature: {item}", file=sys.stderr)
+    _print_json(report)
+    return 0
+
+
+def cmd_plan_solve(args) -> int:
+    from .planning.operations import solve_planning
+
+    report = solve_planning(
+        args.project,
+        problem_id=args.problem,
+        engine=args.engine,
+        anytime=args.anytime,
+        output=args.output,
+        timeout=args.timeout,
+    )
+    if report.get("message"):
+        print(f"warning: {report['message']}", file=sys.stderr)
+    _print_json(report)
+    return 0
+
+
+def cmd_plan_validate(args) -> int:
+    from .planning.operations import validate_planning
+
+    report = validate_planning(
+        args.project,
+        problem_id=args.problem,
+        result_id=args.result,
+        engine=args.engine,
+    )
+    if report.get("message"):
+        print(f"warning: {report['message']}", file=sys.stderr)
+    _print_json(report)
+    return 0
+
+
+def cmd_plan_generate(args) -> int:
+    from .planning.operations import generate_plan
+
+    report = generate_plan(
+        args.project,
+        scope=args.scope,
+        goal=args.goal,
+        output=args.output,
+        title=args.title,
+        constraints=args.constraints,
+        depth=args.depth,
+        revise=args.revise,
+    )
+    _print_json(report)
+    return 0
+
+
+def cmd_plan_decode(args) -> int:
+    from .planning.operations import decode_plan
+
+    report = decode_plan(
+        args.project,
+        input=args.input,
+        replace=args.replace,
+        associate=args.associate,
+    )
+    for warning in report.get("warnings") or []:
+        print(f"warning: {warning}", file=sys.stderr)
+    _print_json(report)
+    return 0
+
+
+def cmd_ontology_index(args) -> int:
+    from .search.operations import index_ontology
+
+    report = index_ontology(
+        args.project,
+        rebuild=args.rebuild,
+        index=args.index,
+    )
+    _print_json(report)
+    return 0
+
+
+def cmd_ontology_search(args) -> int:
+    from .search.operations import search_ontology
+
+    report = search_ontology(
+        args.project,
+        query=args.query,
+        sections=args.section or [],
+        section_paths=args.section_path or [],
+        modules=args.module or [],
+        kinds=args.kind or [],
+        limit=args.limit,
+        index=args.index,
+    )
+    if args.json:
+        _print_json(report)
+    else:
+        if not report["results"]:
+            print("No results.")
+        for item in report["results"]:
+            section = ",".join(item.get("sectionPath") or [])
+            print(
+                f"{item['score']:.6f} {item['termKind']} {item['iri']} "
+                f"{item.get('label') or ''} [{section}]"
+            )
+    return 0
+
+
+def cmd_llm_associate(args) -> int:
+    from .search.operations import associate_text
+
+    report = associate_text(
+        args.project,
+        input=args.input,
+        scope=args.scope,
+        sections=args.section or [],
+        section_paths=args.section_path or [],
+        index=args.index,
+    )
+    if args.json:
+        _print_json(report)
+    else:
+        print(f"Association run: {report['runIri']}")
+        print(
+            f"Mode: {report['mode']}; units: {report['units']}; "
+            f"matched: {report['matched']}; ambiguous: {report['ambiguous']}; "
+            f"unmatched: {report['unmatched']}"
+        )
+        for record in report.get("candidates") or []:
+            matched = record.get("matchedTerm")
+            term = matched["iri"] if matched else "-"
+            print(
+                f"{record['matchStatus']} {record.get('label') or ''} -> {term}"
+            )
+    return 0
+
+
+def cmd_plan_render(args) -> int:
+    from .planning.operations import render_plan
+
+    report = render_plan(args.project, plan_id=args.plan, output=args.output)
+    if args.output:
+        _print_json(report)
+    else:
+        sys.stdout.write(report["markdown"])
+    return 0
+
+
 def cmd_migrate(args) -> int:
     report = migrate_project(args.project)
     _print_json(report)
@@ -383,6 +619,7 @@ def cmd_build(args) -> int:
         template_path=args.template,
         project_dir=project_dir,
         strict=True if args.strict_templates else None,
+        provenance=generated_by_map(graph),
     )
     mode = build["mode"]
     files = build["files"]
@@ -523,6 +760,150 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--project", default=".")
     p.set_defaults(func=cmd_convert)
 
+    p = sub.add_parser(
+        "require",
+        help="Store one or more verbatim natural-language requirement inputs.",
+    )
+    p.add_argument("--project", default=".")
+    source = p.add_mutually_exclusive_group(required=True)
+    source.add_argument("--text", help="Requirement text to store verbatim.")
+    source.add_argument("--file", help="UTF-8 text file with requirement text.")
+    p.add_argument("--scope", default="project", help="Project, or a part path or project instance ID.")
+    p.add_argument("--title", help="Optional short label for the requirement input.")
+    p.add_argument("--language", default="en", help="BCP 47 language tag; defaults to en.")
+    p.add_argument("--split", choices=("paragraphs",), help="Split into one input per paragraph or bullet.")
+    p.set_defaults(func=cmd_require)
+
+    p = sub.add_parser("llm", help="LLM provenance commands.")
+    llm_sub = p.add_subparsers(dest="llm_command", required=True)
+    trace_parser = llm_sub.add_parser("trace", help="Inspect stored LLM provenance.")
+    trace_parser.add_argument("--project", default=".")
+    trace_parser.add_argument("--resource", help="Resource IRI to inspect.")
+    trace_parser.add_argument("--json", action="store_true")
+    trace_parser.set_defaults(func=cmd_llm_trace)
+
+    analyze_parser = llm_sub.add_parser(
+        "analyze", help="Build an analysis packet and generate analysis Markdown."
+    )
+    analyze_parser.add_argument("--project", default=".")
+    analyze_parser.add_argument("--scope", default="project", help="Project or a part path or project instance ID.")
+    analyze_parser.add_argument("--output", help="Markdown output path inside <project>/llm/analysis/.")
+    analyze_parser.set_defaults(func=cmd_llm_analyze)
+
+    extract_parser = llm_sub.add_parser(
+        "extract", help="Extract proposed candidate RDF from analysis Markdown."
+    )
+    extract_parser.add_argument("--project", default=".")
+    extract_parser.add_argument("--analysis", required=True, help="Analysis Markdown file.")
+    extract_parser.add_argument("--scope", default="project", help="Project or a part path or project instance ID.")
+    extract_parser.add_argument(
+        "--replace-proposals",
+        action="store_true",
+        help="Replace existing llm-origin proposed candidates before adding new ones.",
+    )
+    extract_parser.set_defaults(func=cmd_llm_extract)
+
+    associate_parser = llm_sub.add_parser(
+        "associate", help="Associate free-form LLM output with ontology terms by search."
+    )
+    associate_parser.add_argument("--project", default=".")
+    associate_parser.add_argument("--input", required=True, help="Free-form Markdown or text file.")
+    associate_parser.add_argument("--scope", default="project", help="Project, section path, or project instance ID.")
+    associate_parser.add_argument(
+        "--section", action="append", default=[], help="Filter by top-level schema section key; repeat to combine with AND."
+    )
+    associate_parser.add_argument(
+        "--section-path", action="append", default=[], help="Filter by dotted schema path; repeat to combine with AND."
+    )
+    associate_parser.add_argument("--index", help="Path to a custom Laurus index directory.")
+    associate_parser.add_argument("--json", action="store_true")
+    associate_parser.set_defaults(func=cmd_llm_associate)
+
+    ontology_parser = sub.add_parser("ontology", help="Ontology search index and hybrid search.")
+    ontology_sub = ontology_parser.add_subparsers(dest="ontology_command", required=True)
+
+    p = ontology_sub.add_parser("index", help="Build or refresh the Laurus ontology index.")
+    p.add_argument("--project", default=".")
+    p.add_argument("--rebuild", action="store_true", help="Force a full rebuild of the index.")
+    p.add_argument("--index", help="Path to a custom Laurus index directory.")
+    p.set_defaults(func=cmd_ontology_index)
+
+    p = ontology_sub.add_parser("search", help="Run hybrid ontology search.")
+    p.add_argument("--project", default=".")
+    p.add_argument("query", help="Search query text.")
+    p.add_argument(
+        "--section", action="append", default=[], help="Filter by top-level schema section key; repeat to combine with AND."
+    )
+    p.add_argument(
+        "--section-path", action="append", default=[], help="Filter by dotted schema path; repeat to combine with AND."
+    )
+    p.add_argument("--module", action="append", default=[], help="Filter by ontology module.")
+    p.add_argument("--kind", action="append", default=[], help="Filter by termKind.")
+    p.add_argument("--limit", type=int, default=10, help="Maximum number of results (default 10, maximum 100).")
+    p.add_argument("--index", help="Path to a custom Laurus index directory.")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(func=cmd_ontology_search)
+
+    plan_parser = sub.add_parser("plan", help="Planning models and delivery plans.")
+    plan_sub = plan_parser.add_subparsers(dest="plan_command", required=True)
+
+    p = plan_sub.add_parser("import", help="Import a planning model into portable plan: RDF.")
+    p.add_argument("--project", default=".")
+    p.add_argument("--format", required=True, help="pddl, web-pddl, anml, or hddl.")
+    p.add_argument("--domain", help="Domain source file.")
+    p.add_argument("--problem", help="Problem source file.")
+    p.add_argument("--input", action="append", default=[], help="Source file; repeat for multiple files.")
+    p.add_argument("--name", help="Override the model name.")
+    p.set_defaults(func=cmd_plan_import)
+
+    p = plan_sub.add_parser("export", help="Export a portable planning problem to a source format.")
+    p.add_argument("--project", default=".")
+    p.add_argument("--problem", required=True, help="Planning problem ULID.")
+    p.add_argument("--format", required=True, help="pddl, web-pddl, anml, or hddl.")
+    p.add_argument("--output", required=True, help="Output file under <project>/planning/plans/.")
+    p.add_argument("--ontology-only", action="store_true", help="Export the Web-PDDL ontology subset and record omitted features.")
+    p.set_defaults(func=cmd_plan_export)
+
+    p = plan_sub.add_parser("solve", help="Solve a planning problem with Unified Planning.")
+    p.add_argument("--project", default=".")
+    p.add_argument("--problem", required=True, help="Planning problem ULID.")
+    p.add_argument("--engine", help="Force a named planning engine.")
+    p.add_argument("--anytime", action="store_true", help="Use AnytimePlanner.")
+    p.add_argument("--output", help="Write the converted delivery plan Markdown under <project>/planning/plans/.")
+    p.add_argument("--timeout", type=float, help="Optional solver timeout in seconds.")
+    p.set_defaults(func=cmd_plan_solve)
+
+    p = plan_sub.add_parser("validate", help="Validate a stored plan with Unified Planning PlanValidator.")
+    p.add_argument("--project", default=".")
+    p.add_argument("--problem", required=True, help="Planning problem ULID.")
+    p.add_argument("--result", required=True, help="Stored planning result ULID.")
+    p.add_argument("--engine", help="Force a named validator.")
+    p.set_defaults(func=cmd_plan_validate)
+
+    p = plan_sub.add_parser("generate", help="Generate delivery plan Markdown with Agno generate_text.")
+    p.add_argument("--project", default=".")
+    p.add_argument("--scope", default="project", help="Project or a part path or project instance ID.")
+    p.add_argument("--goal", required=True, help="Planning goal text.")
+    p.add_argument("--output", help="Markdown output path inside <project>/llm/plans/.")
+    p.add_argument("--title", help="Plan title.")
+    p.add_argument("--constraints", help="Plan constraints.")
+    p.add_argument("--depth", help="Requested plan depth.")
+    p.add_argument("--revise", help="Prior plan Markdown file to revise.")
+    p.set_defaults(func=cmd_plan_generate)
+
+    p = plan_sub.add_parser("decode", help="Decode delivery plan Markdown into plan:Plan RDF.")
+    p.add_argument("--project", default=".")
+    p.add_argument("--input", required=True, help="Plan Markdown file.")
+    p.add_argument("--replace", action="store_true", help="Replace a matching stored plan.")
+    p.add_argument("--associate", action="store_true", help="Add ontology-search associations.")
+    p.set_defaults(func=cmd_plan_decode)
+
+    p = plan_sub.add_parser("render", help="Render a stored delivery plan as canonical Markdown.")
+    p.add_argument("--project", default=".")
+    p.add_argument("--plan", required=True, help="Plan ULID.")
+    p.add_argument("--output", help="Write Markdown to a file under <project>/planning/plans/.")
+    p.set_defaults(func=cmd_plan_render)
+
     p = sub.add_parser("migrate", help="Replace old readable instance IDs with lowercase ULIDs and rewrite references.")
     p.add_argument("--project", default=".")
     p.set_defaults(func=cmd_migrate)
@@ -557,7 +938,21 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
     try:
         return args.func(args)
-    except (ProjectError, SchemaError, TemplateError, IdError, OSError) as exc:
+    except (
+        ProjectError,
+        SchemaError,
+        TemplateError,
+        IdError,
+        LLMError,
+        PlanningError,
+        PlanMarkdownError,
+        SearchError,
+        ProvenanceError,
+        ScopeError,
+        DigestError,
+        RdfListError,
+        OSError,
+    ) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
 

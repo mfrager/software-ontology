@@ -7,14 +7,14 @@
 shape:ACLRuleShape a sh:NodeShape ;
     rdfs:label "ACLRule class shape"@en ;
     rdfs:comment "Checks label and description on network:ACLRule instances."@en ;
-    sh:property [ sh:message "Every network:ACLRule instance needs a label."@en ;
+    sh:property [ sh:message "Every network:ACLRule instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every network:ACLRule instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every network:ACLRule instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass network:ACLRule .
 
 shape:BandwidthShape a sh:NodeShape ;
@@ -46,14 +46,14 @@ shape:CIDRBlockShape a sh:NodeShape ;
 shape:DNSRecordShape a sh:NodeShape ;
     rdfs:label "DNSRecord class shape"@en ;
     rdfs:comment "Checks label and description on network:DNSRecord instances."@en ;
-    sh:property [ sh:message "Every network:DNSRecord instance needs a comment."@en ;
+    sh:property [ sh:message "Every network:DNSRecord instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every network:DNSRecord instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every network:DNSRecord instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass network:DNSRecord .
 
 shape:DNSResolverShape a sh:NodeShape ;
@@ -85,40 +85,40 @@ shape:DNSZoneShape a sh:NodeShape ;
 shape:EgressShape a sh:NodeShape ;
     rdfs:label "Egress class shape"@en ;
     rdfs:comment "Checks label and description on network:Egress instances."@en ;
-    sh:property [ sh:message "Every network:Egress instance needs a label."@en ;
+    sh:property [ sh:message "Every network:Egress instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every network:Egress instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every network:Egress instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass network:Egress .
 
 shape:EndpointShape a sh:NodeShape ;
     rdfs:label "Endpoint class shape"@en ;
     rdfs:comment "Checks label and description on network:Endpoint instances."@en ;
-    sh:property [ sh:message "Every network:Endpoint instance needs a comment."@en ;
+    sh:property [ sh:message "Every network:Endpoint instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every network:Endpoint instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every network:Endpoint instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass network:Endpoint .
 
 shape:FirewallRuleShape a sh:NodeShape ;
     rdfs:label "Firewall Rule class shape"@en ;
     rdfs:comment "Checks label and description on network:FirewallRule instances."@en ;
-    sh:property [ sh:message "Every network:FirewallRule instance needs a comment."@en ;
+    sh:property [ sh:message "Every network:FirewallRule instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every network:FirewallRule instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every network:FirewallRule instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass network:FirewallRule .
 
 shape:IPAddressShape a sh:NodeShape ;
@@ -215,40 +215,40 @@ shape:NATRuleShape a sh:NodeShape ;
 shape:NetworkInterfaceShape a sh:NodeShape ;
     rdfs:label "Network Interface class shape"@en ;
     rdfs:comment "Checks label and description on network:NetworkInterface instances."@en ;
-    sh:property [ sh:message "Every network:NetworkInterface instance needs a comment."@en ;
+    sh:property [ sh:message "Every network:NetworkInterface instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every network:NetworkInterface instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every network:NetworkInterface instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass network:NetworkInterface .
 
 shape:NetworkPolicyShape a sh:NodeShape ;
     rdfs:label "Network Policy class shape"@en ;
     rdfs:comment "Checks label and description on network:NetworkPolicy instances."@en ;
-    sh:property [ sh:message "Every network:NetworkPolicy instance needs a comment."@en ;
+    sh:property [ sh:message "Every network:NetworkPolicy instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every network:NetworkPolicy instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every network:NetworkPolicy instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass network:NetworkPolicy .
 
 shape:NetworkProtocolSpecShape a sh:NodeShape ;
     rdfs:label "Network Protocol Spec class shape"@en ;
     rdfs:comment "Checks label and description on network:NetworkProtocolSpec instances."@en ;
-    sh:property [ sh:message "Every network:NetworkProtocolSpec instance needs a comment."@en ;
+    sh:property [ sh:message "Every network:NetworkProtocolSpec instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every network:NetworkProtocolSpec instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every network:NetworkProtocolSpec instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass network:NetworkProtocolSpec .
 
 shape:NetworkSegmentShape a sh:NodeShape ;
@@ -267,14 +267,14 @@ shape:NetworkSegmentShape a sh:NodeShape ;
 shape:NetworkShape a sh:NodeShape ;
     rdfs:label "Network class shape"@en ;
     rdfs:comment "Checks label and description on network:Network instances."@en ;
-    sh:property [ sh:message "Every network:Network instance needs a comment."@en ;
+    sh:property [ sh:message "Every network:Network instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every network:Network instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every network:Network instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass network:Network .
 
 shape:NetworkSpecificationShape a sh:NodeShape ;
@@ -293,14 +293,14 @@ shape:NetworkSpecificationShape a sh:NodeShape ;
 shape:NetworkZoneShape a sh:NodeShape ;
     rdfs:label "Network Zone class shape"@en ;
     rdfs:comment "Checks label and description on network:NetworkZone instances."@en ;
-    sh:property [ sh:message "Every network:NetworkZone instance needs a label."@en ;
+    sh:property [ sh:message "Every network:NetworkZone instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every network:NetworkZone instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every network:NetworkZone instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass network:NetworkZone .
 
 shape:PortShape a sh:NodeShape ;
@@ -358,14 +358,14 @@ shape:RouteShape a sh:NodeShape ;
 shape:RoutingTableShape a sh:NodeShape ;
     rdfs:label "Routing Table class shape"@en ;
     rdfs:comment "Checks label and description on network:RoutingTable instances."@en ;
-    sh:property [ sh:message "Every network:RoutingTable instance needs a comment."@en ;
+    sh:property [ sh:message "Every network:RoutingTable instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every network:RoutingTable instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every network:RoutingTable instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass network:RoutingTable .
 
 shape:ServiceMeshShape a sh:NodeShape ;
@@ -397,14 +397,14 @@ shape:SubnetShape a sh:NodeShape ;
 shape:TopologyLinkShape a sh:NodeShape ;
     rdfs:label "Topology Link class shape"@en ;
     rdfs:comment "Checks label and description on network:TopologyLink instances."@en ;
-    sh:property [ sh:message "Every network:TopologyLink instance needs a label."@en ;
+    sh:property [ sh:message "Every network:TopologyLink instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every network:TopologyLink instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every network:TopologyLink instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass network:TopologyLink .
 
 shape:TunnelShape a sh:NodeShape ;
@@ -423,26 +423,26 @@ shape:TunnelShape a sh:NodeShape ;
 shape:VLANShape a sh:NodeShape ;
     rdfs:label "VLAN class shape"@en ;
     rdfs:comment "Checks label and description on network:VLAN instances."@en ;
-    sh:property [ sh:message "Every network:VLAN instance needs a comment."@en ;
+    sh:property [ sh:message "Every network:VLAN instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every network:VLAN instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every network:VLAN instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass network:VLAN .
 
 shape:VPNShape a sh:NodeShape ;
     rdfs:label "VPN class shape"@en ;
     rdfs:comment "Checks label and description on network:VPN instances."@en ;
-    sh:property [ sh:message "Every network:VPN instance needs a label."@en ;
+    sh:property [ sh:message "Every network:VPN instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every network:VPN instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every network:VPN instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass network:VPN .
 

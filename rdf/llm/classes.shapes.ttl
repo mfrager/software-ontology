@@ -1,0 +1,396 @@
+@prefix llm: <https://schema.example.org/se/llm#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/llm#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:BindingShape a sh:NodeShape ;
+    rdfs:label "Binding class shape"@en ;
+    rdfs:comment "Checks label and description on llm:Binding instances."@en ;
+    sh:property [ sh:message "Every llm:Binding instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every llm:Binding instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass llm:Binding .
+
+shape:CandidateFlowShape a sh:NodeShape ;
+    rdfs:label "Candidate Flow class shape"@en ;
+    rdfs:comment "Checks label and description on llm:CandidateFlow instances."@en ;
+    sh:property [ sh:message "Every llm:CandidateFlow instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every llm:CandidateFlow instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass llm:CandidateFlow .
+
+shape:CompiledFlowShape a sh:NodeShape ;
+    rdfs:label "Compiled Flow class shape"@en ;
+    rdfs:comment "Checks label and description on llm:CompiledFlow instances."@en ;
+    sh:property [ sh:message "Every llm:CompiledFlow instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every llm:CompiledFlow instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass llm:CompiledFlow .
+
+shape:DSPyFlowShape a sh:NodeShape ;
+    rdfs:label "DSPy Flow class shape"@en ;
+    rdfs:comment "Checks label and description on llm:DSPyFlow instances."@en ;
+    sh:property [ sh:message "Every llm:DSPyFlow instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every llm:DSPyFlow instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass llm:DSPyFlow .
+
+shape:DSPyModuleShape a sh:NodeShape ;
+    rdfs:label "DSPy Module class shape"@en ;
+    rdfs:comment "Checks label and description on llm:DSPyModule instances."@en ;
+    sh:property [ sh:message "Every llm:DSPyModule instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every llm:DSPyModule instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass llm:DSPyModule .
+
+shape:DemonstrationShape a sh:NodeShape ;
+    rdfs:label "Demonstration class shape"@en ;
+    rdfs:comment "Checks label and description on llm:Demonstration instances."@en ;
+    sh:property [ sh:message "Every llm:Demonstration instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every llm:Demonstration instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass llm:Demonstration .
+
+shape:DesignAnalysisPacketShape a sh:NodeShape ;
+    rdfs:label "Design Analysis Packet class shape"@en ;
+    rdfs:comment "Checks label and description on llm:DesignAnalysisPacket instances."@en ;
+    sh:property [ sh:message "Every llm:DesignAnalysisPacket instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every llm:DesignAnalysisPacket instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass llm:DesignAnalysisPacket .
+
+shape:FlowShape a sh:NodeShape ;
+    rdfs:label "Flow class shape"@en ;
+    rdfs:comment "Checks label and description on llm:Flow instances."@en ;
+    sh:property [ sh:message "Every llm:Flow instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every llm:Flow instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass llm:Flow .
+
+shape:FlowStepShape a sh:NodeShape ;
+    rdfs:label "Flow Step class shape"@en ;
+    rdfs:comment "Checks label and description on llm:FlowStep instances."@en ;
+    sh:property [ sh:message "Every llm:FlowStep instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every llm:FlowStep instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass llm:FlowStep .
+
+shape:GenerationRunShape a sh:NodeShape ;
+    rdfs:label "Generation Run class shape"@en ;
+    rdfs:comment "Checks label and description on llm:GenerationRun instances."@en ;
+    sh:property [ sh:message "Every llm:GenerationRun instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every llm:GenerationRun instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass llm:GenerationRun .
+
+shape:JSONSchemaShape a sh:NodeShape ;
+    rdfs:label "JSONSchema class shape"@en ;
+    rdfs:comment "Checks label and description on llm:JSONSchema instances."@en ;
+    sh:property [ sh:message "Every llm:JSONSchema instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every llm:JSONSchema instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass llm:JSONSchema .
+
+shape:MessageArrayShape a sh:NodeShape ;
+    rdfs:label "Message Array class shape"@en ;
+    rdfs:comment "Checks label and description on llm:MessageArray instances."@en ;
+    sh:property [ sh:message "Every llm:MessageArray instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every llm:MessageArray instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass llm:MessageArray .
+
+shape:MessageShape a sh:NodeShape ;
+    rdfs:label "Message class shape"@en ;
+    rdfs:comment "Checks label and description on llm:Message instances."@en ;
+    sh:property [ sh:message "Every llm:Message instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every llm:Message instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass llm:Message .
+
+shape:OptimizationRunShape a sh:NodeShape ;
+    rdfs:label "Optimization Run class shape"@en ;
+    rdfs:comment "Checks label and description on llm:OptimizationRun instances."@en ;
+    sh:property [ sh:message "Every llm:OptimizationRun instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every llm:OptimizationRun instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass llm:OptimizationRun .
+
+shape:OptimizationTrialShape a sh:NodeShape ;
+    rdfs:label "Optimization Trial class shape"@en ;
+    rdfs:comment "Checks label and description on llm:OptimizationTrial instances."@en ;
+    sh:property [ sh:message "Every llm:OptimizationTrial instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every llm:OptimizationTrial instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass llm:OptimizationTrial .
+
+shape:OptimizerShape a sh:NodeShape ;
+    rdfs:label "Optimizer class shape"@en ;
+    rdfs:comment "Checks label and description on llm:Optimizer instances."@en ;
+    sh:property [ sh:message "Every llm:Optimizer instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every llm:Optimizer instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass llm:Optimizer .
+
+shape:PromptInputShape a sh:NodeShape ;
+    rdfs:label "Prompt Input class shape"@en ;
+    rdfs:comment "Checks label and description on llm:PromptInput instances."@en ;
+    sh:property [ sh:message "Every llm:PromptInput instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every llm:PromptInput instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass llm:PromptInput .
+
+shape:RequirementInputShape a sh:NodeShape ;
+    rdfs:label "Requirement Input class shape"@en ;
+    rdfs:comment "Checks label and description on llm:RequirementInput instances."@en ;
+    sh:property [ sh:message "Every llm:RequirementInput instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every llm:RequirementInput instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass llm:RequirementInput .
+
+shape:SchemaAssociationRunShape a sh:NodeShape ;
+    rdfs:label "Schema Association Run class shape"@en ;
+    rdfs:comment "Checks label and description on llm:SchemaAssociationRun instances."@en ;
+    sh:property [ sh:message "Every llm:SchemaAssociationRun instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every llm:SchemaAssociationRun instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass llm:SchemaAssociationRun .
+
+shape:ScopeShape a sh:NodeShape ;
+    rdfs:label "Scope class shape"@en ;
+    rdfs:comment "Checks label and description on llm:Scope instances."@en ;
+    sh:property [ sh:message "Every llm:Scope instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every llm:Scope instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass llm:Scope .
+
+shape:SignatureFieldShape a sh:NodeShape ;
+    rdfs:label "Signature Field class shape"@en ;
+    rdfs:comment "Checks label and description on llm:SignatureField instances."@en ;
+    sh:property [ sh:message "Every llm:SignatureField instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every llm:SignatureField instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass llm:SignatureField .
+
+shape:SignatureShape a sh:NodeShape ;
+    rdfs:label "Signature class shape"@en ;
+    rdfs:comment "Checks label and description on llm:Signature instances."@en ;
+    sh:property [ sh:message "Every llm:Signature instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every llm:Signature instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass llm:Signature .
+
+shape:StructuredOutputResultShape a sh:NodeShape ;
+    rdfs:label "Structured Output Result class shape"@en ;
+    rdfs:comment "Checks label and description on llm:StructuredOutputResult instances."@en ;
+    sh:property [ sh:message "Every llm:StructuredOutputResult instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every llm:StructuredOutputResult instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass llm:StructuredOutputResult .
+
+shape:StructuredOutputSchemaShape a sh:NodeShape ;
+    rdfs:label "Structured Output Schema class shape"@en ;
+    rdfs:comment "Checks label and description on llm:StructuredOutputSchema instances."@en ;
+    sh:property [ sh:message "Every llm:StructuredOutputSchema instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every llm:StructuredOutputSchema instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass llm:StructuredOutputSchema .
+
+shape:TextOutputShape a sh:NodeShape ;
+    rdfs:label "Text Output class shape"@en ;
+    rdfs:comment "Checks label and description on llm:TextOutput instances."@en ;
+    sh:property [ sh:message "Every llm:TextOutput instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every llm:TextOutput instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass llm:TextOutput .
+
+shape:ToolCallShape a sh:NodeShape ;
+    rdfs:label "Tool Call class shape"@en ;
+    rdfs:comment "Checks label and description on llm:ToolCall instances."@en ;
+    sh:property [ sh:message "Every llm:ToolCall instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every llm:ToolCall instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass llm:ToolCall .
+
+shape:ToolInvocationShape a sh:NodeShape ;
+    rdfs:label "Tool Invocation class shape"@en ;
+    rdfs:comment "Checks label and description on llm:ToolInvocation instances."@en ;
+    sh:property [ sh:message "Every llm:ToolInvocation instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every llm:ToolInvocation instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass llm:ToolInvocation .
+
+shape:ToolResultShape a sh:NodeShape ;
+    rdfs:label "Tool Result class shape"@en ;
+    rdfs:comment "Checks label and description on llm:ToolResult instances."@en ;
+    sh:property [ sh:message "Every llm:ToolResult instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every llm:ToolResult instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass llm:ToolResult .
+
+shape:ToolSpecShape a sh:NodeShape ;
+    rdfs:label "Tool Spec class shape"@en ;
+    rdfs:comment "Checks label and description on llm:ToolSpec instances."@en ;
+    sh:property [ sh:message "Every llm:ToolSpec instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every llm:ToolSpec instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass llm:ToolSpec .
+
+shape:TrajectoryShape a sh:NodeShape ;
+    rdfs:label "Trajectory class shape"@en ;
+    rdfs:comment "Checks label and description on llm:Trajectory instances."@en ;
+    sh:property [ sh:message "Every llm:Trajectory instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every llm:Trajectory instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass llm:Trajectory .
+

@@ -1,9 +1,9 @@
 @prefix data: <https://schema.example.org/se/data#> .
 @prefix ex: <https://schema.example.org/examples/data#> .
-@prefix ns1: <https://schema.example.org/se/event#> .
-@prefix ns2: <https://schema.example.org/se/contract#> .
-@prefix ns3: <https://schema.example.org/se/auth#> .
-@prefix ns4: <https://schema.example.org/se/core#> .
+@prefix ns1: <https://schema.example.org/se/contract#> .
+@prefix ns2: <https://schema.example.org/se/auth#> .
+@prefix ns3: <https://schema.example.org/se/core#> .
+@prefix ns4: <https://schema.example.org/se/event#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
@@ -28,9 +28,9 @@ ex:ex16_DataArchive a data:DataArchive ;
 ex:ex17_DataContract a data:DataContract ;
     rdfs:label "Example Data Contract"@en ;
     rdfs:comment "Example instance of data:DataContract."@en ;
-    ns2:contractVersion ex:ex95_Version ;
-    ns2:inputPort ex:ex93_InputPort ;
-    ns2:outputPort ex:ex94_OutputPort .
+    ns1:contractVersion ex:ex95_Version ;
+    ns1:inputPort ex:ex93_InputPort ;
+    ns1:outputPort ex:ex94_OutputPort .
 
 ex:ex19_DataDomainOwner a data:DataDomainOwner ;
     rdfs:label "Example Data Domain Owner"@en ;
@@ -43,9 +43,9 @@ ex:ex20_DataLineage a data:DataLineage ;
 ex:ex21_DataMeshContract a data:DataMeshContract ;
     rdfs:label "Example Data Mesh Contract"@en ;
     rdfs:comment "Example instance of data:DataMeshContract."@en ;
-    ns2:contractVersion ex:ex95_Version ;
-    ns2:inputPort ex:ex93_InputPort ;
-    ns2:outputPort ex:ex94_OutputPort ;
+    ns1:contractVersion ex:ex95_Version ;
+    ns1:inputPort ex:ex93_InputPort ;
+    ns1:outputPort ex:ex94_OutputPort ;
     data:contractParty ex:ex83_Agent ;
     data:contractSLA ex:ex84_SLO .
 
@@ -83,9 +83,9 @@ ex:ex30_DataStore a data:DataStore ;
 ex:ex31_DataTransferObject a data:DataTransferObject ;
     rdfs:label "Example Data Transfer Object"@en ;
     rdfs:comment "Example instance of data:DataTransferObject."@en ;
-    ns2:contractVersion ex:ex95_Version ;
-    ns2:inputPort ex:ex93_InputPort ;
-    ns2:outputPort ex:ex94_OutputPort .
+    ns1:contractVersion ex:ex95_Version ;
+    ns1:inputPort ex:ex93_InputPort ;
+    ns1:outputPort ex:ex94_OutputPort .
 
 ex:ex32_DataTransformation a data:DataTransformation ;
     rdfs:label "Example Data Transformation"@en ;
@@ -247,7 +247,7 @@ ex:ex81_changeEvent a data:changeEvent ;
     rdfs:label "Example Change Event"@en ;
     rdfs:comment "Example instance of data:changeEvent."@en .
 
-ex:ex82_Artifact a ns4:Artifact ;
+ex:ex82_Artifact a ns3:Artifact ;
     rdfs:label "Example Artifact"@en ;
     rdfs:comment "Example instance of core:Artifact."@en ;
     data:consumesDataProduct ex:ex24_DataProduct ;
@@ -281,7 +281,7 @@ ex:ex29_DataSource a data:DataSource ;
 ex:ex2_AggregateRoot a data:AggregateRoot ;
     rdfs:label "Example Aggregate Root"@en ;
     rdfs:comment "Example instance of data:AggregateRoot."@en ;
-    ns4:name "example"^^xsd:string ;
+    ns3:name "example"^^xsd:string ;
     data:hasAttribute ex:ex5_Attribute .
 
 ex:ex33_DataType a data:DataType ;
@@ -355,21 +355,21 @@ ex:ex85_Concept a skos:Concept ;
     rdfs:label "Example Concept"@en ;
     rdfs:comment "Example instance of skos:Concept."@en .
 
-ex:ex87_Policy a ns3:Policy ;
+ex:ex87_Policy a ns2:Policy ;
     rdfs:label "Example Policy"@en ;
     rdfs:comment "Example instance of auth:Policy."@en ;
-    ns3:appliesTo ex:ex96_Resource ;
-    ns3:requiresCondition ex:ex97_Condition ;
-    ns3:requiresPermission ex:ex91_Permission .
+    ns2:appliesTo ex:ex96_Resource ;
+    ns2:requiresCondition ex:ex97_Condition ;
+    ns2:requiresPermission ex:ex91_Permission .
 
-ex:ex89_EventType a ns1:EventType ;
+ex:ex89_EventType a ns4:EventType ;
     rdfs:label "Example Event Type"@en ;
     rdfs:comment "Example instance of event:EventType."@en ;
-    ns1:eventVersion ex:ex95_Version ;
-    ns1:hasSchema ex:ex98_EventSchema ;
-    ns1:producedBy ex:ex99_EventProducer .
+    ns4:eventVersion ex:ex95_Version ;
+    ns4:hasSchema ex:ex98_EventSchema ;
+    ns4:producedBy ex:ex99_EventProducer .
 
-ex:ex90_Constraint a ns4:Constraint ;
+ex:ex90_Constraint a ns3:Constraint ;
     rdfs:label "Example Constraint"@en ;
     rdfs:comment "Example instance of core:Constraint."@en .
 
@@ -377,19 +377,19 @@ ex:ex92_Locale a <https://schema.example.org/se/i18n#Locale> ;
     rdfs:label "Example Locale"@en ;
     rdfs:comment "Example instance of i18n:Locale."@en .
 
-ex:ex96_Resource a ns3:Resource ;
+ex:ex96_Resource a ns2:Resource ;
     rdfs:label "Example Resource"@en ;
     rdfs:comment "Example instance of auth:Resource."@en .
 
-ex:ex97_Condition a ns3:Condition ;
+ex:ex97_Condition a ns2:Condition ;
     rdfs:label "Example Condition"@en ;
     rdfs:comment "Example instance of auth:Condition."@en .
 
-ex:ex98_EventSchema a ns1:EventSchema ;
+ex:ex98_EventSchema a ns4:EventSchema ;
     rdfs:label "Example Event Schema"@en ;
     rdfs:comment "Example instance of event:EventSchema."@en .
 
-ex:ex99_EventProducer a ns1:EventProducer ;
+ex:ex99_EventProducer a ns4:EventProducer ;
     rdfs:label "Example Event Producer"@en ;
     rdfs:comment "Example instance of event:EventProducer."@en .
 
@@ -445,7 +445,7 @@ ex:ex88_Interval a <https://schema.example.org/se/time#Interval> ;
     rdfs:label "Example Interval"@en ;
     rdfs:comment "Example instance of time:Interval."@en .
 
-ex:ex91_Permission a ns3:Permission ;
+ex:ex91_Permission a ns2:Permission ;
     rdfs:label "Example Permission"@en ;
     rdfs:comment "Example instance of auth:Permission."@en .
 
@@ -472,26 +472,26 @@ ex:ex68_State a data:State ;
     rdfs:label "Example State"@en ;
     rdfs:comment "Example instance of data:State."@en .
 
-ex:ex86_Schema a ns2:Schema ;
+ex:ex86_Schema a ns1:Schema ;
     rdfs:label "Example Schema"@en ;
     rdfs:comment "Example instance of contract:Schema."@en .
 
-ex:ex93_InputPort a ns2:InputPort ;
+ex:ex93_InputPort a ns1:InputPort ;
     rdfs:label "Example Input Port"@en ;
     rdfs:comment "Example instance of contract:InputPort."@en .
 
-ex:ex94_OutputPort a ns2:OutputPort ;
+ex:ex94_OutputPort a ns1:OutputPort ;
     rdfs:label "Example Output Port"@en ;
     rdfs:comment "Example instance of contract:OutputPort."@en .
 
-ex:ex95_Version a ns4:Version ;
+ex:ex95_Version a ns3:Version ;
     rdfs:label "Example Version"@en ;
     rdfs:comment "Example instance of core:Version."@en .
 
 ex:ex40_Entity a data:Entity ;
     rdfs:label "Example Entity"@en ;
     rdfs:comment "Example instance of data:Entity."@en ;
-    ns4:name "example"^^xsd:string ;
+    ns3:name "example"^^xsd:string ;
     data:auditEnabled true ;
     data:belongsToAggregate ex:ex1_Aggregate ;
     data:containsPII true ;

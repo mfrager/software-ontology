@@ -7,53 +7,53 @@
 shape:BootLoaderShape a sh:NodeShape ;
     rdfs:label "Boot Loader class shape"@en ;
     rdfs:comment "Checks label and description on os:BootLoader instances."@en ;
-    sh:property [ sh:message "Every os:BootLoader instance needs a label."@en ;
+    sh:property [ sh:message "Every os:BootLoader instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every os:BootLoader instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every os:BootLoader instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass os:BootLoader .
 
 shape:FilesystemShape a sh:NodeShape ;
     rdfs:label "Filesystem class shape"@en ;
     rdfs:comment "Checks label and description on os:Filesystem instances."@en ;
-    sh:property [ sh:message "Every os:Filesystem instance needs a comment."@en ;
+    sh:property [ sh:message "Every os:Filesystem instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every os:Filesystem instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every os:Filesystem instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass os:Filesystem .
 
 shape:InitSystemShape a sh:NodeShape ;
     rdfs:label "Init System class shape"@en ;
     rdfs:comment "Checks label and description on os:InitSystem instances."@en ;
-    sh:property [ sh:message "Every os:InitSystem instance needs a comment."@en ;
+    sh:property [ sh:message "Every os:InitSystem instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every os:InitSystem instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every os:InitSystem instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass os:InitSystem .
 
 shape:KernelModuleShape a sh:NodeShape ;
     rdfs:label "Kernel Module class shape"@en ;
     rdfs:comment "Checks label and description on os:KernelModule instances."@en ;
-    sh:property [ sh:message "Every os:KernelModule instance needs a comment."@en ;
+    sh:property [ sh:message "Every os:KernelModule instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every os:KernelModule instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every os:KernelModule instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass os:KernelModule .
 
 shape:KernelShape a sh:NodeShape ;
@@ -98,14 +98,14 @@ shape:MountPointShape a sh:NodeShape ;
 shape:OSConfigurationShape a sh:NodeShape ;
     rdfs:label "OSConfiguration class shape"@en ;
     rdfs:comment "Checks label and description on os:OSConfiguration instances."@en ;
-    sh:property [ sh:message "Every os:OSConfiguration instance needs a comment."@en ;
+    sh:property [ sh:message "Every os:OSConfiguration instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every os:OSConfiguration instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every os:OSConfiguration instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass os:OSConfiguration .
 
 shape:OSDistributionShape a sh:NodeShape ;
@@ -137,27 +137,27 @@ shape:OSFamilyShape a sh:NodeShape ;
 shape:OSImageShape a sh:NodeShape ;
     rdfs:label "OSImage class shape"@en ;
     rdfs:comment "Checks label and description on os:OSImage instances."@en ;
-    sh:property [ sh:message "Every os:OSImage instance needs a label."@en ;
+    sh:property [ sh:message "Every os:OSImage instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every os:OSImage instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every os:OSImage instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass os:OSImage .
 
 shape:OSLifecycleShape a sh:NodeShape ;
     rdfs:label "OSLifecycle class shape"@en ;
     rdfs:comment "Checks label and description on os:OSLifecycle instances."@en ;
-    sh:property [ sh:message "Every os:OSLifecycle instance needs a comment."@en ;
+    sh:property [ sh:message "Every os:OSLifecycle instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every os:OSLifecycle instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every os:OSLifecycle instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass os:OSLifecycle .
 
 shape:OSProfileShape a sh:NodeShape ;
@@ -176,53 +176,53 @@ shape:OSProfileShape a sh:NodeShape ;
 shape:OSVersionShape a sh:NodeShape ;
     rdfs:label "OSVersion class shape"@en ;
     rdfs:comment "Checks label and description on os:OSVersion instances."@en ;
-    sh:property [ sh:message "Every os:OSVersion instance needs a label."@en ;
+    sh:property [ sh:message "Every os:OSVersion instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every os:OSVersion instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every os:OSVersion instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass os:OSVersion .
 
 shape:OperatingSystemSpecificationShape a sh:NodeShape ;
     rdfs:label "Operating System Specification class shape"@en ;
     rdfs:comment "Checks label and description on os:OperatingSystemSpecification instances."@en ;
-    sh:property [ sh:message "Every os:OperatingSystemSpecification instance needs a comment."@en ;
+    sh:property [ sh:message "Every os:OperatingSystemSpecification instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every os:OperatingSystemSpecification instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every os:OperatingSystemSpecification instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass os:OperatingSystemSpecification .
 
 shape:PackageManagerSpecShape a sh:NodeShape ;
     rdfs:label "Package Manager Spec class shape"@en ;
     rdfs:comment "Checks label and description on os:PackageManagerSpec instances."@en ;
-    sh:property [ sh:message "Every os:PackageManagerSpec instance needs a label."@en ;
+    sh:property [ sh:message "Every os:PackageManagerSpec instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every os:PackageManagerSpec instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every os:PackageManagerSpec instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass os:PackageManagerSpec .
 
 shape:PartitionShape a sh:NodeShape ;
     rdfs:label "Partition class shape"@en ;
     rdfs:comment "Checks label and description on os:Partition instances."@en ;
-    sh:property [ sh:message "Every os:Partition instance needs a comment."@en ;
+    sh:property [ sh:message "Every os:Partition instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every os:Partition instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every os:Partition instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass os:Partition .
 
 shape:PatchLevelShape a sh:NodeShape ;
@@ -241,65 +241,65 @@ shape:PatchLevelShape a sh:NodeShape ;
 shape:RepositoryConfigShape a sh:NodeShape ;
     rdfs:label "Repository Config class shape"@en ;
     rdfs:comment "Checks label and description on os:RepositoryConfig instances."@en ;
-    sh:property [ sh:message "Every os:RepositoryConfig instance needs a comment."@en ;
+    sh:property [ sh:message "Every os:RepositoryConfig instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every os:RepositoryConfig instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every os:RepositoryConfig instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass os:RepositoryConfig .
 
 shape:SecurityProfileShape a sh:NodeShape ;
     rdfs:label "Security Profile class shape"@en ;
     rdfs:comment "Checks label and description on os:SecurityProfile instances."@en ;
-    sh:property [ sh:message "Every os:SecurityProfile instance needs a label."@en ;
+    sh:property [ sh:message "Every os:SecurityProfile instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every os:SecurityProfile instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every os:SecurityProfile instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass os:SecurityProfile .
 
 shape:SystemGroupShape a sh:NodeShape ;
     rdfs:label "System Group class shape"@en ;
     rdfs:comment "Checks label and description on os:SystemGroup instances."@en ;
-    sh:property [ sh:message "Every os:SystemGroup instance needs a label."@en ;
+    sh:property [ sh:message "Every os:SystemGroup instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every os:SystemGroup instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every os:SystemGroup instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass os:SystemGroup .
 
 shape:SystemServiceShape a sh:NodeShape ;
     rdfs:label "System Service class shape"@en ;
     rdfs:comment "Checks label and description on os:SystemService instances."@en ;
-    sh:property [ sh:message "Every os:SystemService instance needs a comment."@en ;
+    sh:property [ sh:message "Every os:SystemService instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every os:SystemService instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every os:SystemService instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass os:SystemService .
 
 shape:SystemUserShape a sh:NodeShape ;
     rdfs:label "System User class shape"@en ;
     rdfs:comment "Checks label and description on os:SystemUser instances."@en ;
-    sh:property [ sh:message "Every os:SystemUser instance needs a label."@en ;
+    sh:property [ sh:message "Every os:SystemUser instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every os:SystemUser instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every os:SystemUser instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass os:SystemUser .
 

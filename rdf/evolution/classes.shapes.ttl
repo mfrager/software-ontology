@@ -46,27 +46,27 @@ shape:EvaluationCaseShape a sh:NodeShape ;
 shape:EvaluationDatasetShape a sh:NodeShape ;
     rdfs:label "Evaluation Dataset class shape"@en ;
     rdfs:comment "Checks label and description on evolution:EvaluationDataset instances."@en ;
-    sh:property [ sh:message "Every evolution:EvaluationDataset instance needs a comment."@en ;
+    sh:property [ sh:message "Every evolution:EvaluationDataset instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every evolution:EvaluationDataset instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every evolution:EvaluationDataset instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass evolution:EvaluationDataset .
 
 shape:EvaluationRunShape a sh:NodeShape ;
     rdfs:label "Evaluation Run class shape"@en ;
     rdfs:comment "Checks label and description on evolution:EvaluationRun instances."@en ;
-    sh:property [ sh:message "Every evolution:EvaluationRun instance needs a label."@en ;
+    sh:property [ sh:message "Every evolution:EvaluationRun instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every evolution:EvaluationRun instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every evolution:EvaluationRun instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass evolution:EvaluationRun .
 
 shape:EvolutionLineageShape a sh:NodeShape ;
@@ -98,53 +98,53 @@ shape:EvolutionProcessShape a sh:NodeShape ;
 shape:FeedbackRecordShape a sh:NodeShape ;
     rdfs:label "Feedback Record class shape"@en ;
     rdfs:comment "Checks label and description on evolution:FeedbackRecord instances."@en ;
-    sh:property [ sh:message "Every evolution:FeedbackRecord instance needs a comment."@en ;
+    sh:property [ sh:message "Every evolution:FeedbackRecord instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every evolution:FeedbackRecord instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every evolution:FeedbackRecord instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass evolution:FeedbackRecord .
 
 shape:FitnessMetricShape a sh:NodeShape ;
     rdfs:label "Fitness Metric class shape"@en ;
     rdfs:comment "Checks label and description on evolution:FitnessMetric instances."@en ;
-    sh:property [ sh:message "Every evolution:FitnessMetric instance needs a comment."@en ;
+    sh:property [ sh:message "Every evolution:FitnessMetric instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every evolution:FitnessMetric instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every evolution:FitnessMetric instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass evolution:FitnessMetric .
 
 shape:FitnessProfileShape a sh:NodeShape ;
     rdfs:label "Fitness Profile class shape"@en ;
     rdfs:comment "Checks label and description on evolution:FitnessProfile instances."@en ;
-    sh:property [ sh:message "Every evolution:FitnessProfile instance needs a comment."@en ;
+    sh:property [ sh:message "Every evolution:FitnessProfile instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every evolution:FitnessProfile instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every evolution:FitnessProfile instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass evolution:FitnessProfile .
 
 shape:MutationOperatorShape a sh:NodeShape ;
     rdfs:label "Mutation Operator class shape"@en ;
     rdfs:comment "Checks label and description on evolution:MutationOperator instances."@en ;
-    sh:property [ sh:message "Every evolution:MutationOperator instance needs a comment."@en ;
+    sh:property [ sh:message "Every evolution:MutationOperator instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every evolution:MutationOperator instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every evolution:MutationOperator instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass evolution:MutationOperator .
 
 shape:MutationShape a sh:NodeShape ;
@@ -189,27 +189,27 @@ shape:ParetoFrontierShape a sh:NodeShape ;
 shape:PromotionShape a sh:NodeShape ;
     rdfs:label "Promotion class shape"@en ;
     rdfs:comment "Checks label and description on evolution:Promotion instances."@en ;
-    sh:property [ sh:message "Every evolution:Promotion instance needs a label."@en ;
+    sh:property [ sh:message "Every evolution:Promotion instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every evolution:Promotion instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every evolution:Promotion instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass evolution:Promotion .
 
 shape:PromptMutationShape a sh:NodeShape ;
     rdfs:label "Prompt Mutation class shape"@en ;
     rdfs:comment "Checks label and description on evolution:PromptMutation instances."@en ;
-    sh:property [ sh:message "Every evolution:PromptMutation instance needs a comment."@en ;
+    sh:property [ sh:message "Every evolution:PromptMutation instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every evolution:PromptMutation instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every evolution:PromptMutation instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass evolution:PromptMutation .
 
 shape:RegressionShape a sh:NodeShape ;
@@ -228,27 +228,27 @@ shape:RegressionShape a sh:NodeShape ;
 shape:RoleCreationShape a sh:NodeShape ;
     rdfs:label "Role Creation class shape"@en ;
     rdfs:comment "Checks label and description on evolution:RoleCreation instances."@en ;
-    sh:property [ sh:message "Every evolution:RoleCreation instance needs a comment."@en ;
+    sh:property [ sh:message "Every evolution:RoleCreation instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every evolution:RoleCreation instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every evolution:RoleCreation instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass evolution:RoleCreation .
 
 shape:RoleMergeShape a sh:NodeShape ;
     rdfs:label "Role Merge class shape"@en ;
     rdfs:comment "Checks label and description on evolution:RoleMerge instances."@en ;
-    sh:property [ sh:message "Every evolution:RoleMerge instance needs a comment."@en ;
+    sh:property [ sh:message "Every evolution:RoleMerge instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every evolution:RoleMerge instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every evolution:RoleMerge instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass evolution:RoleMerge .
 
 shape:RoleRetirementShape a sh:NodeShape ;
@@ -267,14 +267,14 @@ shape:RoleRetirementShape a sh:NodeShape ;
 shape:RoleSplitShape a sh:NodeShape ;
     rdfs:label "Role Split class shape"@en ;
     rdfs:comment "Checks label and description on evolution:RoleSplit instances."@en ;
-    sh:property [ sh:message "Every evolution:RoleSplit instance needs a label."@en ;
+    sh:property [ sh:message "Every evolution:RoleSplit instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every evolution:RoleSplit instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every evolution:RoleSplit instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass evolution:RoleSplit .
 
 shape:RollbackShape a sh:NodeShape ;

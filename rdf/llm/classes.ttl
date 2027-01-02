@@ -1,0 +1,185 @@
+@prefix llm: <https://schema.example.org/se/llm#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+llm:Binding a owl:Class ;
+    rdfs:label "Binding"@en ;
+    rdfs:comment "Input or output binding between flow steps."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+llm:CandidateFlow a owl:Class ;
+    rdfs:label "Candidate Flow"@en ;
+    rdfs:comment "Candidate flow or prompt configuration evaluated by an optimization run."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:subClassOf <https://schema.example.org/se/evolution#CandidateVersion> .
+
+llm:CompiledFlow a owl:Class ;
+    rdfs:label "Compiled Flow"@en ;
+    rdfs:comment "Optimized flow produced by an optimization run."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Artifact> .
+
+llm:DSPyFlow a owl:Class ;
+    rdfs:label "DSPy Flow"@en ;
+    rdfs:comment "DSPy program or flow."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:subClassOf llm:Flow .
+
+llm:DSPyModule a owl:Class ;
+    rdfs:label "DSPy Module"@en ;
+    rdfs:comment "DSPy module invocation such as Predict, ChainOfThought, ReAct, or ProgramOfThought."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:subClassOf llm:FlowStep .
+
+llm:Demonstration a owl:Class ;
+    rdfs:label "Demonstration"@en ;
+    rdfs:comment "Few-shot example selected into a compiled prompt."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+llm:DesignAnalysisPacket a owl:Class ;
+    rdfs:label "Design Analysis Packet"@en ;
+    rdfs:comment "Markdown snapshot of a design analysis scope."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:subClassOf prov:Entity .
+
+llm:GenerationRun a owl:Class ;
+    rdfs:label "Generation Run"@en ;
+    rdfs:comment "One LLM call or model-backed step."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:subClassOf prov:Activity .
+
+llm:JSONSchema a owl:Class ;
+    rdfs:label "JSONSchema"@en ;
+    rdfs:comment "Canonical JSON Schema document."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:subClassOf prov:Entity .
+
+llm:Message a owl:Class ;
+    rdfs:label "Message"@en ;
+    rdfs:comment "One immutable message entry."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:subClassOf prov:Entity .
+
+llm:MessageArray a owl:Class ;
+    rdfs:label "Message Array"@en ;
+    rdfs:comment "Ordered conversation or prompt sequence."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:subClassOf prov:Entity .
+
+llm:OptimizationRun a owl:Class ;
+    rdfs:label "Optimization Run"@en ;
+    rdfs:comment "One DSPy optimization execution."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:subClassOf <https://schema.example.org/se/evolution#OptimizationExperiment> .
+
+llm:OptimizationTrial a owl:Class ;
+    rdfs:label "Optimization Trial"@en ;
+    rdfs:comment "Trial record linking a run to a candidate, evaluation, trace, and score."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+llm:Optimizer a owl:Class ;
+    rdfs:label "Optimizer"@en ;
+    rdfs:comment "DSPy optimizer strategy, configuration, metric, and search settings."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Specification> .
+
+llm:PromptInput a owl:Class ;
+    rdfs:label "Prompt Input"@en ;
+    rdfs:comment "Canonical prompt input sent to a model call."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:subClassOf prov:Entity .
+
+llm:RequirementInput a owl:Class ;
+    rdfs:label "Requirement Input"@en ;
+    rdfs:comment "One verbatim natural-language requirement statement."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:subClassOf prov:Entity .
+
+llm:SchemaAssociationRun a owl:Class ;
+    rdfs:label "Schema Association Run"@en ;
+    rdfs:comment "One search-mode decoding and schema association run."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:subClassOf prov:Activity .
+
+llm:Scope a owl:Class ;
+    rdfs:label "Scope"@en ;
+    rdfs:comment "Scope descriptor used by project JSON for a requirement input or plan."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+llm:Signature a owl:Class ;
+    rdfs:label "Signature"@en ;
+    rdfs:comment "Typed input and output contract with instructions."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Specification> .
+
+llm:SignatureField a owl:Class ;
+    rdfs:label "Signature Field"@en ;
+    rdfs:comment "One typed input or output field of a signature."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+llm:StructuredOutputResult a owl:Class ;
+    rdfs:label "Structured Output Result"@en ;
+    rdfs:comment "Validated structured output of an extraction run."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:subClassOf prov:Entity .
+
+llm:StructuredOutputSchema a owl:Class ;
+    rdfs:label "Structured Output Schema"@en ;
+    rdfs:comment "Agno output schema identified by name, version, and JSON Schema."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:subClassOf prov:Entity .
+
+llm:TextOutput a owl:Class ;
+    rdfs:label "Text Output"@en ;
+    rdfs:comment "Raw text or Markdown output of a generation run."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:subClassOf prov:Entity .
+
+llm:ToolCall a owl:Class ;
+    rdfs:label "Tool Call"@en ;
+    rdfs:comment "Immutable model request to call a tool."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:subClassOf prov:Entity .
+
+llm:ToolInvocation a owl:Class ;
+    rdfs:label "Tool Invocation"@en ;
+    rdfs:comment "Run-specific execution of a tool call."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:subClassOf prov:Activity .
+
+llm:ToolResult a owl:Class ;
+    rdfs:label "Tool Result"@en ;
+    rdfs:comment "Immutable tool result content."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:subClassOf prov:Entity .
+
+llm:ToolSpec a owl:Class ;
+    rdfs:label "Tool Spec"@en ;
+    rdfs:comment "Immutable tool definition supplied to a model."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:subClassOf prov:Entity .
+
+llm:Trajectory a owl:Class ;
+    rdfs:label "Trajectory"@en ;
+    rdfs:comment "Ordered record of model steps and rewards."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+
+llm:Flow a owl:Class ;
+    rdfs:label "Flow"@en ;
+    rdfs:comment "Reusable flow definition."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Specification> .
+
+llm:FlowStep a owl:Class ;
+    rdfs:label "Flow Step"@en ;
+    rdfs:comment "Step in a flow."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+

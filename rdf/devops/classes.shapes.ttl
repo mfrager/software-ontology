@@ -7,40 +7,40 @@
 shape:ArtifactPromotionShape a sh:NodeShape ;
     rdfs:label "Artifact Promotion class shape"@en ;
     rdfs:comment "Checks label and description on devops:ArtifactPromotion instances."@en ;
-    sh:property [ sh:message "Every devops:ArtifactPromotion instance needs a label."@en ;
+    sh:property [ sh:message "Every devops:ArtifactPromotion instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every devops:ArtifactPromotion instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every devops:ArtifactPromotion instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass devops:ArtifactPromotion .
 
 shape:BuildArtifactShape a sh:NodeShape ;
     rdfs:label "Build Artifact class shape"@en ;
     rdfs:comment "Checks label and description on devops:BuildArtifact instances."@en ;
-    sh:property [ sh:message "Every devops:BuildArtifact instance needs a label."@en ;
+    sh:property [ sh:message "Every devops:BuildArtifact instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every devops:BuildArtifact instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every devops:BuildArtifact instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass devops:BuildArtifact .
 
 shape:BuildCacheShape a sh:NodeShape ;
     rdfs:label "Build Cache class shape"@en ;
     rdfs:comment "Checks label and description on devops:BuildCache instances."@en ;
-    sh:property [ sh:message "Every devops:BuildCache instance needs a comment."@en ;
+    sh:property [ sh:message "Every devops:BuildCache instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every devops:BuildCache instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every devops:BuildCache instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass devops:BuildCache .
 
 shape:BuildEnvironmentShape a sh:NodeShape ;
@@ -59,14 +59,14 @@ shape:BuildEnvironmentShape a sh:NodeShape ;
 shape:BuildRunnerShape a sh:NodeShape ;
     rdfs:label "Build Runner class shape"@en ;
     rdfs:comment "Checks label and description on devops:BuildRunner instances."@en ;
-    sh:property [ sh:message "Every devops:BuildRunner instance needs a comment."@en ;
+    sh:property [ sh:message "Every devops:BuildRunner instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every devops:BuildRunner instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every devops:BuildRunner instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass devops:BuildRunner .
 
 shape:BuildShape a sh:NodeShape ;
@@ -111,14 +111,14 @@ shape:CommitStatusShape a sh:NodeShape ;
 shape:ConfigAsCodeShape a sh:NodeShape ;
     rdfs:label "Config As Code class shape"@en ;
     rdfs:comment "Checks label and description on devops:ConfigAsCode instances."@en ;
-    sh:property [ sh:message "Every devops:ConfigAsCode instance needs a label."@en ;
+    sh:property [ sh:message "Every devops:ConfigAsCode instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every devops:ConfigAsCode instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every devops:ConfigAsCode instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass devops:ConfigAsCode .
 
 shape:DeploymentStageShape a sh:NodeShape ;
@@ -150,14 +150,14 @@ shape:DriftDetectionShape a sh:NodeShape ;
 shape:DriftFindingShape a sh:NodeShape ;
     rdfs:label "Drift Finding class shape"@en ;
     rdfs:comment "Checks label and description on devops:DriftFinding instances."@en ;
-    sh:property [ sh:message "Every devops:DriftFinding instance needs a comment."@en ;
+    sh:property [ sh:message "Every devops:DriftFinding instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every devops:DriftFinding instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every devops:DriftFinding instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass devops:DriftFinding .
 
 shape:EnvironmentPromotionShape a sh:NodeShape ;
@@ -189,14 +189,14 @@ shape:GitOpsSyncShape a sh:NodeShape ;
 shape:IaCModuleShape a sh:NodeShape ;
     rdfs:label "Ia CModule class shape"@en ;
     rdfs:comment "Checks label and description on devops:IaCModule instances."@en ;
-    sh:property [ sh:message "Every devops:IaCModule instance needs a comment."@en ;
+    sh:property [ sh:message "Every devops:IaCModule instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every devops:IaCModule instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every devops:IaCModule instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass devops:IaCModule .
 
 shape:IaCPlanShape a sh:NodeShape ;
@@ -228,14 +228,14 @@ shape:IaCStackShape a sh:NodeShape ;
 shape:IaCStateShape a sh:NodeShape ;
     rdfs:label "Ia CState class shape"@en ;
     rdfs:comment "Checks label and description on devops:IaCState instances."@en ;
-    sh:property [ sh:message "Every devops:IaCState instance needs a comment."@en ;
+    sh:property [ sh:message "Every devops:IaCState instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every devops:IaCState instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every devops:IaCState instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass devops:IaCState .
 
 shape:IaCTemplateShape a sh:NodeShape ;
@@ -267,40 +267,40 @@ shape:PipelineJobShape a sh:NodeShape ;
 shape:PipelinePolicyShape a sh:NodeShape ;
     rdfs:label "Pipeline Policy class shape"@en ;
     rdfs:comment "Checks label and description on devops:PipelinePolicy instances."@en ;
-    sh:property [ sh:message "Every devops:PipelinePolicy instance needs a comment."@en ;
+    sh:property [ sh:message "Every devops:PipelinePolicy instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every devops:PipelinePolicy instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every devops:PipelinePolicy instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass devops:PipelinePolicy .
 
 shape:PipelineRunShape a sh:NodeShape ;
     rdfs:label "Pipeline Run class shape"@en ;
     rdfs:comment "Checks label and description on devops:PipelineRun instances."@en ;
-    sh:property [ sh:message "Every devops:PipelineRun instance needs a label."@en ;
+    sh:property [ sh:message "Every devops:PipelineRun instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every devops:PipelineRun instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every devops:PipelineRun instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass devops:PipelineRun .
 
 shape:PipelineShape a sh:NodeShape ;
     rdfs:label "Pipeline class shape"@en ;
     rdfs:comment "Checks label and description on devops:Pipeline instances."@en ;
-    sh:property [ sh:message "Every devops:Pipeline instance needs a comment."@en ;
+    sh:property [ sh:message "Every devops:Pipeline instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every devops:Pipeline instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every devops:Pipeline instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass devops:Pipeline .
 
 shape:PipelineStageShape a sh:NodeShape ;
@@ -319,14 +319,14 @@ shape:PipelineStageShape a sh:NodeShape ;
 shape:PipelineStepShape a sh:NodeShape ;
     rdfs:label "Pipeline Step class shape"@en ;
     rdfs:comment "Checks label and description on devops:PipelineStep instances."@en ;
-    sh:property [ sh:message "Every devops:PipelineStep instance needs a comment."@en ;
+    sh:property [ sh:message "Every devops:PipelineStep instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every devops:PipelineStep instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every devops:PipelineStep instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass devops:PipelineStep .
 
 shape:PipelineTriggerShape a sh:NodeShape ;
@@ -345,14 +345,14 @@ shape:PipelineTriggerShape a sh:NodeShape ;
 shape:PipelineVariableShape a sh:NodeShape ;
     rdfs:label "Pipeline Variable class shape"@en ;
     rdfs:comment "Checks label and description on devops:PipelineVariable instances."@en ;
-    sh:property [ sh:message "Every devops:PipelineVariable instance needs a comment."@en ;
+    sh:property [ sh:message "Every devops:PipelineVariable instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every devops:PipelineVariable instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every devops:PipelineVariable instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass devops:PipelineVariable .
 
 shape:QualityGateShape a sh:NodeShape ;
@@ -371,66 +371,66 @@ shape:QualityGateShape a sh:NodeShape ;
 shape:ReleaseTrainShape a sh:NodeShape ;
     rdfs:label "Release Train class shape"@en ;
     rdfs:comment "Checks label and description on devops:ReleaseTrain instances."@en ;
-    sh:property [ sh:message "Every devops:ReleaseTrain instance needs a comment."@en ;
+    sh:property [ sh:message "Every devops:ReleaseTrain instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every devops:ReleaseTrain instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every devops:ReleaseTrain instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass devops:ReleaseTrain .
 
 shape:RollbackActionShape a sh:NodeShape ;
     rdfs:label "Rollback Action class shape"@en ;
     rdfs:comment "Checks label and description on devops:RollbackAction instances."@en ;
-    sh:property [ sh:message "Every devops:RollbackAction instance needs a comment."@en ;
+    sh:property [ sh:message "Every devops:RollbackAction instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every devops:RollbackAction instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every devops:RollbackAction instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass devops:RollbackAction .
 
 shape:SecretReferenceShape a sh:NodeShape ;
     rdfs:label "Secret Reference class shape"@en ;
     rdfs:comment "Checks label and description on devops:SecretReference instances."@en ;
-    sh:property [ sh:message "Every devops:SecretReference instance needs a label."@en ;
+    sh:property [ sh:message "Every devops:SecretReference instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every devops:SecretReference instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every devops:SecretReference instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass devops:SecretReference .
 
 shape:SourceCheckoutShape a sh:NodeShape ;
     rdfs:label "Source Checkout class shape"@en ;
     rdfs:comment "Checks label and description on devops:SourceCheckout instances."@en ;
-    sh:property [ sh:message "Every devops:SourceCheckout instance needs a comment."@en ;
+    sh:property [ sh:message "Every devops:SourceCheckout instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every devops:SourceCheckout instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every devops:SourceCheckout instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass devops:SourceCheckout .
 
 shape:SpecBuildShape a sh:NodeShape ;
     rdfs:label "Spec Build class shape"@en ;
     rdfs:comment "Checks label and description on devops:SpecBuild instances."@en ;
-    sh:property [ sh:message "Every devops:SpecBuild instance needs a comment."@en ;
+    sh:property [ sh:message "Every devops:SpecBuild instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every devops:SpecBuild instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every devops:SpecBuild instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass devops:SpecBuild .
 
 shape:TestStageShape a sh:NodeShape ;

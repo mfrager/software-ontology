@@ -1,0 +1,499 @@
+@prefix plan: <https://schema.example.org/se/plan#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/plan#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:ActionShape a sh:NodeShape ;
+    rdfs:label "Action class shape"@en ;
+    rdfs:comment "Checks label and description on plan:Action instances."@en ;
+    sh:property [ sh:message "Every plan:Action instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every plan:Action instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass plan:Action .
+
+shape:ConditionShape a sh:NodeShape ;
+    rdfs:label "Condition class shape"@en ;
+    rdfs:comment "Checks label and description on plan:Condition instances."@en ;
+    sh:property [ sh:message "Every plan:Condition instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every plan:Condition instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass plan:Condition .
+
+shape:ConstraintShape a sh:NodeShape ;
+    rdfs:label "Constraint class shape"@en ;
+    rdfs:comment "Checks label and description on plan:Constraint instances."@en ;
+    sh:property [ sh:message "Every plan:Constraint instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every plan:Constraint instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass plan:Constraint .
+
+shape:DomainShape a sh:NodeShape ;
+    rdfs:label "Domain class shape"@en ;
+    rdfs:comment "Checks label and description on plan:Domain instances."@en ;
+    sh:property [ sh:message "Every plan:Domain instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every plan:Domain instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass plan:Domain .
+
+shape:DurativeActionShape a sh:NodeShape ;
+    rdfs:label "Durative Action class shape"@en ;
+    rdfs:comment "Checks label and description on plan:DurativeAction instances."@en ;
+    sh:property [ sh:message "Every plan:DurativeAction instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every plan:DurativeAction instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass plan:DurativeAction .
+
+shape:EffectShape a sh:NodeShape ;
+    rdfs:label "Effect class shape"@en ;
+    rdfs:comment "Checks label and description on plan:Effect instances."@en ;
+    sh:property [ sh:message "Every plan:Effect instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every plan:Effect instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass plan:Effect .
+
+shape:ExpressionShape a sh:NodeShape ;
+    rdfs:label "Expression class shape"@en ;
+    rdfs:comment "Checks label and description on plan:Expression instances."@en ;
+    sh:property [ sh:message "Every plan:Expression instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every plan:Expression instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass plan:Expression .
+
+shape:FluentShape a sh:NodeShape ;
+    rdfs:label "Fluent class shape"@en ;
+    rdfs:comment "Checks label and description on plan:Fluent instances."@en ;
+    sh:property [ sh:message "Every plan:Fluent instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every plan:Fluent instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass plan:Fluent .
+
+shape:FunctionShape a sh:NodeShape ;
+    rdfs:label "Function class shape"@en ;
+    rdfs:comment "Checks label and description on plan:Function instances."@en ;
+    sh:property [ sh:message "Every plan:Function instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every plan:Function instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass plan:Function .
+
+shape:InstantaneousActionShape a sh:NodeShape ;
+    rdfs:label "Instantaneous Action class shape"@en ;
+    rdfs:comment "Checks label and description on plan:InstantaneousAction instances."@en ;
+    sh:property [ sh:message "Every plan:InstantaneousAction instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every plan:InstantaneousAction instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass plan:InstantaneousAction .
+
+shape:IntervalShape a sh:NodeShape ;
+    rdfs:label "Interval class shape"@en ;
+    rdfs:comment "Checks label and description on plan:Interval instances."@en ;
+    sh:property [ sh:message "Every plan:Interval instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every plan:Interval instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass plan:Interval .
+
+shape:MethodShape a sh:NodeShape ;
+    rdfs:label "Method class shape"@en ;
+    rdfs:comment "Checks label and description on plan:Method instances."@en ;
+    sh:property [ sh:message "Every plan:Method instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every plan:Method instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass plan:Method .
+
+shape:MetricShape a sh:NodeShape ;
+    rdfs:label "Metric class shape"@en ;
+    rdfs:comment "Checks label and description on plan:Metric instances."@en ;
+    sh:property [ sh:message "Every plan:Metric instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every plan:Metric instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass plan:Metric .
+
+shape:MilestoneShape a sh:NodeShape ;
+    rdfs:label "Milestone class shape"@en ;
+    rdfs:comment "Checks label and description on plan:Milestone instances."@en ;
+    sh:property [ sh:message "Every plan:Milestone instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every plan:Milestone instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass plan:Milestone .
+
+shape:ObjectShape a sh:NodeShape ;
+    rdfs:label "Object class shape"@en ;
+    rdfs:comment "Checks label and description on plan:Object instances."@en ;
+    sh:property [ sh:message "Every plan:Object instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every plan:Object instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass plan:Object .
+
+shape:ParameterShape a sh:NodeShape ;
+    rdfs:label "Parameter class shape"@en ;
+    rdfs:comment "Checks label and description on plan:Parameter instances."@en ;
+    sh:property [ sh:message "Every plan:Parameter instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every plan:Parameter instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass plan:Parameter .
+
+shape:PhaseShape a sh:NodeShape ;
+    rdfs:label "Phase class shape"@en ;
+    rdfs:comment "Checks label and description on plan:Phase instances."@en ;
+    sh:property [ sh:message "Every plan:Phase instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every plan:Phase instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass plan:Phase .
+
+shape:PlanActionShape a sh:NodeShape ;
+    rdfs:label "Plan Action class shape"@en ;
+    rdfs:comment "Checks label and description on plan:PlanAction instances."@en ;
+    sh:property [ sh:message "Every plan:PlanAction instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every plan:PlanAction instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass plan:PlanAction .
+
+shape:PlanNodeShape a sh:NodeShape ;
+    rdfs:label "Plan Node class shape"@en ;
+    rdfs:comment "Checks label and description on plan:PlanNode instances."@en ;
+    sh:property [ sh:message "Every plan:PlanNode instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every plan:PlanNode instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass plan:PlanNode .
+
+shape:PlanResultShape a sh:NodeShape ;
+    rdfs:label "Plan Result class shape"@en ;
+    rdfs:comment "Checks label and description on plan:PlanResult instances."@en ;
+    sh:property [ sh:message "Every plan:PlanResult instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every plan:PlanResult instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass plan:PlanResult .
+
+shape:PlanShape a sh:NodeShape ;
+    rdfs:label "Plan class shape"@en ;
+    rdfs:comment "Checks label and description on plan:Plan instances."@en ;
+    sh:property [ sh:message "Every plan:Plan instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every plan:Plan instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass plan:Plan .
+
+shape:PlanningProblemShape a sh:NodeShape ;
+    rdfs:label "Planning Problem class shape"@en ;
+    rdfs:comment "Checks label and description on plan:PlanningProblem instances."@en ;
+    sh:property [ sh:message "Every plan:PlanningProblem instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every plan:PlanningProblem instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass plan:PlanningProblem .
+
+shape:PlanningRunShape a sh:NodeShape ;
+    rdfs:label "Planning Run class shape"@en ;
+    rdfs:comment "Checks label and description on plan:PlanningRun instances."@en ;
+    sh:property [ sh:message "Every plan:PlanningRun instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every plan:PlanningRun instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass plan:PlanningRun .
+
+shape:PredicateShape a sh:NodeShape ;
+    rdfs:label "Predicate class shape"@en ;
+    rdfs:comment "Checks label and description on plan:Predicate instances."@en ;
+    sh:property [ sh:message "Every plan:Predicate instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every plan:Predicate instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass plan:Predicate .
+
+shape:QueryShape a sh:NodeShape ;
+    rdfs:label "Query class shape"@en ;
+    rdfs:comment "Checks label and description on plan:Query instances."@en ;
+    sh:property [ sh:message "Every plan:Query instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every plan:Query instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass plan:Query .
+
+shape:SectionShape a sh:NodeShape ;
+    rdfs:label "Section class shape"@en ;
+    rdfs:comment "Checks label and description on plan:Section instances."@en ;
+    sh:property [ sh:message "Every plan:Section instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every plan:Section instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass plan:Section .
+
+shape:SpecConditionShape a sh:NodeShape ;
+    rdfs:label "ConditionShape"@en ;
+    rdfs:comment "Specification shape for plan:Condition."@en ;
+    sh:property [ sh:class plan:Expression ;
+            sh:message "plan:Condition requires plan:expression."@en ;
+            sh:minCount 1 ;
+            sh:path plan:expression ] ;
+    sh:targetClass plan:Condition .
+
+shape:SpecDurativeActionShape a sh:NodeShape ;
+    rdfs:label "DurativeActionShape"@en ;
+    rdfs:comment "Specification shape for plan:DurativeAction."@en ;
+    sh:property [ sh:class plan:Expression ;
+            sh:message "plan:DurativeAction requires plan:duration."@en ;
+            sh:minCount 1 ;
+            sh:path plan:duration ] ;
+    sh:targetClass plan:DurativeAction .
+
+shape:SpecEffectShape a sh:NodeShape ;
+    rdfs:label "EffectShape"@en ;
+    rdfs:comment "Specification shape for plan:Effect."@en ;
+    sh:property [ sh:class plan:Expression ;
+            sh:message "plan:Effect requires plan:expression."@en ;
+            sh:minCount 1 ;
+            sh:path plan:expression ] ;
+    sh:targetClass plan:Effect .
+
+shape:SpecMethodShape a sh:NodeShape ;
+    rdfs:label "MethodShape"@en ;
+    rdfs:comment "Specification shape for plan:Method."@en ;
+    sh:property [ sh:class plan:Task ;
+            sh:message "plan:Method requires plan:task."@en ;
+            sh:minCount 1 ;
+            sh:path plan:task ] ;
+    sh:targetClass plan:Method .
+
+shape:SpecPlanActionShape a sh:NodeShape ;
+    rdfs:label "PlanActionShape"@en ;
+    rdfs:comment "Specification shape for plan:PlanAction."@en ;
+    sh:property [ sh:class plan:Action ;
+            sh:message "plan:PlanAction requires plan:action."@en ;
+            sh:minCount 1 ;
+            sh:path plan:action ] ;
+    sh:targetClass plan:PlanAction .
+
+shape:SpecPlanResultShape a sh:NodeShape ;
+    rdfs:label "PlanResultShape"@en ;
+    rdfs:comment "Specification shape for plan:PlanResult."@en ;
+    sh:property [ sh:class plan:PlanningProblem ;
+            sh:message "plan:PlanResult requires plan:problem."@en ;
+            sh:minCount 1 ;
+            sh:path plan:problem ],
+        [ sh:class plan:PlanningRun ;
+            sh:message "plan:PlanResult requires plan:run."@en ;
+            sh:minCount 1 ;
+            sh:path plan:run ] ;
+    sh:targetClass plan:PlanResult .
+
+shape:SpecPlanShape a sh:NodeShape ;
+    rdfs:label "PlanShape"@en ;
+    rdfs:comment "Specification shape for plan:Plan."@en ;
+    sh:property [ sh:class rdf:List ;
+            sh:message "plan:Plan requires plan:children."@en ;
+            sh:minCount 1 ;
+            sh:path plan:children ] ;
+    sh:targetClass plan:Plan .
+
+shape:SpecPlanningProblemShape a sh:NodeShape ;
+    rdfs:label "PlanningProblemShape"@en ;
+    rdfs:comment "Specification shape for plan:PlanningProblem."@en ;
+    sh:property [ sh:class plan:Domain ;
+            sh:message "plan:PlanningProblem requires plan:domain."@en ;
+            sh:minCount 1 ;
+            sh:path plan:domain ] ;
+    sh:targetClass plan:PlanningProblem .
+
+shape:StepShape a sh:NodeShape ;
+    rdfs:label "Step class shape"@en ;
+    rdfs:comment "Checks label and description on plan:Step instances."@en ;
+    sh:property [ sh:message "Every plan:Step instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every plan:Step instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass plan:Step .
+
+shape:SubtaskShape a sh:NodeShape ;
+    rdfs:label "Subtask class shape"@en ;
+    rdfs:comment "Checks label and description on plan:Subtask instances."@en ;
+    sh:property [ sh:message "Every plan:Subtask instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every plan:Subtask instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass plan:Subtask .
+
+shape:TaskNetworkShape a sh:NodeShape ;
+    rdfs:label "Task Network class shape"@en ;
+    rdfs:comment "Checks label and description on plan:TaskNetwork instances."@en ;
+    sh:property [ sh:message "Every plan:TaskNetwork instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ],
+        [ sh:message "Every plan:TaskNetwork instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ] ;
+    sh:targetClass plan:TaskNetwork .
+
+shape:TaskShape a sh:NodeShape ;
+    rdfs:label "Task class shape"@en ;
+    rdfs:comment "Checks label and description on plan:Task instances."@en ;
+    sh:property [ sh:message "Every plan:Task instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every plan:Task instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass plan:Task .
+
+shape:TimingShape a sh:NodeShape ;
+    rdfs:label "Timing class shape"@en ;
+    rdfs:comment "Checks label and description on plan:Timing instances."@en ;
+    sh:property [ sh:message "Every plan:Timing instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every plan:Timing instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass plan:Timing .
+
+shape:TypeShape a sh:NodeShape ;
+    rdfs:label "Type class shape"@en ;
+    rdfs:comment "Checks label and description on plan:Type instances."@en ;
+    sh:property [ sh:message "Every plan:Type instance needs a comment."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every plan:Type instance needs a label."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:Literal ;
+            sh:path rdfs:label ] ;
+    sh:targetClass plan:Type .
+

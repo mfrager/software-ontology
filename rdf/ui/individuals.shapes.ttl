@@ -65,10 +65,10 @@ shape:NavigationComponentIndividualShape a sh:NodeShape ;
     rdfs:comment "Checks label and description on ui:NavigationComponent individuals."@en ;
     sh:property [ sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
+            sh:path rdfs:label ],
         [ sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass ui:NavigationComponent .
 
 shape:OverlayComponentIndividualShape a sh:NodeShape ;
@@ -76,10 +76,10 @@ shape:OverlayComponentIndividualShape a sh:NodeShape ;
     rdfs:comment "Checks label and description on ui:OverlayComponent individuals."@en ;
     sh:property [ sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
+            sh:path rdfs:label ],
         [ sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass ui:OverlayComponent .
 
 shape:PrimitiveComponentIndividualShape a sh:NodeShape ;
@@ -87,10 +87,10 @@ shape:PrimitiveComponentIndividualShape a sh:NodeShape ;
     rdfs:comment "Checks label and description on ui:PrimitiveComponent individuals."@en ;
     sh:property [ sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
+            sh:path rdfs:comment ],
         [ sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass ui:PrimitiveComponent .
 
 shape:RealTimeComponentIndividualShape a sh:NodeShape ;

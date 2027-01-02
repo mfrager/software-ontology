@@ -33,14 +33,14 @@ shape:AccessibilityRequirementShape a sh:NodeShape ;
 shape:AvailabilityRequirementShape a sh:NodeShape ;
     rdfs:label "Availability Requirement class shape"@en ;
     rdfs:comment "Checks label and description on requirement:AvailabilityRequirement instances."@en ;
-    sh:property [ sh:message "Every requirement:AvailabilityRequirement instance needs a label."@en ;
+    sh:property [ sh:message "Every requirement:AvailabilityRequirement instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every requirement:AvailabilityRequirement instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every requirement:AvailabilityRequirement instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass requirement:AvailabilityRequirement .
 
 shape:BusinessRequirementShape a sh:NodeShape ;
@@ -59,14 +59,14 @@ shape:BusinessRequirementShape a sh:NodeShape ;
 shape:ComplianceRequirementShape a sh:NodeShape ;
     rdfs:label "Compliance Requirement class shape"@en ;
     rdfs:comment "Checks label and description on requirement:ComplianceRequirement instances."@en ;
-    sh:property [ sh:message "Every requirement:ComplianceRequirement instance needs a comment."@en ;
+    sh:property [ sh:message "Every requirement:ComplianceRequirement instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every requirement:ComplianceRequirement instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every requirement:ComplianceRequirement instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass requirement:ComplianceRequirement .
 
 shape:ConstraintRequirementShape a sh:NodeShape ;
@@ -85,14 +85,14 @@ shape:ConstraintRequirementShape a sh:NodeShape ;
 shape:DataRequirementShape a sh:NodeShape ;
     rdfs:label "Data Requirement class shape"@en ;
     rdfs:comment "Checks label and description on requirement:DataRequirement instances."@en ;
-    sh:property [ sh:message "Every requirement:DataRequirement instance needs a comment."@en ;
+    sh:property [ sh:message "Every requirement:DataRequirement instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every requirement:DataRequirement instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every requirement:DataRequirement instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass requirement:DataRequirement .
 
 shape:DerivedRequirementShape a sh:NodeShape ;
@@ -124,40 +124,40 @@ shape:FunctionalRequirementShape a sh:NodeShape ;
 shape:GherkinScenarioShape a sh:NodeShape ;
     rdfs:label "Gherkin Scenario class shape"@en ;
     rdfs:comment "Checks label and description on requirement:GherkinScenario instances."@en ;
-    sh:property [ sh:message "Every requirement:GherkinScenario instance needs a label."@en ;
+    sh:property [ sh:message "Every requirement:GherkinScenario instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every requirement:GherkinScenario instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every requirement:GherkinScenario instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass requirement:GherkinScenario .
 
 shape:GivenWhenThenStepShape a sh:NodeShape ;
     rdfs:label "Given When Then Step class shape"@en ;
     rdfs:comment "Checks label and description on requirement:GivenWhenThenStep instances."@en ;
-    sh:property [ sh:message "Every requirement:GivenWhenThenStep instance needs a comment."@en ;
+    sh:property [ sh:message "Every requirement:GivenWhenThenStep instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every requirement:GivenWhenThenStep instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every requirement:GivenWhenThenStep instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass requirement:GivenWhenThenStep .
 
 shape:GoalModelShape a sh:NodeShape ;
     rdfs:label "Goal Model class shape"@en ;
     rdfs:comment "Checks label and description on requirement:GoalModel instances."@en ;
-    sh:property [ sh:message "Every requirement:GoalModel instance needs a comment."@en ;
+    sh:property [ sh:message "Every requirement:GoalModel instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every requirement:GoalModel instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every requirement:GoalModel instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass requirement:GoalModel .
 
 shape:GoalShape a sh:NodeShape ;
@@ -176,14 +176,14 @@ shape:GoalShape a sh:NodeShape ;
 shape:IntegrationRequirementShape a sh:NodeShape ;
     rdfs:label "Integration Requirement class shape"@en ;
     rdfs:comment "Checks label and description on requirement:IntegrationRequirement instances."@en ;
-    sh:property [ sh:message "Every requirement:IntegrationRequirement instance needs a comment."@en ;
+    sh:property [ sh:message "Every requirement:IntegrationRequirement instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every requirement:IntegrationRequirement instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every requirement:IntegrationRequirement instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass requirement:IntegrationRequirement .
 
 shape:InterfaceRequirementShape a sh:NodeShape ;
@@ -202,27 +202,27 @@ shape:InterfaceRequirementShape a sh:NodeShape ;
 shape:NonFunctionalRequirementShape a sh:NodeShape ;
     rdfs:label "Non Functional Requirement class shape"@en ;
     rdfs:comment "Checks label and description on requirement:NonFunctionalRequirement instances."@en ;
-    sh:property [ sh:message "Every requirement:NonFunctionalRequirement instance needs a label."@en ;
+    sh:property [ sh:message "Every requirement:NonFunctionalRequirement instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every requirement:NonFunctionalRequirement instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every requirement:NonFunctionalRequirement instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass requirement:NonFunctionalRequirement .
 
 shape:PerformanceRequirementShape a sh:NodeShape ;
     rdfs:label "Performance Requirement class shape"@en ;
     rdfs:comment "Checks label and description on requirement:PerformanceRequirement instances."@en ;
-    sh:property [ sh:message "Every requirement:PerformanceRequirement instance needs a label."@en ;
+    sh:property [ sh:message "Every requirement:PerformanceRequirement instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every requirement:PerformanceRequirement instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every requirement:PerformanceRequirement instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass requirement:PerformanceRequirement .
 
 shape:PostconditionShape a sh:NodeShape ;
@@ -241,14 +241,14 @@ shape:PostconditionShape a sh:NodeShape ;
 shape:PreconditionShape a sh:NodeShape ;
     rdfs:label "Precondition class shape"@en ;
     rdfs:comment "Checks label and description on requirement:Precondition instances."@en ;
-    sh:property [ sh:message "Every requirement:Precondition instance needs a label."@en ;
+    sh:property [ sh:message "Every requirement:Precondition instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every requirement:Precondition instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every requirement:Precondition instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass requirement:Precondition .
 
 shape:PriorityLevelShape a sh:NodeShape ;
@@ -267,27 +267,27 @@ shape:PriorityLevelShape a sh:NodeShape ;
 shape:RequirementBaselineShape a sh:NodeShape ;
     rdfs:label "Requirement Baseline class shape"@en ;
     rdfs:comment "Checks label and description on requirement:RequirementBaseline instances."@en ;
-    sh:property [ sh:message "Every requirement:RequirementBaseline instance needs a label."@en ;
+    sh:property [ sh:message "Every requirement:RequirementBaseline instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every requirement:RequirementBaseline instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every requirement:RequirementBaseline instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass requirement:RequirementBaseline .
 
 shape:RequirementChangeShape a sh:NodeShape ;
     rdfs:label "Requirement Change class shape"@en ;
     rdfs:comment "Checks label and description on requirement:RequirementChange instances."@en ;
-    sh:property [ sh:message "Every requirement:RequirementChange instance needs a label."@en ;
+    sh:property [ sh:message "Every requirement:RequirementChange instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every requirement:RequirementChange instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every requirement:RequirementChange instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass requirement:RequirementChange .
 
 shape:RequirementConflictShape a sh:NodeShape ;
@@ -306,27 +306,27 @@ shape:RequirementConflictShape a sh:NodeShape ;
 shape:RequirementGapShape a sh:NodeShape ;
     rdfs:label "Requirement Gap class shape"@en ;
     rdfs:comment "Checks label and description on requirement:RequirementGap instances."@en ;
-    sh:property [ sh:message "Every requirement:RequirementGap instance needs a label."@en ;
+    sh:property [ sh:message "Every requirement:RequirementGap instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every requirement:RequirementGap instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every requirement:RequirementGap instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass requirement:RequirementGap .
 
 shape:RequirementSetShape a sh:NodeShape ;
     rdfs:label "Requirement Set class shape"@en ;
     rdfs:comment "Checks label and description on requirement:RequirementSet instances."@en ;
-    sh:property [ sh:message "Every requirement:RequirementSet instance needs a comment."@en ;
+    sh:property [ sh:message "Every requirement:RequirementSet instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every requirement:RequirementSet instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every requirement:RequirementSet instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass requirement:RequirementSet .
 
 shape:RequirementShape a sh:NodeShape ;
@@ -358,66 +358,66 @@ shape:RequirementStateShape a sh:NodeShape ;
 shape:ScenarioShape a sh:NodeShape ;
     rdfs:label "Scenario class shape"@en ;
     rdfs:comment "Checks label and description on requirement:Scenario instances."@en ;
-    sh:property [ sh:message "Every requirement:Scenario instance needs a label."@en ;
+    sh:property [ sh:message "Every requirement:Scenario instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every requirement:Scenario instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every requirement:Scenario instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass requirement:Scenario .
 
 shape:SecurityRequirementShape a sh:NodeShape ;
     rdfs:label "Security Requirement class shape"@en ;
     rdfs:comment "Checks label and description on requirement:SecurityRequirement instances."@en ;
-    sh:property [ sh:message "Every requirement:SecurityRequirement instance needs a label."@en ;
+    sh:property [ sh:message "Every requirement:SecurityRequirement instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every requirement:SecurityRequirement instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every requirement:SecurityRequirement instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass requirement:SecurityRequirement .
 
 shape:SpecRequirementShape a sh:NodeShape ;
     rdfs:label "RequirementShape"@en ;
     rdfs:comment "Specification shape for requirement:Requirement."@en ;
-    sh:property [ sh:class <https://schema.example.org/se/test#VerificationMethod> ;
-            sh:message "requirement:Requirement requires requirement:verificationMethod."@en ;
-            sh:minCount 1 ;
-            sh:path requirement:verificationMethod ],
-        [ sh:class requirement:AcceptanceCriterion ;
+    sh:property [ sh:class requirement:AcceptanceCriterion ;
             sh:message "requirement:Requirement requires requirement:hasAcceptanceCriterion."@en ;
             sh:minCount 1 ;
-            sh:path requirement:hasAcceptanceCriterion ] ;
+            sh:path requirement:hasAcceptanceCriterion ],
+        [ sh:class <https://schema.example.org/se/test#VerificationMethod> ;
+            sh:message "requirement:Requirement requires requirement:verificationMethod."@en ;
+            sh:minCount 1 ;
+            sh:path requirement:verificationMethod ] ;
     sh:targetClass requirement:Requirement .
 
 shape:TechnicalRequirementShape a sh:NodeShape ;
     rdfs:label "Technical Requirement class shape"@en ;
     rdfs:comment "Checks label and description on requirement:TechnicalRequirement instances."@en ;
-    sh:property [ sh:message "Every requirement:TechnicalRequirement instance needs a label."@en ;
+    sh:property [ sh:message "Every requirement:TechnicalRequirement instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every requirement:TechnicalRequirement instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every requirement:TechnicalRequirement instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass requirement:TechnicalRequirement .
 
 shape:TraceLinkShape a sh:NodeShape ;
     rdfs:label "Trace Link class shape"@en ;
     rdfs:comment "Checks label and description on requirement:TraceLink instances."@en ;
-    sh:property [ sh:message "Every requirement:TraceLink instance needs a label."@en ;
+    sh:property [ sh:message "Every requirement:TraceLink instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every requirement:TraceLink instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every requirement:TraceLink instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass requirement:TraceLink .
 
 shape:UseCaseShape a sh:NodeShape ;
@@ -436,39 +436,39 @@ shape:UseCaseShape a sh:NodeShape ;
 shape:UserRequirementShape a sh:NodeShape ;
     rdfs:label "User Requirement class shape"@en ;
     rdfs:comment "Checks label and description on requirement:UserRequirement instances."@en ;
-    sh:property [ sh:message "Every requirement:UserRequirement instance needs a comment."@en ;
+    sh:property [ sh:message "Every requirement:UserRequirement instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every requirement:UserRequirement instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every requirement:UserRequirement instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass requirement:UserRequirement .
 
 shape:UserStoryShape a sh:NodeShape ;
     rdfs:label "User Story class shape"@en ;
     rdfs:comment "Checks label and description on requirement:UserStory instances."@en ;
-    sh:property [ sh:message "Every requirement:UserStory instance needs a label."@en ;
+    sh:property [ sh:message "Every requirement:UserStory instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every requirement:UserStory instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every requirement:UserStory instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass requirement:UserStory .
 
 shape:VerificationObligationShape a sh:NodeShape ;
     rdfs:label "Verification Obligation class shape"@en ;
     rdfs:comment "Checks label and description on requirement:VerificationObligation instances."@en ;
-    sh:property [ sh:message "Every requirement:VerificationObligation instance needs a comment."@en ;
+    sh:property [ sh:message "Every requirement:VerificationObligation instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every requirement:VerificationObligation instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every requirement:VerificationObligation instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass requirement:VerificationObligation .
 

@@ -7,6 +7,9 @@ RDF-backed project design specification generator and command-line tool. Project
 - Python 3.10 or newer
 - `rdflib` 7.x
 - Optional: `Jinja2>=3.1` for external Jinja2 templates (`pip install -e .[templates]`)
+- Optional: `agno>=2.0` for LLM commands (`pip install -e .[llm]`)
+- Optional: `unified-planning>=1.0` for PDDL, ANML, and HDDL import/export and solving (`pip install -e .[planning]`)
+- Optional: `laurus` for ontology index, hybrid search, and schema association (`pip install -e .[search]`)
 
 Install from a checkout:
 
@@ -38,6 +41,24 @@ Optional sharded storage writes:
     requirements.ttl    one file per populated top-level section
     ...
 ```
+
+Projects that use LLM, planning, or search features also keep:
+
+```text
+<project>/
+  provenance.ttl        PROV-O, prompts, runs, outputs, planning runs, and search provenance
+  llm/
+    analysis/           analysis packets and LLM analysis Markdown
+    plans/              generated delivery plan Markdown
+  planning/
+    sources/            imported PDDL, Web-PDDL, ANML, or HDDL sources
+    plans/              exported or solved plan files
+  .se-design/
+    search/
+      ontology-index/   Laurus schema.toml, store/, and manifest.json
+```
+
+`provenance.ttl` uses the named graphs `urn:se-design:graph:prompts`, `urn:se-design:graph:runs`, `urn:se-design:graph:outputs`, `urn:se-design:graph:candidates`, `urn:se-design:graph:planning`, and `urn:se-design:graph:search`. Portable planning models and associated proposals stay in the normal project store. Search index metadata and association runs stay in the `search` graph. `build` reads only stored project RDF, templates, and provenance values; it never calls an LLM, starts a planning engine, opens the search index, or runs an embedding model.
 
 `project.json` keys include `name`, `slug`, `baseIri`, `projectIri`, `rdfFile`, `designDir`, and `storage` (`single` or `sharded`). `shardDir` can override `shards`. Optional template keys are `template` (or `templateSet`), a project-relative path to an RDF template graph, and `strictTemplates` (or `strict`), a boolean that turns template validation warnings into errors.
 
@@ -114,6 +135,34 @@ se-design build --project projects/task-manager --strict-templates
 - Top-level arrays larger than the template `chunkSize` (default 100, or `--chunk-size`) become ordered part files. A section template can set `tmpl:outputName` to a literal path or a safe pattern.
 - `design/manifest.json` records schema version, mode, document paths, output metadata and part ranges, scale statistics, template set identity/version, template graph digest, referenced template file digests, and warnings. The next build removes only stale generated files listed in the previous manifest and never removes project or template input files.
 - Build validates data, hierarchy, templates, expressions, and external template files before writing any file. A failed build leaves previous output unchanged.
+
+### Requirements, LLM, planning, and ontology search (optional)
+
+```bash
+se-design require --project projects/task-manager --scope project --text "Users must create tasks with a title."
+se-design llm analyze --project projects/task-manager --scope project --output llm/analysis/overview.md
+se-design llm extract --project projects/task-manager --analysis llm/analysis/overview.md --scope project
+se-design llm trace --project projects/task-manager --json
+
+se-design plan generate --project projects/task-manager --scope project --goal "Deliver the task manager." --output llm/plans/delivery-plan.md
+se-design plan decode --project projects/task-manager --input llm/plans/delivery-plan.md
+se-design plan render --project projects/task-manager --plan <plan-ulid>
+se-design plan import --project projects/task-manager --format web-pddl --domain planning/sources/domain.pddl --problem planning/sources/problem.pddl
+se-design plan solve --project projects/task-manager --problem <problem-ulid>
+se-design plan validate --project projects/task-manager --problem <problem-ulid> --result <result-ulid>
+se-design plan export --project projects/task-manager --problem <problem-ulid> --format pddl --output planning/plans/task-manager.pddl
+
+se-design ontology index --project projects/task-manager
+se-design ontology search --project projects/task-manager "shared task step" --section plan --section-path plan.delivery --json
+se-design llm associate --project projects/task-manager --input llm/plans/delivery-plan.md --scope plans --json
+se-design plan decode --project projects/task-manager --input llm/plans/delivery-plan.md --associate
+```
+
+- `llm analyze` and `plan generate` generate text without `output_schema=`. `llm extract` uses Agno `output_schema=` and converts the validated DTO to proposed RDF.
+- `llm associate` and `plan decode --associate` use the `ontology-search` association mode. They read existing text and call Laurus and the fixed `sentence-transformers/all-MiniLM-L6-v2` embedding model; they do not call an LLM and do not promote proposals to `accepted`.
+- `ontology search`, `llm associate`, and `plan decode --associate` require the `search` extra. If Laurus or the embedding model is unavailable they fail with exit code 2 and leave the previous index and project data intact.
+- `plan import`, `plan export`, `plan solve`, and `plan validate` for PDDL, ANML, and HDDL require the `planning` extra. Web-PDDL import/export and normal plan Markdown decode work without it.
+- Data errors for all commands print `error: ...` to standard error and return exit code 2. The normal `build` command has no new LLM, planning, or search dependency.
 
 ### Templates
 
@@ -211,6 +260,9 @@ All mutation commands print JSON:
 - `shard`: `action`, `ok`, `projectDir`, `storage`, `shardDir`, `manifest`, `files`, `changed`, `sections`
 - `unshard`: `action`, `ok`, `projectDir`, `storage`, `rdfFile`
 - `migrate`: `action`, `ok`, `projectDir`, `storage`, `rdfFile`, `mappings`, `mapped`, `generatedIds`, `referencesUpdated`
+- `ontology index`: `action`, `ok`, `rebuilt`, `reason`, `index`, `relativeIndex`, `documents`, `manifest`
+- `ontology search --json`: `action`, `ok`, `query`, `limit`, `filters`, `termKinds`, `fusion`, `index`, `results`
+- `llm associate --json`: `action`, `ok`, `mode`, `runIri`, `scope`, `filters`, `fusion`, `model`, `index`, `units`, `matched`, `ambiguous`, `unmatched`, `candidates`, `review`
 - `build --json`: `action`, `ok`, `projectDir`, `mode`, `output`, `relativeOutput`, `documents`, `relativeDocuments`, `outputs`, `sections`, `stats`, `template`, `templateSet`, `templateSetId`, `templateVersion`, `templateGraphDigest`, `templateFiles`, `warnings`, `schemaVersion`
 
 `list --json` returns an object with `path`, `nodeKind`, `label`, and either `children`, `fields`, `items`, or `value`. Array results include `count`, `offset`, `limit`, `returned`, and `items`.

@@ -1,0 +1,421 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix plan: <https://schema.example.org/se/plan#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+plan:action a owl:ObjectProperty ;
+    rdfs:label "Action"@en ;
+    rdfs:comment "Action schema referenced by a grounded action occurrence."@en ;
+    rdfs:domain plan:PlanAction ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range plan:Action .
+
+plan:addresses a owl:ObjectProperty ;
+    rdfs:label "Addresses"@en ;
+    rdfs:comment "Requirement or design resource addressed by a plan node."@en ;
+    rdfs:domain plan:PlanNode ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range <https://schema.example.org/se/core#KnowledgeObject> .
+
+plan:assignedTo a owl:ObjectProperty ;
+    rdfs:label "Assigned To"@en ;
+    rdfs:comment "Agent or role assigned to a plan node."@en ;
+    rdfs:domain plan:PlanNode ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range prov:Agent .
+
+plan:condition a owl:ObjectProperty ;
+    rdfs:label "Condition"@en ;
+    rdfs:comment "Condition used by an action or method."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first plan:Action ;
+            rdf:rest ( plan:Method ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range plan:Condition .
+
+plan:constraint a owl:ObjectProperty ;
+    rdfs:label "Constraint"@en ;
+    rdfs:comment "Constraint of a problem or domain."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first plan:PlanningProblem ;
+            rdf:rest ( plan:Domain ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range plan:Constraint .
+
+plan:decomposition a owl:ObjectProperty ;
+    rdfs:label "Decomposition"@en ;
+    rdfs:comment "Method body task network."@en ;
+    rdfs:domain plan:Method ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range plan:TaskNetwork .
+
+plan:dependsOn a owl:ObjectProperty ;
+    rdfs:label "Depends On"@en ;
+    rdfs:comment "External dependency of a plan node."@en ;
+    rdfs:domain plan:PlanNode ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first plan:PlanNode ;
+            rdf:rest ( plan:Plan ) ] .
+
+plan:disjointType a owl:ObjectProperty ;
+    rdfs:label "Disjoint Type"@en ;
+    rdfs:comment "Disjoint type."@en ;
+    rdfs:domain plan:Type ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range plan:Type .
+
+plan:domain a owl:ObjectProperty ;
+    rdfs:label "Domain"@en ;
+    rdfs:comment "Domain used by a problem, run, or result."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first plan:PlanningProblem ;
+            rdf:rest ( plan:PlanningRun plan:PlanResult ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range plan:Domain .
+
+plan:duration a owl:ObjectProperty ;
+    rdfs:label "Duration"@en ;
+    rdfs:comment "Duration expression or duration constraint of a durative action."@en ;
+    rdfs:domain plan:DurativeAction ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range plan:Expression .
+
+plan:effect a owl:ObjectProperty ;
+    rdfs:label "Effect"@en ;
+    rdfs:comment "Effect of an action."@en ;
+    rdfs:domain plan:Action ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range plan:Effect .
+
+plan:entryCondition a owl:ObjectProperty ;
+    rdfs:label "Entry Condition"@en ;
+    rdfs:comment "Formal entry condition of a plan node."@en ;
+    rdfs:domain plan:PlanNode ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range plan:Condition .
+
+plan:exitCondition a owl:ObjectProperty ;
+    rdfs:label "Exit Condition"@en ;
+    rdfs:comment "Formal exit condition of a plan node."@en ;
+    rdfs:domain plan:PlanNode ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range plan:Condition .
+
+plan:expression a owl:ObjectProperty ;
+    rdfs:label "Expression"@en ;
+    rdfs:comment "Formula or value tree of a condition, effect, constraint, query, or metric."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first plan:Condition ;
+            rdf:rest ( plan:Effect plan:Constraint plan:Query plan:Metric ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range plan:Expression .
+
+plan:fluent a owl:ObjectProperty ;
+    rdfs:label "Fluent"@en ;
+    rdfs:comment "Fluent referenced by an expression node."@en ;
+    rdfs:domain plan:Expression ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range plan:Fluent .
+
+plan:goal a owl:ObjectProperty ;
+    rdfs:label "Goal"@en ;
+    rdfs:comment "Goal expression."@en ;
+    rdfs:domain plan:PlanningProblem ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range plan:Expression .
+
+plan:hasAction a owl:ObjectProperty ;
+    rdfs:label "Has Action"@en ;
+    rdfs:comment "Ordered list of domain actions."@en ;
+    rdfs:domain plan:Domain ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range rdf:List .
+
+plan:hasFluent a owl:ObjectProperty ;
+    rdfs:label "Has Fluent"@en ;
+    rdfs:comment "Ordered list of domain fluents."@en ;
+    rdfs:domain plan:Domain ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range rdf:List .
+
+plan:hasMethod a owl:ObjectProperty ;
+    rdfs:label "Has Method"@en ;
+    rdfs:comment "Ordered list of domain methods."@en ;
+    rdfs:domain plan:Domain ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range rdf:List .
+
+plan:hasObject a owl:ObjectProperty ;
+    rdfs:label "Has Object"@en ;
+    rdfs:comment "Ordered list of domain or problem objects."@en ;
+    rdfs:domain plan:Domain ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range rdf:List .
+
+plan:hasPhase a owl:ObjectProperty ;
+    rdfs:label "Has Phase"@en ;
+    rdfs:comment "Ordered phase list of a delivery plan. Subproperty of `plan:children`."@en ;
+    rdfs:domain plan:Plan ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range rdf:List ;
+    rdfs:subPropertyOf plan:children .
+
+plan:hasTask a owl:ObjectProperty ;
+    rdfs:label "Has Task"@en ;
+    rdfs:comment "Ordered list of domain tasks."@en ;
+    rdfs:domain plan:Domain ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range rdf:List .
+
+plan:hasType a owl:ObjectProperty ;
+    rdfs:label "Has Type"@en ;
+    rdfs:comment "Ordered list of domain types."@en ;
+    rdfs:domain plan:Domain ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range rdf:List .
+
+plan:imports a owl:ObjectProperty ;
+    rdfs:label "Imports"@en ;
+    rdfs:comment "Imported domain or ontology."@en ;
+    rdfs:domain plan:Domain ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range plan:Domain .
+
+plan:initialValue a owl:ObjectProperty ;
+    rdfs:label "Initial Value"@en ;
+    rdfs:comment "Ordered initial state values."@en ;
+    rdfs:domain plan:PlanningProblem ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range rdf:List .
+
+plan:interval a owl:ObjectProperty ;
+    rdfs:label "Interval"@en ;
+    rdfs:comment "Timing interval of a condition or effect."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first plan:Condition ;
+            rdf:rest ( plan:Effect ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range plan:Interval .
+
+plan:mapsTo a owl:ObjectProperty ;
+    rdfs:label "Maps To"@en ;
+    rdfs:comment "Action or task represented by a plan node."@en ;
+    rdfs:domain plan:PlanNode ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first plan:Action ;
+            rdf:rest ( plan:Task ) ] .
+
+plan:method a owl:ObjectProperty ;
+    rdfs:label "Method"@en ;
+    rdfs:comment "Method used for a task decomposition."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first plan:TaskNetwork ;
+            rdf:rest ( plan:Subtask ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range plan:Method .
+
+plan:metric a owl:ObjectProperty ;
+    rdfs:label "Metric"@en ;
+    rdfs:comment "Optimization objective of a problem."@en ;
+    rdfs:domain plan:PlanningProblem ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range plan:Metric .
+
+plan:operands a owl:ObjectProperty ;
+    rdfs:label "Operands"@en ;
+    rdfs:comment "Ordered operand list of an expression node."@en ;
+    rdfs:domain plan:Expression ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range rdf:List .
+
+plan:parameter a owl:ObjectProperty ;
+    rdfs:label "Parameter"@en ;
+    rdfs:comment "Ordered action, task, fluent, or query parameter list."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first plan:Action ;
+            rdf:rest ( plan:Task plan:Fluent plan:Query plan:Method ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range rdf:List .
+
+plan:parameterType a owl:ObjectProperty ;
+    rdfs:label "Parameter Type"@en ;
+    rdfs:comment "Type of a parameter."@en ;
+    rdfs:domain plan:Parameter ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range plan:Type .
+
+plan:parameters a owl:ObjectProperty ;
+    rdfs:label "Parameters"@en ;
+    rdfs:comment "Ordered grounded action arguments."@en ;
+    rdfs:domain plan:PlanAction ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range rdf:List .
+
+plan:parent a owl:ObjectProperty ;
+    rdfs:label "Parent"@en ;
+    rdfs:comment "Parent plan or plan node; inverse of child containment."@en ;
+    rdfs:domain plan:PlanNode ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first plan:Plan ;
+            rdf:rest ( plan:PlanNode ) ] .
+
+plan:parentSubtask a owl:ObjectProperty ;
+    rdfs:label "Parent Subtask"@en ;
+    rdfs:comment "Decomposition parent subtask of a grounded action."@en ;
+    rdfs:domain plan:PlanAction ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range plan:Subtask .
+
+plan:planAction a owl:ObjectProperty ;
+    rdfs:label "Plan Action"@en ;
+    rdfs:comment "Ordered grounded action list of a result."@en ;
+    rdfs:domain plan:PlanResult ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range rdf:List .
+
+plan:precondition a owl:ObjectProperty ;
+    rdfs:label "Precondition"@en ;
+    rdfs:comment "Precondition formula of an action."@en ;
+    rdfs:domain plan:Action ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range plan:Expression .
+
+plan:problem a owl:ObjectProperty ;
+    rdfs:label "Problem"@en ;
+    rdfs:comment "Problem used or returned by a run or result."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first plan:PlanningRun ;
+            rdf:rest ( plan:PlanResult ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range plan:PlanningProblem .
+
+plan:produces a owl:ObjectProperty ;
+    rdfs:label "Produces"@en ;
+    rdfs:comment "Artifact or deliverable produced by a plan node."@en ;
+    rdfs:domain plan:PlanNode ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range <https://schema.example.org/se/core#Artifact> .
+
+plan:query a owl:ObjectProperty ;
+    rdfs:label "Query"@en ;
+    rdfs:comment "Web-PDDL query attached to a domain or problem."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first plan:Domain ;
+            rdf:rest ( plan:PlanningProblem ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range plan:Query .
+
+plan:queryVariable a owl:ObjectProperty ;
+    rdfs:label "Query Variable"@en ;
+    rdfs:comment "Ordered query variable list."@en ;
+    rdfs:domain plan:Query ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range rdf:List .
+
+plan:realizes a owl:ObjectProperty ;
+    rdfs:label "Realizes"@en ;
+    rdfs:comment "Formal planning problem addressed by a delivery plan."@en ;
+    rdfs:domain plan:Plan ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range plan:PlanningProblem .
+
+plan:result a owl:ObjectProperty ;
+    rdfs:label "Result"@en ;
+    rdfs:comment "Solver or validator result for a problem or delivery plan."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first plan:PlanningProblem ;
+            rdf:rest ( plan:Plan ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range plan:PlanResult .
+
+plan:returnType a owl:ObjectProperty ;
+    rdfs:label "Return Type"@en ;
+    rdfs:comment "Return type of a fluent or query."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first plan:Fluent ;
+            rdf:rest ( plan:Query ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range plan:Type .
+
+plan:run a owl:ObjectProperty ;
+    rdfs:label "Run"@en ;
+    rdfs:comment "Run that produced a result."@en ;
+    rdfs:domain plan:PlanResult ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range plan:PlanningRun .
+
+plan:sameAsType a owl:ObjectProperty ;
+    rdfs:label "Same As Type"@en ;
+    rdfs:comment "Web-PDDL type equality."@en ;
+    rdfs:domain plan:Type ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range plan:Type .
+
+plan:subtask a owl:ObjectProperty ;
+    rdfs:label "Subtask"@en ;
+    rdfs:comment "Ordered subtask list of a method or task network."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first plan:Method ;
+            rdf:rest ( plan:TaskNetwork ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range rdf:List .
+
+plan:superType a owl:ObjectProperty ;
+    rdfs:label "Super Type"@en ;
+    rdfs:comment "Supertype in the type hierarchy."@en ;
+    rdfs:domain plan:Type ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range plan:Type .
+
+plan:task a owl:ObjectProperty ;
+    rdfs:label "Task"@en ;
+    rdfs:comment "Task referenced by a method or subtask."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first plan:Method ;
+            rdf:rest ( plan:Subtask ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range plan:Task .
+
+plan:taskNetwork a owl:ObjectProperty ;
+    rdfs:label "Task Network"@en ;
+    rdfs:comment "Root task network of a hierarchical problem."@en ;
+    rdfs:domain plan:PlanningProblem ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range plan:TaskNetwork .
+
+plan:timePoint a owl:ObjectProperty ;
+    rdfs:label "Time Point"@en ;
+    rdfs:comment "Time point expression for a timing qualifier."@en ;
+    rdfs:domain plan:Timing ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range plan:Expression .
+
+plan:usesFeature a owl:ObjectProperty ;
+    rdfs:label "Uses Feature"@en ;
+    rdfs:comment "Feature flag such as classical, numeric, temporal, or hierarchical."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first plan:Domain ;
+            rdf:rest ( plan:PlanningProblem ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range <https://schema.example.org/se/core#KnowledgeObject> .
+
+plan:valueType a owl:ObjectProperty ;
+    rdfs:label "Value Type"@en ;
+    rdfs:comment "Value type of a fluent."@en ;
+    rdfs:domain plan:Fluent ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range plan:Type .
+
+plan:children a owl:ObjectProperty ;
+    rdfs:label "Children"@en ;
+    rdfs:comment "Ordered child node list of a plan or plan node."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first plan:Plan ;
+            rdf:rest ( plan:PlanNode ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range rdf:List .
+

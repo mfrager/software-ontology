@@ -312,8 +312,26 @@ The entry point is `se-design` (or `python3 -m se_design`). Commands that operat
 | `unshard [--project DIR]` | Convert sharded RDF storage back to one `instances.ttl` file. |
 | `migrate [--project DIR]` | Replace old readable instance IDs with lowercase ULIDs, rewrite references, and report mappings. |
 | `build [--split|--single] [--chunk-size N] [--json]` | Validate hierarchies and render Markdown into `<project>/design/`. Small projects get `design-spec.md`; large projects get `index.md`, section files, part files, and `manifest.json`. |
+| `require (--text TEXT or --file FILE) [--scope PATH] [--title TITLE] [--language LANG] [--split paragraphs]` | Store one or more verbatim natural-language requirement inputs with scope and provenance. |
+| `llm analyze --scope PATH --output FILE` | Build the Markdown analysis packet and generate analysis Markdown without `output_schema=`. |
+| `llm extract --analysis FILE --scope PATH [--replace-proposals]` | Call Agno with `output_schema=`, validate the DTO, and save proposed candidate RDF. |
+| `llm associate --input FILE --scope PATH [--section KEY] [--section-path PATH] [--json]` | Decode free-form LLM output with the `ontology-search` association mode and save proposed RDF links with provenance. |
+| `llm trace [--resource IRI] [--json]` | Inspect prompt, run, output, tool, extraction, and schema-association provenance. |
+| `plan import --format FORMAT [--domain FILE] [--problem FILE] [--input FILE...] [--name NAME]` | Import a PDDL, Web-PDDL, ANML, or HDDL model into portable `plan:` RDF and keep source digests. |
+| `plan export --problem ID --format FORMAT --output PATH [--ontology-only]` | Export a portable planning model and fail on unsupported constructs. |
+| `plan solve --problem ID [--engine NAME] [--anytime] [--output FILE]` | Solve with Unified Planning and store a `plan:PlanningRun` and `plan:PlanResult`. |
+| `plan validate --problem ID --result ID [--engine NAME]` | Validate a stored plan with Unified Planning and store the validation result. |
+| `plan generate --scope PATH --goal TEXT --output FILE` | Generate delivery plan Markdown with Agno `generate_text` and no `output_schema=`. |
+| `plan decode --input FILE [--replace] [--associate]` | Parse delivery plan Markdown into validated `plan:Plan` RDF; `--associate` adds search-mode links and provenance. |
+| `plan render --plan ID [--output FILE]` | Render stored delivery plan RDF as canonical Markdown with node markers. |
+| `ontology index [--rebuild] [--index PATH]` | Build or refresh the Laurus hybrid index of the full ontology and project schema. |
+| `ontology search QUERY [--section KEY] [--section-path PATH] [--module NAME] [--kind KIND] [--limit N] [--json]` | Run hybrid ontology search with optional section filters. |
 
-JSON payload arguments accept a literal JSON string, `@file.json`, or `-` for standard input. `add`, `update`, `remove`, `import`, `export`, and `init` always print JSON. `tree`, `list`, and `build` print readable text by default and JSON when `--json` is given. Data errors print `error: ...` to standard error and return exit code 2.
+JSON payload arguments accept a literal JSON string, `@file.json`, or `-` for standard input. `add`, `update`, `remove`, `import`, `export`, and `init` always print JSON. `tree`, `list`, `ontology search`, `llm associate`, and `build` print readable text by default and JSON when `--json` is given. Data errors print `error: ...` to standard error and return exit code 2. All commands accept `--project`; commands that only need a project file still resolve the default project directory.
+
+Optional commands use lazy imports: `llm` commands need the `llm` extra for Agno, PDDL/ANML/HDDL planning operations need the `planning` extra for Unified Planning, and `ontology index`, `ontology search`, `llm associate`, and `plan decode --associate` need the `search` extra for Laurus. A missing optional dependency is a data error with exit code 2. `build` adds no LLM, planning-engine, or search dependency.
+
+A project with these features adds `provenance.ttl`, `llm/analysis/`, `llm/plans/`, `planning/sources/`, `planning/plans/`, and `.se-design/search/ontology-index/` (Laurus `schema.toml`, `store/`, and `manifest.json`). `provenance.ttl` stores prompts, runs, outputs, candidates, planning runs, and search metadata in the named graphs `urn:se-design:graph:prompts`, `urn:se-design:graph:runs`, `urn:se-design:graph:outputs`, `urn:se-design:graph:candidates`, `urn:se-design:graph:planning`, and `urn:se-design:graph:search`. Portable planning models and associated proposals live in the normal project store. See `design/spec_generator_llm_extensions.md` for the full contracts.
 
 Examples:
 

@@ -1,8 +1,8 @@
 @prefix design: <https://schema.example.org/se/design#> .
 @prefix ex: <https://schema.example.org/examples/design#> .
-@prefix ns1: <https://schema.example.org/se/requirement#> .
-@prefix ns2: <https://schema.example.org/se/ui#> .
-@prefix ns3: <https://schema.example.org/se/accessibility#> .
+@prefix ns1: <https://schema.example.org/se/ui#> .
+@prefix ns2: <https://schema.example.org/se/accessibility#> .
+@prefix ns3: <https://schema.example.org/se/requirement#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -136,12 +136,12 @@ ex:ex43_ZIndex a design:ZIndex ;
     rdfs:label "Example ZIndex"@en ;
     rdfs:comment "Example instance of design:ZIndex."@en .
 
-ex:ex44_Component a ns2:Component ;
+ex:ex44_Component a ns1:Component ;
     rdfs:label "Example Component"@en ;
     rdfs:comment "Example instance of ui:Component."@en ;
-    ns3:implementsSemanticRole ex:ex49_SemanticRole ;
+    ns2:implementsSemanticRole ex:ex49_SemanticRole ;
     design:conformsToDesignRule ex:ex10_DesignConstraint ;
-    ns2:hasAccessibilityContract ex:ex48_AccessibilityRequirement .
+    ns1:hasAccessibilityContract ex:ex48_AccessibilityRequirement .
 
 ex:ex47_Animation a <https://schema.example.org/se/interaction#Animation> ;
     rdfs:label "Example Animation"@en ;
@@ -208,7 +208,7 @@ ex:ex42_VisualState a design:VisualState ;
     rdfs:label "Example Visual State"@en ;
     rdfs:comment "Example instance of design:VisualState."@en .
 
-ex:ex45_MotionPreference a ns3:MotionPreference ;
+ex:ex45_MotionPreference a ns2:MotionPreference ;
     rdfs:label "Example Motion Preference"@en ;
     rdfs:comment "Example instance of accessibility:MotionPreference."@en .
 
@@ -216,17 +216,17 @@ ex:ex46_Concept a skos:Concept ;
     rdfs:label "Example Concept"@en ;
     rdfs:comment "Example instance of skos:Concept."@en .
 
-ex:ex48_AccessibilityRequirement a ns3:AccessibilityRequirement ;
+ex:ex48_AccessibilityRequirement a ns2:AccessibilityRequirement ;
     rdfs:label "Example Accessibility Requirement"@en ;
     rdfs:comment "Example instance of accessibility:AccessibilityRequirement."@en ;
-    ns1:hasAcceptanceCriterion ex:ex50_AcceptanceCriterion ;
-    ns1:verificationMethod ex:ex51_VerificationMethod .
+    ns3:hasAcceptanceCriterion ex:ex50_AcceptanceCriterion ;
+    ns3:verificationMethod ex:ex51_VerificationMethod .
 
-ex:ex49_SemanticRole a ns3:SemanticRole ;
+ex:ex49_SemanticRole a ns2:SemanticRole ;
     rdfs:label "Example Semantic Role"@en ;
     rdfs:comment "Example instance of accessibility:SemanticRole."@en .
 
-ex:ex50_AcceptanceCriterion a ns1:AcceptanceCriterion ;
+ex:ex50_AcceptanceCriterion a ns3:AcceptanceCriterion ;
     rdfs:label "Example Acceptance Criterion"@en ;
     rdfs:comment "Example instance of requirement:AcceptanceCriterion."@en .
 

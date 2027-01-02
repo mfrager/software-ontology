@@ -28,9 +28,20 @@ class SchemaTests(unittest.TestCase):
 
     def test_scheme_version_and_root(self):
         self.assertGreaterEqual(tuple(int(p) for p in self.schema.version.split(".")), (1, 1, 0))
-        self.assertEqual(len(self.schema.root.children), 20)
+        self.assertEqual(len(self.schema.root.children), 25)
         keys = [c.key for c in self.schema.root.children]
-        for required in ("project", "modules", "elements", "bootstrap", "build"):
+        for required in (
+            "project",
+            "modules",
+            "elements",
+            "bootstrap",
+            "build",
+            "requirementInputs",
+            "plans",
+            "planning",
+            "design",
+            "platform",
+        ):
             self.assertIn(required, keys)
 
     def test_recursive_modules_and_elements_are_same_node(self):

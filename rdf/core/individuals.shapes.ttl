@@ -9,10 +9,10 @@ shape:AbstractionLevelIndividualShape a sh:NodeShape ;
     rdfs:comment "Checks label and description on core:AbstractionLevel individuals."@en ;
     sh:property [ sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
+            sh:path rdfs:comment ],
         [ sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass core:AbstractionLevel .
 
 shape:EngineeringDomainIndividualShape a sh:NodeShape ;

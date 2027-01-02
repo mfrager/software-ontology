@@ -20,14 +20,14 @@ shape:ConversionRuleShape a sh:NodeShape ;
 shape:CurrencyShape a sh:NodeShape ;
     rdfs:label "Currency class shape"@en ;
     rdfs:comment "Checks label and description on measure:Currency instances."@en ;
-    sh:property [ sh:message "Every measure:Currency instance needs a label."@en ;
+    sh:property [ sh:message "Every measure:Currency instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every measure:Currency instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every measure:Currency instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass measure:Currency .
 
 shape:DimensionShape a sh:NodeShape ;
@@ -72,14 +72,14 @@ shape:MoneyAmountShape a sh:NodeShape ;
 shape:QuantityShape a sh:NodeShape ;
     rdfs:label "Quantity class shape"@en ;
     rdfs:comment "Checks label and description on measure:Quantity instances."@en ;
-    sh:property [ sh:message "Every measure:Quantity instance needs a label."@en ;
+    sh:property [ sh:message "Every measure:Quantity instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every measure:Quantity instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every measure:Quantity instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass measure:Quantity .
 
 shape:RoundingRuleShape a sh:NodeShape ;

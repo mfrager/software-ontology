@@ -20,66 +20,66 @@ shape:AccessPolicyShape a sh:NodeShape ;
 shape:ApprovalShape a sh:NodeShape ;
     rdfs:label "Approval class shape"@en ;
     rdfs:comment "Checks label and description on governance:Approval instances."@en ;
-    sh:property [ sh:message "Every governance:Approval instance needs a label."@en ;
+    sh:property [ sh:message "Every governance:Approval instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every governance:Approval instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every governance:Approval instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass governance:Approval .
 
 shape:ArtifactLineageShape a sh:NodeShape ;
     rdfs:label "Artifact Lineage class shape"@en ;
     rdfs:comment "Checks label and description on governance:ArtifactLineage instances."@en ;
-    sh:property [ sh:message "Every governance:ArtifactLineage instance needs a comment."@en ;
+    sh:property [ sh:message "Every governance:ArtifactLineage instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every governance:ArtifactLineage instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every governance:ArtifactLineage instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass governance:ArtifactLineage .
 
 shape:ArtifactOwnerShape a sh:NodeShape ;
     rdfs:label "Artifact Owner class shape"@en ;
     rdfs:comment "Checks label and description on governance:ArtifactOwner instances."@en ;
-    sh:property [ sh:message "Every governance:ArtifactOwner instance needs a comment."@en ;
+    sh:property [ sh:message "Every governance:ArtifactOwner instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every governance:ArtifactOwner instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every governance:ArtifactOwner instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass governance:ArtifactOwner .
 
 shape:ChangeImpactShape a sh:NodeShape ;
     rdfs:label "Change Impact class shape"@en ;
     rdfs:comment "Checks label and description on governance:ChangeImpact instances."@en ;
-    sh:property [ sh:message "Every governance:ChangeImpact instance needs a label."@en ;
+    sh:property [ sh:message "Every governance:ChangeImpact instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every governance:ChangeImpact instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every governance:ChangeImpact instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass governance:ChangeImpact .
 
 shape:ChangeLogShape a sh:NodeShape ;
     rdfs:label "Change Log class shape"@en ;
     rdfs:comment "Checks label and description on governance:ChangeLog instances."@en ;
-    sh:property [ sh:message "Every governance:ChangeLog instance needs a label."@en ;
+    sh:property [ sh:message "Every governance:ChangeLog instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every governance:ChangeLog instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every governance:ChangeLog instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass governance:ChangeLog .
 
 shape:ChangeProposalShape a sh:NodeShape ;
@@ -98,27 +98,27 @@ shape:ChangeProposalShape a sh:NodeShape ;
 shape:ContributionShape a sh:NodeShape ;
     rdfs:label "Contribution class shape"@en ;
     rdfs:comment "Checks label and description on governance:Contribution instances."@en ;
-    sh:property [ sh:message "Every governance:Contribution instance needs a label."@en ;
+    sh:property [ sh:message "Every governance:Contribution instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every governance:Contribution instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every governance:Contribution instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass governance:Contribution .
 
 shape:DeprecationShape a sh:NodeShape ;
     rdfs:label "Deprecation class shape"@en ;
     rdfs:comment "Checks label and description on governance:Deprecation instances."@en ;
-    sh:property [ sh:message "Every governance:Deprecation instance needs a label."@en ;
+    sh:property [ sh:message "Every governance:Deprecation instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every governance:Deprecation instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every governance:Deprecation instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass governance:Deprecation .
 
 shape:EvolutionProposalShape a sh:NodeShape ;
@@ -137,14 +137,14 @@ shape:EvolutionProposalShape a sh:NodeShape ;
 shape:LibraryCollectionShape a sh:NodeShape ;
     rdfs:label "Library Collection class shape"@en ;
     rdfs:comment "Checks label and description on governance:LibraryCollection instances."@en ;
-    sh:property [ sh:message "Every governance:LibraryCollection instance needs a label."@en ;
+    sh:property [ sh:message "Every governance:LibraryCollection instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every governance:LibraryCollection instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every governance:LibraryCollection instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass governance:LibraryCollection .
 
 shape:LibraryEntryShape a sh:NodeShape ;
@@ -176,40 +176,40 @@ shape:LibraryMaintainerShape a sh:NodeShape ;
 shape:LibraryReleaseShape a sh:NodeShape ;
     rdfs:label "Library Release class shape"@en ;
     rdfs:comment "Checks label and description on governance:LibraryRelease instances."@en ;
-    sh:property [ sh:message "Every governance:LibraryRelease instance needs a comment."@en ;
+    sh:property [ sh:message "Every governance:LibraryRelease instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every governance:LibraryRelease instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every governance:LibraryRelease instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass governance:LibraryRelease .
 
 shape:LibraryShape a sh:NodeShape ;
     rdfs:label "Library class shape"@en ;
     rdfs:comment "Checks label and description on governance:Library instances."@en ;
-    sh:property [ sh:message "Every governance:Library instance needs a comment."@en ;
+    sh:property [ sh:message "Every governance:Library instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every governance:Library instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every governance:Library instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass governance:Library .
 
 shape:LibrarySnapshotShape a sh:NodeShape ;
     rdfs:label "Library Snapshot class shape"@en ;
     rdfs:comment "Checks label and description on governance:LibrarySnapshot instances."@en ;
-    sh:property [ sh:message "Every governance:LibrarySnapshot instance needs a label."@en ;
+    sh:property [ sh:message "Every governance:LibrarySnapshot instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every governance:LibrarySnapshot instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every governance:LibrarySnapshot instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass governance:LibrarySnapshot .
 
 shape:LifecycleStateShape a sh:NodeShape ;
@@ -228,27 +228,27 @@ shape:LifecycleStateShape a sh:NodeShape ;
 shape:MaturityDimensionShape a sh:NodeShape ;
     rdfs:label "Maturity Dimension class shape"@en ;
     rdfs:comment "Checks label and description on governance:MaturityDimension instances."@en ;
-    sh:property [ sh:message "Every governance:MaturityDimension instance needs a comment."@en ;
+    sh:property [ sh:message "Every governance:MaturityDimension instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every governance:MaturityDimension instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every governance:MaturityDimension instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass governance:MaturityDimension .
 
 shape:MaturityLevelShape a sh:NodeShape ;
     rdfs:label "Maturity Level class shape"@en ;
     rdfs:comment "Checks label and description on governance:MaturityLevel instances."@en ;
-    sh:property [ sh:message "Every governance:MaturityLevel instance needs a label."@en ;
+    sh:property [ sh:message "Every governance:MaturityLevel instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every governance:MaturityLevel instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every governance:MaturityLevel instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass governance:MaturityLevel .
 
 shape:PublicationShape a sh:NodeShape ;
@@ -280,14 +280,14 @@ shape:RejectionShape a sh:NodeShape ;
 shape:ReleaseNoteShape a sh:NodeShape ;
     rdfs:label "Release Note class shape"@en ;
     rdfs:comment "Checks label and description on governance:ReleaseNote instances."@en ;
-    sh:property [ sh:message "Every governance:ReleaseNote instance needs a comment."@en ;
+    sh:property [ sh:message "Every governance:ReleaseNote instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every governance:ReleaseNote instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every governance:ReleaseNote instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass governance:ReleaseNote .
 
 shape:ReplacementShape a sh:NodeShape ;
@@ -306,27 +306,27 @@ shape:ReplacementShape a sh:NodeShape ;
 shape:RetirementShape a sh:NodeShape ;
     rdfs:label "Retirement class shape"@en ;
     rdfs:comment "Checks label and description on governance:Retirement instances."@en ;
-    sh:property [ sh:message "Every governance:Retirement instance needs a label."@en ;
+    sh:property [ sh:message "Every governance:Retirement instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every governance:Retirement instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every governance:Retirement instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass governance:Retirement .
 
 shape:ReviewCommentShape a sh:NodeShape ;
     rdfs:label "Review Comment class shape"@en ;
     rdfs:comment "Checks label and description on governance:ReviewComment instances."@en ;
-    sh:property [ sh:message "Every governance:ReviewComment instance needs a label."@en ;
+    sh:property [ sh:message "Every governance:ReviewComment instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every governance:ReviewComment instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every governance:ReviewComment instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass governance:ReviewComment .
 
 shape:ReviewShape a sh:NodeShape ;

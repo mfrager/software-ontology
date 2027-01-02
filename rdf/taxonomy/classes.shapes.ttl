@@ -20,27 +20,27 @@ shape:CategoryShape a sh:NodeShape ;
 shape:ClassificationShape a sh:NodeShape ;
     rdfs:label "Classification class shape"@en ;
     rdfs:comment "Checks label and description on taxonomy:Classification instances."@en ;
-    sh:property [ sh:message "Every taxonomy:Classification instance needs a comment."@en ;
+    sh:property [ sh:message "Every taxonomy:Classification instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every taxonomy:Classification instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every taxonomy:Classification instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass taxonomy:Classification .
 
 shape:ConceptSchemeShape a sh:NodeShape ;
     rdfs:label "Concept Scheme class shape"@en ;
     rdfs:comment "Checks label and description on taxonomy:ConceptScheme instances."@en ;
-    sh:property [ sh:message "Every taxonomy:ConceptScheme instance needs a comment."@en ;
+    sh:property [ sh:message "Every taxonomy:ConceptScheme instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every taxonomy:ConceptScheme instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every taxonomy:ConceptScheme instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass taxonomy:ConceptScheme .
 
 shape:TagShape a sh:NodeShape ;

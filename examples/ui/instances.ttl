@@ -1,11 +1,11 @@
 @prefix ex: <https://schema.example.org/examples/ui#> .
-@prefix ns1: <https://schema.example.org/se/contract#> .
-@prefix ns2: <https://schema.example.org/se/accessibility#> .
-@prefix ns3: <https://schema.example.org/se/design#> .
+@prefix ns1: <https://schema.example.org/se/design#> .
+@prefix ns2: <https://schema.example.org/se/contract#> .
+@prefix ns3: <https://schema.example.org/se/accessibility#> .
 @prefix ns4: <https://schema.example.org/se/event#> .
-@prefix ns5: <https://schema.example.org/se/requirement#> .
-@prefix ns6: <https://schema.example.org/se/interaction#> .
-@prefix ns7: <https://schema.example.org/se/data#> .
+@prefix ns5: <https://schema.example.org/se/data#> .
+@prefix ns6: <https://schema.example.org/se/requirement#> .
+@prefix ns7: <https://schema.example.org/se/interaction#> .
 @prefix ns8: <https://schema.example.org/se/core#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix ui: <https://schema.example.org/se/ui#> .
@@ -20,7 +20,7 @@ ex:ex10_CalendarView a ui:CalendarView ;
 ex:ex11_CollectionComponent a ui:CollectionComponent ;
     rdfs:label "Example Collection Component"@en ;
     rdfs:comment "Example instance of ui:CollectionComponent."@en ;
-    ns2:implementsSemanticRole ex:ex87_SemanticRole ;
+    ns3:implementsSemanticRole ex:ex87_SemanticRole ;
     ui:hasAccessibilityContract ex:ex79_AccessibilityRequirement .
 
 ex:ex12_CollectionView a ui:CollectionView ;
@@ -58,7 +58,7 @@ ex:ex1_ActivityView a ui:ActivityView ;
 ex:ex20_DetailComponent a ui:DetailComponent ;
     rdfs:label "Example Detail Component"@en ;
     rdfs:comment "Example instance of ui:DetailComponent."@en ;
-    ns2:implementsSemanticRole ex:ex87_SemanticRole ;
+    ns3:implementsSemanticRole ex:ex87_SemanticRole ;
     ui:hasAccessibilityContract ex:ex79_AccessibilityRequirement .
 
 ex:ex21_DetailView a ui:DetailView ;
@@ -113,7 +113,7 @@ ex:ex31_InformationSpace a ui:InformationSpace ;
 ex:ex32_InputComponent a ui:InputComponent ;
     rdfs:label "Example Input Component"@en ;
     rdfs:comment "Example instance of ui:InputComponent."@en ;
-    ns2:implementsSemanticRole ex:ex87_SemanticRole ;
+    ns3:implementsSemanticRole ex:ex87_SemanticRole ;
     ui:hasAccessibilityContract ex:ex79_AccessibilityRequirement .
 
 ex:ex34_LayoutTemplate a ui:LayoutTemplate ;
@@ -131,7 +131,7 @@ ex:ex37_MasterDetailLayout a ui:MasterDetailLayout ;
 ex:ex38_NavigationComponent a ui:NavigationComponent ;
     rdfs:label "Example Navigation Component"@en ;
     rdfs:comment "Example instance of ui:NavigationComponent."@en ;
-    ns2:implementsSemanticRole ex:ex87_SemanticRole ;
+    ns3:implementsSemanticRole ex:ex87_SemanticRole ;
     ui:hasAccessibilityContract ex:ex79_AccessibilityRequirement .
 
 ex:ex39_NavigationItem a ui:NavigationItem ;
@@ -153,7 +153,7 @@ ex:ex42_OverflowRule a ui:OverflowRule ;
 ex:ex43_OverlayComponent a ui:OverlayComponent ;
     rdfs:label "Example Overlay Component"@en ;
     rdfs:comment "Example instance of ui:OverlayComponent."@en ;
-    ns2:implementsSemanticRole ex:ex87_SemanticRole ;
+    ns3:implementsSemanticRole ex:ex87_SemanticRole ;
     ui:hasAccessibilityContract ex:ex79_AccessibilityRequirement .
 
 ex:ex44_Page a ui:Page ;
@@ -167,25 +167,25 @@ ex:ex45_Panel a ui:Panel ;
 ex:ex46_PrimitiveComponent a ui:PrimitiveComponent ;
     rdfs:label "Example Primitive Component"@en ;
     rdfs:comment "Example instance of ui:PrimitiveComponent."@en ;
-    ns2:implementsSemanticRole ex:ex87_SemanticRole ;
+    ns3:implementsSemanticRole ex:ex87_SemanticRole ;
     ui:hasAccessibilityContract ex:ex79_AccessibilityRequirement .
 
 ex:ex48_RealTimeComponent a ui:RealTimeComponent ;
     rdfs:label "Example Real Time Component"@en ;
     rdfs:comment "Example instance of ui:RealTimeComponent."@en ;
-    ns2:implementsSemanticRole ex:ex87_SemanticRole ;
+    ns3:implementsSemanticRole ex:ex87_SemanticRole ;
     ui:hasAccessibilityContract ex:ex79_AccessibilityRequirement .
 
 ex:ex4_AnalyticalComponent a ui:AnalyticalComponent ;
     rdfs:label "Example Analytical Component"@en ;
     rdfs:comment "Example instance of ui:AnalyticalComponent."@en ;
-    ns2:implementsSemanticRole ex:ex87_SemanticRole ;
+    ns3:implementsSemanticRole ex:ex87_SemanticRole ;
     ui:hasAccessibilityContract ex:ex79_AccessibilityRequirement .
 
 ex:ex50_RelationshipComponent a ui:RelationshipComponent ;
     rdfs:label "Example Relationship Component"@en ;
     rdfs:comment "Example instance of ui:RelationshipComponent."@en ;
-    ns2:implementsSemanticRole ex:ex87_SemanticRole ;
+    ns3:implementsSemanticRole ex:ex87_SemanticRole ;
     ui:hasAccessibilityContract ex:ex79_AccessibilityRequirement .
 
 ex:ex51_ResponsiveLayout a ui:ResponsiveLayout ;
@@ -242,9 +242,9 @@ ex:ex66_ViewComposition a ui:ViewComposition ;
 ex:ex67_ViewContract a ui:ViewContract ;
     rdfs:label "Example View Contract"@en ;
     rdfs:comment "Example instance of ui:ViewContract."@en ;
-    ns1:contractVersion ex:ex90_Version ;
-    ns1:inputPort ex:ex88_InputPort ;
-    ns1:outputPort ex:ex89_OutputPort .
+    ns2:contractVersion ex:ex90_Version ;
+    ns2:inputPort ex:ex88_InputPort ;
+    ns2:outputPort ex:ex89_OutputPort .
 
 ex:ex68_ViewFamily a ui:ViewFamily ;
     rdfs:label "Example View Family"@en ;
@@ -298,23 +298,23 @@ ex:ex19_DataBinding a ui:DataBinding ;
 ex:ex22_EmptyStateContract a ui:EmptyStateContract ;
     rdfs:label "Example Empty State Contract"@en ;
     rdfs:comment "Example instance of ui:EmptyStateContract."@en ;
-    ns1:contractVersion ex:ex90_Version ;
-    ns1:inputPort ex:ex88_InputPort ;
-    ns1:outputPort ex:ex89_OutputPort .
+    ns2:contractVersion ex:ex90_Version ;
+    ns2:inputPort ex:ex88_InputPort ;
+    ns2:outputPort ex:ex89_OutputPort .
 
 ex:ex23_ErrorStateContract a ui:ErrorStateContract ;
     rdfs:label "Example Error State Contract"@en ;
     rdfs:comment "Example instance of ui:ErrorStateContract."@en ;
-    ns1:contractVersion ex:ex90_Version ;
-    ns1:inputPort ex:ex88_InputPort ;
-    ns1:outputPort ex:ex89_OutputPort .
+    ns2:contractVersion ex:ex90_Version ;
+    ns2:inputPort ex:ex88_InputPort ;
+    ns2:outputPort ex:ex89_OutputPort .
 
 ex:ex35_LoadingStateContract a ui:LoadingStateContract ;
     rdfs:label "Example Loading State Contract"@en ;
     rdfs:comment "Example instance of ui:LoadingStateContract."@en ;
-    ns1:contractVersion ex:ex90_Version ;
-    ns1:inputPort ex:ex88_InputPort ;
-    ns1:outputPort ex:ex89_OutputPort .
+    ns2:contractVersion ex:ex90_Version ;
+    ns2:inputPort ex:ex88_InputPort ;
+    ns2:outputPort ex:ex89_OutputPort .
 
 ex:ex3_Alignment a ui:Alignment ;
     rdfs:label "Example Alignment"@en ;
@@ -360,18 +360,18 @@ ex:ex63_TableModel a ui:TableModel ;
     rdfs:comment "Example instance of ui:TableModel."@en ;
     ui:hasColumnModel ex:ex13_ColumnModel .
 
-ex:ex77_DesignConstraint a ns3:DesignConstraint ;
+ex:ex77_DesignConstraint a ns1:DesignConstraint ;
     rdfs:label "Example Design Constraint"@en ;
     rdfs:comment "Example instance of design:DesignConstraint."@en .
 
-ex:ex80_InteractionPattern a ns6:InteractionPattern ;
+ex:ex80_InteractionPattern a ns7:InteractionPattern ;
     rdfs:label "Example Interaction Pattern"@en ;
     rdfs:comment "Example instance of interaction:InteractionPattern."@en ;
-    ns6:hasInitialState ex:ex84_State ;
-    ns6:hasState ex:ex84_State ;
-    ns6:hasTransition ex:ex95_Transition .
+    ns7:hasInitialState ex:ex84_State ;
+    ns7:hasState ex:ex84_State ;
+    ns7:hasTransition ex:ex95_Transition .
 
-ex:ex81_ComponentVariant a ns3:ComponentVariant ;
+ex:ex81_ComponentVariant a ns1:ComponentVariant ;
     rdfs:label "Example Component Variant"@en ;
     rdfs:comment "Example instance of design:ComponentVariant."@en .
 
@@ -379,15 +379,15 @@ ex:ex83_Capability a ns8:Capability ;
     rdfs:label "Example Capability"@en ;
     rdfs:comment "Example instance of core:Capability."@en .
 
-ex:ex85_DensityMode a ns3:DensityMode ;
+ex:ex85_DensityMode a ns1:DensityMode ;
     rdfs:label "Example Density Mode"@en ;
     rdfs:comment "Example instance of design:DensityMode."@en .
 
-ex:ex86_DesignToken a ns3:DesignToken ;
+ex:ex86_DesignToken a ns1:DesignToken ;
     rdfs:label "Example Design Token"@en ;
     rdfs:comment "Example instance of design:DesignToken."@en ;
-    ns3:tokenType "example"^^xsd:string ;
-    ns3:tokenValue "example"^^xsd:string .
+    ns1:tokenType "example"^^xsd:string ;
+    ns1:tokenValue "example"^^xsd:string .
 
 ex:ex91_EventSchema a ns4:EventSchema ;
     rdfs:label "Example Event Schema"@en ;
@@ -397,7 +397,7 @@ ex:ex92_EventProducer a ns4:EventProducer ;
     rdfs:label "Example Event Producer"@en ;
     rdfs:comment "Example instance of event:EventProducer."@en .
 
-ex:ex93_AcceptanceCriterion a ns5:AcceptanceCriterion ;
+ex:ex93_AcceptanceCriterion a ns6:AcceptanceCriterion ;
     rdfs:label "Example Acceptance Criterion"@en ;
     rdfs:comment "Example instance of requirement:AcceptanceCriterion."@en .
 
@@ -405,14 +405,14 @@ ex:ex94_VerificationMethod a <https://schema.example.org/se/test#VerificationMet
     rdfs:label "Example Verification Method"@en ;
     rdfs:comment "Example instance of test:VerificationMethod."@en .
 
-ex:ex95_Transition a ns6:Transition ;
+ex:ex95_Transition a ns7:Transition ;
     rdfs:label "Example Transition"@en ;
     rdfs:comment "Example instance of interaction:Transition."@en .
 
 ex:ex14_Component a ui:Component ;
     rdfs:label "Example Component"@en ;
     rdfs:comment "Example instance of ui:Component."@en ;
-    ns2:implementsSemanticRole ex:ex87_SemanticRole ;
+    ns3:implementsSemanticRole ex:ex87_SemanticRole ;
     ui:acceptsProperty ex:ex74_SchemaProperty ;
     ui:conformsTo ex:ex77_DesignConstraint ;
     ui:consumesEvent ex:ex78_EventType ;
@@ -433,7 +433,7 @@ ex:ex70_ViewTemplate a ui:ViewTemplate ;
     ui:representsEntity ex:ex82_Entity ;
     ui:usesLayout ex:ex33_Layout .
 
-ex:ex74_SchemaProperty a ns1:SchemaProperty ;
+ex:ex74_SchemaProperty a ns2:SchemaProperty ;
     rdfs:label "Example Schema Property"@en ;
     rdfs:comment "Example instance of contract:SchemaProperty."@en .
 
@@ -441,7 +441,7 @@ ex:ex75_QueryDefinition a <https://schema.example.org/se/bi#QueryDefinition> ;
     rdfs:label "Example Query Definition"@en ;
     rdfs:comment "Example instance of bi:QueryDefinition."@en .
 
-ex:ex76_Attribute a ns7:Attribute ;
+ex:ex76_Attribute a ns5:Attribute ;
     rdfs:label "Example Attribute"@en ;
     rdfs:comment "Example instance of data:Attribute."@en .
 
@@ -470,7 +470,7 @@ ex:ex78_EventType a ns4:EventType ;
     ns4:hasSchema ex:ex91_EventSchema ;
     ns4:producedBy ex:ex92_EventProducer .
 
-ex:ex84_State a ns6:State ;
+ex:ex84_State a ns7:State ;
     rdfs:label "Example State"@en ;
     rdfs:comment "Example instance of interaction:State."@en .
 
@@ -478,11 +478,11 @@ ex:ex8_Breakpoint a ui:Breakpoint ;
     rdfs:label "Example Breakpoint"@en ;
     rdfs:comment "Example instance of ui:Breakpoint."@en .
 
-ex:ex88_InputPort a ns1:InputPort ;
+ex:ex88_InputPort a ns2:InputPort ;
     rdfs:label "Example Input Port"@en ;
     rdfs:comment "Example instance of contract:InputPort."@en .
 
-ex:ex89_OutputPort a ns1:OutputPort ;
+ex:ex89_OutputPort a ns2:OutputPort ;
     rdfs:label "Example Output Port"@en ;
     rdfs:comment "Example instance of contract:OutputPort."@en .
 
@@ -490,13 +490,13 @@ ex:ex90_Version a ns8:Version ;
     rdfs:label "Example Version"@en ;
     rdfs:comment "Example instance of core:Version."@en .
 
-ex:ex79_AccessibilityRequirement a ns2:AccessibilityRequirement ;
+ex:ex79_AccessibilityRequirement a ns3:AccessibilityRequirement ;
     rdfs:label "Example Accessibility Requirement"@en ;
     rdfs:comment "Example instance of accessibility:AccessibilityRequirement."@en ;
-    ns5:hasAcceptanceCriterion ex:ex93_AcceptanceCriterion ;
-    ns5:verificationMethod ex:ex94_VerificationMethod .
+    ns6:hasAcceptanceCriterion ex:ex93_AcceptanceCriterion ;
+    ns6:verificationMethod ex:ex94_VerificationMethod .
 
-ex:ex87_SemanticRole a ns2:SemanticRole ;
+ex:ex87_SemanticRole a ns3:SemanticRole ;
     rdfs:label "Example Semantic Role"@en ;
     rdfs:comment "Example instance of accessibility:SemanticRole."@en .
 
@@ -512,9 +512,9 @@ ex:ex33_Layout a ui:Layout ;
     ui:margin "example"^^xsd:string ;
     ui:padding "example"^^xsd:string .
 
-ex:ex82_Entity a ns7:Entity ;
+ex:ex82_Entity a ns5:Entity ;
     rdfs:label "Example Entity"@en ;
     rdfs:comment "Example instance of data:Entity."@en ;
     ns8:name "example"^^xsd:string ;
-    ns7:hasAttribute ex:ex76_Attribute .
+    ns5:hasAttribute ex:ex76_Attribute .
 

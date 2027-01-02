@@ -1,0 +1,313 @@
+@prefix ex: <https://schema.example.org/examples/llm#> .
+@prefix llm: <https://schema.example.org/se/llm#> .
+@prefix ns1: <https://schema.example.org/se/requirement#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:ex10_GenerationRun a llm:GenerationRun ;
+    rdfs:label "Example Generation Run"@en ;
+    rdfs:comment "Example instance of llm:GenerationRun."@en ;
+    llm:finishReason "example"^^xsd:string ;
+    llm:modelVersion "example"^^xsd:string ;
+    llm:producedOutput ex:ex25_TextOutput ;
+    llm:providerRequestId "example"^^xsd:string ;
+    llm:usedModel ex:ex39_Model ;
+    llm:usedPrompt ex:ex17_PromptInput .
+
+ex:ex12_Message a llm:Message ;
+    rdfs:label "Example Message"@en ;
+    rdfs:comment "Example instance of llm:Message."@en ;
+    llm:contentPart ex:ex32_KnowledgeObject ;
+    llm:contentPartType "example"^^xsd:string ;
+    llm:messageDigest "example"^^xsd:string ;
+    llm:redacted true ;
+    llm:role ex:ex38_Concept ;
+    llm:text "Example text"@en ;
+    llm:toolCall ex:ex26_ToolCall ;
+    llm:toolResult ex:ex28_ToolResult .
+
+ex:ex19_SchemaAssociationRun a llm:SchemaAssociationRun ;
+    rdfs:label "Example Schema Association Run"@en ;
+    rdfs:comment "Example instance of llm:SchemaAssociationRun."@en ;
+    llm:associationMode "example"^^xsd:string ;
+    llm:embeddingDimension 1 ;
+    llm:embeddingModel "example"^^xsd:string ;
+    llm:embeddingModelRevision "example"^^xsd:string ;
+    llm:fusionMethod "example"^^xsd:string ;
+    llm:ontologyDigest "example"^^xsd:string ;
+    llm:ontologyIndex ex:ex36_SearchIndex ;
+    llm:sectionFilter "example"^^xsd:string .
+
+ex:ex27_ToolInvocation a llm:ToolInvocation ;
+    rdfs:label "Example Tool Invocation"@en ;
+    rdfs:comment "Example instance of llm:ToolInvocation."@en ;
+    llm:invokesCall ex:ex26_ToolCall ;
+    llm:producedToolResult ex:ex28_ToolResult ;
+    llm:providerCallId "example"^^xsd:string .
+
+ex:ex3_CompiledFlow a llm:CompiledFlow ;
+    rdfs:label "Example Compiled Flow"@en ;
+    rdfs:comment "Example instance of llm:CompiledFlow."@en ;
+    llm:compiledFrom ex:ex4_DSPyFlow ;
+    llm:hasDemonstration ex:ex6_Demonstration ;
+    llm:optimizedBy ex:ex14_OptimizationRun ;
+    llm:promptInput ex:ex17_PromptInput .
+
+ex:ex42_Entity a prov:Entity ;
+    rdfs:label "Example Entity"@en ;
+    rdfs:comment "Example instance of prov:Entity."@en ;
+    llm:contentDigest "example"^^xsd:string .
+
+ex:ex43_Theme a <https://schema.example.org/se/design#Theme> ;
+    rdfs:label "Example Theme"@en ;
+    rdfs:comment "Example instance of design:Theme."@en ;
+    llm:density "example"^^xsd:string ;
+    llm:motion "example"^^xsd:string ;
+    llm:palette "example"^^xsd:string ;
+    llm:spacing "example"^^xsd:string ;
+    llm:typography "example"^^xsd:string .
+
+ex:ex44_SystemSpecification a <https://schema.example.org/se/hardware#SystemSpecification> ;
+    rdfs:label "Example System Specification"@en ;
+    rdfs:comment "Example instance of hardware:SystemSpecification."@en ;
+    llm:hardwareType "example"^^xsd:string ;
+    llm:quantity 1 ;
+    llm:specifications "example"^^xsd:string .
+
+ex:ex45_Platform a <https://schema.example.org/se/technology#Platform> ;
+    rdfs:label "Example Platform"@en ;
+    rdfs:comment "Example instance of technology:Platform."@en ;
+    llm:softwareRole "example"^^xsd:string ;
+    llm:softwareType "example"^^xsd:string .
+
+ex:ex5_DSPyModule a llm:DSPyModule ;
+    rdfs:label "Example DSPy Module"@en ;
+    rdfs:comment "Example instance of llm:DSPyModule."@en ;
+    llm:hasSignature ex:ex21_Signature ;
+    llm:moduleType "example"^^xsd:string ;
+    llm:subFlow ex:ex8_Flow ;
+    llm:usesTool ex:ex29_ToolSpec .
+
+ex:ex7_DesignAnalysisPacket a llm:DesignAnalysisPacket ;
+    rdfs:label "Example Design Analysis Packet"@en ;
+    rdfs:comment "Example instance of llm:DesignAnalysisPacket."@en .
+
+ex:ex14_OptimizationRun a llm:OptimizationRun ;
+    rdfs:label "Example Optimization Run"@en ;
+    rdfs:comment "Example instance of llm:OptimizationRun."@en ;
+    llm:hasCandidate ex:ex2_CandidateFlow ;
+    llm:hasTrajectory ex:ex30_Trajectory ;
+    llm:hasTrial ex:ex15_OptimizationTrial ;
+    llm:optimizes ex:ex4_DSPyFlow ;
+    llm:usesDataset ex:ex40_EvaluationDataset ;
+    llm:usesMetric ex:ex41_FitnessMetric ;
+    llm:usesOptimizer ex:ex16_Optimizer .
+
+ex:ex15_OptimizationTrial a llm:OptimizationTrial ;
+    rdfs:label "Example Optimization Trial"@en ;
+    rdfs:comment "Example instance of llm:OptimizationTrial."@en .
+
+ex:ex16_Optimizer a llm:Optimizer ;
+    rdfs:label "Example Optimizer"@en ;
+    rdfs:comment "Example instance of llm:Optimizer."@en ;
+    llm:optimizerStrategy "example"^^xsd:string .
+
+ex:ex18_RequirementInput a llm:RequirementInput ;
+    rdfs:label "Example Requirement Input"@en ;
+    rdfs:comment "Example instance of llm:RequirementInput."@en ;
+    llm:appliesToPart ex:ex32_KnowledgeObject ;
+    llm:appliesToProject ex:ex33_Project ;
+    llm:hasDerivedRequirement ex:ex34_Requirement ;
+    llm:inputLanguage "example"^^xsd:string ;
+    llm:inputText "Example text"@en ;
+    llm:proposalStatus "example"^^xsd:string ;
+    llm:scope ex:ex20_Scope ;
+    llm:scopePath "example"^^xsd:string .
+
+ex:ex1_Binding a llm:Binding ;
+    rdfs:label "Example Binding"@en ;
+    rdfs:comment "Example instance of llm:Binding."@en ;
+    llm:fromStep ex:ex9_FlowStep ;
+    llm:sourceField "example"^^xsd:string ;
+    llm:targetField "example"^^xsd:string ;
+    llm:toStep ex:ex9_FlowStep .
+
+ex:ex20_Scope a llm:Scope ;
+    rdfs:label "Example Scope"@en ;
+    rdfs:comment "Example instance of llm:Scope."@en ;
+    llm:scopeKind "example"^^xsd:string .
+
+ex:ex21_Signature a llm:Signature ;
+    rdfs:label "Example Signature"@en ;
+    rdfs:comment "Example instance of llm:Signature."@en ;
+    llm:hasInputField ex:ex22_SignatureField ;
+    llm:hasOutputField ex:ex22_SignatureField ;
+    llm:instructions "Example text"@en .
+
+ex:ex23_StructuredOutputResult a llm:StructuredOutputResult ;
+    rdfs:label "Example Structured Output Result"@en ;
+    rdfs:comment "Example instance of llm:StructuredOutputResult."@en ;
+    llm:representsRdfGraph ex:ex37_NamedGraph ;
+    llm:usedSchema ex:ex24_StructuredOutputSchema ;
+    llm:validationStatus "example"^^xsd:string .
+
+ex:ex2_CandidateFlow a llm:CandidateFlow ;
+    rdfs:label "Example Candidate Flow"@en ;
+    rdfs:comment "Example instance of llm:CandidateFlow."@en .
+
+ex:ex30_Trajectory a llm:Trajectory ;
+    rdfs:label "Example Trajectory"@en ;
+    rdfs:comment "Example instance of llm:Trajectory."@en .
+
+ex:ex33_Project a <https://schema.example.org/se/delivery#Project> ;
+    rdfs:label "Example Project"@en ;
+    rdfs:comment "Example instance of delivery:Project."@en .
+
+ex:ex34_Requirement a ns1:Requirement ;
+    rdfs:label "Example Requirement"@en ;
+    rdfs:comment "Example instance of requirement:Requirement."@en ;
+    llm:derivedFromRequirementInput ex:ex18_RequirementInput ;
+    ns1:hasAcceptanceCriterion ex:ex46_AcceptanceCriterion ;
+    ns1:verificationMethod ex:ex47_VerificationMethod .
+
+ex:ex35_Resource a rdfs:Resource ;
+    rdfs:label "Example Resource"@en ;
+    rdfs:comment "Example instance of rdfs:Resource."@en .
+
+ex:ex36_SearchIndex a <https://schema.example.org/se/search#SearchIndex> ;
+    rdfs:label "Example Search Index"@en ;
+    rdfs:comment "Example instance of search:SearchIndex."@en ;
+    llm:filterField "example"^^xsd:string ;
+    llm:indexedTermCount 1 .
+
+ex:ex37_NamedGraph a prov:NamedGraph ;
+    rdfs:label "Example Named Graph"@en ;
+    rdfs:comment "Example instance of prov:NamedGraph."@en .
+
+ex:ex38_Concept a skos:Concept ;
+    rdfs:label "Example Concept"@en ;
+    rdfs:comment "Example instance of skos:Concept."@en .
+
+ex:ex39_Model a <https://schema.example.org/se/ai#Model> ;
+    rdfs:label "Example Model"@en ;
+    rdfs:comment "Example instance of ai:Model."@en .
+
+ex:ex40_EvaluationDataset a <https://schema.example.org/se/evolution#EvaluationDataset> ;
+    rdfs:label "Example Evaluation Dataset"@en ;
+    rdfs:comment "Example instance of evolution:EvaluationDataset."@en .
+
+ex:ex41_FitnessMetric a <https://schema.example.org/se/evolution#FitnessMetric> ;
+    rdfs:label "Example Fitness Metric"@en ;
+    rdfs:comment "Example instance of evolution:FitnessMetric."@en .
+
+ex:ex46_AcceptanceCriterion a ns1:AcceptanceCriterion ;
+    rdfs:label "Example Acceptance Criterion"@en ;
+    rdfs:comment "Example instance of requirement:AcceptanceCriterion."@en .
+
+ex:ex47_VerificationMethod a <https://schema.example.org/se/test#VerificationMethod> ;
+    rdfs:label "Example Verification Method"@en ;
+    rdfs:comment "Example instance of test:VerificationMethod."@en .
+
+ex:ex6_Demonstration a llm:Demonstration ;
+    rdfs:label "Example Demonstration"@en ;
+    rdfs:comment "Example instance of llm:Demonstration."@en .
+
+ex:ex8_Flow a llm:Flow ;
+    rdfs:label "Example Flow"@en ;
+    rdfs:comment "Example instance of llm:Flow."@en ;
+    llm:hasStep ex:ex31_List .
+
+ex:ex13_MessageArray a llm:MessageArray ;
+    rdfs:label "Example Message Array"@en ;
+    rdfs:comment "Example instance of llm:MessageArray."@en ;
+    llm:appendedMessages ex:ex31_List ;
+    llm:baseMessages ex:ex31_List ;
+    llm:messageCount 1 ;
+    llm:parentArray ex:ex13_MessageArray .
+
+ex:ex17_PromptInput a llm:PromptInput ;
+    rdfs:label "Example Prompt Input"@en ;
+    rdfs:comment "Example instance of llm:PromptInput."@en ;
+    llm:usedMessageArray ex:ex13_MessageArray ;
+    llm:usedOutputSchema ex:ex24_StructuredOutputSchema ;
+    llm:usedToolSpec ex:ex29_ToolSpec .
+
+ex:ex22_SignatureField a llm:SignatureField ;
+    rdfs:label "Example Signature Field"@en ;
+    rdfs:comment "Example instance of llm:SignatureField."@en ;
+    llm:fieldDescription "Example text"@en ;
+    llm:fieldDirection "example"^^xsd:string ;
+    llm:fieldName "example"^^xsd:string ;
+    llm:fieldOrder 1 ;
+    llm:fieldType "example"^^xsd:string .
+
+ex:ex24_StructuredOutputSchema a llm:StructuredOutputSchema ;
+    rdfs:label "Example Structured Output Schema"@en ;
+    rdfs:comment "Example instance of llm:StructuredOutputSchema."@en ;
+    llm:jsonSchema ex:ex11_JSONSchema ;
+    llm:schemaName "example"^^xsd:string ;
+    llm:schemaVersion "example"^^xsd:string .
+
+ex:ex25_TextOutput a llm:TextOutput ;
+    rdfs:label "Example Text Output"@en ;
+    rdfs:comment "Example instance of llm:TextOutput."@en ;
+    llm:generatedOutputFor ex:ex32_KnowledgeObject ;
+    llm:mediaType "example"^^xsd:string .
+
+ex:ex28_ToolResult a llm:ToolResult ;
+    rdfs:label "Example Tool Result"@en ;
+    rdfs:comment "Example instance of llm:ToolResult."@en ;
+    llm:isError true ;
+    llm:resultJson "example"^^xsd:string ;
+    llm:resultOfCall ex:ex26_ToolCall .
+
+ex:ex4_DSPyFlow a llm:DSPyFlow ;
+    rdfs:label "Example DSPy Flow"@en ;
+    rdfs:comment "Example instance of llm:DSPyFlow."@en ;
+    llm:implementationRef "example"^^xsd:string .
+
+ex:ex9_FlowStep a llm:FlowStep ;
+    rdfs:label "Example Flow Step"@en ;
+    rdfs:comment "Example instance of llm:FlowStep."@en ;
+    llm:hasBinding ex:ex1_Binding .
+
+ex:ex11_JSONSchema a llm:JSONSchema ;
+    rdfs:label "Example JSONSchema"@en ;
+    rdfs:comment "Example instance of llm:JSONSchema."@en ;
+    llm:schemaJson "example"^^xsd:string .
+
+ex:ex26_ToolCall a llm:ToolCall ;
+    rdfs:label "Example Tool Call"@en ;
+    rdfs:comment "Example instance of llm:ToolCall."@en ;
+    llm:argumentsJson "example"^^xsd:string ;
+    llm:callsTool ex:ex29_ToolSpec .
+
+ex:ex29_ToolSpec a llm:ToolSpec ;
+    rdfs:label "Example Tool Spec"@en ;
+    rdfs:comment "Example instance of llm:ToolSpec."@en ;
+    llm:inputSchema ex:ex11_JSONSchema ;
+    llm:outputSchema ex:ex11_JSONSchema ;
+    llm:toolDescription "Example text"@en ;
+    llm:toolName "example"^^xsd:string .
+
+ex:ex31_List a rdf:List ;
+    rdfs:label "Example List"@en ;
+    rdfs:comment "Example instance of rdf:List."@en .
+
+ex:ex32_KnowledgeObject a <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:label "Example Knowledge Object"@en ;
+    rdfs:comment "Example instance of core:KnowledgeObject."@en ;
+    llm:associationRank 1 ;
+    llm:associationScore 0.5 ;
+    llm:confidence 0.5 ;
+    llm:derivedFromAnalysis ex:ex25_TextOutput ;
+    llm:evidence "Example text"@en ;
+    llm:extractedFrom ex:ex23_StructuredOutputResult ;
+    llm:matchStatus "example"^^xsd:string ;
+    llm:matchedTerm ex:ex35_Resource ;
+    llm:origin "example"^^xsd:string ;
+    llm:rationale "Example text"@en .
+

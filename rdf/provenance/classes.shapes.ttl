@@ -7,27 +7,27 @@
 shape:ClaimContextShape a sh:NodeShape ;
     rdfs:label "Claim Context class shape"@en ;
     rdfs:comment "Checks label and description on provenance:ClaimContext instances."@en ;
-    sh:property [ sh:message "Every provenance:ClaimContext instance needs a label."@en ;
+    sh:property [ sh:message "Every provenance:ClaimContext instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every provenance:ClaimContext instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every provenance:ClaimContext instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass provenance:ClaimContext .
 
 shape:DerivationRecordShape a sh:NodeShape ;
     rdfs:label "Derivation Record class shape"@en ;
     rdfs:comment "Checks label and description on provenance:DerivationRecord instances."@en ;
-    sh:property [ sh:message "Every provenance:DerivationRecord instance needs a comment."@en ;
+    sh:property [ sh:message "Every provenance:DerivationRecord instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every provenance:DerivationRecord instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every provenance:DerivationRecord instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass provenance:DerivationRecord .
 
 shape:EngineeringActivityShape a sh:NodeShape ;
@@ -98,13 +98,13 @@ shape:SourceSnapshotShape a sh:NodeShape ;
 shape:StatementAnnotationShape a sh:NodeShape ;
     rdfs:label "Statement Annotation class shape"@en ;
     rdfs:comment "Checks label and description on provenance:StatementAnnotation instances."@en ;
-    sh:property [ sh:message "Every provenance:StatementAnnotation instance needs a comment."@en ;
+    sh:property [ sh:message "Every provenance:StatementAnnotation instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every provenance:StatementAnnotation instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every provenance:StatementAnnotation instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass provenance:StatementAnnotation .
 

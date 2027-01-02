@@ -1,9 +1,9 @@
 @prefix event: <https://schema.example.org/se/event#> .
 @prefix ex: <https://schema.example.org/examples/event#> .
-@prefix ns1: <https://schema.example.org/se/contract#> .
+@prefix ns1: <https://schema.example.org/se/ui#> .
 @prefix ns2: <https://schema.example.org/se/test#> .
 @prefix ns3: <https://schema.example.org/se/core#> .
-@prefix ns4: <https://schema.example.org/se/ui#> .
+@prefix ns4: <https://schema.example.org/se/contract#> .
 @prefix ns5: <https://schema.example.org/se/data#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -20,9 +20,9 @@ ex:ex12_EventChannel a event:EventChannel ;
 ex:ex14_EventEnvelope a event:EventEnvelope ;
     rdfs:label "Example Event Envelope"@en ;
     rdfs:comment "Example instance of event:EventEnvelope."@en ;
-    ns1:contractVersion ex:ex56_Version ;
-    ns1:inputPort ex:ex59_InputPort ;
-    ns1:outputPort ex:ex60_OutputPort .
+    ns4:contractVersion ex:ex56_Version ;
+    ns4:inputPort ex:ex59_InputPort ;
+    ns4:outputPort ex:ex60_OutputPort .
 
 ex:ex17_EventProjection a event:EventProjection ;
     rdfs:label "Example Event Projection"@en ;
@@ -235,17 +235,17 @@ ex:ex55_Agent a prov:Agent ;
     rdfs:label "Example Agent"@en ;
     rdfs:comment "Example instance of prov:Agent."@en .
 
-ex:ex57_ViewTemplate a ns4:ViewTemplate ;
+ex:ex57_ViewTemplate a ns1:ViewTemplate ;
     rdfs:label "Example View Template"@en ;
     rdfs:comment "Example instance of ui:ViewTemplate."@en ;
-    ns4:representsEntity ex:ex62_Entity ;
-    ns4:usesLayout ex:ex63_Layout .
+    ns1:representsEntity ex:ex62_Entity ;
+    ns1:usesLayout ex:ex63_Layout .
 
 ex:ex58_Permission a <https://schema.example.org/se/auth#Permission> ;
     rdfs:label "Example Permission"@en ;
     rdfs:comment "Example instance of auth:Permission."@en .
 
-ex:ex59_InputPort a ns1:InputPort ;
+ex:ex59_InputPort a ns4:InputPort ;
     rdfs:label "Example Input Port"@en ;
     rdfs:comment "Example instance of contract:InputPort."@en .
 
@@ -253,7 +253,7 @@ ex:ex5_DeadLetterQueue a event:DeadLetterQueue ;
     rdfs:label "Example Dead Letter Queue"@en ;
     rdfs:comment "Example instance of event:DeadLetterQueue."@en .
 
-ex:ex60_OutputPort a ns1:OutputPort ;
+ex:ex60_OutputPort a ns4:OutputPort ;
     rdfs:label "Example Output Port"@en ;
     rdfs:comment "Example instance of contract:OutputPort."@en .
 
@@ -271,7 +271,7 @@ ex:ex62_Entity a ns5:Entity ;
     ns3:name "example"^^xsd:string ;
     ns5:hasAttribute ex:ex65_Attribute .
 
-ex:ex63_Layout a ns4:Layout ;
+ex:ex63_Layout a ns1:Layout ;
     rdfs:label "Example Layout"@en ;
     rdfs:comment "Example instance of ui:Layout."@en .
 

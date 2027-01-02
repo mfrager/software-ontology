@@ -1,0 +1,231 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix plan: <https://schema.example.org/se/plan#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+plan:conditionKind a owl:DatatypeProperty ;
+    rdfs:label "Condition Kind"@en ;
+    rdfs:comment "Timing qualifier of a condition: start, end, over interval, at start, at end, or continuous."@en ;
+    rdfs:domain plan:Condition ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range xsd:string .
+
+plan:effectKind a owl:DatatypeProperty ;
+    rdfs:label "Effect Kind"@en ;
+    rdfs:comment "Timing qualifier of an effect: start, end, over interval, at start, at end, or continuous."@en ;
+    rdfs:domain plan:Effect ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range xsd:string .
+
+plan:engine a owl:DatatypeProperty ;
+    rdfs:label "Engine"@en ;
+    rdfs:comment "Name of the solver, validator, compiler, or simulation engine."@en ;
+    rdfs:domain plan:PlanningRun ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range xsd:string .
+
+plan:engineVersion a owl:DatatypeProperty ;
+    rdfs:label "Engine Version"@en ;
+    rdfs:comment "Version of the planning engine."@en ;
+    rdfs:domain plan:PlanningRun ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range xsd:string .
+
+plan:entryCriteria a owl:DatatypeProperty ;
+    rdfs:label "Entry Criteria"@en ;
+    rdfs:comment "Readable condition required before starting a plan node."@en ;
+    rdfs:domain plan:PlanNode ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range rdf:langString .
+
+plan:exitCriteria a owl:DatatypeProperty ;
+    rdfs:label "Exit Criteria"@en ;
+    rdfs:comment "Readable condition required before completing a plan node."@en ;
+    rdfs:domain plan:PlanNode ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range rdf:langString .
+
+plan:expressionKind a owl:DatatypeProperty ;
+    rdfs:label "Expression Kind"@en ;
+    rdfs:comment "Kind of normalized expression node."@en ;
+    rdfs:domain plan:Expression ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range xsd:string .
+
+plan:fluentKind a owl:DatatypeProperty ;
+    rdfs:label "Fluent Kind"@en ;
+    rdfs:comment "Boolean, numeric, resource, or temporal fluent kind."@en ;
+    rdfs:domain plan:Fluent ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range xsd:string .
+
+plan:literal a owl:DatatypeProperty ;
+    rdfs:label "Literal"@en ;
+    rdfs:comment "Literal value of an expression node."@en ;
+    rdfs:domain plan:Expression ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range xsd:string .
+
+plan:metricKind a owl:DatatypeProperty ;
+    rdfs:label "Metric Kind"@en ;
+    rdfs:comment "Metric expression kind."@en ;
+    rdfs:domain plan:Metric ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range xsd:string .
+
+plan:metricValue a owl:DatatypeProperty ;
+    rdfs:label "Metric Value"@en ;
+    rdfs:comment "Achieved metric value when reported by the engine."@en ;
+    rdfs:domain plan:PlanResult ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range xsd:decimal .
+
+plan:namespaceIri a owl:DatatypeProperty ;
+    rdfs:label "Namespace Iri"@en ;
+    rdfs:comment "Source namespace IRI preserved for round-trip."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first plan:Domain ;
+            rdf:rest ( plan:PlanningProblem plan:Type plan:Object plan:Fluent plan:Action plan:Task plan:Method ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range xsd:anyURI .
+
+plan:namespacePrefix a owl:DatatypeProperty ;
+    rdfs:label "Namespace Prefix"@en ;
+    rdfs:comment "Source namespace prefix preserved for round-trip."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first plan:Domain ;
+            rdf:rest ( plan:PlanningProblem plan:Type plan:Object plan:Fluent plan:Action plan:Task plan:Method ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range xsd:string .
+
+plan:nodeKind a owl:DatatypeProperty ;
+    rdfs:label "Node Kind"@en ;
+    rdfs:comment "Node kind: phase, section, step, or milestone."@en ;
+    rdfs:domain plan:PlanNode ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range xsd:string .
+
+plan:note a owl:DatatypeProperty ;
+    rdfs:label "Note"@en ;
+    rdfs:comment "Additional plan note."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first plan:Plan ;
+            rdf:rest ( plan:PlanNode ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range rdf:langString .
+
+plan:operator a owl:DatatypeProperty ;
+    rdfs:label "Operator"@en ;
+    rdfs:comment "Operator of an expression node."@en ;
+    rdfs:domain plan:Expression ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range xsd:string .
+
+plan:optimizationDirection a owl:DatatypeProperty ;
+    rdfs:label "Optimization Direction"@en ;
+    rdfs:comment "Minimize or maximize."@en ;
+    rdfs:domain plan:Metric ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range xsd:string .
+
+plan:ordering a owl:DatatypeProperty ;
+    rdfs:label "Ordering"@en ;
+    rdfs:comment "Ordering constraint among subtasks."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first plan:Method ;
+            rdf:rest ( plan:TaskNetwork ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range xsd:string .
+
+plan:problemDigest a owl:DatatypeProperty ;
+    rdfs:label "Problem Digest"@en ;
+    rdfs:comment "Canonical digest of the planning problem."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first plan:PlanningRun ;
+            rdf:rest ( plan:PlanResult ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range xsd:string .
+
+plan:purpose a owl:DatatypeProperty ;
+    rdfs:label "Purpose"@en ;
+    rdfs:comment "Why the plan or node exists."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first plan:Plan ;
+            rdf:rest ( plan:PlanNode ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range rdf:langString .
+
+plan:resultKind a owl:DatatypeProperty ;
+    rdfs:label "Result Kind"@en ;
+    rdfs:comment "Result kind: sequential, time-triggered, or hierarchical."@en ;
+    rdfs:domain plan:PlanResult ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range xsd:string .
+
+plan:sourceDigest a owl:DatatypeProperty ;
+    rdfs:label "Source Digest"@en ;
+    rdfs:comment "Digest of the imported source file."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first plan:Domain ;
+            rdf:rest ( plan:PlanningProblem ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range xsd:string .
+
+plan:sourceFormat a owl:DatatypeProperty ;
+    rdfs:label "Source Format"@en ;
+    rdfs:comment "Source format such as pddl, web-pddl, anml, hddl, or native."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first plan:Domain ;
+            rdf:rest ( plan:PlanningProblem ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range xsd:string .
+
+plan:sourcePath a owl:DatatypeProperty ;
+    rdfs:label "Source Path"@en ;
+    rdfs:comment "Project-relative path of the imported source file."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first plan:Domain ;
+            rdf:rest ( plan:PlanningProblem ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range xsd:string .
+
+plan:startTime a owl:DatatypeProperty ;
+    rdfs:label "Start Time"@en ;
+    rdfs:comment "Occurrence time of a grounded action."@en ;
+    rdfs:domain plan:PlanAction ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range xsd:string .
+
+plan:status a owl:DatatypeProperty ;
+    rdfs:label "Status"@en ;
+    rdfs:comment "Run, result, or plan status."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first plan:PlanningRun ;
+            rdf:rest ( plan:PlanResult plan:Plan plan:PlanNode ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range xsd:string .
+
+plan:symbol a owl:DatatypeProperty ;
+    rdfs:label "Symbol"@en ;
+    rdfs:comment "Source local symbol preserved for round-trip."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first plan:Domain ;
+            rdf:rest ( plan:PlanningProblem plan:Type plan:Object plan:Fluent plan:Action plan:Task plan:Method ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range xsd:string .
+
+plan:upVersion a owl:DatatypeProperty ;
+    rdfs:label "Up Version"@en ;
+    rdfs:comment "Version of Unified Planning used for the run."@en ;
+    rdfs:domain plan:PlanningRun ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range xsd:string .
+
+plan:variable a owl:DatatypeProperty ;
+    rdfs:label "Variable"@en ;
+    rdfs:comment "Variable name of an expression node."@en ;
+    rdfs:domain plan:Expression ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:range xsd:string .
+

@@ -1,10 +1,10 @@
 @prefix bi: <https://schema.example.org/se/bi#> .
 @prefix ex: <https://schema.example.org/examples/bi#> .
 @prefix ns1: <https://schema.example.org/se/data#> .
-@prefix ns2: <https://schema.example.org/se/accessibility#> .
+@prefix ns2: <https://schema.example.org/se/auth#> .
 @prefix ns3: <https://schema.example.org/se/core#> .
 @prefix ns4: <https://schema.example.org/se/requirement#> .
-@prefix ns5: <https://schema.example.org/se/auth#> .
+@prefix ns5: <https://schema.example.org/se/accessibility#> .
 @prefix ns6: <https://schema.example.org/se/ui#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -195,7 +195,7 @@ ex:ex48_WriteBackRule a bi:WriteBackRule ;
     bi:writeBackCondition ex:ex18_Filter ;
     bi:writeBackTarget ex:ex56_Table .
 
-ex:ex49_AccessibleName a ns2:AccessibleName ;
+ex:ex49_AccessibleName a ns5:AccessibleName ;
     rdfs:label "Example Accessible Name"@en ;
     rdfs:comment "Example instance of accessibility:AccessibleName."@en .
 
@@ -207,14 +207,14 @@ ex:ex50_TokenAlias a <https://schema.example.org/se/design#TokenAlias> ;
     rdfs:label "Example Token Alias"@en ;
     rdfs:comment "Example instance of design:TokenAlias."@en .
 
-ex:ex53_Policy a ns5:Policy ;
+ex:ex53_Policy a ns2:Policy ;
     rdfs:label "Example Policy"@en ;
     rdfs:comment "Example instance of auth:Policy."@en ;
-    ns5:appliesTo ex:ex59_Resource ;
-    ns5:requiresCondition ex:ex61_Condition ;
-    ns5:requiresPermission ex:ex60_Permission .
+    ns2:appliesTo ex:ex59_Resource ;
+    ns2:requiresCondition ex:ex61_Condition ;
+    ns2:requiresPermission ex:ex60_Permission .
 
-ex:ex54_Principal a ns5:Principal ;
+ex:ex54_Principal a ns2:Principal ;
     rdfs:label "Example Principal"@en ;
     rdfs:comment "Example instance of auth:Principal."@en .
 
@@ -229,15 +229,15 @@ ex:ex56_Table a ns1:Table ;
     rdfs:label "Example Table"@en ;
     rdfs:comment "Example instance of data:Table."@en .
 
-ex:ex59_Resource a ns5:Resource ;
+ex:ex59_Resource a ns2:Resource ;
     rdfs:label "Example Resource"@en ;
     rdfs:comment "Example instance of auth:Resource."@en .
 
-ex:ex60_Permission a ns5:Permission ;
+ex:ex60_Permission a ns2:Permission ;
     rdfs:label "Example Permission"@en ;
     rdfs:comment "Example instance of auth:Permission."@en .
 
-ex:ex61_Condition a ns5:Condition ;
+ex:ex61_Condition a ns2:Condition ;
     rdfs:label "Example Condition"@en ;
     rdfs:comment "Example instance of auth:Condition."@en .
 
@@ -245,13 +245,13 @@ ex:ex62_Cardinality a ns1:Cardinality ;
     rdfs:label "Example Cardinality"@en ;
     rdfs:comment "Example instance of data:Cardinality."@en .
 
-ex:ex63_AccessibilityRequirement a ns2:AccessibilityRequirement ;
+ex:ex63_AccessibilityRequirement a ns5:AccessibilityRequirement ;
     rdfs:label "Example Accessibility Requirement"@en ;
     rdfs:comment "Example instance of accessibility:AccessibilityRequirement."@en ;
     ns4:hasAcceptanceCriterion ex:ex65_AcceptanceCriterion ;
     ns4:verificationMethod ex:ex66_VerificationMethod .
 
-ex:ex64_SemanticRole a ns2:SemanticRole ;
+ex:ex64_SemanticRole a ns5:SemanticRole ;
     rdfs:label "Example Semantic Role"@en ;
     rdfs:comment "Example instance of accessibility:SemanticRole."@en .
 
@@ -266,7 +266,7 @@ ex:ex66_VerificationMethod a <https://schema.example.org/se/test#VerificationMet
 ex:ex8_DashboardWidget a bi:DashboardWidget ;
     rdfs:label "Example Dashboard Widget"@en ;
     rdfs:comment "Example instance of bi:DashboardWidget."@en ;
-    ns2:implementsSemanticRole ex:ex64_SemanticRole ;
+    ns5:implementsSemanticRole ex:ex64_SemanticRole ;
     ns6:hasAccessibilityContract ex:ex63_AccessibilityRequirement .
 
 ex:ex1_Aggregation a bi:Aggregation ;

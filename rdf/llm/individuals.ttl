@@ -1,0 +1,29 @@
+@prefix llm: <https://schema.example.org/se/llm#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+llm:AssistantRole a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Assistant Role"@en ;
+    rdfs:comment "Assistant message role."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> .
+
+llm:SystemRole a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "System Role"@en ;
+    rdfs:comment "System message role."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> .
+
+llm:ToolRole a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "Tool Role"@en ;
+    rdfs:comment "Tool message role."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> .
+
+llm:UserRole a owl:NamedIndividual,
+        skos:Concept ;
+    rdfs:label "User Role"@en ;
+    rdfs:comment "User message role."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> .
+

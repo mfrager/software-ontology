@@ -1,9 +1,9 @@
 @prefix accessibility: <https://schema.example.org/se/accessibility#> .
 @prefix ex: <https://schema.example.org/examples/accessibility#> .
-@prefix ns1: <https://schema.example.org/se/ui#> .
-@prefix ns2: <https://schema.example.org/se/requirement#> .
+@prefix ns1: <https://schema.example.org/se/requirement#> .
+@prefix ns2: <https://schema.example.org/se/core#> .
 @prefix ns3: <https://schema.example.org/se/data#> .
-@prefix ns4: <https://schema.example.org/se/core#> .
+@prefix ns4: <https://schema.example.org/se/ui#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
@@ -11,12 +11,12 @@ ex:ex11_FocusManagement a accessibility:FocusManagement ;
     rdfs:label "Example Focus Management"@en ;
     rdfs:comment "Example instance of accessibility:FocusManagement."@en .
 
-ex:ex18_View a ns1:View ;
+ex:ex18_View a ns4:View ;
     rdfs:label "Example View"@en ;
     rdfs:comment "Example instance of ui:View."@en ;
     accessibility:hasFocusOrder ex:ex12_FocusOrder ;
-    ns1:representsEntity ex:ex21_Entity ;
-    ns1:usesLayout ex:ex22_Layout .
+    ns4:representsEntity ex:ex21_Entity ;
+    ns4:usesLayout ex:ex22_Layout .
 
 ex:ex19_Animation a <https://schema.example.org/se/interaction#Animation> ;
     rdfs:label "Example Animation"@en ;
@@ -58,7 +58,7 @@ ex:ex16_SemanticRole a accessibility:SemanticRole ;
     rdfs:label "Example Semantic Role"@en ;
     rdfs:comment "Example instance of accessibility:SemanticRole."@en .
 
-ex:ex17_Component a ns1:Component ;
+ex:ex17_Component a ns4:Component ;
     rdfs:label "Example Component"@en ;
     rdfs:comment "Example instance of ui:Component."@en ;
     accessibility:announcesStateChange ex:ex15_ScreenReaderBehavior ;
@@ -74,7 +74,7 @@ ex:ex17_Component a ns1:Component ;
     accessibility:screenReaderTested true ;
     accessibility:supportsKeyboardOperation ex:ex13_KeyboardInteraction ;
     accessibility:testedBy ex:ex20_AccessibilityTest ;
-    ns1:hasAccessibilityContract ex:ex3_AccessibilityRequirement .
+    ns4:hasAccessibilityContract ex:ex3_AccessibilityRequirement .
 
 ex:ex1_AccessibilityCriterion a accessibility:AccessibilityCriterion ;
     rdfs:label "Example Accessibility Criterion"@en ;
@@ -88,14 +88,14 @@ ex:ex20_AccessibilityTest a <https://schema.example.org/se/test#AccessibilityTes
 ex:ex21_Entity a ns3:Entity ;
     rdfs:label "Example Entity"@en ;
     rdfs:comment "Example instance of data:Entity."@en ;
-    ns4:name "example"^^xsd:string ;
+    ns2:name "example"^^xsd:string ;
     ns3:hasAttribute ex:ex25_Attribute .
 
-ex:ex22_Layout a ns1:Layout ;
+ex:ex22_Layout a ns4:Layout ;
     rdfs:label "Example Layout"@en ;
     rdfs:comment "Example instance of ui:Layout."@en .
 
-ex:ex23_AcceptanceCriterion a ns2:AcceptanceCriterion ;
+ex:ex23_AcceptanceCriterion a ns1:AcceptanceCriterion ;
     rdfs:label "Example Acceptance Criterion"@en ;
     rdfs:comment "Example instance of requirement:AcceptanceCriterion."@en .
 
@@ -116,8 +116,8 @@ ex:ex2_AccessibilityFinding a accessibility:AccessibilityFinding ;
 ex:ex3_AccessibilityRequirement a accessibility:AccessibilityRequirement ;
     rdfs:label "Example Accessibility Requirement"@en ;
     rdfs:comment "Example instance of accessibility:AccessibilityRequirement."@en ;
-    ns2:hasAcceptanceCriterion ex:ex23_AcceptanceCriterion ;
-    ns2:verificationMethod ex:ex24_VerificationMethod .
+    ns1:hasAcceptanceCriterion ex:ex23_AcceptanceCriterion ;
+    ns1:verificationMethod ex:ex24_VerificationMethod .
 
 ex:ex6_AccessibleName a accessibility:AccessibleName ;
     rdfs:label "Example Accessible Name"@en ;

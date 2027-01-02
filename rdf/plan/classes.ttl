@@ -1,0 +1,178 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix plan: <https://schema.example.org/se/plan#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+plan:Condition a owl:Class ;
+    rdfs:label "Condition"@en ;
+    rdfs:comment "Formula with a timing or interval qualifier."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> .
+
+plan:Constraint a owl:Class ;
+    rdfs:label "Constraint"@en ;
+    rdfs:comment "Trajectory, duration, ordering, or logical axiom constraint."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> .
+
+plan:Domain a owl:Class ;
+    rdfs:label "Domain"@en ;
+    rdfs:comment "Reusable planning domain with types, fluents, actions, tasks, methods, and constraints."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Specification> .
+
+plan:DurativeAction a owl:Class ;
+    rdfs:label "Durative Action"@en ;
+    rdfs:comment "Action with duration, timed conditions, and timed effects."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:subClassOf plan:Action .
+
+plan:Effect a owl:Class ;
+    rdfs:label "Effect"@en ;
+    rdfs:comment "State change with a timing or interval qualifier."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> .
+
+plan:Expression a owl:Class ;
+    rdfs:label "Expression"@en ;
+    rdfs:comment "Normalized formula or value tree used by conditions, effects, goals, metrics, and axioms."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> .
+
+plan:Function a owl:Class ;
+    rdfs:label "Function"@en ;
+    rdfs:comment "Numeric, temporal, or resource function."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:subClassOf plan:Fluent .
+
+plan:InstantaneousAction a owl:Class ;
+    rdfs:label "Instantaneous Action"@en ;
+    rdfs:comment "Action with no duration."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:subClassOf plan:Action .
+
+plan:Interval a owl:Class ;
+    rdfs:label "Interval"@en ;
+    rdfs:comment "Interval with start and end bounds."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> .
+
+plan:Method a owl:Class ;
+    rdfs:label "Method"@en ;
+    rdfs:comment "Decomposition of a task into subtasks."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> .
+
+plan:Metric a owl:Class ;
+    rdfs:label "Metric"@en ;
+    rdfs:comment "Optimization objective."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> .
+
+plan:Milestone a owl:Class ;
+    rdfs:label "Milestone"@en ;
+    rdfs:comment "Checkpoint or decision point."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:subClassOf plan:PlanNode .
+
+plan:Object a owl:Class ;
+    rdfs:label "Object"@en ;
+    rdfs:comment "Typed constant or problem object."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> .
+
+plan:Parameter a owl:Class ;
+    rdfs:label "Parameter"@en ;
+    rdfs:comment "Typed action, task, fluent, or query parameter."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> .
+
+plan:Phase a owl:Class ;
+    rdfs:label "Phase"@en ;
+    rdfs:comment "Major stage of work."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:subClassOf plan:PlanNode .
+
+plan:Plan a owl:Class ;
+    rdfs:label "Plan"@en ;
+    rdfs:comment "Delivery plan for the project or a scoped part."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Specification> .
+
+plan:PlanAction a owl:Class ;
+    rdfs:label "Plan Action"@en ;
+    rdfs:comment "Grounded action occurrence with parameters, time, duration, and decomposition parent."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> .
+
+plan:PlanResult a owl:Class ;
+    rdfs:label "Plan Result"@en ;
+    rdfs:comment "Solver or validator output for one planning problem."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> .
+
+plan:PlanningProblem a owl:Class ;
+    rdfs:label "Planning Problem"@en ;
+    rdfs:comment "Planning problem with a domain, objects, initial state, goals, constraints, and metric."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#Specification> .
+
+plan:PlanningRun a owl:Class ;
+    rdfs:label "Planning Run"@en ;
+    rdfs:comment "Solver, validator, compiler, or simulation run."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:subClassOf prov:Activity .
+
+plan:Predicate a owl:Class ;
+    rdfs:label "Predicate"@en ;
+    rdfs:comment "Boolean fluent."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:subClassOf plan:Fluent .
+
+plan:Query a owl:Class ;
+    rdfs:label "Query"@en ;
+    rdfs:comment "Web-PDDL query with query variables and a formula."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> .
+
+plan:Section a owl:Class ;
+    rdfs:label "Section"@en ;
+    rdfs:comment "Grouping inside a phase, section, or step."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:subClassOf plan:PlanNode .
+
+plan:Step a owl:Class ;
+    rdfs:label "Step"@en ;
+    rdfs:comment "Actionable step."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:subClassOf plan:PlanNode .
+
+plan:Subtask a owl:Class ;
+    rdfs:label "Subtask"@en ;
+    rdfs:comment "Task or action invocation inside a method or task network."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> .
+
+plan:Task a owl:Class ;
+    rdfs:label "Task"@en ;
+    rdfs:comment "Compound or primitive task in a hierarchical task network."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> .
+
+plan:TaskNetwork a owl:Class ;
+    rdfs:label "Task Network"@en ;
+    rdfs:comment "Root task network or method body."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> .
+
+plan:Timing a owl:Class ;
+    rdfs:label "Timing"@en ;
+    rdfs:comment "Start, end, absolute time, or relative time point."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> .
+
+plan:Type a owl:Class ;
+    rdfs:label "Type"@en ;
+    rdfs:comment "Type or class in the planning domain."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> .
+
+plan:Action a owl:Class ;
+    rdfs:label "Action"@en ;
+    rdfs:comment "Action schema with parameters, conditions, and effects."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> .
+
+plan:Fluent a owl:Class ;
+    rdfs:label "Fluent"@en ;
+    rdfs:comment "State variable or resource."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> .
+
+plan:PlanNode a owl:Class ;
+    rdfs:label "Plan Node"@en ;
+    rdfs:comment "Common superclass for delivery plan entries."@en ;
+    rdfs:isDefinedBy <https://schema.example.org/se/plan> ;
+    rdfs:subClassOf <https://schema.example.org/se/core#KnowledgeObject> .
+

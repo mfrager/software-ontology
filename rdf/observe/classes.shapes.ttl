@@ -20,14 +20,14 @@ shape:AlertShape a sh:NodeShape ;
 shape:ErrorBudgetShape a sh:NodeShape ;
     rdfs:label "Error Budget class shape"@en ;
     rdfs:comment "Checks label and description on observe:ErrorBudget instances."@en ;
-    sh:property [ sh:message "Every observe:ErrorBudget instance needs a comment."@en ;
+    sh:property [ sh:message "Every observe:ErrorBudget instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every observe:ErrorBudget instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every observe:ErrorBudget instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass observe:ErrorBudget .
 
 shape:LogEventShape a sh:NodeShape ;
@@ -85,14 +85,14 @@ shape:ObservabilityRuleShape a sh:NodeShape ;
 shape:OperationalDashboardShape a sh:NodeShape ;
     rdfs:label "Operational Dashboard class shape"@en ;
     rdfs:comment "Checks label and description on observe:OperationalDashboard instances."@en ;
-    sh:property [ sh:message "Every observe:OperationalDashboard instance needs a label."@en ;
+    sh:property [ sh:message "Every observe:OperationalDashboard instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every observe:OperationalDashboard instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every observe:OperationalDashboard instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass observe:OperationalDashboard .
 
 shape:SLIShape a sh:NodeShape ;
@@ -137,14 +137,14 @@ shape:SpanShape a sh:NodeShape ;
 shape:TelemetryAttributeShape a sh:NodeShape ;
     rdfs:label "Telemetry Attribute class shape"@en ;
     rdfs:comment "Checks label and description on observe:TelemetryAttribute instances."@en ;
-    sh:property [ sh:message "Every observe:TelemetryAttribute instance needs a label."@en ;
+    sh:property [ sh:message "Every observe:TelemetryAttribute instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every observe:TelemetryAttribute instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every observe:TelemetryAttribute instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass observe:TelemetryAttribute .
 
 shape:TraceShape a sh:NodeShape ;

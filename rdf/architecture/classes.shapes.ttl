@@ -7,14 +7,14 @@
 shape:AdapterShape a sh:NodeShape ;
     rdfs:label "Adapter class shape"@en ;
     rdfs:comment "Checks label and description on architecture:Adapter instances."@en ;
-    sh:property [ sh:message "Every architecture:Adapter instance needs a comment."@en ;
+    sh:property [ sh:message "Every architecture:Adapter instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every architecture:Adapter instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every architecture:Adapter instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass architecture:Adapter .
 
 shape:ApplicationShape a sh:NodeShape ;
@@ -85,40 +85,40 @@ shape:ArchitectureTacticShape a sh:NodeShape ;
 shape:ArchitectureViewShape a sh:NodeShape ;
     rdfs:label "Architecture View class shape"@en ;
     rdfs:comment "Checks label and description on architecture:ArchitectureView instances."@en ;
-    sh:property [ sh:message "Every architecture:ArchitectureView instance needs a comment."@en ;
+    sh:property [ sh:message "Every architecture:ArchitectureView instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every architecture:ArchitectureView instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every architecture:ArchitectureView instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass architecture:ArchitectureView .
 
 shape:BoundaryInvariantShape a sh:NodeShape ;
     rdfs:label "Boundary Invariant class shape"@en ;
     rdfs:comment "Checks label and description on architecture:BoundaryInvariant instances."@en ;
-    sh:property [ sh:message "Every architecture:BoundaryInvariant instance needs a comment."@en ;
+    sh:property [ sh:message "Every architecture:BoundaryInvariant instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every architecture:BoundaryInvariant instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every architecture:BoundaryInvariant instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass architecture:BoundaryInvariant .
 
 shape:BoundedContextMappingShape a sh:NodeShape ;
     rdfs:label "Bounded Context Mapping class shape"@en ;
     rdfs:comment "Checks label and description on architecture:BoundedContextMapping instances."@en ;
-    sh:property [ sh:message "Every architecture:BoundedContextMapping instance needs a label."@en ;
+    sh:property [ sh:message "Every architecture:BoundedContextMapping instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every architecture:BoundedContextMapping instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every architecture:BoundedContextMapping instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass architecture:BoundedContextMapping .
 
 shape:BoundedContextShape a sh:NodeShape ;
@@ -137,40 +137,40 @@ shape:BoundedContextShape a sh:NodeShape ;
 shape:C4LevelShape a sh:NodeShape ;
     rdfs:label "C4 Level class shape"@en ;
     rdfs:comment "Checks label and description on architecture:C4Level instances."@en ;
-    sh:property [ sh:message "Every architecture:C4Level instance needs a comment."@en ;
+    sh:property [ sh:message "Every architecture:C4Level instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every architecture:C4Level instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every architecture:C4Level instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass architecture:C4Level .
 
 shape:CacheShape a sh:NodeShape ;
     rdfs:label "Cache class shape"@en ;
     rdfs:comment "Checks label and description on architecture:Cache instances."@en ;
-    sh:property [ sh:message "Every architecture:Cache instance needs a comment."@en ;
+    sh:property [ sh:message "Every architecture:Cache instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every architecture:Cache instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every architecture:Cache instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass architecture:Cache .
 
 shape:ChannelShape a sh:NodeShape ;
     rdfs:label "Channel class shape"@en ;
     rdfs:comment "Checks label and description on architecture:Channel instances."@en ;
-    sh:property [ sh:message "Every architecture:Channel instance needs a label."@en ;
+    sh:property [ sh:message "Every architecture:Channel instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every architecture:Channel instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every architecture:Channel instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass architecture:Channel .
 
 shape:ClusterShape a sh:NodeShape ;
@@ -241,53 +241,53 @@ shape:ContextMapShape a sh:NodeShape ;
 shape:DataViewShape a sh:NodeShape ;
     rdfs:label "Data View class shape"@en ;
     rdfs:comment "Checks label and description on architecture:DataView instances."@en ;
-    sh:property [ sh:message "Every architecture:DataView instance needs a comment."@en ;
+    sh:property [ sh:message "Every architecture:DataView instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every architecture:DataView instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every architecture:DataView instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass architecture:DataView .
 
 shape:DatabaseServerShape a sh:NodeShape ;
     rdfs:label "Database Server class shape"@en ;
     rdfs:comment "Checks label and description on architecture:DatabaseServer instances."@en ;
-    sh:property [ sh:message "Every architecture:DatabaseServer instance needs a comment."@en ;
+    sh:property [ sh:message "Every architecture:DatabaseServer instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every architecture:DatabaseServer instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every architecture:DatabaseServer instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass architecture:DatabaseServer .
 
 shape:DependencyRuleShape a sh:NodeShape ;
     rdfs:label "Dependency Rule class shape"@en ;
     rdfs:comment "Checks label and description on architecture:DependencyRule instances."@en ;
-    sh:property [ sh:message "Every architecture:DependencyRule instance needs a label."@en ;
+    sh:property [ sh:message "Every architecture:DependencyRule instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every architecture:DependencyRule instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every architecture:DependencyRule instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass architecture:DependencyRule .
 
 shape:DeploymentViewShape a sh:NodeShape ;
     rdfs:label "Deployment View class shape"@en ;
     rdfs:comment "Checks label and description on architecture:DeploymentView instances."@en ;
-    sh:property [ sh:message "Every architecture:DeploymentView instance needs a comment."@en ;
+    sh:property [ sh:message "Every architecture:DeploymentView instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every architecture:DeploymentView instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every architecture:DeploymentView instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass architecture:DeploymentView .
 
 shape:DevelopmentViewShape a sh:NodeShape ;
@@ -319,66 +319,66 @@ shape:ExternalSystemShape a sh:NodeShape ;
 shape:IntegrationBoundaryShape a sh:NodeShape ;
     rdfs:label "Integration Boundary class shape"@en ;
     rdfs:comment "Checks label and description on architecture:IntegrationBoundary instances."@en ;
-    sh:property [ sh:message "Every architecture:IntegrationBoundary instance needs a label."@en ;
+    sh:property [ sh:message "Every architecture:IntegrationBoundary instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every architecture:IntegrationBoundary instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every architecture:IntegrationBoundary instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass architecture:IntegrationBoundary .
 
 shape:JobShape a sh:NodeShape ;
     rdfs:label "Job class shape"@en ;
     rdfs:comment "Checks label and description on architecture:Job instances."@en ;
-    sh:property [ sh:message "Every architecture:Job instance needs a comment."@en ;
+    sh:property [ sh:message "Every architecture:Job instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every architecture:Job instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every architecture:Job instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass architecture:Job .
 
 shape:LayerShape a sh:NodeShape ;
     rdfs:label "Layer class shape"@en ;
     rdfs:comment "Checks label and description on architecture:Layer instances."@en ;
-    sh:property [ sh:message "Every architecture:Layer instance needs a label."@en ;
+    sh:property [ sh:message "Every architecture:Layer instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every architecture:Layer instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every architecture:Layer instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass architecture:Layer .
 
 shape:LayeringRuleShape a sh:NodeShape ;
     rdfs:label "Layering Rule class shape"@en ;
     rdfs:comment "Checks label and description on architecture:LayeringRule instances."@en ;
-    sh:property [ sh:message "Every architecture:LayeringRule instance needs a label."@en ;
+    sh:property [ sh:message "Every architecture:LayeringRule instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every architecture:LayeringRule instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every architecture:LayeringRule instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass architecture:LayeringRule .
 
 shape:LogicalViewShape a sh:NodeShape ;
     rdfs:label "Logical View class shape"@en ;
     rdfs:comment "Checks label and description on architecture:LogicalView instances."@en ;
-    sh:property [ sh:message "Every architecture:LogicalView instance needs a label."@en ;
+    sh:property [ sh:message "Every architecture:LogicalView instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every architecture:LogicalView instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every architecture:LogicalView instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass architecture:LogicalView .
 
 shape:MessageBrokerShape a sh:NodeShape ;
@@ -397,14 +397,14 @@ shape:MessageBrokerShape a sh:NodeShape ;
 shape:ModuleShape a sh:NodeShape ;
     rdfs:label "Module class shape"@en ;
     rdfs:comment "Checks label and description on architecture:Module instances."@en ;
-    sh:property [ sh:message "Every architecture:Module instance needs a label."@en ;
+    sh:property [ sh:message "Every architecture:Module instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every architecture:Module instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every architecture:Module instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass architecture:Module .
 
 shape:NodeShape a sh:NodeShape ;
@@ -436,14 +436,14 @@ shape:PackageShape a sh:NodeShape ;
 shape:PhysicalViewShape a sh:NodeShape ;
     rdfs:label "Physical View class shape"@en ;
     rdfs:comment "Checks label and description on architecture:PhysicalView instances."@en ;
-    sh:property [ sh:message "Every architecture:PhysicalView instance needs a label."@en ;
+    sh:property [ sh:message "Every architecture:PhysicalView instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every architecture:PhysicalView instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every architecture:PhysicalView instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass architecture:PhysicalView .
 
 shape:PlatformShape a sh:NodeShape ;
@@ -488,14 +488,14 @@ shape:ProcessViewShape a sh:NodeShape ;
 shape:QualityAttributeScenarioShape a sh:NodeShape ;
     rdfs:label "Quality Attribute Scenario class shape"@en ;
     rdfs:comment "Checks label and description on architecture:QualityAttributeScenario instances."@en ;
-    sh:property [ sh:message "Every architecture:QualityAttributeScenario instance needs a comment."@en ;
+    sh:property [ sh:message "Every architecture:QualityAttributeScenario instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every architecture:QualityAttributeScenario instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every architecture:QualityAttributeScenario instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass architecture:QualityAttributeScenario .
 
 shape:RiskThemeShape a sh:NodeShape ;
@@ -514,14 +514,14 @@ shape:RiskThemeShape a sh:NodeShape ;
 shape:SensitivityPointShape a sh:NodeShape ;
     rdfs:label "Sensitivity Point class shape"@en ;
     rdfs:comment "Checks label and description on architecture:SensitivityPoint instances."@en ;
-    sh:property [ sh:message "Every architecture:SensitivityPoint instance needs a comment."@en ;
+    sh:property [ sh:message "Every architecture:SensitivityPoint instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every architecture:SensitivityPoint instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every architecture:SensitivityPoint instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass architecture:SensitivityPoint .
 
 shape:ServiceInstanceShape a sh:NodeShape ;
@@ -566,14 +566,14 @@ shape:SubsystemShape a sh:NodeShape ;
 shape:SystemBoundaryShape a sh:NodeShape ;
     rdfs:label "System Boundary class shape"@en ;
     rdfs:comment "Checks label and description on architecture:SystemBoundary instances."@en ;
-    sh:property [ sh:message "Every architecture:SystemBoundary instance needs a label."@en ;
+    sh:property [ sh:message "Every architecture:SystemBoundary instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every architecture:SystemBoundary instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every architecture:SystemBoundary instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass architecture:SystemBoundary .
 
 shape:SystemContextViewShape a sh:NodeShape ;
@@ -631,27 +631,27 @@ shape:TradeoffPointShape a sh:NodeShape ;
 shape:TrustBoundaryShape a sh:NodeShape ;
     rdfs:label "Trust Boundary class shape"@en ;
     rdfs:comment "Checks label and description on architecture:TrustBoundary instances."@en ;
-    sh:property [ sh:message "Every architecture:TrustBoundary instance needs a label."@en ;
+    sh:property [ sh:message "Every architecture:TrustBoundary instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every architecture:TrustBoundary instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every architecture:TrustBoundary instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass architecture:TrustBoundary .
 
 shape:UbiquitousLanguageShape a sh:NodeShape ;
     rdfs:label "Ubiquitous Language class shape"@en ;
     rdfs:comment "Checks label and description on architecture:UbiquitousLanguage instances."@en ;
-    sh:property [ sh:message "Every architecture:UbiquitousLanguage instance needs a comment."@en ;
+    sh:property [ sh:message "Every architecture:UbiquitousLanguage instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every architecture:UbiquitousLanguage instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every architecture:UbiquitousLanguage instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass architecture:UbiquitousLanguage .
 
 shape:UbiquitousTermShape a sh:NodeShape ;

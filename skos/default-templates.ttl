@@ -43,7 +43,12 @@ pt:DefaultDocument a tmpl:DocumentTemplate ;
         pt:BootstrapSection,
         pt:BuildSection,
         pt:OpenQuestionsSection,
-        pt:GlossarySection .
+        pt:GlossarySection,
+        pt:RequirementInputsSection,
+        pt:PlansSection,
+        pt:PlanningSection,
+        pt:DesignSection,
+        pt:PlatformSection .
 
 pt:ProjectMetadataSection a tmpl:SectionTemplate ;
     tmpl:appliesTo ps:Project ;
@@ -144,4 +149,29 @@ pt:OpenQuestionsSection a tmpl:SectionTemplate ;
 pt:GlossarySection a tmpl:SectionTemplate ;
     tmpl:appliesTo ps:Glossary ;
     tmpl:order 20 ;
+    tmpl:requiresData true .
+
+pt:RequirementInputsSection a tmpl:SectionTemplate ;
+    tmpl:appliesTo ps:RequirementInputs ;
+    tmpl:order 21 ;
+    tmpl:requiresData true .
+
+pt:PlansSection a tmpl:SectionTemplate ;
+    tmpl:appliesTo ps:Plans ;
+    tmpl:order 22 ;
+    tmpl:requiresData true .
+
+pt:PlanningSection a tmpl:SectionTemplate ;
+    tmpl:appliesTo ps:Planning ;
+    tmpl:order 23 ;
+    tmpl:requiresData true .
+
+pt:DesignSection a tmpl:SectionTemplate ;
+    tmpl:appliesTo ps:Design ;
+    tmpl:order 24 ;
+    tmpl:requiresData true .
+
+pt:PlatformSection a tmpl:SectionTemplate ;
+    tmpl:appliesTo ps:Platform ;
+    tmpl:order 25 ;
     tmpl:requiresData true .

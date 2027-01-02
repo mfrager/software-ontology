@@ -7,14 +7,14 @@
 shape:ActionItemShape a sh:NodeShape ;
     rdfs:label "Action Item class shape"@en ;
     rdfs:comment "Checks label and description on ops:ActionItem instances."@en ;
-    sh:property [ sh:message "Every ops:ActionItem instance needs a comment."@en ;
+    sh:property [ sh:message "Every ops:ActionItem instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every ops:ActionItem instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every ops:ActionItem instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass ops:ActionItem .
 
 shape:AlertRouteShape a sh:NodeShape ;
@@ -59,27 +59,27 @@ shape:CapacityReviewShape a sh:NodeShape ;
 shape:ChangeAdvisoryBoardShape a sh:NodeShape ;
     rdfs:label "Change Advisory Board class shape"@en ;
     rdfs:comment "Checks label and description on ops:ChangeAdvisoryBoard instances."@en ;
-    sh:property [ sh:message "Every ops:ChangeAdvisoryBoard instance needs a label."@en ;
+    sh:property [ sh:message "Every ops:ChangeAdvisoryBoard instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every ops:ChangeAdvisoryBoard instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every ops:ChangeAdvisoryBoard instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass ops:ChangeAdvisoryBoard .
 
 shape:ChangeRecordShape a sh:NodeShape ;
     rdfs:label "Change Record class shape"@en ;
     rdfs:comment "Checks label and description on ops:ChangeRecord instances."@en ;
-    sh:property [ sh:message "Every ops:ChangeRecord instance needs a comment."@en ;
+    sh:property [ sh:message "Every ops:ChangeRecord instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every ops:ChangeRecord instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every ops:ChangeRecord instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass ops:ChangeRecord .
 
 shape:ConfigurationBaselineShape a sh:NodeShape ;
@@ -150,14 +150,14 @@ shape:EmergencyChangeShape a sh:NodeShape ;
 shape:EscalationMatrixShape a sh:NodeShape ;
     rdfs:label "Escalation Matrix class shape"@en ;
     rdfs:comment "Checks label and description on ops:EscalationMatrix instances."@en ;
-    sh:property [ sh:message "Every ops:EscalationMatrix instance needs a label."@en ;
+    sh:property [ sh:message "Every ops:EscalationMatrix instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every ops:EscalationMatrix instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every ops:EscalationMatrix instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass ops:EscalationMatrix .
 
 shape:HandoverShape a sh:NodeShape ;
@@ -189,14 +189,14 @@ shape:IncidentRecordShape a sh:NodeShape ;
 shape:IncidentTimelineEntryShape a sh:NodeShape ;
     rdfs:label "Incident Timeline Entry class shape"@en ;
     rdfs:comment "Checks label and description on ops:IncidentTimelineEntry instances."@en ;
-    sh:property [ sh:message "Every ops:IncidentTimelineEntry instance needs a comment."@en ;
+    sh:property [ sh:message "Every ops:IncidentTimelineEntry instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every ops:IncidentTimelineEntry instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every ops:IncidentTimelineEntry instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass ops:IncidentTimelineEntry .
 
 shape:KnownErrorShape a sh:NodeShape ;
@@ -228,53 +228,53 @@ shape:MaintenancePlanShape a sh:NodeShape ;
 shape:MaintenanceTaskShape a sh:NodeShape ;
     rdfs:label "Maintenance Task class shape"@en ;
     rdfs:comment "Checks label and description on ops:MaintenanceTask instances."@en ;
-    sh:property [ sh:message "Every ops:MaintenanceTask instance needs a comment."@en ;
+    sh:property [ sh:message "Every ops:MaintenanceTask instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every ops:MaintenanceTask instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every ops:MaintenanceTask instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass ops:MaintenanceTask .
 
 shape:MajorIncidentShape a sh:NodeShape ;
     rdfs:label "Major Incident class shape"@en ;
     rdfs:comment "Checks label and description on ops:MajorIncident instances."@en ;
-    sh:property [ sh:message "Every ops:MajorIncident instance needs a label."@en ;
+    sh:property [ sh:message "Every ops:MajorIncident instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every ops:MajorIncident instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every ops:MajorIncident instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass ops:MajorIncident .
 
 shape:NormalChangeShape a sh:NodeShape ;
     rdfs:label "Normal Change class shape"@en ;
     rdfs:comment "Checks label and description on ops:NormalChange instances."@en ;
-    sh:property [ sh:message "Every ops:NormalChange instance needs a comment."@en ;
+    sh:property [ sh:message "Every ops:NormalChange instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every ops:NormalChange instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every ops:NormalChange instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass ops:NormalChange .
 
 shape:OperationalMetricShape a sh:NodeShape ;
     rdfs:label "Operational Metric class shape"@en ;
     rdfs:comment "Checks label and description on ops:OperationalMetric instances."@en ;
-    sh:property [ sh:message "Every ops:OperationalMetric instance needs a comment."@en ;
+    sh:property [ sh:message "Every ops:OperationalMetric instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every ops:OperationalMetric instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every ops:OperationalMetric instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass ops:OperationalMetric .
 
 shape:OperationalReadinessReviewShape a sh:NodeShape ;
@@ -332,14 +332,14 @@ shape:PostmortemShape a sh:NodeShape ;
 shape:ProblemRecordShape a sh:NodeShape ;
     rdfs:label "Problem Record class shape"@en ;
     rdfs:comment "Checks label and description on ops:ProblemRecord instances."@en ;
-    sh:property [ sh:message "Every ops:ProblemRecord instance needs a comment."@en ;
+    sh:property [ sh:message "Every ops:ProblemRecord instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every ops:ProblemRecord instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every ops:ProblemRecord instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass ops:ProblemRecord .
 
 shape:RunbookExecutionShape a sh:NodeShape ;
@@ -358,14 +358,14 @@ shape:RunbookExecutionShape a sh:NodeShape ;
 shape:ServiceCatalogItemShape a sh:NodeShape ;
     rdfs:label "Service Catalog Item class shape"@en ;
     rdfs:comment "Checks label and description on ops:ServiceCatalogItem instances."@en ;
-    sh:property [ sh:message "Every ops:ServiceCatalogItem instance needs a comment."@en ;
+    sh:property [ sh:message "Every ops:ServiceCatalogItem instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every ops:ServiceCatalogItem instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every ops:ServiceCatalogItem instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass ops:ServiceCatalogItem .
 
 shape:ServiceCatalogShape a sh:NodeShape ;
@@ -397,14 +397,14 @@ shape:ServiceDeskTicketShape a sh:NodeShape ;
 shape:ServiceHealthReviewShape a sh:NodeShape ;
     rdfs:label "Service Health Review class shape"@en ;
     rdfs:comment "Checks label and description on ops:ServiceHealthReview instances."@en ;
-    sh:property [ sh:message "Every ops:ServiceHealthReview instance needs a label."@en ;
+    sh:property [ sh:message "Every ops:ServiceHealthReview instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every ops:ServiceHealthReview instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every ops:ServiceHealthReview instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass ops:ServiceHealthReview .
 
 shape:ServiceRequestShape a sh:NodeShape ;

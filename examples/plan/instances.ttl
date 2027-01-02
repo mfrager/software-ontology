@@ -1,0 +1,236 @@
+@prefix ex: <https://schema.example.org/examples/plan#> .
+@prefix plan: <https://schema.example.org/se/plan#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:ex10_InstantaneousAction a plan:InstantaneousAction ;
+    rdfs:label "Example Instantaneous Action"@en ;
+    rdfs:comment "Example instance of plan:InstantaneousAction."@en .
+
+ex:ex14_Milestone a plan:Milestone ;
+    rdfs:label "Example Milestone"@en ;
+    rdfs:comment "Example instance of plan:Milestone."@en .
+
+ex:ex15_Object a plan:Object ;
+    rdfs:label "Example Object"@en ;
+    rdfs:comment "Example instance of plan:Object."@en .
+
+ex:ex16_Parameter a plan:Parameter ;
+    rdfs:label "Example Parameter"@en ;
+    rdfs:comment "Example instance of plan:Parameter."@en ;
+    plan:parameterType ex:ex32_Type .
+
+ex:ex17_Phase a plan:Phase ;
+    rdfs:label "Example Phase"@en ;
+    rdfs:comment "Example instance of plan:Phase."@en .
+
+ex:ex19_PlanAction a plan:PlanAction ;
+    rdfs:label "Example Plan Action"@en ;
+    rdfs:comment "Example instance of plan:PlanAction."@en ;
+    plan:action ex:ex1_Action ;
+    plan:parameters ex:ex35_List ;
+    plan:parentSubtask ex:ex28_Subtask ;
+    plan:startTime "example"^^xsd:string .
+
+ex:ex24_Predicate a plan:Predicate ;
+    rdfs:label "Example Predicate"@en ;
+    rdfs:comment "Example instance of plan:Predicate."@en .
+
+ex:ex26_Section a plan:Section ;
+    rdfs:label "Example Section"@en ;
+    rdfs:comment "Example instance of plan:Section."@en .
+
+ex:ex27_Step a plan:Step ;
+    rdfs:label "Example Step"@en ;
+    rdfs:comment "Example instance of plan:Step."@en .
+
+ex:ex31_Timing a plan:Timing ;
+    rdfs:label "Example Timing"@en ;
+    rdfs:comment "Example instance of plan:Timing."@en ;
+    plan:timePoint ex:ex7_Expression .
+
+ex:ex5_DurativeAction a plan:DurativeAction ;
+    rdfs:label "Example Durative Action"@en ;
+    rdfs:comment "Example instance of plan:DurativeAction."@en ;
+    plan:duration ex:ex7_Expression .
+
+ex:ex9_Function a plan:Function ;
+    rdfs:label "Example Function"@en ;
+    rdfs:comment "Example instance of plan:Function."@en .
+
+ex:ex11_Interval a plan:Interval ;
+    rdfs:label "Example Interval"@en ;
+    rdfs:comment "Example instance of plan:Interval."@en .
+
+ex:ex12_Method a plan:Method ;
+    rdfs:label "Example Method"@en ;
+    rdfs:comment "Example instance of plan:Method."@en ;
+    plan:decomposition ex:ex30_TaskNetwork ;
+    plan:ordering "example"^^xsd:string ;
+    plan:subtask ex:ex35_List ;
+    plan:task ex:ex29_Task .
+
+ex:ex13_Metric a plan:Metric ;
+    rdfs:label "Example Metric"@en ;
+    rdfs:comment "Example instance of plan:Metric."@en ;
+    plan:metricKind "example"^^xsd:string ;
+    plan:optimizationDirection "example"^^xsd:string .
+
+ex:ex18_Plan a plan:Plan ;
+    rdfs:label "Example Plan"@en ;
+    rdfs:comment "Example instance of plan:Plan."@en ;
+    plan:children ex:ex35_List ;
+    plan:hasPhase ex:ex35_List ;
+    plan:note "Example text"@en ;
+    plan:purpose "Example text"@en ;
+    plan:realizes ex:ex22_PlanningProblem .
+
+ex:ex20_PlanNode a plan:PlanNode ;
+    rdfs:label "Example Plan Node"@en ;
+    rdfs:comment "Example instance of plan:PlanNode."@en ;
+    plan:addresses ex:ex33_KnowledgeObject ;
+    plan:assignedTo ex:ex34_Agent ;
+    plan:dependsOn ex:ex20_PlanNode ;
+    plan:entryCondition ex:ex2_Condition ;
+    plan:entryCriteria "Example text"@en ;
+    plan:exitCondition ex:ex2_Condition ;
+    plan:exitCriteria "Example text"@en ;
+    plan:mapsTo ex:ex1_Action ;
+    plan:nodeKind "example"^^xsd:string ;
+    plan:parent ex:ex18_Plan ;
+    plan:produces ex:ex36_Artifact .
+
+ex:ex21_PlanResult a plan:PlanResult ;
+    rdfs:label "Example Plan Result"@en ;
+    rdfs:comment "Example instance of plan:PlanResult."@en ;
+    plan:metricValue 0.5 ;
+    plan:planAction ex:ex35_List ;
+    plan:problem ex:ex22_PlanningProblem ;
+    plan:resultKind "example"^^xsd:string ;
+    plan:run ex:ex23_PlanningRun .
+
+ex:ex23_PlanningRun a plan:PlanningRun ;
+    rdfs:label "Example Planning Run"@en ;
+    rdfs:comment "Example instance of plan:PlanningRun."@en ;
+    plan:engine "example"^^xsd:string ;
+    plan:engineVersion "example"^^xsd:string ;
+    plan:problem ex:ex22_PlanningProblem ;
+    plan:problemDigest "example"^^xsd:string ;
+    plan:status "example"^^xsd:string ;
+    plan:upVersion "example"^^xsd:string .
+
+ex:ex25_Query a plan:Query ;
+    rdfs:label "Example Query"@en ;
+    rdfs:comment "Example instance of plan:Query."@en ;
+    plan:queryVariable ex:ex35_List .
+
+ex:ex28_Subtask a plan:Subtask ;
+    rdfs:label "Example Subtask"@en ;
+    rdfs:comment "Example instance of plan:Subtask."@en .
+
+ex:ex29_Task a plan:Task ;
+    rdfs:label "Example Task"@en ;
+    rdfs:comment "Example instance of plan:Task."@en .
+
+ex:ex34_Agent a prov:Agent ;
+    rdfs:label "Example Agent"@en ;
+    rdfs:comment "Example instance of prov:Agent."@en .
+
+ex:ex36_Artifact a <https://schema.example.org/se/core#Artifact> ;
+    rdfs:label "Example Artifact"@en ;
+    rdfs:comment "Example instance of core:Artifact."@en .
+
+ex:ex3_Constraint a plan:Constraint ;
+    rdfs:label "Example Constraint"@en ;
+    rdfs:comment "Example instance of plan:Constraint."@en .
+
+ex:ex6_Effect a plan:Effect ;
+    rdfs:label "Example Effect"@en ;
+    rdfs:comment "Example instance of plan:Effect."@en ;
+    plan:effectKind "example"^^xsd:string ;
+    plan:expression ex:ex7_Expression .
+
+ex:ex8_Fluent a plan:Fluent ;
+    rdfs:label "Example Fluent"@en ;
+    rdfs:comment "Example instance of plan:Fluent."@en ;
+    plan:fluentKind "example"^^xsd:string ;
+    plan:returnType ex:ex32_Type ;
+    plan:valueType ex:ex32_Type .
+
+ex:ex1_Action a plan:Action ;
+    rdfs:label "Example Action"@en ;
+    rdfs:comment "Example instance of plan:Action."@en ;
+    plan:condition ex:ex2_Condition ;
+    plan:effect ex:ex6_Effect ;
+    plan:parameter ex:ex35_List ;
+    plan:precondition ex:ex7_Expression .
+
+ex:ex30_TaskNetwork a plan:TaskNetwork ;
+    rdfs:label "Example Task Network"@en ;
+    rdfs:comment "Example instance of plan:TaskNetwork."@en ;
+    plan:method ex:ex12_Method .
+
+ex:ex33_KnowledgeObject a <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:label "Example Knowledge Object"@en ;
+    rdfs:comment "Example instance of core:KnowledgeObject."@en .
+
+ex:ex4_Domain a plan:Domain ;
+    rdfs:label "Example Domain"@en ;
+    rdfs:comment "Example instance of plan:Domain."@en ;
+    plan:hasAction ex:ex35_List ;
+    plan:hasFluent ex:ex35_List ;
+    plan:hasMethod ex:ex35_List ;
+    plan:hasObject ex:ex35_List ;
+    plan:hasTask ex:ex35_List ;
+    plan:hasType ex:ex35_List ;
+    plan:imports ex:ex4_Domain ;
+    plan:namespaceIri "https://example.org/resource"^^xsd:anyURI ;
+    plan:namespacePrefix "example"^^xsd:string ;
+    plan:query ex:ex25_Query ;
+    plan:sourceDigest "example"^^xsd:string ;
+    plan:sourceFormat "example"^^xsd:string ;
+    plan:sourcePath "example"^^xsd:string ;
+    plan:symbol "example"^^xsd:string ;
+    plan:usesFeature ex:ex33_KnowledgeObject .
+
+ex:ex22_PlanningProblem a plan:PlanningProblem ;
+    rdfs:label "Example Planning Problem"@en ;
+    rdfs:comment "Example instance of plan:PlanningProblem."@en ;
+    plan:constraint ex:ex3_Constraint ;
+    plan:domain ex:ex4_Domain ;
+    plan:goal ex:ex7_Expression ;
+    plan:initialValue ex:ex35_List ;
+    plan:metric ex:ex13_Metric ;
+    plan:result ex:ex21_PlanResult ;
+    plan:taskNetwork ex:ex30_TaskNetwork .
+
+ex:ex2_Condition a plan:Condition ;
+    rdfs:label "Example Condition"@en ;
+    rdfs:comment "Example instance of plan:Condition."@en ;
+    plan:conditionKind "example"^^xsd:string ;
+    plan:expression ex:ex7_Expression ;
+    plan:interval ex:ex11_Interval .
+
+ex:ex32_Type a plan:Type ;
+    rdfs:label "Example Type"@en ;
+    rdfs:comment "Example instance of plan:Type."@en ;
+    plan:disjointType ex:ex32_Type ;
+    plan:sameAsType ex:ex32_Type ;
+    plan:superType ex:ex32_Type .
+
+ex:ex7_Expression a plan:Expression ;
+    rdfs:label "Example Expression"@en ;
+    rdfs:comment "Example instance of plan:Expression."@en ;
+    plan:expressionKind "example"^^xsd:string ;
+    plan:fluent ex:ex8_Fluent ;
+    plan:literal "example"^^xsd:string ;
+    plan:operands ex:ex35_List ;
+    plan:operator "example"^^xsd:string ;
+    plan:variable "example"^^xsd:string .
+
+ex:ex35_List a rdf:List ;
+    rdfs:label "Example List"@en ;
+    rdfs:comment "Example instance of rdf:List."@en .
+

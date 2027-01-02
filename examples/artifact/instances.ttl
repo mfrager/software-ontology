@@ -1,8 +1,8 @@
 @prefix artifact: <https://schema.example.org/se/artifact#> .
 @prefix ex: <https://schema.example.org/examples/artifact#> .
 @prefix ns1: <https://schema.example.org/se/core#> .
-@prefix ns2: <https://schema.example.org/se/test#> .
-@prefix ns3: <https://schema.example.org/se/contract#> .
+@prefix ns2: <https://schema.example.org/se/contract#> .
+@prefix ns3: <https://schema.example.org/se/test#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -209,9 +209,9 @@ ex:ex48_Lifecycle a <https://schema.example.org/se/data#Lifecycle> ;
 ex:ex49_ObservabilityContract a <https://schema.example.org/se/observe#ObservabilityContract> ;
     rdfs:label "Example Observability Contract"@en ;
     rdfs:comment "Example instance of observe:ObservabilityContract."@en ;
-    ns3:contractVersion ex:ex62_Version ;
-    ns3:inputPort ex:ex60_InputPort ;
-    ns3:outputPort ex:ex61_OutputPort .
+    ns2:contractVersion ex:ex62_Version ;
+    ns2:inputPort ex:ex60_InputPort ;
+    ns2:outputPort ex:ex61_OutputPort .
 
 ex:ex50_Package a <https://schema.example.org/se/code#Package> ;
     rdfs:label "Example Package"@en ;
@@ -241,13 +241,13 @@ ex:ex57_Platform a <https://schema.example.org/se/technology#Platform> ;
     rdfs:label "Example Platform"@en ;
     rdfs:comment "Example instance of technology:Platform."@en .
 
-ex:ex59_VerificationEvidence a ns2:VerificationEvidence ;
+ex:ex59_VerificationEvidence a ns3:VerificationEvidence ;
     rdfs:label "Example Verification Evidence"@en ;
     rdfs:comment "Example instance of test:VerificationEvidence."@en ;
-    ns2:actualOutcome "Example text"@en ;
-    ns2:artifactVersion ex:ex62_Version ;
-    ns2:testedConfiguration ex:ex58_TestedConfiguration ;
-    ns2:timestamp "2026-01-01T00:00:00+00:00"^^xsd:dateTime .
+    ns3:actualOutcome "Example text"@en ;
+    ns3:artifactVersion ex:ex62_Version ;
+    ns3:testedConfiguration ex:ex58_TestedConfiguration ;
+    ns3:timestamp "2026-01-01T00:00:00+00:00"^^xsd:dateTime .
 
 ex:ex7_BinaryArtifact a artifact:BinaryArtifact ;
     rdfs:label "Example Binary Artifact"@en ;
@@ -274,22 +274,22 @@ ex:ex46_SourceFile a <https://schema.example.org/se/code#SourceFile> ;
     rdfs:label "Example Source File"@en ;
     rdfs:comment "Example instance of code:SourceFile."@en .
 
-ex:ex47_DataContract a ns3:DataContract ;
+ex:ex47_DataContract a ns2:DataContract ;
     rdfs:label "Example Data Contract"@en ;
     rdfs:comment "Example instance of contract:DataContract."@en ;
-    ns3:contractVersion ex:ex62_Version ;
-    ns3:inputPort ex:ex60_InputPort ;
-    ns3:outputPort ex:ex61_OutputPort .
+    ns2:contractVersion ex:ex62_Version ;
+    ns2:inputPort ex:ex60_InputPort ;
+    ns2:outputPort ex:ex61_OutputPort .
 
-ex:ex58_TestedConfiguration a ns2:TestedConfiguration ;
+ex:ex58_TestedConfiguration a ns3:TestedConfiguration ;
     rdfs:label "Example Tested Configuration"@en ;
     rdfs:comment "Example instance of test:TestedConfiguration."@en .
 
-ex:ex60_InputPort a ns3:InputPort ;
+ex:ex60_InputPort a ns2:InputPort ;
     rdfs:label "Example Input Port"@en ;
     rdfs:comment "Example instance of contract:InputPort."@en .
 
-ex:ex61_OutputPort a ns3:OutputPort ;
+ex:ex61_OutputPort a ns2:OutputPort ;
     rdfs:label "Example Output Port"@en ;
     rdfs:comment "Example instance of contract:OutputPort."@en .
 

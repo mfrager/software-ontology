@@ -8,10 +8,14 @@ from pathlib import Path
 from rdflib import BNode, Graph, Literal, Namespace, RDF, RDFS, URIRef, XSD
 from rdflib.namespace import OWL, SKOS
 
+from .digest import sha256_hex
 from .ids import validate_ulid
+from .rdflist import RdfListError, add_ordered_list, read_ordered_list
 from .schema import SchemaError, SchemaNode, XSD_NS, _type_name, is_identified
+from .scope import ScopeError, resolve_scope
 
 PS = Namespace("https://schema.example.org/se/project-spec#")
+LLM = Namespace("https://schema.example.org/se/llm#")
 MISSING = object()
 
 PREFIXES = {
@@ -36,6 +40,10 @@ PREFIXES = {
     "delivery": "https://schema.example.org/se/delivery#",
     "devops": "https://schema.example.org/se/devops#",
     "knowledge": "https://schema.example.org/se/knowledge#",
+    "llm": str(LLM),
+    "prov": "http://www.w3.org/ns/prov#",
+    "provenance": "https://schema.example.org/se/provenance#",
+    "plan": "https://schema.example.org/se/plan#",
 }
 
 
@@ -107,19 +115,13 @@ def json_from_literal(value):
 
 
 def _add_list(g: Graph, parent: URIRef, predicate: URIRef, items: list, base: str, path: list[str]) -> None:
-    if not items:
-        g.add((parent, predicate, RDF.nil))
-        return
-    prev = None
-    for i, item in enumerate(items):
-        node = _list_iri(base, path, f"-{i + 1}")
-        if prev is None:
-            g.add((parent, predicate, node))
-        else:
-            g.add((prev, RDF.rest, node))
-        g.add((node, RDF.first, item))
-        prev = node
-    g.add((prev, RDF.rest, RDF.nil))
+    add_ordered_list(
+        g,
+        parent,
+        predicate,
+        items,
+        node_factory=lambda i: _list_iri(base, path, f"-{i + 1}"),
+    )
 
 
 def _write_resource(g: Graph, node: SchemaNode, obj: dict, iri: URIRef, base: str, path: list[str]) -> None:
@@ -164,6 +166,107 @@ def _write_field(g: Graph, node: SchemaNode, value, parent: URIRef, base: str, p
     raise SchemaError(f"unsupported node kind {node.kind}")
 
 
+def _add_requirement_input_links(
+    g: Graph,
+    data: dict,
+    root: SchemaNode,
+    project_iri: URIRef,
+    base_iri: str,
+) -> None:
+    """Add canonical scope links and text digests to requirement input resources."""
+    section = root.child_by_key("requirementInputs")
+    entries = data.get("requirementInputs")
+    if section is None or not isinstance(entries, list):
+        return
+    item_node = section.item
+    if item_node is None or item_node.kind != "dictionary":
+        return
+    for idx, entry in enumerate(entries):
+        if not isinstance(entry, dict):
+            continue
+        ident = entry.get("id")
+        if not isinstance(ident, str) or not ident:
+            continue
+        item_iri = _resource_iri(base_iri, ["requirementInputs", ident])
+        _replace_scope_descriptor(g, item_iri, entry.get("scope"), data, root, project_iri, base_iri, f"requirementInputs[{idx}].scope")
+        text = entry.get("text")
+        if isinstance(text, str):
+            g.add(
+                (
+                    item_iri,
+                    LLM.contentDigest,
+                    Literal("sha256:" + sha256_hex(text), datatype=XSD.string),
+                )
+            )
+    plan_section = root.child_by_key("plans")
+    plan_entries = data.get("plans")
+    if plan_section is None or not isinstance(plan_entries, list):
+        return
+    for idx, entry in enumerate(plan_entries):
+        if not isinstance(entry, dict):
+            continue
+        ident = entry.get("id")
+        if not isinstance(ident, str) or not ident:
+            continue
+        item_iri = _resource_iri(base_iri, ["plans", ident])
+        if entry.get("scope") is not None:
+            _replace_scope_descriptor(
+                g, item_iri, entry.get("scope"), data, root, project_iri, base_iri, f"plans[{idx}].scope"
+            )
+        # Link plan-level references to stored planning resources when present.
+        for key, predicate, target_section, target_list in (
+            ("realizes", "https://schema.example.org/se/plan#realizes", "planning", "problems"),
+            ("result", "https://schema.example.org/se/plan#result", "planning", "results"),
+        ):
+            ref = entry.get(key)
+            if isinstance(ref, str) and ref.strip():
+                planning = data.get("planning")
+                ids = {
+                    item.get("id")
+                    for item in (planning.get(target_list) if isinstance(planning, dict) else []) or []
+                    if isinstance(item, dict)
+                }
+                if ref in ids:
+                    g.add((item_iri, URIRef(predicate), URIRef(base_iri + f"planning-{target_list}-{ref}")))
+
+
+def _replace_scope_descriptor(
+    g: Graph,
+    item_iri: URIRef,
+    scope,
+    data: dict,
+    root: SchemaNode,
+    project_iri: URIRef,
+    base_iri: str,
+    where: str,
+) -> None:
+    # Remove the generic scope descriptor and write the design scope links.
+    for scope_iri in list(g.objects(item_iri, LLM.scope)):
+        for triple in list(g.triples((scope_iri, None, None))):
+            g.remove(triple)
+        g.remove((item_iri, LLM.scope, scope_iri))
+    if scope is None:
+        return
+    try:
+        resolution = resolve_scope(
+            _root_schema(root), data, scope, base_iri=base_iri, project_iri=project_iri
+        )
+    except ScopeError as exc:
+        raise SchemaError(f"{where}: {exc}") from exc
+    if resolution.kind == "project":
+        g.add((item_iri, LLM.appliesToProject, project_iri))
+    else:
+        g.add((item_iri, LLM.appliesToPart, resolution.target_iri))
+        if resolution.path:
+            g.add((item_iri, LLM.scopePath, Literal(resolution.path, datatype=XSD.string)))
+
+
+def _root_schema(root: SchemaNode):
+    from .schema import ProjectSchema
+
+    return ProjectSchema(root=root, scheme=URIRef(""), version="", nodes={root.iri: root})
+
+
 def json_to_graph(data: dict, root: SchemaNode, project_iri: URIRef, base_iri: str) -> Graph:
     """Convert a project JSON tree to an RDF graph using the SKOS tree mappings."""
     g = Graph()
@@ -180,6 +283,18 @@ def json_to_graph(data: dict, root: SchemaNode, project_iri: URIRef, base_iri: s
             continue
         if child.key in data and data[child.key] is not None:
             _write_field(g, child, data[child.key], project_iri, base_iri, [child.key])
+    _add_requirement_input_links(g, data, root, project_iri, base_iri)
+    if data.get("planning") is not None:
+        try:
+            from .planning.model import PlanningError, enrich_planning_graph, validate_portable_model
+        except ImportError:
+            PlanningError = ValueError  # type: ignore[assignment]
+        else:
+            try:
+                report = validate_portable_model(data)
+            except PlanningError as exc:
+                raise SchemaError(f"planning: {exc}") from exc
+            enrich_planning_graph(g, data, base_iri, report)
     return g
 
 
@@ -207,33 +322,53 @@ def _first_value(g: Graph, subject, predicate):
 
 
 def _read_list(g: Graph, head, item_node: SchemaNode) -> list:
-    out = []
-    cur = head
-    seen = set()
-    while cur is not None and cur != RDF.nil:
-        if cur in seen:
-            raise SchemaError("cycle in RDF list for an array field")
-        seen.add(cur)
-        first = _first_value(g, cur, RDF.first)
-        if first is None:
-            raise SchemaError("RDF list is missing rdf:first")
+    def read_item(first):
         if item_node.kind == "value":
-            out.append(json_from_literal(first))
-        else:
-            out.append(_read_resource(g, item_node, first))
-        cur = _first_value(g, cur, RDF.rest)
-        if cur is None:
-            raise SchemaError("RDF list is missing rdf:rest")
-        if len(out) > 100000:
-            raise SchemaError("RDF list is too long")
-    return out
+            return json_from_literal(first)
+        return _read_resource(g, item_node, first)
+
+    try:
+        return read_ordered_list(g, head, read_item)
+    except RdfListError as exc:
+        message = str(exc)
+        if message == "cycle in RDF list":
+            message = "cycle in RDF list for an array field"
+        raise SchemaError(message) from exc
 
 
 def _read_field(g: Graph, node: SchemaNode, parent: URIRef):
     if node.rdf_property is None:
         raise SchemaError(f"tree node {node.local} has no ps:rdfProperty")
+    is_requirement_input = (parent, RDF.type, LLM.RequirementInput) in g
+    is_plan = (parent, RDF.type, URIRef("https://schema.example.org/se/plan#Plan")) in g
+    if (is_requirement_input or is_plan) and node.key == "scope":
+        descriptor = _first_object(g, parent, LLM.scope, LLM.Scope)
+        if descriptor is not None:
+            return _read_resource(g, node, descriptor)
+        if _first_value(g, parent, LLM.appliesToProject) is not None:
+            return {"kind": "project"}
+        target = _first_value(g, parent, LLM.appliesToPart)
+        if target is not None:
+            path = _first_value(g, parent, LLM.scopePath)
+            return {"kind": "part", "target": json_from_literal(path) if path is not None else str(target)}
+        return MISSING
     if node.kind == "value":
+        if is_plan and node.key in ("realizes", "result"):
+            values = list(g.objects(parent, node.rdf_property))
+            literals = sorted((v for v in values if isinstance(v, Literal)), key=str)
+            if literals:
+                return json_from_literal(literals[0])
+            for candidate in sorted((v for v in values if isinstance(v, URIRef)), key=str):
+                text = str(candidate)
+                for marker in ("planning-problems-", "planning-results-"):
+                    if marker in text:
+                        return text.rsplit(marker, 1)[-1]
+            if values:
+                return json_from_literal(values[0])
+            return MISSING
         value = _first_value(g, parent, node.rdf_property)
+        if value is None and is_requirement_input and node.key == "text":
+            value = _first_value(g, parent, URIRef("https://schema.example.org/se/core#description"))
         return MISSING if value is None else json_from_literal(value)
     if node.kind == "dictionary":
         target = _first_object(g, parent, node.rdf_property, node.rdf_class)

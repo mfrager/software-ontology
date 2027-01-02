@@ -1,0 +1,441 @@
+@prefix llm: <https://schema.example.org/se/llm#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/llm#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:argumentsJsonPropertyShape a sh:NodeShape ;
+    rdfs:label "Arguments Json property shape"@en ;
+    rdfs:comment "Checks values of llm:argumentsJson. Canonical JSON arguments of a tool call."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path llm:argumentsJson ] ;
+    sh:targetSubjectsOf llm:argumentsJson .
+
+shape:associationModePropertyShape a sh:NodeShape ;
+    rdfs:label "Association Mode property shape"@en ;
+    rdfs:comment "Checks values of llm:associationMode. Association mode: structured-output, ontology-search, or direct-reference."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path llm:associationMode ] ;
+    sh:targetSubjectsOf llm:associationMode .
+
+shape:associationRankPropertyShape a sh:NodeShape ;
+    rdfs:label "Association Rank property shape"@en ;
+    rdfs:comment "Checks values of llm:associationRank. Rank of the matched term in the query result."@en ;
+    sh:property [ sh:datatype xsd:integer ;
+            sh:path llm:associationRank ] ;
+    sh:targetSubjectsOf llm:associationRank .
+
+shape:associationScorePropertyShape a sh:NodeShape ;
+    rdfs:label "Association Score property shape"@en ;
+    rdfs:comment "Checks values of llm:associationScore. Fused search score for the matched term."@en ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:path llm:associationScore ] ;
+    sh:targetSubjectsOf llm:associationScore .
+
+shape:confidencePropertyShape a sh:NodeShape ;
+    rdfs:label "Confidence property shape"@en ;
+    rdfs:comment "Checks values of llm:confidence. Model confidence from 0 to 1."@en ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:path llm:confidence ] ;
+    sh:targetSubjectsOf llm:confidence .
+
+shape:contentDigestPropertyShape a sh:NodeShape ;
+    rdfs:label "Content Digest property shape"@en ;
+    rdfs:comment "Checks values of llm:contentDigest. Canonical SHA-256 digest of an entity or content node."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path llm:contentDigest ] ;
+    sh:targetSubjectsOf llm:contentDigest .
+
+shape:contentPartTypePropertyShape a sh:NodeShape ;
+    rdfs:label "Content Part Type property shape"@en ;
+    rdfs:comment "Checks values of llm:contentPartType. Content part type such as text, image, or json."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path llm:contentPartType ] ;
+    sh:targetSubjectsOf llm:contentPartType .
+
+shape:densityPropertyShape a sh:NodeShape ;
+    rdfs:label "Density property shape"@en ;
+    rdfs:comment "Checks values of llm:density. Proposed density setting of a theme candidate."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path llm:density ] ;
+    sh:targetSubjectsOf llm:density .
+
+shape:embeddingDimensionPropertyShape a sh:NodeShape ;
+    rdfs:label "Embedding Dimension property shape"@en ;
+    rdfs:comment "Checks values of llm:embeddingDimension. Embedding vector size."@en ;
+    sh:property [ sh:datatype xsd:integer ;
+            sh:path llm:embeddingDimension ] ;
+    sh:targetSubjectsOf llm:embeddingDimension .
+
+shape:embeddingModelPropertyShape a sh:NodeShape ;
+    rdfs:label "Embedding Model property shape"@en ;
+    rdfs:comment "Checks values of llm:embeddingModel. Embedding model identity."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path llm:embeddingModel ] ;
+    sh:targetSubjectsOf llm:embeddingModel .
+
+shape:embeddingModelRevisionPropertyShape a sh:NodeShape ;
+    rdfs:label "Embedding Model Revision property shape"@en ;
+    rdfs:comment "Checks values of llm:embeddingModelRevision. Pinned embedding model revision."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path llm:embeddingModelRevision ] ;
+    sh:targetSubjectsOf llm:embeddingModelRevision .
+
+shape:evidencePropertyShape a sh:NodeShape ;
+    rdfs:label "Evidence property shape"@en ;
+    rdfs:comment "Checks values of llm:evidence. Quoted support or packet path for a candidate."@en ;
+    sh:property [ sh:datatype rdf:langString ;
+            sh:path llm:evidence ] ;
+    sh:targetSubjectsOf llm:evidence .
+
+shape:fieldDescriptionPropertyShape a sh:NodeShape ;
+    rdfs:label "Field Description property shape"@en ;
+    rdfs:comment "Checks values of llm:fieldDescription. Signature field description."@en ;
+    sh:property [ sh:datatype rdf:langString ;
+            sh:path llm:fieldDescription ] ;
+    sh:targetSubjectsOf llm:fieldDescription .
+
+shape:fieldDirectionPropertyShape a sh:NodeShape ;
+    rdfs:label "Field Direction property shape"@en ;
+    rdfs:comment "Checks values of llm:fieldDirection. Signature field direction: input or output."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path llm:fieldDirection ] ;
+    sh:targetSubjectsOf llm:fieldDirection .
+
+shape:fieldNamePropertyShape a sh:NodeShape ;
+    rdfs:label "Field Name property shape"@en ;
+    rdfs:comment "Checks values of llm:fieldName. Signature field name."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path llm:fieldName ] ;
+    sh:targetSubjectsOf llm:fieldName .
+
+shape:fieldOrderPropertyShape a sh:NodeShape ;
+    rdfs:label "Field Order property shape"@en ;
+    rdfs:comment "Checks values of llm:fieldOrder. Signature field order."@en ;
+    sh:property [ sh:datatype xsd:integer ;
+            sh:path llm:fieldOrder ] ;
+    sh:targetSubjectsOf llm:fieldOrder .
+
+shape:fieldTypePropertyShape a sh:NodeShape ;
+    rdfs:label "Field Type property shape"@en ;
+    rdfs:comment "Checks values of llm:fieldType. Declared signature field type."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path llm:fieldType ] ;
+    sh:targetSubjectsOf llm:fieldType .
+
+shape:filterFieldPropertyShape a sh:NodeShape ;
+    rdfs:label "Filter Field property shape"@en ;
+    rdfs:comment "Checks values of llm:filterField. Indexed section attribute that accepts optional query filtering."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path llm:filterField ] ;
+    sh:targetSubjectsOf llm:filterField .
+
+shape:finishReasonPropertyShape a sh:NodeShape ;
+    rdfs:label "Finish Reason property shape"@en ;
+    rdfs:comment "Checks values of llm:finishReason. Stop reason of a model call."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path llm:finishReason ] ;
+    sh:targetSubjectsOf llm:finishReason .
+
+shape:fusionMethodPropertyShape a sh:NodeShape ;
+    rdfs:label "Fusion Method property shape"@en ;
+    rdfs:comment "Checks values of llm:fusionMethod. Fusion method such as rrf or weighted-sum with parameters."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path llm:fusionMethod ] ;
+    sh:targetSubjectsOf llm:fusionMethod .
+
+shape:hardwareTypePropertyShape a sh:NodeShape ;
+    rdfs:label "Hardware Type property shape"@en ;
+    rdfs:comment "Checks values of llm:hardwareType. Candidate hardware type such as system, CPU, memory, storage, GPU, network, or other."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path llm:hardwareType ] ;
+    sh:targetSubjectsOf llm:hardwareType .
+
+shape:implementationRefPropertyShape a sh:NodeShape ;
+    rdfs:label "Implementation Ref property shape"@en ;
+    rdfs:comment "Checks values of llm:implementationRef. Optional import path or artifact reference for execution."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path llm:implementationRef ] ;
+    sh:targetSubjectsOf llm:implementationRef .
+
+shape:indexedTermCountPropertyShape a sh:NodeShape ;
+    rdfs:label "Indexed Term Count property shape"@en ;
+    rdfs:comment "Checks values of llm:indexedTermCount. Number of indexed RDF terms and sections."@en ;
+    sh:property [ sh:datatype xsd:integer ;
+            sh:path llm:indexedTermCount ] ;
+    sh:targetSubjectsOf llm:indexedTermCount .
+
+shape:inputLanguagePropertyShape a sh:NodeShape ;
+    rdfs:label "Input Language property shape"@en ;
+    rdfs:comment "Checks values of llm:inputLanguage. BCP 47 language tag of a requirement statement."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path llm:inputLanguage ] ;
+    sh:targetSubjectsOf llm:inputLanguage .
+
+shape:inputTextPropertyShape a sh:NodeShape ;
+    rdfs:label "Input Text property shape"@en ;
+    rdfs:comment "Checks values of llm:inputText. Verbatim requirement statement."@en ;
+    sh:property [ sh:datatype rdf:langString ;
+            sh:path llm:inputText ] ;
+    sh:targetSubjectsOf llm:inputText .
+
+shape:instructionsPropertyShape a sh:NodeShape ;
+    rdfs:label "Instructions property shape"@en ;
+    rdfs:comment "Checks values of llm:instructions. Natural-language instruction text."@en ;
+    sh:property [ sh:datatype rdf:langString ;
+            sh:path llm:instructions ] ;
+    sh:targetSubjectsOf llm:instructions .
+
+shape:isErrorPropertyShape a sh:NodeShape ;
+    rdfs:label "Is Error property shape"@en ;
+    rdfs:comment "Checks values of llm:isError. Tool error flag."@en ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:path llm:isError ] ;
+    sh:targetSubjectsOf llm:isError .
+
+shape:matchStatusPropertyShape a sh:NodeShape ;
+    rdfs:label "Match Status property shape"@en ;
+    rdfs:comment "Checks values of llm:matchStatus. Match status: matched, ambiguous, or unmatched."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path llm:matchStatus ] ;
+    sh:targetSubjectsOf llm:matchStatus .
+
+shape:mediaTypePropertyShape a sh:NodeShape ;
+    rdfs:label "Media Type property shape"@en ;
+    rdfs:comment "Checks values of llm:mediaType. Media type such as text/markdown, text/plain, or application/json."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path llm:mediaType ] ;
+    sh:targetSubjectsOf llm:mediaType .
+
+shape:messageCountPropertyShape a sh:NodeShape ;
+    rdfs:label "Message Count property shape"@en ;
+    rdfs:comment "Checks values of llm:messageCount. Number of messages in the full flattened array."@en ;
+    sh:property [ sh:datatype xsd:integer ;
+            sh:path llm:messageCount ] ;
+    sh:targetSubjectsOf llm:messageCount .
+
+shape:messageDigestPropertyShape a sh:NodeShape ;
+    rdfs:label "Message Digest property shape"@en ;
+    rdfs:comment "Checks values of llm:messageDigest. Digest used in message identity."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path llm:messageDigest ] ;
+    sh:targetSubjectsOf llm:messageDigest .
+
+shape:modelVersionPropertyShape a sh:NodeShape ;
+    rdfs:label "Model Version property shape"@en ;
+    rdfs:comment "Checks values of llm:modelVersion. Recorded model version identifier."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path llm:modelVersion ] ;
+    sh:targetSubjectsOf llm:modelVersion .
+
+shape:moduleTypePropertyShape a sh:NodeShape ;
+    rdfs:label "Module Type property shape"@en ;
+    rdfs:comment "Checks values of llm:moduleType. DSPy module class or custom module kind."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path llm:moduleType ] ;
+    sh:targetSubjectsOf llm:moduleType .
+
+shape:motionPropertyShape a sh:NodeShape ;
+    rdfs:label "Motion property shape"@en ;
+    rdfs:comment "Checks values of llm:motion. Proposed motion settings of a theme candidate."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path llm:motion ] ;
+    sh:targetSubjectsOf llm:motion .
+
+shape:ontologyDigestPropertyShape a sh:NodeShape ;
+    rdfs:label "Ontology Digest property shape"@en ;
+    rdfs:comment "Checks values of llm:ontologyDigest. Digest of the ontology graph used to build an index or run association."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path llm:ontologyDigest ] ;
+    sh:targetSubjectsOf llm:ontologyDigest .
+
+shape:optimizerStrategyPropertyShape a sh:NodeShape ;
+    rdfs:label "Optimizer Strategy property shape"@en ;
+    rdfs:comment "Checks values of llm:optimizerStrategy. Optimizer strategy such as BootstrapFewShot, MIPROv2, GEPA, or COPRO."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path llm:optimizerStrategy ] ;
+    sh:targetSubjectsOf llm:optimizerStrategy .
+
+shape:originPropertyShape a sh:NodeShape ;
+    rdfs:label "Origin property shape"@en ;
+    rdfs:comment "Checks values of llm:origin. Origin of a candidate such as manual or llm."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path llm:origin ] ;
+    sh:targetSubjectsOf llm:origin .
+
+shape:palettePropertyShape a sh:NodeShape ;
+    rdfs:label "Palette property shape"@en ;
+    rdfs:comment "Checks values of llm:palette. Proposed color palette of a theme candidate."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path llm:palette ] ;
+    sh:targetSubjectsOf llm:palette .
+
+shape:proposalStatusPropertyShape a sh:NodeShape ;
+    rdfs:label "Proposal Status property shape"@en ;
+    rdfs:comment "Checks values of llm:proposalStatus. Proposal status: received, proposed, accepted, or rejected."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path llm:proposalStatus ] ;
+    sh:targetSubjectsOf llm:proposalStatus .
+
+shape:providerCallIdPropertyShape a sh:NodeShape ;
+    rdfs:label "Provider Call Id property shape"@en ;
+    rdfs:comment "Checks values of llm:providerCallId. Provider correlation ID excluded from content identity."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path llm:providerCallId ] ;
+    sh:targetSubjectsOf llm:providerCallId .
+
+shape:providerRequestIdPropertyShape a sh:NodeShape ;
+    rdfs:label "Provider Request Id property shape"@en ;
+    rdfs:comment "Checks values of llm:providerRequestId. Provider correlation ID when available."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path llm:providerRequestId ] ;
+    sh:targetSubjectsOf llm:providerRequestId .
+
+shape:quantityPropertyShape a sh:NodeShape ;
+    rdfs:label "Quantity property shape"@en ;
+    rdfs:comment "Checks values of llm:quantity. Quantity of a hardware platform candidate."@en ;
+    sh:property [ sh:datatype xsd:integer ;
+            sh:path llm:quantity ] ;
+    sh:targetSubjectsOf llm:quantity .
+
+shape:rationalePropertyShape a sh:NodeShape ;
+    rdfs:label "Rationale property shape"@en ;
+    rdfs:comment "Checks values of llm:rationale. Why a candidate was proposed."@en ;
+    sh:property [ sh:datatype rdf:langString ;
+            sh:path llm:rationale ] ;
+    sh:targetSubjectsOf llm:rationale .
+
+shape:redactedPropertyShape a sh:NodeShape ;
+    rdfs:label "Redacted property shape"@en ;
+    rdfs:comment "Checks values of llm:redacted. True when secret redaction changed stored text."@en ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:path llm:redacted ] ;
+    sh:targetSubjectsOf llm:redacted .
+
+shape:resultJsonPropertyShape a sh:NodeShape ;
+    rdfs:label "Result Json property shape"@en ;
+    rdfs:comment "Checks values of llm:resultJson. Canonical JSON result or validated DTO."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path llm:resultJson ] ;
+    sh:targetSubjectsOf llm:resultJson .
+
+shape:schemaJsonPropertyShape a sh:NodeShape ;
+    rdfs:label "Schema Json property shape"@en ;
+    rdfs:comment "Checks values of llm:schemaJson. Canonical JSON schema text."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path llm:schemaJson ] ;
+    sh:targetSubjectsOf llm:schemaJson .
+
+shape:schemaNamePropertyShape a sh:NodeShape ;
+    rdfs:label "Schema Name property shape"@en ;
+    rdfs:comment "Checks values of llm:schemaName. Pydantic model name."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path llm:schemaName ] ;
+    sh:targetSubjectsOf llm:schemaName .
+
+shape:schemaVersionPropertyShape a sh:NodeShape ;
+    rdfs:label "Schema Version property shape"@en ;
+    rdfs:comment "Checks values of llm:schemaVersion. Schema version."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path llm:schemaVersion ] ;
+    sh:targetSubjectsOf llm:schemaVersion .
+
+shape:scopeKindPropertyShape a sh:NodeShape ;
+    rdfs:label "Scope Kind property shape"@en ;
+    rdfs:comment "Checks values of llm:scopeKind. Scope kind: project or part."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path llm:scopeKind ] ;
+    sh:targetSubjectsOf llm:scopeKind .
+
+shape:scopePathPropertyShape a sh:NodeShape ;
+    rdfs:label "Scope Path property shape"@en ;
+    rdfs:comment "Checks values of llm:scopePath. Canonical project path for an audited scope."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path llm:scopePath ] ;
+    sh:targetSubjectsOf llm:scopePath .
+
+shape:sectionFilterPropertyShape a sh:NodeShape ;
+    rdfs:label "Section Filter property shape"@en ;
+    rdfs:comment "Checks values of llm:sectionFilter. One field=value section filter used by a query."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path llm:sectionFilter ] ;
+    sh:targetSubjectsOf llm:sectionFilter .
+
+shape:softwareRolePropertyShape a sh:NodeShape ;
+    rdfs:label "Software Role property shape"@en ;
+    rdfs:comment "Checks values of llm:softwareRole. Role of a software platform candidate."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path llm:softwareRole ] ;
+    sh:targetSubjectsOf llm:softwareRole .
+
+shape:softwareTypePropertyShape a sh:NodeShape ;
+    rdfs:label "Software Type property shape"@en ;
+    rdfs:comment "Checks values of llm:softwareType. Candidate software platform type such as runtime, framework, library, operating system, database, protocol, platform, or toolchain."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path llm:softwareType ] ;
+    sh:targetSubjectsOf llm:softwareType .
+
+shape:sourceFieldPropertyShape a sh:NodeShape ;
+    rdfs:label "Source Field property shape"@en ;
+    rdfs:comment "Checks values of llm:sourceField. Source field name of a binding."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path llm:sourceField ] ;
+    sh:targetSubjectsOf llm:sourceField .
+
+shape:spacingPropertyShape a sh:NodeShape ;
+    rdfs:label "Spacing property shape"@en ;
+    rdfs:comment "Checks values of llm:spacing. Proposed spacing settings of a theme candidate."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path llm:spacing ] ;
+    sh:targetSubjectsOf llm:spacing .
+
+shape:specificationsPropertyShape a sh:NodeShape ;
+    rdfs:label "Specifications property shape"@en ;
+    rdfs:comment "Checks values of llm:specifications. Specifications of a hardware platform candidate."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path llm:specifications ] ;
+    sh:targetSubjectsOf llm:specifications .
+
+shape:targetFieldPropertyShape a sh:NodeShape ;
+    rdfs:label "Target Field property shape"@en ;
+    rdfs:comment "Checks values of llm:targetField. Target field name of a binding."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path llm:targetField ] ;
+    sh:targetSubjectsOf llm:targetField .
+
+shape:textPropertyShape a sh:NodeShape ;
+    rdfs:label "Text property shape"@en ;
+    rdfs:comment "Checks values of llm:text. Text content of a message, text output, or analysis packet."@en ;
+    sh:property [ sh:datatype rdf:langString ;
+            sh:path llm:text ] ;
+    sh:targetSubjectsOf llm:text .
+
+shape:toolDescriptionPropertyShape a sh:NodeShape ;
+    rdfs:label "Tool Description property shape"@en ;
+    rdfs:comment "Checks values of llm:toolDescription. Tool description."@en ;
+    sh:property [ sh:datatype rdf:langString ;
+            sh:path llm:toolDescription ] ;
+    sh:targetSubjectsOf llm:toolDescription .
+
+shape:toolNamePropertyShape a sh:NodeShape ;
+    rdfs:label "Tool Name property shape"@en ;
+    rdfs:comment "Checks values of llm:toolName. Tool name."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path llm:toolName ] ;
+    sh:targetSubjectsOf llm:toolName .
+
+shape:typographyPropertyShape a sh:NodeShape ;
+    rdfs:label "Typography property shape"@en ;
+    rdfs:comment "Checks values of llm:typography. Proposed typography settings of a theme candidate."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path llm:typography ] ;
+    sh:targetSubjectsOf llm:typography .
+
+shape:validationStatusPropertyShape a sh:NodeShape ;
+    rdfs:label "Validation Status property shape"@en ;
+    rdfs:comment "Checks values of llm:validationStatus. Validation status: valid or invalid."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path llm:validationStatus ] ;
+    sh:targetSubjectsOf llm:validationStatus .
+

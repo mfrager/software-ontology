@@ -124,27 +124,27 @@ shape:AlternativeTextShape a sh:NodeShape ;
 shape:ContrastRequirementShape a sh:NodeShape ;
     rdfs:label "Contrast Requirement class shape"@en ;
     rdfs:comment "Checks label and description on accessibility:ContrastRequirement instances."@en ;
-    sh:property [ sh:message "Every accessibility:ContrastRequirement instance needs a label."@en ;
+    sh:property [ sh:message "Every accessibility:ContrastRequirement instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every accessibility:ContrastRequirement instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every accessibility:ContrastRequirement instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass accessibility:ContrastRequirement .
 
 shape:FocusManagementShape a sh:NodeShape ;
     rdfs:label "Focus Management class shape"@en ;
     rdfs:comment "Checks label and description on accessibility:FocusManagement instances."@en ;
-    sh:property [ sh:message "Every accessibility:FocusManagement instance needs a comment."@en ;
+    sh:property [ sh:message "Every accessibility:FocusManagement instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every accessibility:FocusManagement instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every accessibility:FocusManagement instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass accessibility:FocusManagement .
 
 shape:FocusOrderShape a sh:NodeShape ;
@@ -176,27 +176,27 @@ shape:KeyboardInteractionShape a sh:NodeShape ;
 shape:MotionPreferenceShape a sh:NodeShape ;
     rdfs:label "Motion Preference class shape"@en ;
     rdfs:comment "Checks label and description on accessibility:MotionPreference instances."@en ;
-    sh:property [ sh:message "Every accessibility:MotionPreference instance needs a label."@en ;
+    sh:property [ sh:message "Every accessibility:MotionPreference instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every accessibility:MotionPreference instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every accessibility:MotionPreference instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass accessibility:MotionPreference .
 
 shape:ScreenReaderBehaviorShape a sh:NodeShape ;
     rdfs:label "Screen Reader Behavior class shape"@en ;
     rdfs:comment "Checks label and description on accessibility:ScreenReaderBehavior instances."@en ;
-    sh:property [ sh:message "Every accessibility:ScreenReaderBehavior instance needs a label."@en ;
+    sh:property [ sh:message "Every accessibility:ScreenReaderBehavior instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every accessibility:ScreenReaderBehavior instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every accessibility:ScreenReaderBehavior instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass accessibility:ScreenReaderBehavior .
 
 shape:SemanticRoleShape a sh:NodeShape ;

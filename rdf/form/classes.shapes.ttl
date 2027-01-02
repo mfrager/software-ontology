@@ -7,27 +7,27 @@
 shape:AttachmentShape a sh:NodeShape ;
     rdfs:label "Attachment class shape"@en ;
     rdfs:comment "Checks label and description on form:Attachment instances."@en ;
-    sh:property [ sh:message "Every form:Attachment instance needs a label."@en ;
+    sh:property [ sh:message "Every form:Attachment instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every form:Attachment instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every form:Attachment instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass form:Attachment .
 
 shape:ConditionalVisibilityShape a sh:NodeShape ;
     rdfs:label "Conditional Visibility class shape"@en ;
     rdfs:comment "Checks label and description on form:ConditionalVisibility instances."@en ;
-    sh:property [ sh:message "Every form:ConditionalVisibility instance needs a label."@en ;
+    sh:property [ sh:message "Every form:ConditionalVisibility instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every form:ConditionalVisibility instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every form:ConditionalVisibility instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass form:ConditionalVisibility .
 
 shape:FieldValidationShape a sh:NodeShape ;
@@ -46,66 +46,66 @@ shape:FieldValidationShape a sh:NodeShape ;
 shape:FormDefinitionShape a sh:NodeShape ;
     rdfs:label "Form Definition class shape"@en ;
     rdfs:comment "Checks label and description on form:FormDefinition instances."@en ;
-    sh:property [ sh:message "Every form:FormDefinition instance needs a comment."@en ;
+    sh:property [ sh:message "Every form:FormDefinition instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every form:FormDefinition instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every form:FormDefinition instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass form:FormDefinition .
 
 shape:FormDraftShape a sh:NodeShape ;
     rdfs:label "Form Draft class shape"@en ;
     rdfs:comment "Checks label and description on form:FormDraft instances."@en ;
-    sh:property [ sh:message "Every form:FormDraft instance needs a comment."@en ;
+    sh:property [ sh:message "Every form:FormDraft instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every form:FormDraft instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every form:FormDraft instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass form:FormDraft .
 
 shape:FormFieldShape a sh:NodeShape ;
     rdfs:label "Form Field class shape"@en ;
     rdfs:comment "Checks label and description on form:FormField instances."@en ;
-    sh:property [ sh:message "Every form:FormField instance needs a comment."@en ;
+    sh:property [ sh:message "Every form:FormField instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every form:FormField instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every form:FormField instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass form:FormField .
 
 shape:FormSectionShape a sh:NodeShape ;
     rdfs:label "Form Section class shape"@en ;
     rdfs:comment "Checks label and description on form:FormSection instances."@en ;
-    sh:property [ sh:message "Every form:FormSection instance needs a label."@en ;
+    sh:property [ sh:message "Every form:FormSection instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every form:FormSection instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every form:FormSection instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass form:FormSection .
 
 shape:FormStateShape a sh:NodeShape ;
     rdfs:label "Form State class shape"@en ;
     rdfs:comment "Checks label and description on form:FormState instances."@en ;
-    sh:property [ sh:message "Every form:FormState instance needs a comment."@en ;
+    sh:property [ sh:message "Every form:FormState instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every form:FormState instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every form:FormState instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass form:FormState .
 
 shape:FormVersionShape a sh:NodeShape ;

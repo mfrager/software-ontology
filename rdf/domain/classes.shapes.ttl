@@ -33,27 +33,27 @@ shape:BusinessCapabilityShape a sh:NodeShape ;
 shape:BusinessDomainShape a sh:NodeShape ;
     rdfs:label "Business Domain class shape"@en ;
     rdfs:comment "Checks label and description on domain:BusinessDomain instances."@en ;
-    sh:property [ sh:message "Every domain:BusinessDomain instance needs a comment."@en ;
+    sh:property [ sh:message "Every domain:BusinessDomain instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every domain:BusinessDomain instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every domain:BusinessDomain instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass domain:BusinessDomain .
 
 shape:BusinessEntityShape a sh:NodeShape ;
     rdfs:label "Business Entity class shape"@en ;
     rdfs:comment "Checks label and description on domain:BusinessEntity instances."@en ;
-    sh:property [ sh:message "Every domain:BusinessEntity instance needs a comment."@en ;
+    sh:property [ sh:message "Every domain:BusinessEntity instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every domain:BusinessEntity instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every domain:BusinessEntity instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass domain:BusinessEntity .
 
 shape:BusinessEventShape a sh:NodeShape ;
@@ -72,40 +72,40 @@ shape:BusinessEventShape a sh:NodeShape ;
 shape:BusinessExceptionShape a sh:NodeShape ;
     rdfs:label "Business Exception class shape"@en ;
     rdfs:comment "Checks label and description on domain:BusinessException instances."@en ;
-    sh:property [ sh:message "Every domain:BusinessException instance needs a label."@en ;
+    sh:property [ sh:message "Every domain:BusinessException instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every domain:BusinessException instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every domain:BusinessException instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass domain:BusinessException .
 
 shape:BusinessFunctionShape a sh:NodeShape ;
     rdfs:label "Business Function class shape"@en ;
     rdfs:comment "Checks label and description on domain:BusinessFunction instances."@en ;
-    sh:property [ sh:message "Every domain:BusinessFunction instance needs a label."@en ;
+    sh:property [ sh:message "Every domain:BusinessFunction instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every domain:BusinessFunction instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every domain:BusinessFunction instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass domain:BusinessFunction .
 
 shape:BusinessInvariantShape a sh:NodeShape ;
     rdfs:label "Business Invariant class shape"@en ;
     rdfs:comment "Checks label and description on domain:BusinessInvariant instances."@en ;
-    sh:property [ sh:message "Every domain:BusinessInvariant instance needs a comment."@en ;
+    sh:property [ sh:message "Every domain:BusinessInvariant instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every domain:BusinessInvariant instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every domain:BusinessInvariant instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass domain:BusinessInvariant .
 
 shape:BusinessLifecycleShape a sh:NodeShape ;
@@ -124,27 +124,27 @@ shape:BusinessLifecycleShape a sh:NodeShape ;
 shape:BusinessMetricShape a sh:NodeShape ;
     rdfs:label "Business Metric class shape"@en ;
     rdfs:comment "Checks label and description on domain:BusinessMetric instances."@en ;
-    sh:property [ sh:message "Every domain:BusinessMetric instance needs a label."@en ;
+    sh:property [ sh:message "Every domain:BusinessMetric instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every domain:BusinessMetric instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every domain:BusinessMetric instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass domain:BusinessMetric .
 
 shape:BusinessObjectShape a sh:NodeShape ;
     rdfs:label "Business Object class shape"@en ;
     rdfs:comment "Checks label and description on domain:BusinessObject instances."@en ;
-    sh:property [ sh:message "Every domain:BusinessObject instance needs a label."@en ;
+    sh:property [ sh:message "Every domain:BusinessObject instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every domain:BusinessObject instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every domain:BusinessObject instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass domain:BusinessObject .
 
 shape:BusinessObjectiveShape a sh:NodeShape ;
@@ -176,14 +176,14 @@ shape:BusinessOutcomeShape a sh:NodeShape ;
 shape:BusinessPolicyShape a sh:NodeShape ;
     rdfs:label "Business Policy class shape"@en ;
     rdfs:comment "Checks label and description on domain:BusinessPolicy instances."@en ;
-    sh:property [ sh:message "Every domain:BusinessPolicy instance needs a comment."@en ;
+    sh:property [ sh:message "Every domain:BusinessPolicy instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every domain:BusinessPolicy instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every domain:BusinessPolicy instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass domain:BusinessPolicy .
 
 shape:BusinessProcessShape a sh:NodeShape ;
@@ -202,14 +202,14 @@ shape:BusinessProcessShape a sh:NodeShape ;
 shape:BusinessRelationshipShape a sh:NodeShape ;
     rdfs:label "Business Relationship class shape"@en ;
     rdfs:comment "Checks label and description on domain:BusinessRelationship instances."@en ;
-    sh:property [ sh:message "Every domain:BusinessRelationship instance needs a comment."@en ;
+    sh:property [ sh:message "Every domain:BusinessRelationship instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every domain:BusinessRelationship instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every domain:BusinessRelationship instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass domain:BusinessRelationship .
 
 shape:BusinessRoleShape a sh:NodeShape ;
@@ -228,53 +228,53 @@ shape:BusinessRoleShape a sh:NodeShape ;
 shape:BusinessRuleShape a sh:NodeShape ;
     rdfs:label "Business Rule class shape"@en ;
     rdfs:comment "Checks label and description on domain:BusinessRule instances."@en ;
-    sh:property [ sh:message "Every domain:BusinessRule instance needs a label."@en ;
+    sh:property [ sh:message "Every domain:BusinessRule instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every domain:BusinessRule instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every domain:BusinessRule instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass domain:BusinessRule .
 
 shape:BusinessScenarioShape a sh:NodeShape ;
     rdfs:label "Business Scenario class shape"@en ;
     rdfs:comment "Checks label and description on domain:BusinessScenario instances."@en ;
-    sh:property [ sh:message "Every domain:BusinessScenario instance needs a label."@en ;
+    sh:property [ sh:message "Every domain:BusinessScenario instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every domain:BusinessScenario instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every domain:BusinessScenario instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass domain:BusinessScenario .
 
 shape:BusinessStateShape a sh:NodeShape ;
     rdfs:label "Business State class shape"@en ;
     rdfs:comment "Checks label and description on domain:BusinessState instances."@en ;
-    sh:property [ sh:message "Every domain:BusinessState instance needs a label."@en ;
+    sh:property [ sh:message "Every domain:BusinessState instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every domain:BusinessState instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every domain:BusinessState instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass domain:BusinessState .
 
 shape:BusinessTermShape a sh:NodeShape ;
     rdfs:label "Business Term class shape"@en ;
     rdfs:comment "Checks label and description on domain:BusinessTerm instances."@en ;
-    sh:property [ sh:message "Every domain:BusinessTerm instance needs a label."@en ;
+    sh:property [ sh:message "Every domain:BusinessTerm instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every domain:BusinessTerm instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every domain:BusinessTerm instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass domain:BusinessTerm .
 
 shape:BusinessTransactionShape a sh:NodeShape ;
@@ -293,39 +293,39 @@ shape:BusinessTransactionShape a sh:NodeShape ;
 shape:BusinessTransitionShape a sh:NodeShape ;
     rdfs:label "Business Transition class shape"@en ;
     rdfs:comment "Checks label and description on domain:BusinessTransition instances."@en ;
-    sh:property [ sh:message "Every domain:BusinessTransition instance needs a label."@en ;
+    sh:property [ sh:message "Every domain:BusinessTransition instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every domain:BusinessTransition instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every domain:BusinessTransition instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass domain:BusinessTransition .
 
 shape:StakeholderShape a sh:NodeShape ;
     rdfs:label "Stakeholder class shape"@en ;
     rdfs:comment "Checks label and description on domain:Stakeholder instances."@en ;
-    sh:property [ sh:message "Every domain:Stakeholder instance needs a label."@en ;
+    sh:property [ sh:message "Every domain:Stakeholder instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every domain:Stakeholder instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every domain:Stakeholder instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass domain:Stakeholder .
 
 shape:SubdomainShape a sh:NodeShape ;
     rdfs:label "Subdomain class shape"@en ;
     rdfs:comment "Checks label and description on domain:Subdomain instances."@en ;
-    sh:property [ sh:message "Every domain:Subdomain instance needs a label."@en ;
+    sh:property [ sh:message "Every domain:Subdomain instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every domain:Subdomain instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every domain:Subdomain instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass domain:Subdomain .
 

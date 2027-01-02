@@ -1,0 +1,210 @@
+@prefix plan: <https://schema.example.org/se/plan#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/plan#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:conditionKindPropertyShape a sh:NodeShape ;
+    rdfs:label "Condition Kind property shape"@en ;
+    rdfs:comment "Checks values of plan:conditionKind. Timing qualifier of a condition: start, end, over interval, at start, at end, or continuous."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path plan:conditionKind ] ;
+    sh:targetSubjectsOf plan:conditionKind .
+
+shape:effectKindPropertyShape a sh:NodeShape ;
+    rdfs:label "Effect Kind property shape"@en ;
+    rdfs:comment "Checks values of plan:effectKind. Timing qualifier of an effect: start, end, over interval, at start, at end, or continuous."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path plan:effectKind ] ;
+    sh:targetSubjectsOf plan:effectKind .
+
+shape:enginePropertyShape a sh:NodeShape ;
+    rdfs:label "Engine property shape"@en ;
+    rdfs:comment "Checks values of plan:engine. Name of the solver, validator, compiler, or simulation engine."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path plan:engine ] ;
+    sh:targetSubjectsOf plan:engine .
+
+shape:engineVersionPropertyShape a sh:NodeShape ;
+    rdfs:label "Engine Version property shape"@en ;
+    rdfs:comment "Checks values of plan:engineVersion. Version of the planning engine."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path plan:engineVersion ] ;
+    sh:targetSubjectsOf plan:engineVersion .
+
+shape:entryCriteriaPropertyShape a sh:NodeShape ;
+    rdfs:label "Entry Criteria property shape"@en ;
+    rdfs:comment "Checks values of plan:entryCriteria. Readable condition required before starting a plan node."@en ;
+    sh:property [ sh:datatype rdf:langString ;
+            sh:path plan:entryCriteria ] ;
+    sh:targetSubjectsOf plan:entryCriteria .
+
+shape:exitCriteriaPropertyShape a sh:NodeShape ;
+    rdfs:label "Exit Criteria property shape"@en ;
+    rdfs:comment "Checks values of plan:exitCriteria. Readable condition required before completing a plan node."@en ;
+    sh:property [ sh:datatype rdf:langString ;
+            sh:path plan:exitCriteria ] ;
+    sh:targetSubjectsOf plan:exitCriteria .
+
+shape:expressionKindPropertyShape a sh:NodeShape ;
+    rdfs:label "Expression Kind property shape"@en ;
+    rdfs:comment "Checks values of plan:expressionKind. Kind of normalized expression node."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path plan:expressionKind ] ;
+    sh:targetSubjectsOf plan:expressionKind .
+
+shape:fluentKindPropertyShape a sh:NodeShape ;
+    rdfs:label "Fluent Kind property shape"@en ;
+    rdfs:comment "Checks values of plan:fluentKind. Boolean, numeric, resource, or temporal fluent kind."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path plan:fluentKind ] ;
+    sh:targetSubjectsOf plan:fluentKind .
+
+shape:literalPropertyShape a sh:NodeShape ;
+    rdfs:label "Literal property shape"@en ;
+    rdfs:comment "Checks values of plan:literal. Literal value of an expression node."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path plan:literal ] ;
+    sh:targetSubjectsOf plan:literal .
+
+shape:metricKindPropertyShape a sh:NodeShape ;
+    rdfs:label "Metric Kind property shape"@en ;
+    rdfs:comment "Checks values of plan:metricKind. Metric expression kind."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path plan:metricKind ] ;
+    sh:targetSubjectsOf plan:metricKind .
+
+shape:metricValuePropertyShape a sh:NodeShape ;
+    rdfs:label "Metric Value property shape"@en ;
+    rdfs:comment "Checks values of plan:metricValue. Achieved metric value when reported by the engine."@en ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:path plan:metricValue ] ;
+    sh:targetSubjectsOf plan:metricValue .
+
+shape:namespaceIriPropertyShape a sh:NodeShape ;
+    rdfs:label "Namespace Iri property shape"@en ;
+    rdfs:comment "Checks values of plan:namespaceIri. Source namespace IRI preserved for round-trip."@en ;
+    sh:property [ sh:datatype xsd:anyURI ;
+            sh:path plan:namespaceIri ] ;
+    sh:targetSubjectsOf plan:namespaceIri .
+
+shape:namespacePrefixPropertyShape a sh:NodeShape ;
+    rdfs:label "Namespace Prefix property shape"@en ;
+    rdfs:comment "Checks values of plan:namespacePrefix. Source namespace prefix preserved for round-trip."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path plan:namespacePrefix ] ;
+    sh:targetSubjectsOf plan:namespacePrefix .
+
+shape:nodeKindPropertyShape a sh:NodeShape ;
+    rdfs:label "Node Kind property shape"@en ;
+    rdfs:comment "Checks values of plan:nodeKind. Node kind: phase, section, step, or milestone."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path plan:nodeKind ] ;
+    sh:targetSubjectsOf plan:nodeKind .
+
+shape:notePropertyShape a sh:NodeShape ;
+    rdfs:label "Note property shape"@en ;
+    rdfs:comment "Checks values of plan:note. Additional plan note."@en ;
+    sh:property [ sh:datatype rdf:langString ;
+            sh:path plan:note ] ;
+    sh:targetSubjectsOf plan:note .
+
+shape:operatorPropertyShape a sh:NodeShape ;
+    rdfs:label "Operator property shape"@en ;
+    rdfs:comment "Checks values of plan:operator. Operator of an expression node."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path plan:operator ] ;
+    sh:targetSubjectsOf plan:operator .
+
+shape:optimizationDirectionPropertyShape a sh:NodeShape ;
+    rdfs:label "Optimization Direction property shape"@en ;
+    rdfs:comment "Checks values of plan:optimizationDirection. Minimize or maximize."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path plan:optimizationDirection ] ;
+    sh:targetSubjectsOf plan:optimizationDirection .
+
+shape:orderingPropertyShape a sh:NodeShape ;
+    rdfs:label "Ordering property shape"@en ;
+    rdfs:comment "Checks values of plan:ordering. Ordering constraint among subtasks."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path plan:ordering ] ;
+    sh:targetSubjectsOf plan:ordering .
+
+shape:problemDigestPropertyShape a sh:NodeShape ;
+    rdfs:label "Problem Digest property shape"@en ;
+    rdfs:comment "Checks values of plan:problemDigest. Canonical digest of the planning problem."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path plan:problemDigest ] ;
+    sh:targetSubjectsOf plan:problemDigest .
+
+shape:purposePropertyShape a sh:NodeShape ;
+    rdfs:label "Purpose property shape"@en ;
+    rdfs:comment "Checks values of plan:purpose. Why the plan or node exists."@en ;
+    sh:property [ sh:datatype rdf:langString ;
+            sh:path plan:purpose ] ;
+    sh:targetSubjectsOf plan:purpose .
+
+shape:resultKindPropertyShape a sh:NodeShape ;
+    rdfs:label "Result Kind property shape"@en ;
+    rdfs:comment "Checks values of plan:resultKind. Result kind: sequential, time-triggered, or hierarchical."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path plan:resultKind ] ;
+    sh:targetSubjectsOf plan:resultKind .
+
+shape:sourceDigestPropertyShape a sh:NodeShape ;
+    rdfs:label "Source Digest property shape"@en ;
+    rdfs:comment "Checks values of plan:sourceDigest. Digest of the imported source file."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path plan:sourceDigest ] ;
+    sh:targetSubjectsOf plan:sourceDigest .
+
+shape:sourceFormatPropertyShape a sh:NodeShape ;
+    rdfs:label "Source Format property shape"@en ;
+    rdfs:comment "Checks values of plan:sourceFormat. Source format such as pddl, web-pddl, anml, hddl, or native."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path plan:sourceFormat ] ;
+    sh:targetSubjectsOf plan:sourceFormat .
+
+shape:sourcePathPropertyShape a sh:NodeShape ;
+    rdfs:label "Source Path property shape"@en ;
+    rdfs:comment "Checks values of plan:sourcePath. Project-relative path of the imported source file."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path plan:sourcePath ] ;
+    sh:targetSubjectsOf plan:sourcePath .
+
+shape:startTimePropertyShape a sh:NodeShape ;
+    rdfs:label "Start Time property shape"@en ;
+    rdfs:comment "Checks values of plan:startTime. Occurrence time of a grounded action."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path plan:startTime ] ;
+    sh:targetSubjectsOf plan:startTime .
+
+shape:statusPropertyShape a sh:NodeShape ;
+    rdfs:label "Status property shape"@en ;
+    rdfs:comment "Checks values of plan:status. Run, result, or plan status."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path plan:status ] ;
+    sh:targetSubjectsOf plan:status .
+
+shape:symbolPropertyShape a sh:NodeShape ;
+    rdfs:label "Symbol property shape"@en ;
+    rdfs:comment "Checks values of plan:symbol. Source local symbol preserved for round-trip."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path plan:symbol ] ;
+    sh:targetSubjectsOf plan:symbol .
+
+shape:upVersionPropertyShape a sh:NodeShape ;
+    rdfs:label "Up Version property shape"@en ;
+    rdfs:comment "Checks values of plan:upVersion. Version of Unified Planning used for the run."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path plan:upVersion ] ;
+    sh:targetSubjectsOf plan:upVersion .
+
+shape:variablePropertyShape a sh:NodeShape ;
+    rdfs:label "Variable property shape"@en ;
+    rdfs:comment "Checks values of plan:variable. Variable name of an expression node."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:path plan:variable ] ;
+    sh:targetSubjectsOf plan:variable .
+

@@ -158,6 +158,8 @@ Base pattern: `https://schema.example.org/se/<module>#`
 | 64 | `package:` | System packages | Package specs, categories, repos, dependencies, installs | DevOps expansion |
 | 65 | `devops:` | DevOps engineering | Pipelines, builds, gates, IaC, GitOps, drift, rollouts | DevOps expansion |
 | 66 | `ops:` | IT operations and service management | Service catalog, CMDB, changes, incidents, problems, shifts | DevOps expansion |
+| 67 | `plan:` | Portable planning and delivery plans | Planning domains, problems, runs, results, delivery plan trees | Design extensions |
+| 68 | `llm:` | LLM provenance and schema association | Prompts, messages, tools, structured outputs, DSPy flows, association | Design extensions |
 
 ### External vocabularies
 

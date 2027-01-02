@@ -1,0 +1,372 @@
+@prefix llm: <https://schema.example.org/se/llm#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://schema.example.org/se/shacl/llm#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+shape:appendedMessagesPropertyShape a sh:NodeShape ;
+    rdfs:label "Appended Messages property shape"@en ;
+    rdfs:comment "Checks values of llm:appendedMessages. Ordered messages appended after the parent state."@en ;
+    sh:property [ sh:class rdf:List ;
+            sh:path llm:appendedMessages ] ;
+    sh:targetSubjectsOf llm:appendedMessages .
+
+shape:appliesToPartPropertyShape a sh:NodeShape ;
+    rdfs:label "Applies To Part property shape"@en ;
+    rdfs:comment "Checks values of llm:appliesToPart. Part scope target."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#KnowledgeObject> ;
+            sh:path llm:appliesToPart ] ;
+    sh:targetSubjectsOf llm:appliesToPart .
+
+shape:appliesToProjectPropertyShape a sh:NodeShape ;
+    rdfs:label "Applies To Project property shape"@en ;
+    rdfs:comment "Checks values of llm:appliesToProject. Whole-program scope target."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/delivery#Project> ;
+            sh:path llm:appliesToProject ] ;
+    sh:targetSubjectsOf llm:appliesToProject .
+
+shape:baseMessagesPropertyShape a sh:NodeShape ;
+    rdfs:label "Base Messages property shape"@en ;
+    rdfs:comment "Checks values of llm:baseMessages. Ordered initial messages of a root message array."@en ;
+    sh:property [ sh:class rdf:List ;
+            sh:path llm:baseMessages ] ;
+    sh:targetSubjectsOf llm:baseMessages .
+
+shape:callsToolPropertyShape a sh:NodeShape ;
+    rdfs:label "Calls Tool property shape"@en ;
+    rdfs:comment "Checks values of llm:callsTool. Target tool of a tool call."@en ;
+    sh:property [ sh:class llm:ToolSpec ;
+            sh:path llm:callsTool ] ;
+    sh:targetSubjectsOf llm:callsTool .
+
+shape:compiledFromPropertyShape a sh:NodeShape ;
+    rdfs:label "Compiled From property shape"@en ;
+    rdfs:comment "Checks values of llm:compiledFrom. Base flow of a compiled flow."@en ;
+    sh:property [ sh:class llm:DSPyFlow ;
+            sh:path llm:compiledFrom ] ;
+    sh:targetSubjectsOf llm:compiledFrom .
+
+shape:contentPartPropertyShape a sh:NodeShape ;
+    rdfs:label "Content Part property shape"@en ;
+    rdfs:comment "Checks values of llm:contentPart. Ordered content part for non-text message content."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#KnowledgeObject> ;
+            sh:path llm:contentPart ] ;
+    sh:targetSubjectsOf llm:contentPart .
+
+shape:derivedFromAnalysisPropertyShape a sh:NodeShape ;
+    rdfs:label "Derived From Analysis property shape"@en ;
+    rdfs:comment "Checks values of llm:derivedFromAnalysis. Analysis text that described a candidate."@en ;
+    sh:property [ sh:class llm:TextOutput ;
+            sh:path llm:derivedFromAnalysis ] ;
+    sh:targetSubjectsOf llm:derivedFromAnalysis .
+
+shape:derivedFromRequirementInputPropertyShape a sh:NodeShape ;
+    rdfs:label "Derived From Requirement Input property shape"@en ;
+    rdfs:comment "Checks values of llm:derivedFromRequirementInput. Structured requirement derived from a raw statement."@en ;
+    sh:property [ sh:class llm:RequirementInput ;
+            sh:path llm:derivedFromRequirementInput ] ;
+    sh:targetSubjectsOf llm:derivedFromRequirementInput .
+
+shape:extractedFromPropertyShape a sh:NodeShape ;
+    rdfs:label "Extracted From property shape"@en ;
+    rdfs:comment "Checks values of llm:extractedFrom. Structured result that produced a candidate instance."@en ;
+    sh:property [ sh:class llm:StructuredOutputResult ;
+            sh:path llm:extractedFrom ] ;
+    sh:targetSubjectsOf llm:extractedFrom .
+
+shape:fromStepPropertyShape a sh:NodeShape ;
+    rdfs:label "From Step property shape"@en ;
+    rdfs:comment "Checks values of llm:fromStep. Source step of a dataflow binding."@en ;
+    sh:property [ sh:class llm:FlowStep ;
+            sh:path llm:fromStep ] ;
+    sh:targetSubjectsOf llm:fromStep .
+
+shape:generatedOutputForPropertyShape a sh:NodeShape ;
+    rdfs:label "Generated Output For property shape"@en ;
+    rdfs:comment "Checks values of llm:generatedOutputFor. Design object or artifact that uses an output."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/core#KnowledgeObject> ;
+            sh:path llm:generatedOutputFor ] ;
+    sh:targetSubjectsOf llm:generatedOutputFor .
+
+shape:hasBindingPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Binding property shape"@en ;
+    rdfs:comment "Checks values of llm:hasBinding. Input or output binding of a flow step."@en ;
+    sh:property [ sh:class llm:Binding ;
+            sh:path llm:hasBinding ] ;
+    sh:targetSubjectsOf llm:hasBinding .
+
+shape:hasCandidatePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Candidate property shape"@en ;
+    rdfs:comment "Checks values of llm:hasCandidate. Candidate flow produced by a run."@en ;
+    sh:property [ sh:class llm:CandidateFlow ;
+            sh:path llm:hasCandidate ] ;
+    sh:targetSubjectsOf llm:hasCandidate .
+
+shape:hasDemonstrationPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Demonstration property shape"@en ;
+    rdfs:comment "Checks values of llm:hasDemonstration. Selected demonstrations of a compiled prompt or flow."@en ;
+    sh:property [ sh:class llm:Demonstration ;
+            sh:path llm:hasDemonstration ] ;
+    sh:targetSubjectsOf llm:hasDemonstration .
+
+shape:hasDerivedRequirementPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Derived Requirement property shape"@en ;
+    rdfs:comment "Checks values of llm:hasDerivedRequirement. Reverse link to a structured requirement derived from an input."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/requirement#Requirement> ;
+            sh:path llm:hasDerivedRequirement ] ;
+    sh:targetSubjectsOf llm:hasDerivedRequirement .
+
+shape:hasInputFieldPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Input Field property shape"@en ;
+    rdfs:comment "Checks values of llm:hasInputField. Input field of a signature."@en ;
+    sh:property [ sh:class llm:SignatureField ;
+            sh:path llm:hasInputField ] ;
+    sh:targetSubjectsOf llm:hasInputField .
+
+shape:hasOutputFieldPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Output Field property shape"@en ;
+    rdfs:comment "Checks values of llm:hasOutputField. Output field of a signature."@en ;
+    sh:property [ sh:class llm:SignatureField ;
+            sh:path llm:hasOutputField ] ;
+    sh:targetSubjectsOf llm:hasOutputField .
+
+shape:hasSignaturePropertyShape a sh:NodeShape ;
+    rdfs:label "Has Signature property shape"@en ;
+    rdfs:comment "Checks values of llm:hasSignature. Module signature."@en ;
+    sh:property [ sh:class llm:Signature ;
+            sh:path llm:hasSignature ] ;
+    sh:targetSubjectsOf llm:hasSignature .
+
+shape:hasStepPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Step property shape"@en ;
+    rdfs:comment "Checks values of llm:hasStep. Ordered flow steps."@en ;
+    sh:property [ sh:class rdf:List ;
+            sh:path llm:hasStep ] ;
+    sh:targetSubjectsOf llm:hasStep .
+
+shape:hasTrajectoryPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Trajectory property shape"@en ;
+    rdfs:comment "Checks values of llm:hasTrajectory. Trajectory of an optimization run."@en ;
+    sh:property [ sh:class llm:Trajectory ;
+            sh:path llm:hasTrajectory ] ;
+    sh:targetSubjectsOf llm:hasTrajectory .
+
+shape:hasTrialPropertyShape a sh:NodeShape ;
+    rdfs:label "Has Trial property shape"@en ;
+    rdfs:comment "Checks values of llm:hasTrial. Optimization trial of a run."@en ;
+    sh:property [ sh:class llm:OptimizationTrial ;
+            sh:path llm:hasTrial ] ;
+    sh:targetSubjectsOf llm:hasTrial .
+
+shape:inputSchemaPropertyShape a sh:NodeShape ;
+    rdfs:label "Input Schema property shape"@en ;
+    rdfs:comment "Checks values of llm:inputSchema. Tool argument schema."@en ;
+    sh:property [ sh:class llm:JSONSchema ;
+            sh:path llm:inputSchema ] ;
+    sh:targetSubjectsOf llm:inputSchema .
+
+shape:invokesCallPropertyShape a sh:NodeShape ;
+    rdfs:label "Invokes Call property shape"@en ;
+    rdfs:comment "Checks values of llm:invokesCall. Executed tool call."@en ;
+    sh:property [ sh:class llm:ToolCall ;
+            sh:path llm:invokesCall ] ;
+    sh:targetSubjectsOf llm:invokesCall .
+
+shape:jsonSchemaPropertyShape a sh:NodeShape ;
+    rdfs:label "Json Schema property shape"@en ;
+    rdfs:comment "Checks values of llm:jsonSchema. Structural schema of an output schema."@en ;
+    sh:property [ sh:class llm:JSONSchema ;
+            sh:path llm:jsonSchema ] ;
+    sh:targetSubjectsOf llm:jsonSchema .
+
+shape:matchedTermPropertyShape a sh:NodeShape ;
+    rdfs:label "Matched Term property shape"@en ;
+    rdfs:comment "Checks values of llm:matchedTerm. Matched ontology or schema term of a proposed candidate."@en ;
+    sh:property [ sh:class rdfs:Resource ;
+            sh:path llm:matchedTerm ] ;
+    sh:targetSubjectsOf llm:matchedTerm .
+
+shape:ontologyIndexPropertyShape a sh:NodeShape ;
+    rdfs:label "Ontology Index property shape"@en ;
+    rdfs:comment "Checks values of llm:ontologyIndex. Search index used by an association run."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/search#SearchIndex> ;
+            sh:path llm:ontologyIndex ] ;
+    sh:targetSubjectsOf llm:ontologyIndex .
+
+shape:optimizedByPropertyShape a sh:NodeShape ;
+    rdfs:label "Optimized By property shape"@en ;
+    rdfs:comment "Checks values of llm:optimizedBy. Optimization run that produced a compiled flow."@en ;
+    sh:property [ sh:class llm:OptimizationRun ;
+            sh:path llm:optimizedBy ] ;
+    sh:targetSubjectsOf llm:optimizedBy .
+
+shape:optimizesPropertyShape a sh:NodeShape ;
+    rdfs:label "Optimizes property shape"@en ;
+    rdfs:comment "Checks values of llm:optimizes. Base flow optimized by a run."@en ;
+    sh:property [ sh:class llm:DSPyFlow ;
+            sh:path llm:optimizes ] ;
+    sh:targetSubjectsOf llm:optimizes .
+
+shape:outputSchemaPropertyShape a sh:NodeShape ;
+    rdfs:label "Output Schema property shape"@en ;
+    rdfs:comment "Checks values of llm:outputSchema. Optional tool result schema."@en ;
+    sh:property [ sh:class llm:JSONSchema ;
+            sh:path llm:outputSchema ] ;
+    sh:targetSubjectsOf llm:outputSchema .
+
+shape:parentArrayPropertyShape a sh:NodeShape ;
+    rdfs:label "Parent Array property shape"@en ;
+    rdfs:comment "Checks values of llm:parentArray. Prior prefix state of a message array."@en ;
+    sh:property [ sh:class llm:MessageArray ;
+            sh:path llm:parentArray ] ;
+    sh:targetSubjectsOf llm:parentArray .
+
+shape:producedOutputPropertyShape a sh:NodeShape ;
+    rdfs:label "Produced Output property shape"@en ;
+    rdfs:comment "Checks values of llm:producedOutput. Output produced by a run. Subproperty of `prov:generated`."@en ;
+    sh:property [ sh:or ( [ sh:class llm:TextOutput ] [ sh:class llm:StructuredOutputResult ] ) ;
+            sh:path llm:producedOutput ] ;
+    sh:targetSubjectsOf llm:producedOutput .
+
+shape:producedToolResultPropertyShape a sh:NodeShape ;
+    rdfs:label "Produced Tool Result property shape"@en ;
+    rdfs:comment "Checks values of llm:producedToolResult. Result produced by a tool invocation."@en ;
+    sh:property [ sh:class llm:ToolResult ;
+            sh:path llm:producedToolResult ] ;
+    sh:targetSubjectsOf llm:producedToolResult .
+
+shape:promptInputPropertyShape a sh:NodeShape ;
+    rdfs:label "Prompt Input property shape"@en ;
+    rdfs:comment "Checks values of llm:promptInput. Canonical prompt input used at evaluation."@en ;
+    sh:property [ sh:class llm:PromptInput ;
+            sh:path llm:promptInput ] ;
+    sh:targetSubjectsOf llm:promptInput .
+
+shape:representsRdfGraphPropertyShape a sh:NodeShape ;
+    rdfs:label "Represents Rdf Graph property shape"@en ;
+    rdfs:comment "Checks values of llm:representsRdfGraph. Project or candidate graph produced by the converter."@en ;
+    sh:property [ sh:class prov:NamedGraph ;
+            sh:path llm:representsRdfGraph ] ;
+    sh:targetSubjectsOf llm:representsRdfGraph .
+
+shape:resultOfCallPropertyShape a sh:NodeShape ;
+    rdfs:label "Result Of Call property shape"@en ;
+    rdfs:comment "Checks values of llm:resultOfCall. Correlated call of a tool result."@en ;
+    sh:property [ sh:class llm:ToolCall ;
+            sh:path llm:resultOfCall ] ;
+    sh:targetSubjectsOf llm:resultOfCall .
+
+shape:rolePropertyShape a sh:NodeShape ;
+    rdfs:label "Role property shape"@en ;
+    rdfs:comment "Checks values of llm:role. Role individual of a message."@en ;
+    sh:property [ sh:class skos:Concept ;
+            sh:path llm:role ] ;
+    sh:targetSubjectsOf llm:role .
+
+shape:scopePropertyShape a sh:NodeShape ;
+    rdfs:label "Scope property shape"@en ;
+    rdfs:comment "Checks values of llm:scope. Scope descriptor stored by generic project JSON conversion."@en ;
+    sh:property [ sh:class llm:Scope ;
+            sh:path llm:scope ] ;
+    sh:targetSubjectsOf llm:scope .
+
+shape:subFlowPropertyShape a sh:NodeShape ;
+    rdfs:label "Sub Flow property shape"@en ;
+    rdfs:comment "Checks values of llm:subFlow. Nested flow of a DSPy module."@en ;
+    sh:property [ sh:class llm:Flow ;
+            sh:path llm:subFlow ] ;
+    sh:targetSubjectsOf llm:subFlow .
+
+shape:toStepPropertyShape a sh:NodeShape ;
+    rdfs:label "To Step property shape"@en ;
+    rdfs:comment "Checks values of llm:toStep. Target step of a dataflow binding."@en ;
+    sh:property [ sh:class llm:FlowStep ;
+            sh:path llm:toStep ] ;
+    sh:targetSubjectsOf llm:toStep .
+
+shape:toolCallPropertyShape a sh:NodeShape ;
+    rdfs:label "Tool Call property shape"@en ;
+    rdfs:comment "Checks values of llm:toolCall. Tool call referenced by an assistant message."@en ;
+    sh:property [ sh:class llm:ToolCall ;
+            sh:path llm:toolCall ] ;
+    sh:targetSubjectsOf llm:toolCall .
+
+shape:toolResultPropertyShape a sh:NodeShape ;
+    rdfs:label "Tool Result property shape"@en ;
+    rdfs:comment "Checks values of llm:toolResult. Tool result referenced by a tool message."@en ;
+    sh:property [ sh:class llm:ToolResult ;
+            sh:path llm:toolResult ] ;
+    sh:targetSubjectsOf llm:toolResult .
+
+shape:usedMessageArrayPropertyShape a sh:NodeShape ;
+    rdfs:label "Used Message Array property shape"@en ;
+    rdfs:comment "Checks values of llm:usedMessageArray. Ordered message sequence used by a prompt or run."@en ;
+    sh:property [ sh:class llm:MessageArray ;
+            sh:path llm:usedMessageArray ] ;
+    sh:targetSubjectsOf llm:usedMessageArray .
+
+shape:usedModelPropertyShape a sh:NodeShape ;
+    rdfs:label "Used Model property shape"@en ;
+    rdfs:comment "Checks values of llm:usedModel. Model used by a generation run."@en ;
+    sh:property [ sh:or ( [ sh:class <https://schema.example.org/se/ai#Model> ] [ sh:class <https://schema.example.org/se/ai#ModelVersion> ] ) ;
+            sh:path llm:usedModel ] ;
+    sh:targetSubjectsOf llm:usedModel .
+
+shape:usedOutputSchemaPropertyShape a sh:NodeShape ;
+    rdfs:label "Used Output Schema property shape"@en ;
+    rdfs:comment "Checks values of llm:usedOutputSchema. Requested output schema."@en ;
+    sh:property [ sh:class llm:StructuredOutputSchema ;
+            sh:path llm:usedOutputSchema ] ;
+    sh:targetSubjectsOf llm:usedOutputSchema .
+
+shape:usedPromptPropertyShape a sh:NodeShape ;
+    rdfs:label "Used Prompt property shape"@en ;
+    rdfs:comment "Checks values of llm:usedPrompt. Exact prompt input of a run. Subproperty of `prov:used`."@en ;
+    sh:property [ sh:class llm:PromptInput ;
+            sh:path llm:usedPrompt ] ;
+    sh:targetSubjectsOf llm:usedPrompt .
+
+shape:usedSchemaPropertyShape a sh:NodeShape ;
+    rdfs:label "Used Schema property shape"@en ;
+    rdfs:comment "Checks values of llm:usedSchema. Schema used by a structured result."@en ;
+    sh:property [ sh:class llm:StructuredOutputSchema ;
+            sh:path llm:usedSchema ] ;
+    sh:targetSubjectsOf llm:usedSchema .
+
+shape:usedToolSpecPropertyShape a sh:NodeShape ;
+    rdfs:label "Used Tool Spec property shape"@en ;
+    rdfs:comment "Checks values of llm:usedToolSpec. Tool available to a prompt."@en ;
+    sh:property [ sh:class llm:ToolSpec ;
+            sh:path llm:usedToolSpec ] ;
+    sh:targetSubjectsOf llm:usedToolSpec .
+
+shape:usesDatasetPropertyShape a sh:NodeShape ;
+    rdfs:label "Uses Dataset property shape"@en ;
+    rdfs:comment "Checks values of llm:usesDataset. Training or evaluation dataset of a run."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/evolution#EvaluationDataset> ;
+            sh:path llm:usesDataset ] ;
+    sh:targetSubjectsOf llm:usesDataset .
+
+shape:usesMetricPropertyShape a sh:NodeShape ;
+    rdfs:label "Uses Metric property shape"@en ;
+    rdfs:comment "Checks values of llm:usesMetric. Metric used by a run."@en ;
+    sh:property [ sh:class <https://schema.example.org/se/evolution#FitnessMetric> ;
+            sh:path llm:usesMetric ] ;
+    sh:targetSubjectsOf llm:usesMetric .
+
+shape:usesOptimizerPropertyShape a sh:NodeShape ;
+    rdfs:label "Uses Optimizer property shape"@en ;
+    rdfs:comment "Checks values of llm:usesOptimizer. Optimizer configuration of a run."@en ;
+    sh:property [ sh:class llm:Optimizer ;
+            sh:path llm:usesOptimizer ] ;
+    sh:targetSubjectsOf llm:usesOptimizer .
+
+shape:usesToolPropertyShape a sh:NodeShape ;
+    rdfs:label "Uses Tool property shape"@en ;
+    rdfs:comment "Checks values of llm:usesTool. Tool available to a DSPy module."@en ;
+    sh:property [ sh:class llm:ToolSpec ;
+            sh:path llm:usesTool ] ;
+    sh:targetSubjectsOf llm:usesTool .
+

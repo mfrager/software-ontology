@@ -7,14 +7,14 @@
 shape:AgentAssignmentShape a sh:NodeShape ;
     rdfs:label "Agent Assignment class shape"@en ;
     rdfs:comment "Checks label and description on support:AgentAssignment instances."@en ;
-    sh:property [ sh:message "Every support:AgentAssignment instance needs a comment."@en ;
+    sh:property [ sh:message "Every support:AgentAssignment instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every support:AgentAssignment instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every support:AgentAssignment instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass support:AgentAssignment .
 
 shape:CasePriorityShape a sh:NodeShape ;
@@ -59,14 +59,14 @@ shape:EscalationShape a sh:NodeShape ;
 shape:KnowledgeArticleShape a sh:NodeShape ;
     rdfs:label "Knowledge Article class shape"@en ;
     rdfs:comment "Checks label and description on support:KnowledgeArticle instances."@en ;
-    sh:property [ sh:message "Every support:KnowledgeArticle instance needs a label."@en ;
+    sh:property [ sh:message "Every support:KnowledgeArticle instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every support:KnowledgeArticle instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every support:KnowledgeArticle instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass support:KnowledgeArticle .
 
 shape:MacroShape a sh:NodeShape ;
@@ -150,26 +150,26 @@ shape:SupportCaseShape a sh:NodeShape ;
 shape:SupportTierShape a sh:NodeShape ;
     rdfs:label "Support Tier class shape"@en ;
     rdfs:comment "Checks label and description on support:SupportTier instances."@en ;
-    sh:property [ sh:message "Every support:SupportTier instance needs a label."@en ;
+    sh:property [ sh:message "Every support:SupportTier instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every support:SupportTier instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every support:SupportTier instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass support:SupportTier .
 
 shape:TriageShape a sh:NodeShape ;
     rdfs:label "Triage class shape"@en ;
     rdfs:comment "Checks label and description on support:Triage instances."@en ;
-    sh:property [ sh:message "Every support:Triage instance needs a label."@en ;
+    sh:property [ sh:message "Every support:Triage instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every support:Triage instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every support:Triage instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass support:Triage .
 

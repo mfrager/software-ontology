@@ -20,66 +20,66 @@ shape:AnonymizationTechniqueShape a sh:NodeShape ;
 shape:ConsentPurposeShape a sh:NodeShape ;
     rdfs:label "Consent Purpose class shape"@en ;
     rdfs:comment "Checks label and description on privacy:ConsentPurpose instances."@en ;
-    sh:property [ sh:message "Every privacy:ConsentPurpose instance needs a comment."@en ;
+    sh:property [ sh:message "Every privacy:ConsentPurpose instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every privacy:ConsentPurpose instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every privacy:ConsentPurpose instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass privacy:ConsentPurpose .
 
 shape:ConsentShape a sh:NodeShape ;
     rdfs:label "Consent class shape"@en ;
     rdfs:comment "Checks label and description on privacy:Consent instances."@en ;
-    sh:property [ sh:message "Every privacy:Consent instance needs a label."@en ;
+    sh:property [ sh:message "Every privacy:Consent instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every privacy:Consent instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every privacy:Consent instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass privacy:Consent .
 
 shape:ConsentWithdrawalShape a sh:NodeShape ;
     rdfs:label "Consent Withdrawal class shape"@en ;
     rdfs:comment "Checks label and description on privacy:ConsentWithdrawal instances."@en ;
-    sh:property [ sh:message "Every privacy:ConsentWithdrawal instance needs a comment."@en ;
+    sh:property [ sh:message "Every privacy:ConsentWithdrawal instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every privacy:ConsentWithdrawal instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every privacy:ConsentWithdrawal instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass privacy:ConsentWithdrawal .
 
 shape:CrossBorderTransferShape a sh:NodeShape ;
     rdfs:label "Cross Border Transfer class shape"@en ;
     rdfs:comment "Checks label and description on privacy:CrossBorderTransfer instances."@en ;
-    sh:property [ sh:message "Every privacy:CrossBorderTransfer instance needs a comment."@en ;
+    sh:property [ sh:message "Every privacy:CrossBorderTransfer instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every privacy:CrossBorderTransfer instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every privacy:CrossBorderTransfer instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass privacy:CrossBorderTransfer .
 
 shape:DataProcessingAgreementShape a sh:NodeShape ;
     rdfs:label "Data Processing Agreement class shape"@en ;
     rdfs:comment "Checks label and description on privacy:DataProcessingAgreement instances."@en ;
-    sh:property [ sh:message "Every privacy:DataProcessingAgreement instance needs a label."@en ;
+    sh:property [ sh:message "Every privacy:DataProcessingAgreement instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every privacy:DataProcessingAgreement instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every privacy:DataProcessingAgreement instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass privacy:DataProcessingAgreement .
 
 shape:DataProcessingRecordShape a sh:NodeShape ;
@@ -111,14 +111,14 @@ shape:DataSubjectRequestShape a sh:NodeShape ;
 shape:LegalBasisShape a sh:NodeShape ;
     rdfs:label "Legal Basis class shape"@en ;
     rdfs:comment "Checks label and description on privacy:LegalBasis instances."@en ;
-    sh:property [ sh:message "Every privacy:LegalBasis instance needs a comment."@en ;
+    sh:property [ sh:message "Every privacy:LegalBasis instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every privacy:LegalBasis instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every privacy:LegalBasis instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass privacy:LegalBasis .
 
 shape:LegalHoldShape a sh:NodeShape ;
@@ -150,14 +150,14 @@ shape:PIIIdentifierShape a sh:NodeShape ;
 shape:PrivacyImpactAssessmentShape a sh:NodeShape ;
     rdfs:label "Privacy Impact Assessment class shape"@en ;
     rdfs:comment "Checks label and description on privacy:PrivacyImpactAssessment instances."@en ;
-    sh:property [ sh:message "Every privacy:PrivacyImpactAssessment instance needs a comment."@en ;
+    sh:property [ sh:message "Every privacy:PrivacyImpactAssessment instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every privacy:PrivacyImpactAssessment instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every privacy:PrivacyImpactAssessment instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass privacy:PrivacyImpactAssessment .
 
 shape:ProcessingActivityShape a sh:NodeShape ;

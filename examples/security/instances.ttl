@@ -1,10 +1,10 @@
 @prefix ex: <https://schema.example.org/examples/security#> .
 @prefix ns1: <https://schema.example.org/se/composition#> .
-@prefix ns2: <https://schema.example.org/se/contract#> .
-@prefix ns3: <https://schema.example.org/se/auth#> .
-@prefix ns4: <https://schema.example.org/se/data#> .
-@prefix ns5: <https://schema.example.org/se/core#> .
-@prefix ns6: <https://schema.example.org/se/requirement#> .
+@prefix ns2: <https://schema.example.org/se/auth#> .
+@prefix ns3: <https://schema.example.org/se/requirement#> .
+@prefix ns4: <https://schema.example.org/se/contract#> .
+@prefix ns5: <https://schema.example.org/se/data#> .
+@prefix ns6: <https://schema.example.org/se/core#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix security: <https://schema.example.org/se/security#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
@@ -73,16 +73,16 @@ ex:ex2_AttackSurface a security:AttackSurface ;
 ex:ex33_SecurityPolicy a security:SecurityPolicy ;
     rdfs:label "Example Security Policy"@en ;
     rdfs:comment "Example instance of security:SecurityPolicy."@en ;
-    ns3:appliesTo ex:ex60_Resource ;
-    ns3:requiresCondition ex:ex62_Condition ;
-    ns3:requiresPermission ex:ex61_Permission .
+    ns2:appliesTo ex:ex60_Resource ;
+    ns2:requiresCondition ex:ex62_Condition ;
+    ns2:requiresPermission ex:ex61_Permission .
 
 ex:ex34_SecurityRequirement a security:SecurityRequirement ;
     rdfs:label "Example Security Requirement"@en ;
     rdfs:comment "Example instance of security:SecurityRequirement."@en ;
-    ns6:acceptanceMethod "example"^^xsd:string ;
-    ns6:hasAcceptanceCriterion ex:ex64_AcceptanceCriterion ;
-    ns6:verificationMethod ex:ex63_VerificationMethod .
+    ns3:acceptanceMethod "example"^^xsd:string ;
+    ns3:hasAcceptanceCriterion ex:ex64_AcceptanceCriterion ;
+    ns3:verificationMethod ex:ex63_VerificationMethod .
 
 ex:ex35_SecurityReview a security:SecurityReview ;
     rdfs:label "Example Security Review"@en ;
@@ -119,14 +119,14 @@ ex:ex54_Connection a ns1:Connection ;
     ns1:targetPort ex:ex65_Port ;
     security:usesSecurityContext ex:ex30_SecurityContext .
 
-ex:ex56_Entity a ns4:Entity ;
+ex:ex56_Entity a ns5:Entity ;
     rdfs:label "Example Entity"@en ;
     rdfs:comment "Example instance of data:Entity."@en ;
-    ns5:name "example"^^xsd:string ;
-    ns4:hasAttribute ex:ex59_Attribute ;
+    ns6:name "example"^^xsd:string ;
+    ns5:hasAttribute ex:ex59_Attribute ;
     security:dataClassification ex:ex57_Concept .
 
-ex:ex58_DataStore a ns4:DataStore ;
+ex:ex58_DataStore a ns5:DataStore ;
     rdfs:label "Example Data Store"@en ;
     rdfs:comment "Example instance of data:DataStore."@en ;
     security:encryptionAtRest true .
@@ -260,20 +260,20 @@ ex:ex57_Concept a skos:Concept ;
     rdfs:label "Example Concept"@en ;
     rdfs:comment "Example instance of skos:Concept."@en .
 
-ex:ex59_Attribute a ns4:Attribute ;
+ex:ex59_Attribute a ns5:Attribute ;
     rdfs:label "Example Attribute"@en ;
     rdfs:comment "Example instance of data:Attribute."@en ;
     security:sensitivity "example"^^xsd:string .
 
-ex:ex60_Resource a ns3:Resource ;
+ex:ex60_Resource a ns2:Resource ;
     rdfs:label "Example Resource"@en ;
     rdfs:comment "Example instance of auth:Resource."@en .
 
-ex:ex61_Permission a ns3:Permission ;
+ex:ex61_Permission a ns2:Permission ;
     rdfs:label "Example Permission"@en ;
     rdfs:comment "Example instance of auth:Permission."@en .
 
-ex:ex62_Condition a ns3:Condition ;
+ex:ex62_Condition a ns2:Condition ;
     rdfs:label "Example Condition"@en ;
     rdfs:comment "Example instance of auth:Condition."@en .
 
@@ -281,26 +281,26 @@ ex:ex63_VerificationMethod a <https://schema.example.org/se/test#VerificationMet
     rdfs:label "Example Verification Method"@en ;
     rdfs:comment "Example instance of test:VerificationMethod."@en .
 
-ex:ex64_AcceptanceCriterion a ns6:AcceptanceCriterion ;
+ex:ex64_AcceptanceCriterion a ns3:AcceptanceCriterion ;
     rdfs:label "Example Acceptance Criterion"@en ;
     rdfs:comment "Example instance of requirement:AcceptanceCriterion."@en .
 
-ex:ex66_DataContract a ns2:DataContract ;
+ex:ex66_DataContract a ns4:DataContract ;
     rdfs:label "Example Data Contract"@en ;
     rdfs:comment "Example instance of contract:DataContract."@en ;
-    ns2:contractVersion ex:ex69_Version ;
-    ns2:inputPort ex:ex67_InputPort ;
-    ns2:outputPort ex:ex68_OutputPort .
+    ns4:contractVersion ex:ex69_Version ;
+    ns4:inputPort ex:ex67_InputPort ;
+    ns4:outputPort ex:ex68_OutputPort .
 
-ex:ex67_InputPort a ns2:InputPort ;
+ex:ex67_InputPort a ns4:InputPort ;
     rdfs:label "Example Input Port"@en ;
     rdfs:comment "Example instance of contract:InputPort."@en .
 
-ex:ex68_OutputPort a ns2:OutputPort ;
+ex:ex68_OutputPort a ns4:OutputPort ;
     rdfs:label "Example Output Port"@en ;
     rdfs:comment "Example instance of contract:OutputPort."@en .
 
-ex:ex69_Version a ns5:Version ;
+ex:ex69_Version a ns6:Version ;
     rdfs:label "Example Version"@en ;
     rdfs:comment "Example instance of core:Version."@en .
 
@@ -334,7 +334,7 @@ ex:ex4_AttackTreeNode a security:AttackTreeNode ;
     rdfs:comment "Example instance of security:AttackTreeNode."@en ;
     security:hasAttackStep ex:ex4_AttackTreeNode .
 
-ex:ex52_KnowledgeObject a ns5:KnowledgeObject ;
+ex:ex52_KnowledgeObject a ns6:KnowledgeObject ;
     rdfs:label "Example Knowledge Object"@en ;
     rdfs:comment "Example instance of core:KnowledgeObject."@en ;
     security:availabilityLevel "example"^^xsd:string ;
@@ -342,11 +342,11 @@ ex:ex52_KnowledgeObject a ns5:KnowledgeObject ;
     security:hasRisk ex:ex26_Risk ;
     security:integrityLevel "example"^^xsd:string .
 
-ex:ex65_Port a ns5:Port ;
+ex:ex65_Port a ns6:Port ;
     rdfs:label "Example Port"@en ;
     rdfs:comment "Example instance of core:Port."@en .
 
-ex:ex50_Artifact a ns5:Artifact ;
+ex:ex50_Artifact a ns6:Artifact ;
     rdfs:label "Example Artifact"@en ;
     rdfs:comment "Example instance of core:Artifact."@en ;
     security:authenticationMethod ex:ex55_AuthenticationScheme ;

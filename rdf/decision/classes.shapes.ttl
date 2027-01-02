@@ -33,14 +33,14 @@ shape:DecisionModelShape a sh:NodeShape ;
 shape:DecisionTableShape a sh:NodeShape ;
     rdfs:label "Decision Table class shape"@en ;
     rdfs:comment "Checks label and description on decision:DecisionTable instances."@en ;
-    sh:property [ sh:message "Every decision:DecisionTable instance needs a label."@en ;
+    sh:property [ sh:message "Every decision:DecisionTable instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every decision:DecisionTable instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every decision:DecisionTable instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass decision:DecisionTable .
 
 shape:DecisionTestShape a sh:NodeShape ;
@@ -59,14 +59,14 @@ shape:DecisionTestShape a sh:NodeShape ;
 shape:HitPolicyShape a sh:NodeShape ;
     rdfs:label "Hit Policy class shape"@en ;
     rdfs:comment "Checks label and description on decision:HitPolicy instances."@en ;
-    sh:property [ sh:message "Every decision:HitPolicy instance needs a comment."@en ;
+    sh:property [ sh:message "Every decision:HitPolicy instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every decision:HitPolicy instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every decision:HitPolicy instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass decision:HitPolicy .
 
 shape:InputDataShape a sh:NodeShape ;
@@ -85,27 +85,27 @@ shape:InputDataShape a sh:NodeShape ;
 shape:OutputDecisionShape a sh:NodeShape ;
     rdfs:label "Output Decision class shape"@en ;
     rdfs:comment "Checks label and description on decision:OutputDecision instances."@en ;
-    sh:property [ sh:message "Every decision:OutputDecision instance needs a label."@en ;
+    sh:property [ sh:message "Every decision:OutputDecision instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every decision:OutputDecision instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every decision:OutputDecision instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass decision:OutputDecision .
 
 shape:RuleExpressionShape a sh:NodeShape ;
     rdfs:label "Rule Expression class shape"@en ;
     rdfs:comment "Checks label and description on decision:RuleExpression instances."@en ;
-    sh:property [ sh:message "Every decision:RuleExpression instance needs a comment."@en ;
+    sh:property [ sh:message "Every decision:RuleExpression instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every decision:RuleExpression instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every decision:RuleExpression instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass decision:RuleExpression .
 
 shape:RuleSetShape a sh:NodeShape ;

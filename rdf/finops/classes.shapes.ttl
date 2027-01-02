@@ -59,14 +59,14 @@ shape:CostAnomalyShape a sh:NodeShape ;
 shape:CostCenterShape a sh:NodeShape ;
     rdfs:label "Cost Center class shape"@en ;
     rdfs:comment "Checks label and description on finops:CostCenter instances."@en ;
-    sh:property [ sh:message "Every finops:CostCenter instance needs a label."@en ;
+    sh:property [ sh:message "Every finops:CostCenter instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every finops:CostCenter instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every finops:CostCenter instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass finops:CostCenter .
 
 shape:CostForecastShape a sh:NodeShape ;
@@ -98,27 +98,27 @@ shape:CostModelShape a sh:NodeShape ;
 shape:CostTagShape a sh:NodeShape ;
     rdfs:label "Cost Tag class shape"@en ;
     rdfs:comment "Checks label and description on finops:CostTag instances."@en ;
-    sh:property [ sh:message "Every finops:CostTag instance needs a label."@en ;
+    sh:property [ sh:message "Every finops:CostTag instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
-        [ sh:message "Every finops:CostTag instance needs a comment."@en ;
+            sh:path rdfs:comment ],
+        [ sh:message "Every finops:CostTag instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass finops:CostTag .
 
 shape:ResourcePriceShape a sh:NodeShape ;
     rdfs:label "Resource Price class shape"@en ;
     rdfs:comment "Checks label and description on finops:ResourcePrice instances."@en ;
-    sh:property [ sh:message "Every finops:ResourcePrice instance needs a comment."@en ;
+    sh:property [ sh:message "Every finops:ResourcePrice instance needs a label."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ],
-        [ sh:message "Every finops:ResourcePrice instance needs a label."@en ;
+            sh:path rdfs:label ],
+        [ sh:message "Every finops:ResourcePrice instance needs a comment."@en ;
             sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ] ;
+            sh:path rdfs:comment ] ;
     sh:targetClass finops:ResourcePrice .
 
 shape:ShowbackReportShape a sh:NodeShape ;

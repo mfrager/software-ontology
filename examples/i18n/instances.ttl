@@ -1,8 +1,8 @@
 @prefix ex: <https://schema.example.org/examples/i18n#> .
 @prefix i18n: <https://schema.example.org/se/i18n#> .
 @prefix ns1: <https://schema.example.org/se/requirement#> .
-@prefix ns2: <https://schema.example.org/se/ui#> .
-@prefix ns3: <https://schema.example.org/se/accessibility#> .
+@prefix ns2: <https://schema.example.org/se/accessibility#> .
+@prefix ns3: <https://schema.example.org/se/ui#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
@@ -15,17 +15,17 @@ ex:ex18_KnowledgeObject a <https://schema.example.org/se/core#KnowledgeObject> ;
     rdfs:comment "Example instance of core:KnowledgeObject."@en ;
     i18n:hasFallbackLocale ex:ex6_Locale .
 
-ex:ex19_Component a ns2:Component ;
+ex:ex19_Component a ns3:Component ;
     rdfs:label "Example Component"@en ;
     rdfs:comment "Example instance of ui:Component."@en ;
-    ns3:implementsSemanticRole ex:ex21_SemanticRole ;
+    ns2:implementsSemanticRole ex:ex21_SemanticRole ;
     i18n:hasTranslation ex:ex15_Translation ;
     i18n:supportsLocale ex:ex6_Locale ;
     i18n:usesCurrencyFormat ex:ex2_CurrencyFormat ;
     i18n:usesDateFormat ex:ex3_DateFormat ;
     i18n:usesNumberFormat ex:ex10_NumberFormat ;
     i18n:usesTextDirection ex:ex13_TextDirection ;
-    ns2:hasAccessibilityContract ex:ex20_AccessibilityRequirement .
+    ns3:hasAccessibilityContract ex:ex20_AccessibilityRequirement .
 
 ex:ex7_LocalizationRule a i18n:LocalizationRule ;
     rdfs:label "Example Localization Rule"@en ;
@@ -71,13 +71,13 @@ ex:ex1_CalendarSystem a i18n:CalendarSystem ;
     rdfs:label "Example Calendar System"@en ;
     rdfs:comment "Example instance of i18n:CalendarSystem."@en .
 
-ex:ex20_AccessibilityRequirement a ns3:AccessibilityRequirement ;
+ex:ex20_AccessibilityRequirement a ns2:AccessibilityRequirement ;
     rdfs:label "Example Accessibility Requirement"@en ;
     rdfs:comment "Example instance of accessibility:AccessibilityRequirement."@en ;
     ns1:hasAcceptanceCriterion ex:ex22_AcceptanceCriterion ;
     ns1:verificationMethod ex:ex23_VerificationMethod .
 
-ex:ex21_SemanticRole a ns3:SemanticRole ;
+ex:ex21_SemanticRole a ns2:SemanticRole ;
     rdfs:label "Example Semantic Role"@en ;
     rdfs:comment "Example instance of accessibility:SemanticRole."@en .
 

@@ -21432,6 +21432,1338 @@ scheme:term-lineage-validatedBy a skos:Concept ;
     skos:notation "lineage:validatedBy" ;
     skos:prefLabel "Validated By"@en .
 
+scheme:term-llm-AssistantRole a skos:Concept ;
+    rdfs:label "Assistant Role"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#AssistantRole> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Assistant message role."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:AssistantRole" ;
+    skos:prefLabel "Assistant Role"@en .
+
+scheme:term-llm-Binding a skos:Concept ;
+    rdfs:label "Binding"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#Binding> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Input or output binding between flow steps."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:Binding" ;
+    skos:prefLabel "Binding"@en .
+
+scheme:term-llm-CandidateFlow a skos:Concept ;
+    rdfs:label "Candidate Flow"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#CandidateFlow> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Candidate flow or prompt configuration evaluated by an optimization run."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:CandidateFlow" ;
+    skos:prefLabel "Candidate Flow"@en .
+
+scheme:term-llm-CompiledFlow a skos:Concept ;
+    rdfs:label "Compiled Flow"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#CompiledFlow> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Optimized flow produced by an optimization run."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:CompiledFlow" ;
+    skos:prefLabel "Compiled Flow"@en .
+
+scheme:term-llm-DSPyFlow a skos:Concept ;
+    rdfs:label "DSPy Flow"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#DSPyFlow> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "DSPy program or flow."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:DSPyFlow" ;
+    skos:prefLabel "DSPy Flow"@en .
+
+scheme:term-llm-DSPyModule a skos:Concept ;
+    rdfs:label "DSPy Module"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#DSPyModule> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "DSPy module invocation such as Predict, ChainOfThought, ReAct, or ProgramOfThought."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:DSPyModule" ;
+    skos:prefLabel "DSPy Module"@en .
+
+scheme:term-llm-Demonstration a skos:Concept ;
+    rdfs:label "Demonstration"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#Demonstration> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Few-shot example selected into a compiled prompt."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:Demonstration" ;
+    skos:prefLabel "Demonstration"@en .
+
+scheme:term-llm-DesignAnalysisPacket a skos:Concept ;
+    rdfs:label "Design Analysis Packet"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#DesignAnalysisPacket> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Markdown snapshot of a design analysis scope."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:DesignAnalysisPacket" ;
+    skos:prefLabel "Design Analysis Packet"@en .
+
+scheme:term-llm-Flow a skos:Concept ;
+    rdfs:label "Flow"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#Flow> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Reusable flow definition."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:Flow" ;
+    skos:prefLabel "Flow"@en .
+
+scheme:term-llm-FlowStep a skos:Concept ;
+    rdfs:label "Flow Step"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#FlowStep> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Step in a flow."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:FlowStep" ;
+    skos:prefLabel "Flow Step"@en .
+
+scheme:term-llm-GenerationRun a skos:Concept ;
+    rdfs:label "Generation Run"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#GenerationRun> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "One LLM call or model-backed step."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:GenerationRun" ;
+    skos:prefLabel "Generation Run"@en .
+
+scheme:term-llm-JSONSchema a skos:Concept ;
+    rdfs:label "JSONSchema"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#JSONSchema> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Canonical JSON Schema document."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:JSONSchema" ;
+    skos:prefLabel "JSONSchema"@en .
+
+scheme:term-llm-Message a skos:Concept ;
+    rdfs:label "Message"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#Message> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "One immutable message entry."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:Message" ;
+    skos:prefLabel "Message"@en .
+
+scheme:term-llm-MessageArray a skos:Concept ;
+    rdfs:label "Message Array"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#MessageArray> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Ordered conversation or prompt sequence."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:MessageArray" ;
+    skos:prefLabel "Message Array"@en .
+
+scheme:term-llm-OptimizationRun a skos:Concept ;
+    rdfs:label "Optimization Run"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#OptimizationRun> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "One DSPy optimization execution."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:OptimizationRun" ;
+    skos:prefLabel "Optimization Run"@en .
+
+scheme:term-llm-OptimizationTrial a skos:Concept ;
+    rdfs:label "Optimization Trial"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#OptimizationTrial> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Trial record linking a run to a candidate, evaluation, trace, and score."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:OptimizationTrial" ;
+    skos:prefLabel "Optimization Trial"@en .
+
+scheme:term-llm-Optimizer a skos:Concept ;
+    rdfs:label "Optimizer"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#Optimizer> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "DSPy optimizer strategy, configuration, metric, and search settings."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:Optimizer" ;
+    skos:prefLabel "Optimizer"@en .
+
+scheme:term-llm-PromptInput a skos:Concept ;
+    rdfs:label "Prompt Input"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#PromptInput> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Canonical prompt input sent to a model call."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:PromptInput" ;
+    skos:prefLabel "Prompt Input"@en .
+
+scheme:term-llm-RequirementInput a skos:Concept ;
+    rdfs:label "Requirement Input"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#RequirementInput> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "One verbatim natural-language requirement statement."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:RequirementInput" ;
+    skos:prefLabel "Requirement Input"@en .
+
+scheme:term-llm-SchemaAssociationRun a skos:Concept ;
+    rdfs:label "Schema Association Run"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#SchemaAssociationRun> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "One search-mode decoding and schema association run."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:SchemaAssociationRun" ;
+    skos:prefLabel "Schema Association Run"@en .
+
+scheme:term-llm-Scope a skos:Concept ;
+    rdfs:label "Scope"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#Scope> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Scope descriptor used by project JSON for a requirement input or plan."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:Scope" ;
+    skos:prefLabel "Scope"@en .
+
+scheme:term-llm-Signature a skos:Concept ;
+    rdfs:label "Signature"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#Signature> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Typed input and output contract with instructions."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:Signature" ;
+    skos:prefLabel "Signature"@en .
+
+scheme:term-llm-SignatureField a skos:Concept ;
+    rdfs:label "Signature Field"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#SignatureField> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "One typed input or output field of a signature."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:SignatureField" ;
+    skos:prefLabel "Signature Field"@en .
+
+scheme:term-llm-StructuredOutputResult a skos:Concept ;
+    rdfs:label "Structured Output Result"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#StructuredOutputResult> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Validated structured output of an extraction run."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:StructuredOutputResult" ;
+    skos:prefLabel "Structured Output Result"@en .
+
+scheme:term-llm-StructuredOutputSchema a skos:Concept ;
+    rdfs:label "Structured Output Schema"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#StructuredOutputSchema> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Agno output schema identified by name, version, and JSON Schema."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:StructuredOutputSchema" ;
+    skos:prefLabel "Structured Output Schema"@en .
+
+scheme:term-llm-SystemRole a skos:Concept ;
+    rdfs:label "System Role"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#SystemRole> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "System message role."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:SystemRole" ;
+    skos:prefLabel "System Role"@en .
+
+scheme:term-llm-TextOutput a skos:Concept ;
+    rdfs:label "Text Output"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#TextOutput> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Raw text or Markdown output of a generation run."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:TextOutput" ;
+    skos:prefLabel "Text Output"@en .
+
+scheme:term-llm-ToolCall a skos:Concept ;
+    rdfs:label "Tool Call"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#ToolCall> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Immutable model request to call a tool."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:ToolCall" ;
+    skos:prefLabel "Tool Call"@en .
+
+scheme:term-llm-ToolInvocation a skos:Concept ;
+    rdfs:label "Tool Invocation"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#ToolInvocation> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Run-specific execution of a tool call."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:ToolInvocation" ;
+    skos:prefLabel "Tool Invocation"@en .
+
+scheme:term-llm-ToolResult a skos:Concept ;
+    rdfs:label "Tool Result"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#ToolResult> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Immutable tool result content."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:ToolResult" ;
+    skos:prefLabel "Tool Result"@en .
+
+scheme:term-llm-ToolRole a skos:Concept ;
+    rdfs:label "Tool Role"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#ToolRole> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Tool message role."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:ToolRole" ;
+    skos:prefLabel "Tool Role"@en .
+
+scheme:term-llm-ToolSpec a skos:Concept ;
+    rdfs:label "Tool Spec"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#ToolSpec> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Immutable tool definition supplied to a model."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:ToolSpec" ;
+    skos:prefLabel "Tool Spec"@en .
+
+scheme:term-llm-Trajectory a skos:Concept ;
+    rdfs:label "Trajectory"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#Trajectory> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Ordered record of model steps and rewards."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:Trajectory" ;
+    skos:prefLabel "Trajectory"@en .
+
+scheme:term-llm-UserRole a skos:Concept ;
+    rdfs:label "User Role"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#UserRole> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "User message role."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:UserRole" ;
+    skos:prefLabel "User Role"@en .
+
+scheme:term-llm-appendedMessages a skos:Concept ;
+    rdfs:label "Appended Messages"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#appendedMessages> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Ordered messages appended after the parent state."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:appendedMessages" ;
+    skos:prefLabel "Appended Messages"@en .
+
+scheme:term-llm-appliesToPart a skos:Concept ;
+    rdfs:label "Applies To Part"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#appliesToPart> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Part scope target."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:appliesToPart" ;
+    skos:prefLabel "Applies To Part"@en .
+
+scheme:term-llm-appliesToProject a skos:Concept ;
+    rdfs:label "Applies To Project"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#appliesToProject> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Whole-program scope target."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:appliesToProject" ;
+    skos:prefLabel "Applies To Project"@en .
+
+scheme:term-llm-argumentsJson a skos:Concept ;
+    rdfs:label "Arguments Json"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#argumentsJson> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Canonical JSON arguments of a tool call."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:argumentsJson" ;
+    skos:prefLabel "Arguments Json"@en .
+
+scheme:term-llm-associationMode a skos:Concept ;
+    rdfs:label "Association Mode"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#associationMode> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Association mode: structured-output, ontology-search, or direct-reference."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:associationMode" ;
+    skos:prefLabel "Association Mode"@en .
+
+scheme:term-llm-associationRank a skos:Concept ;
+    rdfs:label "Association Rank"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#associationRank> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Rank of the matched term in the query result."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:associationRank" ;
+    skos:prefLabel "Association Rank"@en .
+
+scheme:term-llm-associationScore a skos:Concept ;
+    rdfs:label "Association Score"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#associationScore> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Fused search score for the matched term."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:associationScore" ;
+    skos:prefLabel "Association Score"@en .
+
+scheme:term-llm-baseMessages a skos:Concept ;
+    rdfs:label "Base Messages"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#baseMessages> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Ordered initial messages of a root message array."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:baseMessages" ;
+    skos:prefLabel "Base Messages"@en .
+
+scheme:term-llm-callsTool a skos:Concept ;
+    rdfs:label "Calls Tool"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#callsTool> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Target tool of a tool call."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:callsTool" ;
+    skos:prefLabel "Calls Tool"@en .
+
+scheme:term-llm-compiledFrom a skos:Concept ;
+    rdfs:label "Compiled From"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#compiledFrom> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Base flow of a compiled flow."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:compiledFrom" ;
+    skos:prefLabel "Compiled From"@en .
+
+scheme:term-llm-confidence a skos:Concept ;
+    rdfs:label "Confidence"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#confidence> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Model confidence from 0 to 1."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:confidence" ;
+    skos:prefLabel "Confidence"@en .
+
+scheme:term-llm-contentDigest a skos:Concept ;
+    rdfs:label "Content Digest"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#contentDigest> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Canonical SHA-256 digest of an entity or content node."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:contentDigest" ;
+    skos:prefLabel "Content Digest"@en .
+
+scheme:term-llm-contentPart a skos:Concept ;
+    rdfs:label "Content Part"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#contentPart> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Ordered content part for non-text message content."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:contentPart" ;
+    skos:prefLabel "Content Part"@en .
+
+scheme:term-llm-contentPartType a skos:Concept ;
+    rdfs:label "Content Part Type"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#contentPartType> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Content part type such as text, image, or json."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:contentPartType" ;
+    skos:prefLabel "Content Part Type"@en .
+
+scheme:term-llm-density a skos:Concept ;
+    rdfs:label "Density"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#density> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Proposed density setting of a theme candidate."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:density" ;
+    skos:prefLabel "Density"@en .
+
+scheme:term-llm-derivedFromAnalysis a skos:Concept ;
+    rdfs:label "Derived From Analysis"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#derivedFromAnalysis> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Analysis text that described a candidate."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:derivedFromAnalysis" ;
+    skos:prefLabel "Derived From Analysis"@en .
+
+scheme:term-llm-derivedFromRequirementInput a skos:Concept ;
+    rdfs:label "Derived From Requirement Input"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#derivedFromRequirementInput> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Structured requirement derived from a raw statement."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:derivedFromRequirementInput" ;
+    skos:prefLabel "Derived From Requirement Input"@en .
+
+scheme:term-llm-embeddingDimension a skos:Concept ;
+    rdfs:label "Embedding Dimension"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#embeddingDimension> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Embedding vector size."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:embeddingDimension" ;
+    skos:prefLabel "Embedding Dimension"@en .
+
+scheme:term-llm-embeddingModel a skos:Concept ;
+    rdfs:label "Embedding Model"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#embeddingModel> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Embedding model identity."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:embeddingModel" ;
+    skos:prefLabel "Embedding Model"@en .
+
+scheme:term-llm-embeddingModelRevision a skos:Concept ;
+    rdfs:label "Embedding Model Revision"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#embeddingModelRevision> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Pinned embedding model revision."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:embeddingModelRevision" ;
+    skos:prefLabel "Embedding Model Revision"@en .
+
+scheme:term-llm-evidence a skos:Concept ;
+    rdfs:label "Evidence"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#evidence> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Quoted support or packet path for a candidate."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:evidence" ;
+    skos:prefLabel "Evidence"@en .
+
+scheme:term-llm-extractedFrom a skos:Concept ;
+    rdfs:label "Extracted From"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#extractedFrom> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Structured result that produced a candidate instance."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:extractedFrom" ;
+    skos:prefLabel "Extracted From"@en .
+
+scheme:term-llm-fieldDescription a skos:Concept ;
+    rdfs:label "Field Description"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#fieldDescription> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Signature field description."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:fieldDescription" ;
+    skos:prefLabel "Field Description"@en .
+
+scheme:term-llm-fieldDirection a skos:Concept ;
+    rdfs:label "Field Direction"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#fieldDirection> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Signature field direction: input or output."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:fieldDirection" ;
+    skos:prefLabel "Field Direction"@en .
+
+scheme:term-llm-fieldName a skos:Concept ;
+    rdfs:label "Field Name"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#fieldName> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Signature field name."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:fieldName" ;
+    skos:prefLabel "Field Name"@en .
+
+scheme:term-llm-fieldOrder a skos:Concept ;
+    rdfs:label "Field Order"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#fieldOrder> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Signature field order."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:fieldOrder" ;
+    skos:prefLabel "Field Order"@en .
+
+scheme:term-llm-fieldType a skos:Concept ;
+    rdfs:label "Field Type"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#fieldType> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Declared signature field type."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:fieldType" ;
+    skos:prefLabel "Field Type"@en .
+
+scheme:term-llm-filterField a skos:Concept ;
+    rdfs:label "Filter Field"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#filterField> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Indexed section attribute that accepts optional query filtering."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:filterField" ;
+    skos:prefLabel "Filter Field"@en .
+
+scheme:term-llm-finishReason a skos:Concept ;
+    rdfs:label "Finish Reason"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#finishReason> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Stop reason of a model call."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:finishReason" ;
+    skos:prefLabel "Finish Reason"@en .
+
+scheme:term-llm-fromStep a skos:Concept ;
+    rdfs:label "From Step"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#fromStep> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Source step of a dataflow binding."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:fromStep" ;
+    skos:prefLabel "From Step"@en .
+
+scheme:term-llm-fusionMethod a skos:Concept ;
+    rdfs:label "Fusion Method"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#fusionMethod> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Fusion method such as rrf or weighted-sum with parameters."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:fusionMethod" ;
+    skos:prefLabel "Fusion Method"@en .
+
+scheme:term-llm-generatedOutputFor a skos:Concept ;
+    rdfs:label "Generated Output For"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#generatedOutputFor> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Design object or artifact that uses an output."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:generatedOutputFor" ;
+    skos:prefLabel "Generated Output For"@en .
+
+scheme:term-llm-hardwareType a skos:Concept ;
+    rdfs:label "Hardware Type"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#hardwareType> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Candidate hardware type such as system, CPU, memory, storage, GPU, network, or other."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:hardwareType" ;
+    skos:prefLabel "Hardware Type"@en .
+
+scheme:term-llm-hasBinding a skos:Concept ;
+    rdfs:label "Has Binding"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#hasBinding> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Input or output binding of a flow step."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:hasBinding" ;
+    skos:prefLabel "Has Binding"@en .
+
+scheme:term-llm-hasCandidate a skos:Concept ;
+    rdfs:label "Has Candidate"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#hasCandidate> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Candidate flow produced by a run."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:hasCandidate" ;
+    skos:prefLabel "Has Candidate"@en .
+
+scheme:term-llm-hasDemonstration a skos:Concept ;
+    rdfs:label "Has Demonstration"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#hasDemonstration> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Selected demonstrations of a compiled prompt or flow."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:hasDemonstration" ;
+    skos:prefLabel "Has Demonstration"@en .
+
+scheme:term-llm-hasDerivedRequirement a skos:Concept ;
+    rdfs:label "Has Derived Requirement"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#hasDerivedRequirement> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Reverse link to a structured requirement derived from an input."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:hasDerivedRequirement" ;
+    skos:prefLabel "Has Derived Requirement"@en .
+
+scheme:term-llm-hasInputField a skos:Concept ;
+    rdfs:label "Has Input Field"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#hasInputField> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Input field of a signature."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:hasInputField" ;
+    skos:prefLabel "Has Input Field"@en .
+
+scheme:term-llm-hasOutputField a skos:Concept ;
+    rdfs:label "Has Output Field"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#hasOutputField> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Output field of a signature."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:hasOutputField" ;
+    skos:prefLabel "Has Output Field"@en .
+
+scheme:term-llm-hasSignature a skos:Concept ;
+    rdfs:label "Has Signature"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#hasSignature> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Module signature."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:hasSignature" ;
+    skos:prefLabel "Has Signature"@en .
+
+scheme:term-llm-hasStep a skos:Concept ;
+    rdfs:label "Has Step"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#hasStep> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Ordered flow steps."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:hasStep" ;
+    skos:prefLabel "Has Step"@en .
+
+scheme:term-llm-hasTrajectory a skos:Concept ;
+    rdfs:label "Has Trajectory"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#hasTrajectory> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Trajectory of an optimization run."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:hasTrajectory" ;
+    skos:prefLabel "Has Trajectory"@en .
+
+scheme:term-llm-hasTrial a skos:Concept ;
+    rdfs:label "Has Trial"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#hasTrial> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Optimization trial of a run."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:hasTrial" ;
+    skos:prefLabel "Has Trial"@en .
+
+scheme:term-llm-implementationRef a skos:Concept ;
+    rdfs:label "Implementation Ref"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#implementationRef> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Optional import path or artifact reference for execution."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:implementationRef" ;
+    skos:prefLabel "Implementation Ref"@en .
+
+scheme:term-llm-indexedTermCount a skos:Concept ;
+    rdfs:label "Indexed Term Count"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#indexedTermCount> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Number of indexed RDF terms and sections."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:indexedTermCount" ;
+    skos:prefLabel "Indexed Term Count"@en .
+
+scheme:term-llm-inputLanguage a skos:Concept ;
+    rdfs:label "Input Language"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#inputLanguage> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "BCP 47 language tag of a requirement statement."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:inputLanguage" ;
+    skos:prefLabel "Input Language"@en .
+
+scheme:term-llm-inputSchema a skos:Concept ;
+    rdfs:label "Input Schema"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#inputSchema> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Tool argument schema."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:inputSchema" ;
+    skos:prefLabel "Input Schema"@en .
+
+scheme:term-llm-inputText a skos:Concept ;
+    rdfs:label "Input Text"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#inputText> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Verbatim requirement statement."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:inputText" ;
+    skos:prefLabel "Input Text"@en .
+
+scheme:term-llm-instructions a skos:Concept ;
+    rdfs:label "Instructions"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#instructions> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Natural-language instruction text."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:instructions" ;
+    skos:prefLabel "Instructions"@en .
+
+scheme:term-llm-invokesCall a skos:Concept ;
+    rdfs:label "Invokes Call"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#invokesCall> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Executed tool call."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:invokesCall" ;
+    skos:prefLabel "Invokes Call"@en .
+
+scheme:term-llm-isError a skos:Concept ;
+    rdfs:label "Is Error"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#isError> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Tool error flag."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:isError" ;
+    skos:prefLabel "Is Error"@en .
+
+scheme:term-llm-jsonSchema a skos:Concept ;
+    rdfs:label "Json Schema"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#jsonSchema> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Structural schema of an output schema."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:jsonSchema" ;
+    skos:prefLabel "Json Schema"@en .
+
+scheme:term-llm-matchStatus a skos:Concept ;
+    rdfs:label "Match Status"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#matchStatus> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Match status: matched, ambiguous, or unmatched."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:matchStatus" ;
+    skos:prefLabel "Match Status"@en .
+
+scheme:term-llm-matchedTerm a skos:Concept ;
+    rdfs:label "Matched Term"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#matchedTerm> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Matched ontology or schema term of a proposed candidate."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:matchedTerm" ;
+    skos:prefLabel "Matched Term"@en .
+
+scheme:term-llm-mediaType a skos:Concept ;
+    rdfs:label "Media Type"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#mediaType> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Media type such as text/markdown, text/plain, or application/json."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:mediaType" ;
+    skos:prefLabel "Media Type"@en .
+
+scheme:term-llm-messageCount a skos:Concept ;
+    rdfs:label "Message Count"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#messageCount> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Number of messages in the full flattened array."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:messageCount" ;
+    skos:prefLabel "Message Count"@en .
+
+scheme:term-llm-messageDigest a skos:Concept ;
+    rdfs:label "Message Digest"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#messageDigest> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Digest used in message identity."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:messageDigest" ;
+    skos:prefLabel "Message Digest"@en .
+
+scheme:term-llm-modelVersion a skos:Concept ;
+    rdfs:label "Model Version"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#modelVersion> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Recorded model version identifier."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:modelVersion" ;
+    skos:prefLabel "Model Version"@en .
+
+scheme:term-llm-moduleType a skos:Concept ;
+    rdfs:label "Module Type"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#moduleType> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "DSPy module class or custom module kind."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:moduleType" ;
+    skos:prefLabel "Module Type"@en .
+
+scheme:term-llm-motion a skos:Concept ;
+    rdfs:label "Motion"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#motion> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Proposed motion settings of a theme candidate."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:motion" ;
+    skos:prefLabel "Motion"@en .
+
+scheme:term-llm-ontologyDigest a skos:Concept ;
+    rdfs:label "Ontology Digest"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#ontologyDigest> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Digest of the ontology graph used to build an index or run association."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:ontologyDigest" ;
+    skos:prefLabel "Ontology Digest"@en .
+
+scheme:term-llm-ontologyIndex a skos:Concept ;
+    rdfs:label "Ontology Index"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#ontologyIndex> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Search index used by an association run."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:ontologyIndex" ;
+    skos:prefLabel "Ontology Index"@en .
+
+scheme:term-llm-optimizedBy a skos:Concept ;
+    rdfs:label "Optimized By"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#optimizedBy> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Optimization run that produced a compiled flow."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:optimizedBy" ;
+    skos:prefLabel "Optimized By"@en .
+
+scheme:term-llm-optimizerStrategy a skos:Concept ;
+    rdfs:label "Optimizer Strategy"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#optimizerStrategy> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Optimizer strategy such as BootstrapFewShot, MIPROv2, GEPA, or COPRO."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:optimizerStrategy" ;
+    skos:prefLabel "Optimizer Strategy"@en .
+
+scheme:term-llm-optimizes a skos:Concept ;
+    rdfs:label "Optimizes"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#optimizes> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Base flow optimized by a run."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:optimizes" ;
+    skos:prefLabel "Optimizes"@en .
+
+scheme:term-llm-origin a skos:Concept ;
+    rdfs:label "Origin"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#origin> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Origin of a candidate such as manual or llm."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:origin" ;
+    skos:prefLabel "Origin"@en .
+
+scheme:term-llm-outputSchema a skos:Concept ;
+    rdfs:label "Output Schema"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#outputSchema> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Optional tool result schema."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:outputSchema" ;
+    skos:prefLabel "Output Schema"@en .
+
+scheme:term-llm-palette a skos:Concept ;
+    rdfs:label "Palette"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#palette> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Proposed color palette of a theme candidate."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:palette" ;
+    skos:prefLabel "Palette"@en .
+
+scheme:term-llm-parentArray a skos:Concept ;
+    rdfs:label "Parent Array"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#parentArray> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Prior prefix state of a message array."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:parentArray" ;
+    skos:prefLabel "Parent Array"@en .
+
+scheme:term-llm-producedOutput a skos:Concept ;
+    rdfs:label "Produced Output"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#producedOutput> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Output produced by a run. Subproperty of `prov:generated`."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:producedOutput" ;
+    skos:prefLabel "Produced Output"@en .
+
+scheme:term-llm-producedToolResult a skos:Concept ;
+    rdfs:label "Produced Tool Result"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#producedToolResult> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Result produced by a tool invocation."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:producedToolResult" ;
+    skos:prefLabel "Produced Tool Result"@en .
+
+scheme:term-llm-promptInput a skos:Concept ;
+    rdfs:label "Prompt Input"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#promptInput> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Canonical prompt input used at evaluation."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:promptInput" ;
+    skos:prefLabel "Prompt Input"@en .
+
+scheme:term-llm-proposalStatus a skos:Concept ;
+    rdfs:label "Proposal Status"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#proposalStatus> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Proposal status: received, proposed, accepted, or rejected."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:proposalStatus" ;
+    skos:prefLabel "Proposal Status"@en .
+
+scheme:term-llm-providerCallId a skos:Concept ;
+    rdfs:label "Provider Call Id"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#providerCallId> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Provider correlation ID excluded from content identity."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:providerCallId" ;
+    skos:prefLabel "Provider Call Id"@en .
+
+scheme:term-llm-providerRequestId a skos:Concept ;
+    rdfs:label "Provider Request Id"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#providerRequestId> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Provider correlation ID when available."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:providerRequestId" ;
+    skos:prefLabel "Provider Request Id"@en .
+
+scheme:term-llm-quantity a skos:Concept ;
+    rdfs:label "Quantity"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#quantity> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Quantity of a hardware platform candidate."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:quantity" ;
+    skos:prefLabel "Quantity"@en .
+
+scheme:term-llm-rationale a skos:Concept ;
+    rdfs:label "Rationale"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#rationale> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Why a candidate was proposed."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:rationale" ;
+    skos:prefLabel "Rationale"@en .
+
+scheme:term-llm-redacted a skos:Concept ;
+    rdfs:label "Redacted"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#redacted> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "True when secret redaction changed stored text."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:redacted" ;
+    skos:prefLabel "Redacted"@en .
+
+scheme:term-llm-representsRdfGraph a skos:Concept ;
+    rdfs:label "Represents Rdf Graph"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#representsRdfGraph> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Project or candidate graph produced by the converter."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:representsRdfGraph" ;
+    skos:prefLabel "Represents Rdf Graph"@en .
+
+scheme:term-llm-resultJson a skos:Concept ;
+    rdfs:label "Result Json"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#resultJson> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Canonical JSON result or validated DTO."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:resultJson" ;
+    skos:prefLabel "Result Json"@en .
+
+scheme:term-llm-resultOfCall a skos:Concept ;
+    rdfs:label "Result Of Call"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#resultOfCall> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Correlated call of a tool result."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:resultOfCall" ;
+    skos:prefLabel "Result Of Call"@en .
+
+scheme:term-llm-role a skos:Concept ;
+    rdfs:label "Role"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#role> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Role individual of a message."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:role" ;
+    skos:prefLabel "Role"@en .
+
+scheme:term-llm-schemaJson a skos:Concept ;
+    rdfs:label "Schema Json"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#schemaJson> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Canonical JSON schema text."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:schemaJson" ;
+    skos:prefLabel "Schema Json"@en .
+
+scheme:term-llm-schemaName a skos:Concept ;
+    rdfs:label "Schema Name"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#schemaName> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Pydantic model name."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:schemaName" ;
+    skos:prefLabel "Schema Name"@en .
+
+scheme:term-llm-schemaVersion a skos:Concept ;
+    rdfs:label "Schema Version"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#schemaVersion> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Schema version."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:schemaVersion" ;
+    skos:prefLabel "Schema Version"@en .
+
+scheme:term-llm-scope a skos:Concept ;
+    rdfs:label "Scope"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#scope> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Scope descriptor stored by generic project JSON conversion."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:scope" ;
+    skos:prefLabel "Scope"@en .
+
+scheme:term-llm-scopeKind a skos:Concept ;
+    rdfs:label "Scope Kind"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#scopeKind> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Scope kind: project or part."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:scopeKind" ;
+    skos:prefLabel "Scope Kind"@en .
+
+scheme:term-llm-scopePath a skos:Concept ;
+    rdfs:label "Scope Path"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#scopePath> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Canonical project path for an audited scope."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:scopePath" ;
+    skos:prefLabel "Scope Path"@en .
+
+scheme:term-llm-sectionFilter a skos:Concept ;
+    rdfs:label "Section Filter"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#sectionFilter> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "One field=value section filter used by a query."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:sectionFilter" ;
+    skos:prefLabel "Section Filter"@en .
+
+scheme:term-llm-softwareRole a skos:Concept ;
+    rdfs:label "Software Role"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#softwareRole> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Role of a software platform candidate."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:softwareRole" ;
+    skos:prefLabel "Software Role"@en .
+
+scheme:term-llm-softwareType a skos:Concept ;
+    rdfs:label "Software Type"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#softwareType> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Candidate software platform type such as runtime, framework, library, operating system, database, protocol, platform, or toolchain."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:softwareType" ;
+    skos:prefLabel "Software Type"@en .
+
+scheme:term-llm-sourceField a skos:Concept ;
+    rdfs:label "Source Field"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#sourceField> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Source field name of a binding."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:sourceField" ;
+    skos:prefLabel "Source Field"@en .
+
+scheme:term-llm-spacing a skos:Concept ;
+    rdfs:label "Spacing"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#spacing> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Proposed spacing settings of a theme candidate."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:spacing" ;
+    skos:prefLabel "Spacing"@en .
+
+scheme:term-llm-specifications a skos:Concept ;
+    rdfs:label "Specifications"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#specifications> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Specifications of a hardware platform candidate."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:specifications" ;
+    skos:prefLabel "Specifications"@en .
+
+scheme:term-llm-subFlow a skos:Concept ;
+    rdfs:label "Sub Flow"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#subFlow> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Nested flow of a DSPy module."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:subFlow" ;
+    skos:prefLabel "Sub Flow"@en .
+
+scheme:term-llm-targetField a skos:Concept ;
+    rdfs:label "Target Field"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#targetField> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Target field name of a binding."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:targetField" ;
+    skos:prefLabel "Target Field"@en .
+
+scheme:term-llm-text a skos:Concept ;
+    rdfs:label "Text"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#text> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Text content of a message, text output, or analysis packet."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:text" ;
+    skos:prefLabel "Text"@en .
+
+scheme:term-llm-toStep a skos:Concept ;
+    rdfs:label "To Step"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#toStep> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Target step of a dataflow binding."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:toStep" ;
+    skos:prefLabel "To Step"@en .
+
+scheme:term-llm-toolCall a skos:Concept ;
+    rdfs:label "Tool Call"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#toolCall> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Tool call referenced by an assistant message."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:toolCall" ;
+    skos:prefLabel "Tool Call"@en .
+
+scheme:term-llm-toolDescription a skos:Concept ;
+    rdfs:label "Tool Description"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#toolDescription> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Tool description."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:toolDescription" ;
+    skos:prefLabel "Tool Description"@en .
+
+scheme:term-llm-toolName a skos:Concept ;
+    rdfs:label "Tool Name"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#toolName> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Tool name."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:toolName" ;
+    skos:prefLabel "Tool Name"@en .
+
+scheme:term-llm-toolResult a skos:Concept ;
+    rdfs:label "Tool Result"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#toolResult> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Tool result referenced by a tool message."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:toolResult" ;
+    skos:prefLabel "Tool Result"@en .
+
+scheme:term-llm-typography a skos:Concept ;
+    rdfs:label "Typography"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#typography> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Proposed typography settings of a theme candidate."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:typography" ;
+    skos:prefLabel "Typography"@en .
+
+scheme:term-llm-usedMessageArray a skos:Concept ;
+    rdfs:label "Used Message Array"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#usedMessageArray> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Ordered message sequence used by a prompt or run."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:usedMessageArray" ;
+    skos:prefLabel "Used Message Array"@en .
+
+scheme:term-llm-usedModel a skos:Concept ;
+    rdfs:label "Used Model"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#usedModel> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Model used by a generation run."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:usedModel" ;
+    skos:prefLabel "Used Model"@en .
+
+scheme:term-llm-usedOutputSchema a skos:Concept ;
+    rdfs:label "Used Output Schema"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#usedOutputSchema> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Requested output schema."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:usedOutputSchema" ;
+    skos:prefLabel "Used Output Schema"@en .
+
+scheme:term-llm-usedPrompt a skos:Concept ;
+    rdfs:label "Used Prompt"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#usedPrompt> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Exact prompt input of a run. Subproperty of `prov:used`."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:usedPrompt" ;
+    skos:prefLabel "Used Prompt"@en .
+
+scheme:term-llm-usedSchema a skos:Concept ;
+    rdfs:label "Used Schema"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#usedSchema> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Schema used by a structured result."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:usedSchema" ;
+    skos:prefLabel "Used Schema"@en .
+
+scheme:term-llm-usedToolSpec a skos:Concept ;
+    rdfs:label "Used Tool Spec"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#usedToolSpec> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Tool available to a prompt."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:usedToolSpec" ;
+    skos:prefLabel "Used Tool Spec"@en .
+
+scheme:term-llm-usesDataset a skos:Concept ;
+    rdfs:label "Uses Dataset"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#usesDataset> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Training or evaluation dataset of a run."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:usesDataset" ;
+    skos:prefLabel "Uses Dataset"@en .
+
+scheme:term-llm-usesMetric a skos:Concept ;
+    rdfs:label "Uses Metric"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#usesMetric> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Metric used by a run."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:usesMetric" ;
+    skos:prefLabel "Uses Metric"@en .
+
+scheme:term-llm-usesOptimizer a skos:Concept ;
+    rdfs:label "Uses Optimizer"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#usesOptimizer> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Optimizer configuration of a run."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:usesOptimizer" ;
+    skos:prefLabel "Uses Optimizer"@en .
+
+scheme:term-llm-usesTool a skos:Concept ;
+    rdfs:label "Uses Tool"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#usesTool> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Tool available to a DSPy module."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:usesTool" ;
+    skos:prefLabel "Uses Tool"@en .
+
+scheme:term-llm-validationStatus a skos:Concept ;
+    rdfs:label "Validation Status"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm#validationStatus> ;
+    skos:broader scheme:module-llm ;
+    skos:definition "Validation status: valid or invalid."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "llm:validationStatus" ;
+    skos:prefLabel "Validation Status"@en .
+
 scheme:term-measure-ConversionRule a skos:Concept ;
     rdfs:label "Conversion Rule"@en ;
     rdfs:seeAlso <https://schema.example.org/se/measure#ConversionRule> ;
@@ -24860,6 +26192,1041 @@ scheme:term-performance-utilizationValue a skos:Concept ;
     skos:inScheme scheme:OntologyScheme ;
     skos:notation "performance:utilizationValue" ;
     skos:prefLabel "Utilization Value"@en .
+
+scheme:term-plan-Action a skos:Concept ;
+    rdfs:label "Action"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#Action> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Action schema with parameters, conditions, and effects."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:Action" ;
+    skos:prefLabel "Action"@en .
+
+scheme:term-plan-Condition a skos:Concept ;
+    rdfs:label "Condition"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#Condition> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Formula with a timing or interval qualifier."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:Condition" ;
+    skos:prefLabel "Condition"@en .
+
+scheme:term-plan-Constraint a skos:Concept ;
+    rdfs:label "Constraint"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#Constraint> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Trajectory, duration, ordering, or logical axiom constraint."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:Constraint" ;
+    skos:prefLabel "Constraint"@en .
+
+scheme:term-plan-Domain a skos:Concept ;
+    rdfs:label "Domain"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#Domain> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Reusable planning domain with types, fluents, actions, tasks, methods, and constraints."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:Domain" ;
+    skos:prefLabel "Domain"@en .
+
+scheme:term-plan-DurativeAction a skos:Concept ;
+    rdfs:label "Durative Action"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#DurativeAction> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Action with duration, timed conditions, and timed effects."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:DurativeAction" ;
+    skos:prefLabel "Durative Action"@en .
+
+scheme:term-plan-Effect a skos:Concept ;
+    rdfs:label "Effect"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#Effect> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "State change with a timing or interval qualifier."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:Effect" ;
+    skos:prefLabel "Effect"@en .
+
+scheme:term-plan-Expression a skos:Concept ;
+    rdfs:label "Expression"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#Expression> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Normalized formula or value tree used by conditions, effects, goals, metrics, and axioms."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:Expression" ;
+    skos:prefLabel "Expression"@en .
+
+scheme:term-plan-Fluent a skos:Concept ;
+    rdfs:label "Fluent"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#Fluent> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "State variable or resource."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:Fluent" ;
+    skos:prefLabel "Fluent"@en .
+
+scheme:term-plan-Function a skos:Concept ;
+    rdfs:label "Function"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#Function> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Numeric, temporal, or resource function."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:Function" ;
+    skos:prefLabel "Function"@en .
+
+scheme:term-plan-InstantaneousAction a skos:Concept ;
+    rdfs:label "Instantaneous Action"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#InstantaneousAction> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Action with no duration."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:InstantaneousAction" ;
+    skos:prefLabel "Instantaneous Action"@en .
+
+scheme:term-plan-Interval a skos:Concept ;
+    rdfs:label "Interval"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#Interval> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Interval with start and end bounds."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:Interval" ;
+    skos:prefLabel "Interval"@en .
+
+scheme:term-plan-Method a skos:Concept ;
+    rdfs:label "Method"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#Method> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Decomposition of a task into subtasks."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:Method" ;
+    skos:prefLabel "Method"@en .
+
+scheme:term-plan-Metric a skos:Concept ;
+    rdfs:label "Metric"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#Metric> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Optimization objective."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:Metric" ;
+    skos:prefLabel "Metric"@en .
+
+scheme:term-plan-Milestone a skos:Concept ;
+    rdfs:label "Milestone"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#Milestone> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Checkpoint or decision point."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:Milestone" ;
+    skos:prefLabel "Milestone"@en .
+
+scheme:term-plan-Object a skos:Concept ;
+    rdfs:label "Object"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#Object> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Typed constant or problem object."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:Object" ;
+    skos:prefLabel "Object"@en .
+
+scheme:term-plan-Parameter a skos:Concept ;
+    rdfs:label "Parameter"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#Parameter> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Typed action, task, fluent, or query parameter."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:Parameter" ;
+    skos:prefLabel "Parameter"@en .
+
+scheme:term-plan-Phase a skos:Concept ;
+    rdfs:label "Phase"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#Phase> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Major stage of work."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:Phase" ;
+    skos:prefLabel "Phase"@en .
+
+scheme:term-plan-Plan a skos:Concept ;
+    rdfs:label "Plan"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#Plan> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Delivery plan for the project or a scoped part."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:Plan" ;
+    skos:prefLabel "Plan"@en .
+
+scheme:term-plan-PlanAction a skos:Concept ;
+    rdfs:label "Plan Action"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#PlanAction> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Grounded action occurrence with parameters, time, duration, and decomposition parent."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:PlanAction" ;
+    skos:prefLabel "Plan Action"@en .
+
+scheme:term-plan-PlanNode a skos:Concept ;
+    rdfs:label "Plan Node"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#PlanNode> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Common superclass for delivery plan entries."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:PlanNode" ;
+    skos:prefLabel "Plan Node"@en .
+
+scheme:term-plan-PlanResult a skos:Concept ;
+    rdfs:label "Plan Result"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#PlanResult> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Solver or validator output for one planning problem."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:PlanResult" ;
+    skos:prefLabel "Plan Result"@en .
+
+scheme:term-plan-PlanningProblem a skos:Concept ;
+    rdfs:label "Planning Problem"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#PlanningProblem> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Planning problem with a domain, objects, initial state, goals, constraints, and metric."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:PlanningProblem" ;
+    skos:prefLabel "Planning Problem"@en .
+
+scheme:term-plan-PlanningRun a skos:Concept ;
+    rdfs:label "Planning Run"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#PlanningRun> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Solver, validator, compiler, or simulation run."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:PlanningRun" ;
+    skos:prefLabel "Planning Run"@en .
+
+scheme:term-plan-Predicate a skos:Concept ;
+    rdfs:label "Predicate"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#Predicate> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Boolean fluent."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:Predicate" ;
+    skos:prefLabel "Predicate"@en .
+
+scheme:term-plan-Query a skos:Concept ;
+    rdfs:label "Query"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#Query> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Web-PDDL query with query variables and a formula."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:Query" ;
+    skos:prefLabel "Query"@en .
+
+scheme:term-plan-Section a skos:Concept ;
+    rdfs:label "Section"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#Section> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Grouping inside a phase, section, or step."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:Section" ;
+    skos:prefLabel "Section"@en .
+
+scheme:term-plan-Step a skos:Concept ;
+    rdfs:label "Step"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#Step> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Actionable step."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:Step" ;
+    skos:prefLabel "Step"@en .
+
+scheme:term-plan-Subtask a skos:Concept ;
+    rdfs:label "Subtask"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#Subtask> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Task or action invocation inside a method or task network."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:Subtask" ;
+    skos:prefLabel "Subtask"@en .
+
+scheme:term-plan-Task a skos:Concept ;
+    rdfs:label "Task"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#Task> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Compound or primitive task in a hierarchical task network."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:Task" ;
+    skos:prefLabel "Task"@en .
+
+scheme:term-plan-TaskNetwork a skos:Concept ;
+    rdfs:label "Task Network"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#TaskNetwork> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Root task network or method body."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:TaskNetwork" ;
+    skos:prefLabel "Task Network"@en .
+
+scheme:term-plan-Timing a skos:Concept ;
+    rdfs:label "Timing"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#Timing> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Start, end, absolute time, or relative time point."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:Timing" ;
+    skos:prefLabel "Timing"@en .
+
+scheme:term-plan-Type a skos:Concept ;
+    rdfs:label "Type"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#Type> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Type or class in the planning domain."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:Type" ;
+    skos:prefLabel "Type"@en .
+
+scheme:term-plan-action a skos:Concept ;
+    rdfs:label "Action"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#action> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Action schema referenced by a grounded action occurrence."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:action" ;
+    skos:prefLabel "Action"@en .
+
+scheme:term-plan-addresses a skos:Concept ;
+    rdfs:label "Addresses"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#addresses> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Requirement or design resource addressed by a plan node."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:addresses" ;
+    skos:prefLabel "Addresses"@en .
+
+scheme:term-plan-assignedTo a skos:Concept ;
+    rdfs:label "Assigned To"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#assignedTo> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Agent or role assigned to a plan node."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:assignedTo" ;
+    skos:prefLabel "Assigned To"@en .
+
+scheme:term-plan-children a skos:Concept ;
+    rdfs:label "Children"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#children> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Ordered child node list of a plan or plan node."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:children" ;
+    skos:prefLabel "Children"@en .
+
+scheme:term-plan-condition a skos:Concept ;
+    rdfs:label "Condition"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#condition> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Condition used by an action or method."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:condition" ;
+    skos:prefLabel "Condition"@en .
+
+scheme:term-plan-conditionKind a skos:Concept ;
+    rdfs:label "Condition Kind"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#conditionKind> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Timing qualifier of a condition: start, end, over interval, at start, at end, or continuous."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:conditionKind" ;
+    skos:prefLabel "Condition Kind"@en .
+
+scheme:term-plan-constraint a skos:Concept ;
+    rdfs:label "Constraint"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#constraint> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Constraint of a problem or domain."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:constraint" ;
+    skos:prefLabel "Constraint"@en .
+
+scheme:term-plan-decomposition a skos:Concept ;
+    rdfs:label "Decomposition"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#decomposition> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Method body task network."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:decomposition" ;
+    skos:prefLabel "Decomposition"@en .
+
+scheme:term-plan-dependsOn a skos:Concept ;
+    rdfs:label "Depends On"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#dependsOn> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "External dependency of a plan node."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:dependsOn" ;
+    skos:prefLabel "Depends On"@en .
+
+scheme:term-plan-disjointType a skos:Concept ;
+    rdfs:label "Disjoint Type"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#disjointType> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Disjoint type."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:disjointType" ;
+    skos:prefLabel "Disjoint Type"@en .
+
+scheme:term-plan-domain a skos:Concept ;
+    rdfs:label "Domain"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#domain> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Domain used by a problem, run, or result."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:domain" ;
+    skos:prefLabel "Domain"@en .
+
+scheme:term-plan-duration a skos:Concept ;
+    rdfs:label "Duration"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#duration> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Duration expression or duration constraint of a durative action."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:duration" ;
+    skos:prefLabel "Duration"@en .
+
+scheme:term-plan-effect a skos:Concept ;
+    rdfs:label "Effect"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#effect> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Effect of an action."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:effect" ;
+    skos:prefLabel "Effect"@en .
+
+scheme:term-plan-effectKind a skos:Concept ;
+    rdfs:label "Effect Kind"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#effectKind> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Timing qualifier of an effect: start, end, over interval, at start, at end, or continuous."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:effectKind" ;
+    skos:prefLabel "Effect Kind"@en .
+
+scheme:term-plan-engine a skos:Concept ;
+    rdfs:label "Engine"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#engine> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Name of the solver, validator, compiler, or simulation engine."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:engine" ;
+    skos:prefLabel "Engine"@en .
+
+scheme:term-plan-engineVersion a skos:Concept ;
+    rdfs:label "Engine Version"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#engineVersion> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Version of the planning engine."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:engineVersion" ;
+    skos:prefLabel "Engine Version"@en .
+
+scheme:term-plan-entryCondition a skos:Concept ;
+    rdfs:label "Entry Condition"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#entryCondition> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Formal entry condition of a plan node."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:entryCondition" ;
+    skos:prefLabel "Entry Condition"@en .
+
+scheme:term-plan-entryCriteria a skos:Concept ;
+    rdfs:label "Entry Criteria"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#entryCriteria> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Readable condition required before starting a plan node."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:entryCriteria" ;
+    skos:prefLabel "Entry Criteria"@en .
+
+scheme:term-plan-exitCondition a skos:Concept ;
+    rdfs:label "Exit Condition"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#exitCondition> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Formal exit condition of a plan node."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:exitCondition" ;
+    skos:prefLabel "Exit Condition"@en .
+
+scheme:term-plan-exitCriteria a skos:Concept ;
+    rdfs:label "Exit Criteria"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#exitCriteria> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Readable condition required before completing a plan node."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:exitCriteria" ;
+    skos:prefLabel "Exit Criteria"@en .
+
+scheme:term-plan-expression a skos:Concept ;
+    rdfs:label "Expression"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#expression> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Formula or value tree of a condition, effect, constraint, query, or metric."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:expression" ;
+    skos:prefLabel "Expression"@en .
+
+scheme:term-plan-expressionKind a skos:Concept ;
+    rdfs:label "Expression Kind"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#expressionKind> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Kind of normalized expression node."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:expressionKind" ;
+    skos:prefLabel "Expression Kind"@en .
+
+scheme:term-plan-fluent a skos:Concept ;
+    rdfs:label "Fluent"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#fluent> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Fluent referenced by an expression node."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:fluent" ;
+    skos:prefLabel "Fluent"@en .
+
+scheme:term-plan-fluentKind a skos:Concept ;
+    rdfs:label "Fluent Kind"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#fluentKind> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Boolean, numeric, resource, or temporal fluent kind."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:fluentKind" ;
+    skos:prefLabel "Fluent Kind"@en .
+
+scheme:term-plan-goal a skos:Concept ;
+    rdfs:label "Goal"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#goal> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Goal expression."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:goal" ;
+    skos:prefLabel "Goal"@en .
+
+scheme:term-plan-hasAction a skos:Concept ;
+    rdfs:label "Has Action"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#hasAction> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Ordered list of domain actions."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:hasAction" ;
+    skos:prefLabel "Has Action"@en .
+
+scheme:term-plan-hasFluent a skos:Concept ;
+    rdfs:label "Has Fluent"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#hasFluent> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Ordered list of domain fluents."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:hasFluent" ;
+    skos:prefLabel "Has Fluent"@en .
+
+scheme:term-plan-hasMethod a skos:Concept ;
+    rdfs:label "Has Method"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#hasMethod> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Ordered list of domain methods."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:hasMethod" ;
+    skos:prefLabel "Has Method"@en .
+
+scheme:term-plan-hasObject a skos:Concept ;
+    rdfs:label "Has Object"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#hasObject> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Ordered list of domain or problem objects."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:hasObject" ;
+    skos:prefLabel "Has Object"@en .
+
+scheme:term-plan-hasPhase a skos:Concept ;
+    rdfs:label "Has Phase"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#hasPhase> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Ordered phase list of a delivery plan. Subproperty of `plan:children`."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:hasPhase" ;
+    skos:prefLabel "Has Phase"@en .
+
+scheme:term-plan-hasTask a skos:Concept ;
+    rdfs:label "Has Task"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#hasTask> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Ordered list of domain tasks."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:hasTask" ;
+    skos:prefLabel "Has Task"@en .
+
+scheme:term-plan-hasType a skos:Concept ;
+    rdfs:label "Has Type"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#hasType> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Ordered list of domain types."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:hasType" ;
+    skos:prefLabel "Has Type"@en .
+
+scheme:term-plan-imports a skos:Concept ;
+    rdfs:label "Imports"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#imports> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Imported domain or ontology."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:imports" ;
+    skos:prefLabel "Imports"@en .
+
+scheme:term-plan-initialValue a skos:Concept ;
+    rdfs:label "Initial Value"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#initialValue> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Ordered initial state values."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:initialValue" ;
+    skos:prefLabel "Initial Value"@en .
+
+scheme:term-plan-interval a skos:Concept ;
+    rdfs:label "Interval"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#interval> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Timing interval of a condition or effect."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:interval" ;
+    skos:prefLabel "Interval"@en .
+
+scheme:term-plan-literal a skos:Concept ;
+    rdfs:label "Literal"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#literal> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Literal value of an expression node."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:literal" ;
+    skos:prefLabel "Literal"@en .
+
+scheme:term-plan-mapsTo a skos:Concept ;
+    rdfs:label "Maps To"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#mapsTo> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Action or task represented by a plan node."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:mapsTo" ;
+    skos:prefLabel "Maps To"@en .
+
+scheme:term-plan-method a skos:Concept ;
+    rdfs:label "Method"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#method> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Method used for a task decomposition."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:method" ;
+    skos:prefLabel "Method"@en .
+
+scheme:term-plan-metric a skos:Concept ;
+    rdfs:label "Metric"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#metric> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Optimization objective of a problem."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:metric" ;
+    skos:prefLabel "Metric"@en .
+
+scheme:term-plan-metricKind a skos:Concept ;
+    rdfs:label "Metric Kind"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#metricKind> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Metric expression kind."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:metricKind" ;
+    skos:prefLabel "Metric Kind"@en .
+
+scheme:term-plan-metricValue a skos:Concept ;
+    rdfs:label "Metric Value"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#metricValue> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Achieved metric value when reported by the engine."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:metricValue" ;
+    skos:prefLabel "Metric Value"@en .
+
+scheme:term-plan-namespaceIri a skos:Concept ;
+    rdfs:label "Namespace Iri"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#namespaceIri> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Source namespace IRI preserved for round-trip."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:namespaceIri" ;
+    skos:prefLabel "Namespace Iri"@en .
+
+scheme:term-plan-namespacePrefix a skos:Concept ;
+    rdfs:label "Namespace Prefix"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#namespacePrefix> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Source namespace prefix preserved for round-trip."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:namespacePrefix" ;
+    skos:prefLabel "Namespace Prefix"@en .
+
+scheme:term-plan-nodeKind a skos:Concept ;
+    rdfs:label "Node Kind"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#nodeKind> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Node kind: phase, section, step, or milestone."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:nodeKind" ;
+    skos:prefLabel "Node Kind"@en .
+
+scheme:term-plan-note a skos:Concept ;
+    rdfs:label "Note"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#note> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Additional plan note."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:note" ;
+    skos:prefLabel "Note"@en .
+
+scheme:term-plan-operands a skos:Concept ;
+    rdfs:label "Operands"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#operands> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Ordered operand list of an expression node."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:operands" ;
+    skos:prefLabel "Operands"@en .
+
+scheme:term-plan-operator a skos:Concept ;
+    rdfs:label "Operator"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#operator> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Operator of an expression node."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:operator" ;
+    skos:prefLabel "Operator"@en .
+
+scheme:term-plan-optimizationDirection a skos:Concept ;
+    rdfs:label "Optimization Direction"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#optimizationDirection> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Minimize or maximize."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:optimizationDirection" ;
+    skos:prefLabel "Optimization Direction"@en .
+
+scheme:term-plan-ordering a skos:Concept ;
+    rdfs:label "Ordering"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#ordering> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Ordering constraint among subtasks."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:ordering" ;
+    skos:prefLabel "Ordering"@en .
+
+scheme:term-plan-parameter a skos:Concept ;
+    rdfs:label "Parameter"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#parameter> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Ordered action, task, fluent, or query parameter list."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:parameter" ;
+    skos:prefLabel "Parameter"@en .
+
+scheme:term-plan-parameterType a skos:Concept ;
+    rdfs:label "Parameter Type"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#parameterType> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Type of a parameter."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:parameterType" ;
+    skos:prefLabel "Parameter Type"@en .
+
+scheme:term-plan-parameters a skos:Concept ;
+    rdfs:label "Parameters"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#parameters> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Ordered grounded action arguments."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:parameters" ;
+    skos:prefLabel "Parameters"@en .
+
+scheme:term-plan-parent a skos:Concept ;
+    rdfs:label "Parent"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#parent> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Parent plan or plan node; inverse of child containment."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:parent" ;
+    skos:prefLabel "Parent"@en .
+
+scheme:term-plan-parentSubtask a skos:Concept ;
+    rdfs:label "Parent Subtask"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#parentSubtask> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Decomposition parent subtask of a grounded action."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:parentSubtask" ;
+    skos:prefLabel "Parent Subtask"@en .
+
+scheme:term-plan-planAction a skos:Concept ;
+    rdfs:label "Plan Action"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#planAction> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Ordered grounded action list of a result."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:planAction" ;
+    skos:prefLabel "Plan Action"@en .
+
+scheme:term-plan-precondition a skos:Concept ;
+    rdfs:label "Precondition"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#precondition> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Precondition formula of an action."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:precondition" ;
+    skos:prefLabel "Precondition"@en .
+
+scheme:term-plan-problem a skos:Concept ;
+    rdfs:label "Problem"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#problem> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Problem used or returned by a run or result."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:problem" ;
+    skos:prefLabel "Problem"@en .
+
+scheme:term-plan-problemDigest a skos:Concept ;
+    rdfs:label "Problem Digest"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#problemDigest> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Canonical digest of the planning problem."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:problemDigest" ;
+    skos:prefLabel "Problem Digest"@en .
+
+scheme:term-plan-produces a skos:Concept ;
+    rdfs:label "Produces"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#produces> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Artifact or deliverable produced by a plan node."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:produces" ;
+    skos:prefLabel "Produces"@en .
+
+scheme:term-plan-purpose a skos:Concept ;
+    rdfs:label "Purpose"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#purpose> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Why the plan or node exists."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:purpose" ;
+    skos:prefLabel "Purpose"@en .
+
+scheme:term-plan-query a skos:Concept ;
+    rdfs:label "Query"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#query> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Web-PDDL query attached to a domain or problem."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:query" ;
+    skos:prefLabel "Query"@en .
+
+scheme:term-plan-queryVariable a skos:Concept ;
+    rdfs:label "Query Variable"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#queryVariable> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Ordered query variable list."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:queryVariable" ;
+    skos:prefLabel "Query Variable"@en .
+
+scheme:term-plan-realizes a skos:Concept ;
+    rdfs:label "Realizes"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#realizes> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Formal planning problem addressed by a delivery plan."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:realizes" ;
+    skos:prefLabel "Realizes"@en .
+
+scheme:term-plan-result a skos:Concept ;
+    rdfs:label "Result"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#result> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Solver or validator result for a problem or delivery plan."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:result" ;
+    skos:prefLabel "Result"@en .
+
+scheme:term-plan-resultKind a skos:Concept ;
+    rdfs:label "Result Kind"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#resultKind> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Result kind: sequential, time-triggered, or hierarchical."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:resultKind" ;
+    skos:prefLabel "Result Kind"@en .
+
+scheme:term-plan-returnType a skos:Concept ;
+    rdfs:label "Return Type"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#returnType> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Return type of a fluent or query."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:returnType" ;
+    skos:prefLabel "Return Type"@en .
+
+scheme:term-plan-run a skos:Concept ;
+    rdfs:label "Run"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#run> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Run that produced a result."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:run" ;
+    skos:prefLabel "Run"@en .
+
+scheme:term-plan-sameAsType a skos:Concept ;
+    rdfs:label "Same As Type"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#sameAsType> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Web-PDDL type equality."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:sameAsType" ;
+    skos:prefLabel "Same As Type"@en .
+
+scheme:term-plan-sourceDigest a skos:Concept ;
+    rdfs:label "Source Digest"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#sourceDigest> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Digest of the imported source file."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:sourceDigest" ;
+    skos:prefLabel "Source Digest"@en .
+
+scheme:term-plan-sourceFormat a skos:Concept ;
+    rdfs:label "Source Format"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#sourceFormat> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Source format such as pddl, web-pddl, anml, hddl, or native."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:sourceFormat" ;
+    skos:prefLabel "Source Format"@en .
+
+scheme:term-plan-sourcePath a skos:Concept ;
+    rdfs:label "Source Path"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#sourcePath> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Project-relative path of the imported source file."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:sourcePath" ;
+    skos:prefLabel "Source Path"@en .
+
+scheme:term-plan-startTime a skos:Concept ;
+    rdfs:label "Start Time"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#startTime> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Occurrence time of a grounded action."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:startTime" ;
+    skos:prefLabel "Start Time"@en .
+
+scheme:term-plan-status a skos:Concept ;
+    rdfs:label "Status"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#status> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Run, result, or plan status."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:status" ;
+    skos:prefLabel "Status"@en .
+
+scheme:term-plan-subtask a skos:Concept ;
+    rdfs:label "Subtask"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#subtask> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Ordered subtask list of a method or task network."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:subtask" ;
+    skos:prefLabel "Subtask"@en .
+
+scheme:term-plan-superType a skos:Concept ;
+    rdfs:label "Super Type"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#superType> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Supertype in the type hierarchy."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:superType" ;
+    skos:prefLabel "Super Type"@en .
+
+scheme:term-plan-symbol a skos:Concept ;
+    rdfs:label "Symbol"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#symbol> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Source local symbol preserved for round-trip."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:symbol" ;
+    skos:prefLabel "Symbol"@en .
+
+scheme:term-plan-task a skos:Concept ;
+    rdfs:label "Task"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#task> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Task referenced by a method or subtask."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:task" ;
+    skos:prefLabel "Task"@en .
+
+scheme:term-plan-taskNetwork a skos:Concept ;
+    rdfs:label "Task Network"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#taskNetwork> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Root task network of a hierarchical problem."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:taskNetwork" ;
+    skos:prefLabel "Task Network"@en .
+
+scheme:term-plan-timePoint a skos:Concept ;
+    rdfs:label "Time Point"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#timePoint> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Time point expression for a timing qualifier."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:timePoint" ;
+    skos:prefLabel "Time Point"@en .
+
+scheme:term-plan-upVersion a skos:Concept ;
+    rdfs:label "Up Version"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#upVersion> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Version of Unified Planning used for the run."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:upVersion" ;
+    skos:prefLabel "Up Version"@en .
+
+scheme:term-plan-usesFeature a skos:Concept ;
+    rdfs:label "Uses Feature"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#usesFeature> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Feature flag such as classical, numeric, temporal, or hierarchical."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:usesFeature" ;
+    skos:prefLabel "Uses Feature"@en .
+
+scheme:term-plan-valueType a skos:Concept ;
+    rdfs:label "Value Type"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#valueType> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Value type of a fluent."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:valueType" ;
+    skos:prefLabel "Value Type"@en .
+
+scheme:term-plan-variable a skos:Concept ;
+    rdfs:label "Variable"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan#variable> ;
+    skos:broader scheme:module-plan ;
+    skos:definition "Variable name of an expression node."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:notation "plan:variable" ;
+    skos:prefLabel "Variable"@en .
 
 scheme:term-privacy-AnonymizationTechnique a skos:Concept ;
     rdfs:label "Anonymization Technique"@en ;
@@ -33915,6 +36282,15 @@ scheme:term-ui-width a skos:Concept ;
     skos:notation "ui:width" ;
     skos:prefLabel "Width"@en .
 
+scheme:category-llm-and-planning-extensions a skos:Concept ;
+    rdfs:label "LLM and planning extensions"@en ;
+    skos:definition "Top-level ontology category: LLM and planning extensions."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:narrower scheme:module-llm,
+        scheme:module-plan ;
+    skos:prefLabel "LLM and planning extensions"@en ;
+    skos:topConceptOf scheme:OntologyScheme .
+
 scheme:category-foundations-and-conventions a skos:Concept ;
     rdfs:label "Foundations and conventions"@en ;
     skos:definition "Top-level ontology category: Foundations and conventions."@en ;
@@ -37751,6 +40127,130 @@ scheme:module-test a skos:Concept ;
     skos:notation "test:" ;
     skos:prefLabel "Testing and verification"@en .
 
+scheme:module-plan a skos:Concept ;
+    rdfs:label "Portable planning and delivery plans"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/plan> ;
+    skos:broader scheme:category-llm-and-planning-extensions ;
+    skos:definition "Ontology module plan: Portable planning and delivery plans."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:narrower scheme:term-plan-Action,
+        scheme:term-plan-Condition,
+        scheme:term-plan-Constraint,
+        scheme:term-plan-Domain,
+        scheme:term-plan-DurativeAction,
+        scheme:term-plan-Effect,
+        scheme:term-plan-Expression,
+        scheme:term-plan-Fluent,
+        scheme:term-plan-Function,
+        scheme:term-plan-InstantaneousAction,
+        scheme:term-plan-Interval,
+        scheme:term-plan-Method,
+        scheme:term-plan-Metric,
+        scheme:term-plan-Milestone,
+        scheme:term-plan-Object,
+        scheme:term-plan-Parameter,
+        scheme:term-plan-Phase,
+        scheme:term-plan-Plan,
+        scheme:term-plan-PlanAction,
+        scheme:term-plan-PlanNode,
+        scheme:term-plan-PlanResult,
+        scheme:term-plan-PlanningProblem,
+        scheme:term-plan-PlanningRun,
+        scheme:term-plan-Predicate,
+        scheme:term-plan-Query,
+        scheme:term-plan-Section,
+        scheme:term-plan-Step,
+        scheme:term-plan-Subtask,
+        scheme:term-plan-Task,
+        scheme:term-plan-TaskNetwork,
+        scheme:term-plan-Timing,
+        scheme:term-plan-Type,
+        scheme:term-plan-action,
+        scheme:term-plan-addresses,
+        scheme:term-plan-assignedTo,
+        scheme:term-plan-children,
+        scheme:term-plan-condition,
+        scheme:term-plan-conditionKind,
+        scheme:term-plan-constraint,
+        scheme:term-plan-decomposition,
+        scheme:term-plan-dependsOn,
+        scheme:term-plan-disjointType,
+        scheme:term-plan-domain,
+        scheme:term-plan-duration,
+        scheme:term-plan-effect,
+        scheme:term-plan-effectKind,
+        scheme:term-plan-engine,
+        scheme:term-plan-engineVersion,
+        scheme:term-plan-entryCondition,
+        scheme:term-plan-entryCriteria,
+        scheme:term-plan-exitCondition,
+        scheme:term-plan-exitCriteria,
+        scheme:term-plan-expression,
+        scheme:term-plan-expressionKind,
+        scheme:term-plan-fluent,
+        scheme:term-plan-fluentKind,
+        scheme:term-plan-goal,
+        scheme:term-plan-hasAction,
+        scheme:term-plan-hasFluent,
+        scheme:term-plan-hasMethod,
+        scheme:term-plan-hasObject,
+        scheme:term-plan-hasPhase,
+        scheme:term-plan-hasTask,
+        scheme:term-plan-hasType,
+        scheme:term-plan-imports,
+        scheme:term-plan-initialValue,
+        scheme:term-plan-interval,
+        scheme:term-plan-literal,
+        scheme:term-plan-mapsTo,
+        scheme:term-plan-method,
+        scheme:term-plan-metric,
+        scheme:term-plan-metricKind,
+        scheme:term-plan-metricValue,
+        scheme:term-plan-namespaceIri,
+        scheme:term-plan-namespacePrefix,
+        scheme:term-plan-nodeKind,
+        scheme:term-plan-note,
+        scheme:term-plan-operands,
+        scheme:term-plan-operator,
+        scheme:term-plan-optimizationDirection,
+        scheme:term-plan-ordering,
+        scheme:term-plan-parameter,
+        scheme:term-plan-parameterType,
+        scheme:term-plan-parameters,
+        scheme:term-plan-parent,
+        scheme:term-plan-parentSubtask,
+        scheme:term-plan-planAction,
+        scheme:term-plan-precondition,
+        scheme:term-plan-problem,
+        scheme:term-plan-problemDigest,
+        scheme:term-plan-produces,
+        scheme:term-plan-purpose,
+        scheme:term-plan-query,
+        scheme:term-plan-queryVariable,
+        scheme:term-plan-realizes,
+        scheme:term-plan-result,
+        scheme:term-plan-resultKind,
+        scheme:term-plan-returnType,
+        scheme:term-plan-run,
+        scheme:term-plan-sameAsType,
+        scheme:term-plan-sourceDigest,
+        scheme:term-plan-sourceFormat,
+        scheme:term-plan-sourcePath,
+        scheme:term-plan-startTime,
+        scheme:term-plan-status,
+        scheme:term-plan-subtask,
+        scheme:term-plan-superType,
+        scheme:term-plan-symbol,
+        scheme:term-plan-task,
+        scheme:term-plan-taskNetwork,
+        scheme:term-plan-timePoint,
+        scheme:term-plan-upVersion,
+        scheme:term-plan-usesFeature,
+        scheme:term-plan-valueType,
+        scheme:term-plan-variable ;
+    skos:notation "plan:" ;
+    skos:prefLabel "Portable planning and delivery plans"@en .
+
 scheme:module-architecture a skos:Concept ;
     rdfs:label "Architecture"@en ;
     rdfs:seeAlso <https://schema.example.org/se/architecture> ;
@@ -37892,6 +40392,163 @@ scheme:module-architecture a skos:Concept ;
         scheme:term-architecture-viewOf ;
     skos:notation "architecture:" ;
     skos:prefLabel "Architecture"@en .
+
+scheme:module-llm a skos:Concept ;
+    rdfs:label "LLM provenance and schema association"@en ;
+    rdfs:seeAlso <https://schema.example.org/se/llm> ;
+    skos:broader scheme:category-llm-and-planning-extensions ;
+    skos:definition "Ontology module llm: LLM provenance and schema association."@en ;
+    skos:inScheme scheme:OntologyScheme ;
+    skos:narrower scheme:term-llm-AssistantRole,
+        scheme:term-llm-Binding,
+        scheme:term-llm-CandidateFlow,
+        scheme:term-llm-CompiledFlow,
+        scheme:term-llm-DSPyFlow,
+        scheme:term-llm-DSPyModule,
+        scheme:term-llm-Demonstration,
+        scheme:term-llm-DesignAnalysisPacket,
+        scheme:term-llm-Flow,
+        scheme:term-llm-FlowStep,
+        scheme:term-llm-GenerationRun,
+        scheme:term-llm-JSONSchema,
+        scheme:term-llm-Message,
+        scheme:term-llm-MessageArray,
+        scheme:term-llm-OptimizationRun,
+        scheme:term-llm-OptimizationTrial,
+        scheme:term-llm-Optimizer,
+        scheme:term-llm-PromptInput,
+        scheme:term-llm-RequirementInput,
+        scheme:term-llm-SchemaAssociationRun,
+        scheme:term-llm-Scope,
+        scheme:term-llm-Signature,
+        scheme:term-llm-SignatureField,
+        scheme:term-llm-StructuredOutputResult,
+        scheme:term-llm-StructuredOutputSchema,
+        scheme:term-llm-SystemRole,
+        scheme:term-llm-TextOutput,
+        scheme:term-llm-ToolCall,
+        scheme:term-llm-ToolInvocation,
+        scheme:term-llm-ToolResult,
+        scheme:term-llm-ToolRole,
+        scheme:term-llm-ToolSpec,
+        scheme:term-llm-Trajectory,
+        scheme:term-llm-UserRole,
+        scheme:term-llm-appendedMessages,
+        scheme:term-llm-appliesToPart,
+        scheme:term-llm-appliesToProject,
+        scheme:term-llm-argumentsJson,
+        scheme:term-llm-associationMode,
+        scheme:term-llm-associationRank,
+        scheme:term-llm-associationScore,
+        scheme:term-llm-baseMessages,
+        scheme:term-llm-callsTool,
+        scheme:term-llm-compiledFrom,
+        scheme:term-llm-confidence,
+        scheme:term-llm-contentDigest,
+        scheme:term-llm-contentPart,
+        scheme:term-llm-contentPartType,
+        scheme:term-llm-density,
+        scheme:term-llm-derivedFromAnalysis,
+        scheme:term-llm-derivedFromRequirementInput,
+        scheme:term-llm-embeddingDimension,
+        scheme:term-llm-embeddingModel,
+        scheme:term-llm-embeddingModelRevision,
+        scheme:term-llm-evidence,
+        scheme:term-llm-extractedFrom,
+        scheme:term-llm-fieldDescription,
+        scheme:term-llm-fieldDirection,
+        scheme:term-llm-fieldName,
+        scheme:term-llm-fieldOrder,
+        scheme:term-llm-fieldType,
+        scheme:term-llm-filterField,
+        scheme:term-llm-finishReason,
+        scheme:term-llm-fromStep,
+        scheme:term-llm-fusionMethod,
+        scheme:term-llm-generatedOutputFor,
+        scheme:term-llm-hardwareType,
+        scheme:term-llm-hasBinding,
+        scheme:term-llm-hasCandidate,
+        scheme:term-llm-hasDemonstration,
+        scheme:term-llm-hasDerivedRequirement,
+        scheme:term-llm-hasInputField,
+        scheme:term-llm-hasOutputField,
+        scheme:term-llm-hasSignature,
+        scheme:term-llm-hasStep,
+        scheme:term-llm-hasTrajectory,
+        scheme:term-llm-hasTrial,
+        scheme:term-llm-implementationRef,
+        scheme:term-llm-indexedTermCount,
+        scheme:term-llm-inputLanguage,
+        scheme:term-llm-inputSchema,
+        scheme:term-llm-inputText,
+        scheme:term-llm-instructions,
+        scheme:term-llm-invokesCall,
+        scheme:term-llm-isError,
+        scheme:term-llm-jsonSchema,
+        scheme:term-llm-matchStatus,
+        scheme:term-llm-matchedTerm,
+        scheme:term-llm-mediaType,
+        scheme:term-llm-messageCount,
+        scheme:term-llm-messageDigest,
+        scheme:term-llm-modelVersion,
+        scheme:term-llm-moduleType,
+        scheme:term-llm-motion,
+        scheme:term-llm-ontologyDigest,
+        scheme:term-llm-ontologyIndex,
+        scheme:term-llm-optimizedBy,
+        scheme:term-llm-optimizerStrategy,
+        scheme:term-llm-optimizes,
+        scheme:term-llm-origin,
+        scheme:term-llm-outputSchema,
+        scheme:term-llm-palette,
+        scheme:term-llm-parentArray,
+        scheme:term-llm-producedOutput,
+        scheme:term-llm-producedToolResult,
+        scheme:term-llm-promptInput,
+        scheme:term-llm-proposalStatus,
+        scheme:term-llm-providerCallId,
+        scheme:term-llm-providerRequestId,
+        scheme:term-llm-quantity,
+        scheme:term-llm-rationale,
+        scheme:term-llm-redacted,
+        scheme:term-llm-representsRdfGraph,
+        scheme:term-llm-resultJson,
+        scheme:term-llm-resultOfCall,
+        scheme:term-llm-role,
+        scheme:term-llm-schemaJson,
+        scheme:term-llm-schemaName,
+        scheme:term-llm-schemaVersion,
+        scheme:term-llm-scope,
+        scheme:term-llm-scopeKind,
+        scheme:term-llm-scopePath,
+        scheme:term-llm-sectionFilter,
+        scheme:term-llm-softwareRole,
+        scheme:term-llm-softwareType,
+        scheme:term-llm-sourceField,
+        scheme:term-llm-spacing,
+        scheme:term-llm-specifications,
+        scheme:term-llm-subFlow,
+        scheme:term-llm-targetField,
+        scheme:term-llm-text,
+        scheme:term-llm-toStep,
+        scheme:term-llm-toolCall,
+        scheme:term-llm-toolDescription,
+        scheme:term-llm-toolName,
+        scheme:term-llm-toolResult,
+        scheme:term-llm-typography,
+        scheme:term-llm-usedMessageArray,
+        scheme:term-llm-usedModel,
+        scheme:term-llm-usedOutputSchema,
+        scheme:term-llm-usedPrompt,
+        scheme:term-llm-usedSchema,
+        scheme:term-llm-usedToolSpec,
+        scheme:term-llm-usesDataset,
+        scheme:term-llm-usesMetric,
+        scheme:term-llm-usesOptimizer,
+        scheme:term-llm-usesTool,
+        scheme:term-llm-validationStatus ;
+    skos:notation "llm:" ;
+    skos:prefLabel "LLM provenance and schema association"@en .
 
 scheme:module-data a skos:Concept ;
     rdfs:label "Data architecture"@en ;
@@ -38417,6 +41074,7 @@ scheme:OntologyScheme a skos:ConceptScheme ;
         scheme:category-foundations-and-conventions,
         scheme:category-intelligence-experimentation-and-adaptation,
         scheme:category-knowledge-requirements-and-domain,
+        scheme:category-llm-and-planning-extensions,
         scheme:category-quality-verification-and-reliability,
         scheme:category-shared-concepts-and-compliance ;
     skos:prefLabel "Software Engineering Knowledge Ontology"@en .

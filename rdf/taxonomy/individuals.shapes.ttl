@@ -9,9 +9,9 @@ shape:ConceptSchemeIndividualShape a sh:NodeShape ;
     rdfs:comment "Checks label and description on taxonomy:ConceptScheme individuals."@en ;
     sh:property [ sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:label ],
+            sh:path rdfs:comment ],
         [ sh:minCount 1 ;
             sh:nodeKind sh:Literal ;
-            sh:path rdfs:comment ] ;
+            sh:path rdfs:label ] ;
     sh:targetClass taxonomy:ConceptScheme .
 

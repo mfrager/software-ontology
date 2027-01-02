@@ -115,6 +115,13 @@ This is the top-level index for the split ontology specification. Each file is o
 | [56-measure.md](56-measure.md) | `measure:` | Quantities, units, currency, conversion, rounding |
 | [57-geo.md](57-geo.md) | `geo:` | Places, jurisdictions, addresses, boundaries, residency |
 
+## LLM and planning extensions
+
+| File | Module | Purpose |
+| --- | --- | --- |
+| [77-plan.md](77-plan.md) | `plan:` | Portable planning models and delivery plan trees |
+| [78-llm.md](78-llm.md) | `llm:` | Prompts, messages, tools, structured outputs, DSPy flows, schema association |
+
 ## Cross-cutting reference
 
 | File | Purpose |

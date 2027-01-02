@@ -24,7 +24,7 @@ from .jinja_engine import (
     file_digest,
     resolve_template_file,
 )
-from .schema import SchemaNode
+from .schema import SchemaNode, VIRTUAL_PROVENANCE_KEY, virtual_provenance_node
 
 TMPL = Namespace("https://schema.example.org/se/template#")
 
@@ -164,6 +164,8 @@ class TemplateSetDefinition:
         self, parent: SchemaNode, template: TemplateNode
     ) -> SchemaNode | None:
         """Resolve the direct child schema field targeted by an explicit field template."""
+        if template.binding_tokens == (VIRTUAL_PROVENANCE_KEY,):
+            return virtual_provenance_node()
         if template.binding_tokens:
             if len(template.binding_tokens) != 1 or not isinstance(
                 template.binding_tokens[0], str

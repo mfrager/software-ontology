@@ -1,0 +1,395 @@
+@prefix llm: <https://schema.example.org/se/llm#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+llm:appendedMessages a owl:ObjectProperty ;
+    rdfs:label "Appended Messages"@en ;
+    rdfs:comment "Ordered messages appended after the parent state."@en ;
+    rdfs:domain llm:MessageArray ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range rdf:List .
+
+llm:appliesToPart a owl:ObjectProperty ;
+    rdfs:label "Applies To Part"@en ;
+    rdfs:comment "Part scope target."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first llm:RequirementInput ;
+            rdf:rest ( <https://schema.example.org/se/plan#Plan> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range <https://schema.example.org/se/core#KnowledgeObject> .
+
+llm:appliesToProject a owl:ObjectProperty ;
+    rdfs:label "Applies To Project"@en ;
+    rdfs:comment "Whole-program scope target."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first llm:RequirementInput ;
+            rdf:rest ( <https://schema.example.org/se/plan#Plan> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range <https://schema.example.org/se/delivery#Project> .
+
+llm:baseMessages a owl:ObjectProperty ;
+    rdfs:label "Base Messages"@en ;
+    rdfs:comment "Ordered initial messages of a root message array."@en ;
+    rdfs:domain llm:MessageArray ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range rdf:List .
+
+llm:callsTool a owl:ObjectProperty ;
+    rdfs:label "Calls Tool"@en ;
+    rdfs:comment "Target tool of a tool call."@en ;
+    rdfs:domain llm:ToolCall ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range llm:ToolSpec .
+
+llm:compiledFrom a owl:ObjectProperty ;
+    rdfs:label "Compiled From"@en ;
+    rdfs:comment "Base flow of a compiled flow."@en ;
+    rdfs:domain llm:CompiledFlow ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range llm:DSPyFlow .
+
+llm:contentPart a owl:ObjectProperty ;
+    rdfs:label "Content Part"@en ;
+    rdfs:comment "Ordered content part for non-text message content."@en ;
+    rdfs:domain llm:Message ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range <https://schema.example.org/se/core#KnowledgeObject> .
+
+llm:derivedFromAnalysis a owl:ObjectProperty ;
+    rdfs:label "Derived From Analysis"@en ;
+    rdfs:comment "Analysis text that described a candidate."@en ;
+    rdfs:domain <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range llm:TextOutput .
+
+llm:derivedFromRequirementInput a owl:ObjectProperty ;
+    rdfs:label "Derived From Requirement Input"@en ;
+    rdfs:comment "Structured requirement derived from a raw statement."@en ;
+    rdfs:domain <https://schema.example.org/se/requirement#Requirement> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range llm:RequirementInput .
+
+llm:extractedFrom a owl:ObjectProperty ;
+    rdfs:label "Extracted From"@en ;
+    rdfs:comment "Structured result that produced a candidate instance."@en ;
+    rdfs:domain <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range llm:StructuredOutputResult .
+
+llm:fromStep a owl:ObjectProperty ;
+    rdfs:label "From Step"@en ;
+    rdfs:comment "Source step of a dataflow binding."@en ;
+    rdfs:domain llm:Binding ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range llm:FlowStep .
+
+llm:generatedOutputFor a owl:ObjectProperty ;
+    rdfs:label "Generated Output For"@en ;
+    rdfs:comment "Design object or artifact that uses an output."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first llm:TextOutput ;
+            rdf:rest ( llm:StructuredOutputResult ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range <https://schema.example.org/se/core#KnowledgeObject> .
+
+llm:hasBinding a owl:ObjectProperty ;
+    rdfs:label "Has Binding"@en ;
+    rdfs:comment "Input or output binding of a flow step."@en ;
+    rdfs:domain llm:FlowStep ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range llm:Binding .
+
+llm:hasCandidate a owl:ObjectProperty ;
+    rdfs:label "Has Candidate"@en ;
+    rdfs:comment "Candidate flow produced by a run."@en ;
+    rdfs:domain llm:OptimizationRun ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range llm:CandidateFlow .
+
+llm:hasDemonstration a owl:ObjectProperty ;
+    rdfs:label "Has Demonstration"@en ;
+    rdfs:comment "Selected demonstrations of a compiled prompt or flow."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first llm:CompiledFlow ;
+            rdf:rest ( llm:DSPyFlow ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range llm:Demonstration .
+
+llm:hasDerivedRequirement a owl:ObjectProperty ;
+    rdfs:label "Has Derived Requirement"@en ;
+    rdfs:comment "Reverse link to a structured requirement derived from an input."@en ;
+    rdfs:domain llm:RequirementInput ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range <https://schema.example.org/se/requirement#Requirement> .
+
+llm:hasInputField a owl:ObjectProperty ;
+    rdfs:label "Has Input Field"@en ;
+    rdfs:comment "Input field of a signature."@en ;
+    rdfs:domain llm:Signature ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range llm:SignatureField .
+
+llm:hasOutputField a owl:ObjectProperty ;
+    rdfs:label "Has Output Field"@en ;
+    rdfs:comment "Output field of a signature."@en ;
+    rdfs:domain llm:Signature ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range llm:SignatureField .
+
+llm:hasSignature a owl:ObjectProperty ;
+    rdfs:label "Has Signature"@en ;
+    rdfs:comment "Module signature."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first llm:DSPyModule ;
+            rdf:rest ( llm:Flow ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range llm:Signature .
+
+llm:hasStep a owl:ObjectProperty ;
+    rdfs:label "Has Step"@en ;
+    rdfs:comment "Ordered flow steps."@en ;
+    rdfs:domain llm:Flow ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range rdf:List .
+
+llm:hasTrajectory a owl:ObjectProperty ;
+    rdfs:label "Has Trajectory"@en ;
+    rdfs:comment "Trajectory of an optimization run."@en ;
+    rdfs:domain llm:OptimizationRun ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range llm:Trajectory .
+
+llm:hasTrial a owl:ObjectProperty ;
+    rdfs:label "Has Trial"@en ;
+    rdfs:comment "Optimization trial of a run."@en ;
+    rdfs:domain llm:OptimizationRun ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range llm:OptimizationTrial .
+
+llm:inputSchema a owl:ObjectProperty ;
+    rdfs:label "Input Schema"@en ;
+    rdfs:comment "Tool argument schema."@en ;
+    rdfs:domain llm:ToolSpec ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range llm:JSONSchema .
+
+llm:invokesCall a owl:ObjectProperty ;
+    rdfs:label "Invokes Call"@en ;
+    rdfs:comment "Executed tool call."@en ;
+    rdfs:domain llm:ToolInvocation ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range llm:ToolCall .
+
+llm:jsonSchema a owl:ObjectProperty ;
+    rdfs:label "Json Schema"@en ;
+    rdfs:comment "Structural schema of an output schema."@en ;
+    rdfs:domain llm:StructuredOutputSchema ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range llm:JSONSchema .
+
+llm:matchedTerm a owl:ObjectProperty ;
+    rdfs:label "Matched Term"@en ;
+    rdfs:comment "Matched ontology or schema term of a proposed candidate."@en ;
+    rdfs:domain <https://schema.example.org/se/core#KnowledgeObject> ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range rdfs:Resource .
+
+llm:ontologyIndex a owl:ObjectProperty ;
+    rdfs:label "Ontology Index"@en ;
+    rdfs:comment "Search index used by an association run."@en ;
+    rdfs:domain llm:SchemaAssociationRun ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range <https://schema.example.org/se/search#SearchIndex> .
+
+llm:optimizedBy a owl:ObjectProperty ;
+    rdfs:label "Optimized By"@en ;
+    rdfs:comment "Optimization run that produced a compiled flow."@en ;
+    rdfs:domain llm:CompiledFlow ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range llm:OptimizationRun .
+
+llm:optimizes a owl:ObjectProperty ;
+    rdfs:label "Optimizes"@en ;
+    rdfs:comment "Base flow optimized by a run."@en ;
+    rdfs:domain llm:OptimizationRun ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range llm:DSPyFlow .
+
+llm:outputSchema a owl:ObjectProperty ;
+    rdfs:label "Output Schema"@en ;
+    rdfs:comment "Optional tool result schema."@en ;
+    rdfs:domain llm:ToolSpec ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range llm:JSONSchema .
+
+llm:parentArray a owl:ObjectProperty ;
+    rdfs:label "Parent Array"@en ;
+    rdfs:comment "Prior prefix state of a message array."@en ;
+    rdfs:domain llm:MessageArray ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range llm:MessageArray .
+
+llm:producedOutput a owl:ObjectProperty ;
+    rdfs:label "Produced Output"@en ;
+    rdfs:comment "Output produced by a run. Subproperty of `prov:generated`."@en ;
+    rdfs:domain llm:GenerationRun ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first llm:TextOutput ;
+            rdf:rest ( llm:StructuredOutputResult ) ] ;
+    rdfs:subPropertyOf prov:generated .
+
+llm:producedToolResult a owl:ObjectProperty ;
+    rdfs:label "Produced Tool Result"@en ;
+    rdfs:comment "Result produced by a tool invocation."@en ;
+    rdfs:domain llm:ToolInvocation ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range llm:ToolResult .
+
+llm:promptInput a owl:ObjectProperty ;
+    rdfs:label "Prompt Input"@en ;
+    rdfs:comment "Canonical prompt input used at evaluation."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first llm:CompiledFlow ;
+            rdf:rest ( llm:OptimizationTrial ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range llm:PromptInput .
+
+llm:representsRdfGraph a owl:ObjectProperty ;
+    rdfs:label "Represents Rdf Graph"@en ;
+    rdfs:comment "Project or candidate graph produced by the converter."@en ;
+    rdfs:domain llm:StructuredOutputResult ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range prov:NamedGraph .
+
+llm:resultOfCall a owl:ObjectProperty ;
+    rdfs:label "Result Of Call"@en ;
+    rdfs:comment "Correlated call of a tool result."@en ;
+    rdfs:domain llm:ToolResult ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range llm:ToolCall .
+
+llm:role a owl:ObjectProperty ;
+    rdfs:label "Role"@en ;
+    rdfs:comment "Role individual of a message."@en ;
+    rdfs:domain llm:Message ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range skos:Concept .
+
+llm:scope a owl:ObjectProperty ;
+    rdfs:label "Scope"@en ;
+    rdfs:comment "Scope descriptor stored by generic project JSON conversion."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first llm:RequirementInput ;
+            rdf:rest ( <https://schema.example.org/se/plan#Plan> ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range llm:Scope .
+
+llm:subFlow a owl:ObjectProperty ;
+    rdfs:label "Sub Flow"@en ;
+    rdfs:comment "Nested flow of a DSPy module."@en ;
+    rdfs:domain llm:DSPyModule ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range llm:Flow .
+
+llm:toStep a owl:ObjectProperty ;
+    rdfs:label "To Step"@en ;
+    rdfs:comment "Target step of a dataflow binding."@en ;
+    rdfs:domain llm:Binding ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range llm:FlowStep .
+
+llm:toolCall a owl:ObjectProperty ;
+    rdfs:label "Tool Call"@en ;
+    rdfs:comment "Tool call referenced by an assistant message."@en ;
+    rdfs:domain llm:Message ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range llm:ToolCall .
+
+llm:toolResult a owl:ObjectProperty ;
+    rdfs:label "Tool Result"@en ;
+    rdfs:comment "Tool result referenced by a tool message."@en ;
+    rdfs:domain llm:Message ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range llm:ToolResult .
+
+llm:usedMessageArray a owl:ObjectProperty ;
+    rdfs:label "Used Message Array"@en ;
+    rdfs:comment "Ordered message sequence used by a prompt or run."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first llm:PromptInput ;
+            rdf:rest ( llm:GenerationRun ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range llm:MessageArray .
+
+llm:usedModel a owl:ObjectProperty ;
+    rdfs:label "Used Model"@en ;
+    rdfs:comment "Model used by a generation run."@en ;
+    rdfs:domain llm:GenerationRun ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range [ a owl:Class ;
+            rdf:first <https://schema.example.org/se/ai#Model> ;
+            rdf:rest ( <https://schema.example.org/se/ai#ModelVersion> ) ] .
+
+llm:usedOutputSchema a owl:ObjectProperty ;
+    rdfs:label "Used Output Schema"@en ;
+    rdfs:comment "Requested output schema."@en ;
+    rdfs:domain [ a owl:Class ;
+            rdf:first llm:PromptInput ;
+            rdf:rest ( llm:GenerationRun llm:StructuredOutputResult ) ] ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range llm:StructuredOutputSchema .
+
+llm:usedPrompt a owl:ObjectProperty ;
+    rdfs:label "Used Prompt"@en ;
+    rdfs:comment "Exact prompt input of a run. Subproperty of `prov:used`."@en ;
+    rdfs:domain llm:GenerationRun ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range llm:PromptInput ;
+    rdfs:subPropertyOf prov:used .
+
+llm:usedSchema a owl:ObjectProperty ;
+    rdfs:label "Used Schema"@en ;
+    rdfs:comment "Schema used by a structured result."@en ;
+    rdfs:domain llm:StructuredOutputResult ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range llm:StructuredOutputSchema .
+
+llm:usedToolSpec a owl:ObjectProperty ;
+    rdfs:label "Used Tool Spec"@en ;
+    rdfs:comment "Tool available to a prompt."@en ;
+    rdfs:domain llm:PromptInput ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range llm:ToolSpec .
+
+llm:usesDataset a owl:ObjectProperty ;
+    rdfs:label "Uses Dataset"@en ;
+    rdfs:comment "Training or evaluation dataset of a run."@en ;
+    rdfs:domain llm:OptimizationRun ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range <https://schema.example.org/se/evolution#EvaluationDataset> .
+
+llm:usesMetric a owl:ObjectProperty ;
+    rdfs:label "Uses Metric"@en ;
+    rdfs:comment "Metric used by a run."@en ;
+    rdfs:domain llm:OptimizationRun ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range <https://schema.example.org/se/evolution#FitnessMetric> .
+
+llm:usesOptimizer a owl:ObjectProperty ;
+    rdfs:label "Uses Optimizer"@en ;
+    rdfs:comment "Optimizer configuration of a run."@en ;
+    rdfs:domain llm:OptimizationRun ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range llm:Optimizer .
+
+llm:usesTool a owl:ObjectProperty ;
+    rdfs:label "Uses Tool"@en ;
+    rdfs:comment "Tool available to a DSPy module."@en ;
+    rdfs:domain llm:DSPyModule ;
+    rdfs:isDefinedBy <https://schema.example.org/se/llm> ;
+    rdfs:range llm:ToolSpec .
+

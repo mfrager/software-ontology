@@ -17,7 +17,7 @@ from .expressions import (
 from .filters import apply_filter
 from .jinja_engine import JinjaError
 from .project import inspect_hierarchy
-from .schema import SchemaNode
+from .schema import SchemaNode, VIRTUAL_PROVENANCE_KEY, virtual_provenance_node
 from .templates import (
     TemplateError,
     TemplateNode,
@@ -193,14 +193,29 @@ class _Renderer:
         data: dict,
         config: dict,
         title: str,
+        provenance: dict | None = None,
     ) -> None:
         self.templates = templates
         self.root = root
         self.data = data
         self.config = config
         self.title = title
+        self.provenance = provenance or {}
         self.mode: str | None = None
         self.output_name: str | None = None
+
+    def _decorate(self, entry):
+        if not isinstance(entry, dict) or not self.provenance:
+            return entry
+        ident = entry.get("id")
+        if not isinstance(ident, str):
+            return entry
+        text = self.provenance.get(ident)
+        if not text or VIRTUAL_PROVENANCE_KEY in entry:
+            return entry
+        decorated = dict(entry)
+        decorated[VIRTUAL_PROVENANCE_KEY] = text
+        return decorated
 
     def _resolve_path(self, base, tokens: tuple[str | int, ...] | None):
         return resolve_path(base, tokens)
@@ -237,6 +252,8 @@ class _Renderer:
         for child in node.children:
             global_tmpl = self.templates.match_node(child)
             entries.append((child, global_tmpl))
+        provenance_node = virtual_provenance_node()
+        entries.append((provenance_node, self.templates.match_node(provenance_node)))
         return entries
 
     def _item_template(
@@ -337,6 +354,7 @@ class _Renderer:
                 continue
             if not isinstance(entry, dict):
                 continue
+            entry = self._decorate(entry)
             if item_tmpl is not None and not self._condition_ok(item_tmpl, entry):
                 continue
             non_id = any(
@@ -386,6 +404,10 @@ class _Renderer:
         parts=None,
         item_value=None,
     ) -> dict:
+        if isinstance(scope_value, list):
+            scope_value = [self._decorate(entry) for entry in scope_value]
+        elif isinstance(scope_value, dict):
+            scope_value = self._decorate(scope_value)
         deterministic_scope = _deterministic_value(scope_value)
         if schema_node is not None:
             fields = self._field_views(schema_node, scope_value, template)
@@ -620,7 +642,7 @@ class _Renderer:
                     item_level = min(cur_level + 1, 6)
                     item_tmpl = self._item_template(item_node, cur_tmpl)
                     raw_items = [
-                        (chunk_start + offset, entry)
+                        (chunk_start + offset, self._decorate(entry))
                         for offset, entry in enumerate(cur_val)
                         if isinstance(entry, dict)
                     ]
@@ -1235,6 +1257,7 @@ def _prepare_renderer(
     template_path: str | Path | None,
     project_dir: Path | None,
     strict: bool | None = None,
+    provenance: dict | None = None,
 ):
     template_set = load_templates_for_render(
         root,
@@ -1251,7 +1274,7 @@ def _prepare_renderer(
         details = "; ".join(template_set.warnings)
         raise TemplateError(f"template strict validation failed: {details}")
     title = _project_title(data, config)
-    renderer = _Renderer(template_set, root, data, config, title)
+    renderer = _Renderer(template_set, root, data, config, title, provenance=provenance)
     return renderer, template_set, title
 
 
@@ -1462,10 +1485,12 @@ def render_markdown(
     template_path: str | Path | None = None,
     project_dir: Path | None = None,
     strict: bool | None = None,
+    provenance: dict | None = None,
 ) -> str:
     """Render the complete design specification as one deterministic Markdown document."""
     renderer, template_set, title = _prepare_renderer(
-        data, root, config, templates, template_path, project_dir, strict=strict
+        data, root, config, templates, template_path, project_dir, strict=strict,
+        provenance=provenance,
     )
     output_name = _render_output_name(
         template_set.document.output_name or DEFAULT_SINGLE_OUTPUT,
@@ -1496,11 +1521,13 @@ def render_build(
     template_path: str | Path | None = None,
     project_dir: Path | None = None,
     strict: bool | None = None,
+    provenance: dict | None = None,
 ) -> dict:
     """Render a document set and return files, assembly metadata, and template identity."""
     stats = inspect_hierarchy(data)
     renderer, template_set, title = _prepare_renderer(
-        data, root, config, templates, template_path, project_dir, strict=strict
+        data, root, config, templates, template_path, project_dir, strict=strict,
+        provenance=provenance,
     )
     document = template_set.document
 
@@ -1863,6 +1890,7 @@ def render_documents(
     template_path: str | Path | None = None,
     project_dir: Path | None = None,
     strict: bool | None = None,
+    provenance: dict | None = None,
 ) -> tuple[str, dict[str, str], dict]:
     """Return (mode, files, stats). files maps design-relative paths to Markdown."""
     build = render_build(
@@ -1877,5 +1905,6 @@ def render_documents(
         template_path=template_path,
         project_dir=project_dir,
         strict=strict,
+        provenance=provenance,
     )
     return build["mode"], build["files"], build["stats"]
